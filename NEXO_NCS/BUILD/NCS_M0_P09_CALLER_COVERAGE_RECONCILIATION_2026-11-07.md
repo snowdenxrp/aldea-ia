@@ -121,3 +121,51 @@ El cambio no elimina la brecha de API pública path-based ni resuelve consumidor
 - NCS M0: **INCOMPLETO**.
 
 Esta unidad es análisis documental de fuentes estáticas. No cambia runtime, tests, workflows, CI, configuración, dispositivo, bootstrap, publicación ni efectos protegidos. No se ejecutaron pruebas ni Actions.
+
+
+---
+
+## 8. DELTA — SUPERFICIES DE PRIMERA CREACIÓN P01-G (2026-11-28)
+
+**Clasificación:** ampliación focalizada de la cobertura P09 para la frontera de bootstrap; no repite el grafo general ni cambia el snapshot base. Los blobs citados son los mismos objetos de código preservados en la sección 2.
+
+### 8.1 Superficies write-capable exactas
+
+| Superficie | Evidencia estática | Riesgo de caller / clasificación |
+|---|---|---|
+| package script `nexo:continuity:bootstrap` | `package.json` blob `a42af401a51fde4d38488d136420506b3ed80b38` apunta a `scripts/nexo-continuity-bootstrap.mjs` | Camino CLI previsto; exige TTY y confirmación digest. |
+| `bootstrapNexoContinuityStore(options)` | export en `continuity-service.mjs`, blob `53fd7043266635b30a1e01b69bb00d28feda300c` | API directa acepta root/path/destination; no exige ceremonia humana. |
+| Reexport de bootstrap | `scripts/nexo-continuity.mjs`, blob `7a2003f78a83ce5d65b53f02470156c3dd4cfefd` | Superficie de compatibilidad importable; permite llegar a bootstrap sin el CLI. |
+| `createNexoContinuityStore().initializeExclusive()` / `.initialize()` | store factory exportada en blob `c1eb81bf74d2df576079b3269ac4db22d87fe7b6` | Inicialización de bajo nivel expuesta por el objeto devuelto. |
+| `openNexoContinuityOwner({allowEmptyInitialization:true})` | opción permitida en `continuity-service.mjs`; en NOT_FOUND crea snapshot vacío | Ruta de auto-inicialización caller-selected; no hay prueba de uso runtime. |
+| `openNexoContinuityOwner({legacyMemory})` | opción permitida; proyecta legacy y llama initialize si store ausente | Ruta de migración/primera escritura; D0-C4 la mantiene fuera del alcance M0, sin inferir que está inactiva. |
+
+### 8.2 Evidencia de tests existente — solo lectura
+
+- `tests/nexo/continuity-bootstrap-launcher.test.mjs`, blob `ad470a44fbd98ee465baedd55ef3ffe4ccf2d590`: comprueba que el CLI sin TTY se bloquea; en el mismo test llama directamente al servicio bootstrap y crea un fixture temporal con éxito, sin usar CLI/TTY.
+- `tests/nexo/continuity-contract.test.mjs`, blob `05f406fae4ed177a78fe976c5b140dda79e4f405`: importa store factory/bootstrap y ejercita initializeExclusive/bootstrap sobre fixtures.
+- `tests/nexo/continuity-service-options-input-guard.test.mjs`, blob `277cb0d2974609a85693bef27446a2f9f9b3d1da`: prueba guards de opciones y una ruta legacy; no prueba positivamente allowEmptyInitialization propio.
+
+Esto confirma que las APIs de bajo nivel son deliberadamente accesibles en el contrato de test. No demuestra que una ruta directa se haya usado en la publicación real. No se ejecutaron tests en esta actualización.
+
+### 8.3 Reconciliación con el guard P09 existente
+
+El guard de import graph descrito en §4 recorre imports/reexports literales desde roots clasificadas, pero su objetivo principal es separación de dominios; no prohíbe que un caller Nexo importe bootstrap/store y realice primera creación. El test de launcher demuestra que la comprobación TTY está en el CLI, no en la API de servicio. La lista de roots no demuestra ausencia de consumers externos ni imports no literales.
+
+Por tanto, P09 necesita una subpropiedad nueva para esta frontera:
+- producción: solo el entrypoint de bootstrap puede alcanzar la primitive de primera creación;
+- APIs generales no deben exponer initialize/initializeExclusive, bootstrap directo, auto-init por allowEmptyInitialization ni migración legacy dentro de M0;
+- los helpers de tests pueden ejercitar la lógica interna en scratch fixtures, pero deben permanecer fuera del grafo productivo;
+- cada caller directo/indirecto y reexport se clasifica; imports dinámicos/consumidores externos no resueltos permanecen UNKNOWN-STOP.
+
+La encapsulación ESM y el guard estático no son aislamiento absoluto frente a procesos hostiles con el mismo UID; R1 los excluye del modelo. No ampliar el claim más allá del universo declarado.
+
+### 8.4 Disposición incremental
+
+- P09 general: **OPEN / UNKNOWN**.
+- P09 bootstrap no-bypass: **GAP / UNKNOWN**.
+- P01-G: regla ratificada; CLI path ejercitado; enforcement completo no demostrado.
+- RE-01/RE-02: IMPLEMENTED / EXERCISED en alcances documentados; no equivalen a unicidad de la frontera.
+- E2/E3: PARTIAL / NOT CLOSED.
+- No se selecciona mecanismo ni se cambia el alcance D0-C4.
+- No se modificó código/tests/workflows, no se ejecutó test/CI, no se tocó Termux/POCO/Continuity real ni PR #110/#111.
