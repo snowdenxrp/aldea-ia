@@ -9,8 +9,8 @@
 - **Entorno R1:** Android sandbox + HOME privado Termux + invocación manual foreground única, según aceptación previa del propietario. R1 excluye root/OS comprometido y procesos hostiles con mismo UID; no equivale a evidencia de que no existan procesos auxiliares, scripts RAW o aliases configurables.
 - **Activo:** Continuity y su perímetro de coordinación/temporales/publicación/reemplazo; Chronicle debe conservar separación de dominio y se incluye en el inventario de actores/paths donde pueda alcanzar el mismo namespace.
 - **Ventana:** no hay evidencia de una sesión/ventana de despliegue continuamente exclusiva más allá de las capturas puntuales Termux preservadas.
-- **Exclusiones:** no hay evidencia positiva suficiente para excluir de forma universal launchers alternos, variables heredadas, APIs importables o todos los consumidores externos.
-- **Resultado A1:** el límite nominal R1 está definido; el alcance operativo completo del claim O7 permanece **UNKNOWN/STOP**.
+- **Exclusiones:** R1 no exige una exclusión universal de todos los launchers, APIs o consumidores Android. Sí exige control de actores legítimos relevantes conocidos durante la ventana y STOP ante actor relevante no controlado/no clasificable. La evidencia disponible no demuestra una ventana operativa concreta ni excluye RAW-1 del perímetro O7.
+- **Resultado A1:** R1 normativo está **ACCEPTED BY OWNER** como autorización/control operacional delimitado; evidencia E2/E3 de una ventana concreta permanece **PARTIAL / NOT CLOSED**. O7 se evalúa aparte contra el perímetro protegido y las capacidades concretas, no contra una exigencia inventada de aislamiento universal.
 
 ## 2. A2/A3 — Matriz de actores y capacidades conocidas
 
@@ -48,7 +48,7 @@
 
 ### Salida A5
 - P09: **OPEN/UNKNOWN** por imports no literales, exports/factories importables, pre-read y consumidores externos.
-- O7: **CONTRADICTED** para el claim amplio que incluye RAW-1 sin enforcement/exclusión; para un claim R1 más estrecho permanece **UNKNOWN/STOP** hasta declarar y probar las exclusiones.
+- O7: **UNKNOWN/OPEN**. El claim amplio que trata RAW-1 como escritor habilitado del activo sin enforcement queda contradicho por la capacidad estática; su uso runtime no está observado. El claim R1 aceptado es normativo/de control operacional, no aislamiento técnico; no excluye RAW-1 ni cierra O7. Para una ventana concreta falta evidencia invocation-bound de launcher, proceso/entorno hijo, destino y control de actores relevantes.
 - No se declara O7 CLOSED ni se usa el grafo P09 como sustituto de inventario de escritores.
 
 ## 4. B1–B6 — Trazabilidad de las obligaciones técnicas
@@ -72,7 +72,7 @@
 | O4 | B2; K1: token + cleanup por nombre; seam exacto ausente | CONTRADICTED-CODE / GAP |
 | O5 | B3; K2: ENOENT puede borrar marca/readmitir | CONTRADICTED-CODE / GAP |
 | O6 | Decisión manual por incidente ratificada; requiere expediente y decisión expresa | POLICY RATIFIED; enforcement/procedure GAP |
-| O7 | A1–A5; RAW-1 y universo de actores incompleto | CONTRADICTED para claim amplio / UNKNOWN para alcance acotado |
+| O7 | A1–A5; RAW-1 capacidad condicional confirmada, runtime no observado; ventana R1 no demostrada | UNKNOWN/OPEN |
 | O8 | R1 aceptado, pero target fingerprint y permisos/actores reproducibles no vinculados a SHA | UNKNOWN |
 | O9a | Commit de negocio separado en rutas observadas | PARTIAL |
 | O9b | Release no puede autorizar readmisión | GAP |
@@ -91,7 +91,7 @@ No se debe modificar `assistants.mjs`, `simulate.mjs`, Lúmina ni su configuraci
 ## 7. Estado y no ejecución
 
 - P09: OPEN/UNKNOWN.
-- O7: CONTRADICTED para claim amplio con RAW-1; UNKNOWN/STOP para claim más estrecho no probado.
+- O7: UNKNOWN/OPEN; RAW-1 capacidad estática condicional confirmada, runtime no observado y exclusión no demostrada. R1 normativo aceptado no equivale a aislamiento técnico.
 - B2/O4: UNKNOWN/BLOCKING con contradicción de implementación heredada.
 - B3/O1/O2/O5: GAP/UNKNOWN con contradicciones de implementación heredadas.
 - O8: UNKNOWN; O9: PARTIAL.
