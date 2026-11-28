@@ -4216,3 +4216,14 @@ El caller productivo conocido Chronicle append bloquea `initializeContinuity=tru
 La brecha permanece porque bootstrap/store/initialize APIs y reexports son superficies importables, y consumidores externos/dinámicos no están cerrados por P09. La clasificación correcta es capacidad estática + cobertura incompleta, no explotación ni caller productivo alterno observado.
 
 Estados: P01-G enforcement GAP/UNKNOWN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; P05 OPEN; P07-C UNKNOWN/BLOCKING; M0 INCOMPLETO. Sin ejecución de tests/código ni cambios runtime.
+
+
+---
+
+## DELTA — P01-G/P09: READINESS AUDIT DE NO-BYPASS (2026-11-28)
+
+Se preservó `BUILD/NCS_M0_P01_G_P09_NO_BYPASS_IMPLEMENTATION_READINESS_2026-11-28.md`, commit `f8d61174681ca65059566197723966b2e5fc21b9`, blob `392c14ff1b39651102d2c564155c9009bcbaa2ce`.
+
+La revisión read-only confirmó que los blobs actuales de servicio, store, wrappers, launcher, package y tests coinciden con los citados por la evidencia previa. Se incorporó explícitamente `runNexoContinuityBootstrapCli(argv, io)` como superficie programática exportada adicional: el I/O inyectable no acredita identidad de operador. Se documentó la matriz de tratamiento de bootstrap directo, initialize/initializeExclusive, allowEmptyInitialization, legacyMemory, reexports y test support.
+
+**Resultado:** no-bypass P01-G sigue GAP/UNKNOWN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL. El candidato de encapsulación + launcher único + guard sigue siendo propuesta, no mecanismo ratificado. Próximo paso: decisión propietaria acotada antes de implementación en rama hija; PR #110/#111 intactos. Sin cambios de código/tests/workflows, sin ejecución de tests/CI, sin Termux/POCO/objeto protegido, sin bootstrap ni efectos. P05 OPEN; P07-C UNKNOWN/BLOCKING; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
