@@ -4269,3 +4269,14 @@ Se preservó `BUILD/NCS_M0_P01_G_P09_NO_BYPASS_IMPLEMENTATION_READINESS_2026-11-
 La revisión read-only confirmó que los blobs actuales de servicio, store, wrappers, launcher, package y tests coinciden con los citados por la evidencia previa. Se incorporó explícitamente `runNexoContinuityBootstrapCli(argv, io)` como superficie programática exportada adicional: el I/O inyectable no acredita identidad de operador. Se documentó la matriz de tratamiento de bootstrap directo, initialize/initializeExclusive, allowEmptyInitialization, legacyMemory, reexports y test support.
 
 **Resultado:** no-bypass P01-G sigue GAP/UNKNOWN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL. El candidato de encapsulación + launcher único + guard sigue siendo propuesta, no mecanismo ratificado. Próximo paso: decisión propietaria acotada antes de implementación en rama hija; PR #110/#111 intactos. Sin cambios de código/tests/workflows, sin ejecución de tests/CI, sin Termux/POCO/objeto protegido, sin bootstrap ni efectos. P05 OPEN; P07-C UNKNOWN/BLOCKING; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
+
+
+## DELTA — CHECKPOINT DE INVENTARIO DE CALLERS P01-G/P09 (2026-11-28)
+
+Se preservó el inventario ampliado y las implicaciones para la implementación atómica en [NCS_M0_P01_G_P09_CONTINUITY_CALLER_INVENTORY_CHECKPOINT_2026-11-28.md](BUILD/NCS_M0_P01_G_P09_CONTINUITY_CALLER_INVENTORY_CHECKPOINT_2026-11-28.md), commit `95a2b1ab5e424b924fbe294147f3cd4f7dc28dc4`.
+
+Se confirmaron las superficies de servicio/store, wrapper de compatibilidad, CLI, package script y seis grupos de callers de tests. Los tests de store/contrato contienen oráculos reales de filesystem, locking, exclusividad, carreras y cleanup que deben preservarse; los tests de migración/options deben pasar a probar que el API productivo rechaza legacyMemory/allowEmptyInitialization y no crea destinos, con fixtures seed solo por test support.
+
+El guard de import graph actual no aplica política sobre primitivas Continuity. El inventario de esta unidad es una expansión verificada, no una afirmación de exhaustividad: el code search no devolvió resultados y no es evidencia de ausencia. P09 debe limitar explícitamente el claim al universo declarado y sus superficies comprobables; imports dinámicos calculados/consumidores externos permanecen fuera de lo demostrado.
+
+Sin cambios de código/tests, sin ejecución runtime/CI, sin Termux/R1 ni acceso al objeto protegido. P01-G RATIFICADO / enforcement NOT IMPLEMENTED; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; B1/O8 UNKNOWN; `authorization: NOT_EVALUATED`; protected effects STOP; **NCS M0 INCOMPLETO**.
