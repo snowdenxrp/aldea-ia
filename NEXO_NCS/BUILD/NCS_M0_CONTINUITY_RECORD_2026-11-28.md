@@ -80,3 +80,19 @@ This file records continuity only. It does not implement code, modify tests, run
 
 **Current mission state: NCS M0 — INCOMPLETE / BLOCKED.**  
 **Commissioning: STOP. Protected effects: STOP. authorization: NOT_EVALUATED.**
+
+
+## 8. V2.1 ratification record — independent remote verification (2026-11-28)
+
+The ratification record was independently fetched from GitHub at the exact repository commit below. Its contents and blob SHA match the references already recorded in Section 2.
+
+- Repository: `snowdenxrp/aldea-ia`
+- Verification ref / commit: `326f318e6bf1179d72411ab25bd729b66c710160`
+- Path: `NEXO_NCS/DECISIONS/NCS_M0_CONSTITUTIONAL_AUTHORIZATION_DECLARATION_V2_1_RATIFICATION_2026-11-26.md`
+- Verified blob SHA: `7113f04becbd4cbe047cdb53b63b16692881e22a`
+- Fetched content explicitly identifies the owner instruction “Muy bien, todo está bien. Puedes ratificar”, ties it to the exact V2.1 instrument blob `9ae2fca3972a8b3c688346f26f6f0a267e2454ad`, and disclaims cryptographic signature / GitHub-account authentication.
+- The ratification record's own preservation condition is now satisfied: the file was fetched from GitHub at the exact commit above and its content and blob SHA were checked.
+
+Interpretation for external/adversarial review: absence of this earlier conversation from another agent's context is not evidence that the owner never ratified V2.1. The documentary record is now independently fetch-verified. Do not misrepresent conversational ratification as a cryptographic signature. V2.1 remains limited to its bounded M0 technical-work authorization; it does not close M0, change `authorization: NOT_EVALUATED`, lift commissioning/protected-effects STOP, or authorize excluded work.
+
+This verification is documentary only. It does not change any technical gate or claim technical closure.
