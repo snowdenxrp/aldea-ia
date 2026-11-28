@@ -222,3 +222,14 @@ La revisión ampliada está en `BUILD/NCS_M0_P01_G_AUTHORIZATION_BOUNDARY_REVIEW
 Además de bootstrapNexoContinuityStore directo y createNexoContinuityStore().initializeExclusive(), openNexoContinuityOwner acepta allowEmptyInitialization:true y puede inicializar snapshot vacío; legacyMemory también inicia una ruta de proyección/migración. No hay evidencia de uso runtime de estas rutas, pero son superficies write-capable estáticamente presentes. P01-G no-bypass sigue GAP/UNKNOWN y P09 OPEN/UNKNOWN.
 
 Se compararon cuatro cierres sin seleccionar ninguno. Un parámetro caller-supplied authorized/token/digest no es solución; la ceremonia humana debe estar impuesta en todas las rutas de primera creación o las rutas alternativas deben quedar fuera mediante una frontera y cobertura verificables. No reabrir el diseño sin antes cerrar el universo de callers y restricciones D0-C4.
+
+
+### 9.9 Contraste con tests P01-G (solo lectura, 2026-11-28)
+
+El expediente P01-G, actualizado en commit `fa30906f1c00b9014c3f12a2147503b575c346b5`, registra que:
+- El test del launcher verifica rechazo sin TTY.
+- En el mismo test, el servicio bootstrap directo crea un fixture temporal sin pasar por TTY/CLI.
+- El test de contrato ejercita bootstrap y initializeExclusive directamente en fixtures.
+- No se ejecutaron tests en esta revisión. Esto demuestra superficie API no interactiva en el contrato de tests, no uso sobre Continuity real.
+
+Siguiente diseño: separar la interfaz/ceremonia de producción de las APIs internas usadas para tests, sin destruir los tests de store ni debilitar su intención; añadir en su momento una prueba distinta de no-bypass y revisión independiente. No modificar tests/código todavía; P01-G GAP/UNKNOWN, P09 OPEN/UNKNOWN.
