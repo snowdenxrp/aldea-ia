@@ -4280,3 +4280,14 @@ Se confirmaron las superficies de servicio/store, wrapper de compatibilidad, CLI
 El guard de import graph actual no aplica política sobre primitivas Continuity. El inventario de esta unidad es una expansión verificada, no una afirmación de exhaustividad: el code search no devolvió resultados y no es evidencia de ausencia. P09 debe limitar explícitamente el claim al universo declarado y sus superficies comprobables; imports dinámicos calculados/consumidores externos permanecen fuera de lo demostrado.
 
 Sin cambios de código/tests, sin ejecución runtime/CI, sin Termux/R1 ni acceso al objeto protegido. P01-G RATIFICADO / enforcement NOT IMPLEMENTED; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; B1/O8 UNKNOWN; `authorization: NOT_EVALUATED`; protected effects STOP; **NCS M0 INCOMPLETO**.
+
+
+## DELTA — RECONCILIACIÓN DEL ÁRBOL COMPLETO P01-G/P09 (2026-11-28)
+
+Se amplió el checkpoint de callers en commit `0b95b126b3180e165f9ee93abe65895918a7f972`. La inspección del Git tree recursivo del SHA base `7e8dd92b118aad392780140987c675ea4e733f00` devolvió 3.226 rutas sin truncamiento; se revisaron los módulos productivos Nexo, scripts, 50 tests Nexo y workflows Nexo relevantes.
+
+Hallazgos adicionales: `src/nexo/application/chronicle-append.mjs` es consumidor productivo de service/store, pero su guard bloquea `initializeContinuity=true` antes de cualquier store I/O; el flag redundante se eliminará al convertir open a load-only. `continuity-queries.mjs` usa `loadCurrent`. Se detectaron más callers de fixtures heredados en chronicle-runtime, entrypoint, mission-request-preview, mission-preview-input-resource-limit, repair-owner-lifecycle, repair-session, repair-settlement-crash-cuts, repair-mission-verification, simulation-restart-persistence y temporary-cleanup-bounds. Los workflows M0 acceptance/chronicle/mission-status/repair-crash-cuts/settlement-replay y mission-admission-continuity activan parte de esos tests y deben permanecer alineados con los cambios.
+
+La reconciliación ya no se limita a los cinco tests iniciales. Próximo paso de implementación: diseñar un seam test-only común y migrar todos los fixtures afectados preservando oráculos; confirmar métodos usados por cada consumidor productivo antes de reducir la facade; implementar el cambio atómico y ampliar guard P09 sobre source/package/workflow universe. El inventario estático no demuestra ausencia de imports calculados ni consumidores externos.
+
+No hubo cambios ejecutables ni tests/CI/runtime/Termux/R1/objeto protegido. P01-G RATIFICADO / enforcement NOT IMPLEMENTED; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; B1/O8 UNKNOWN; `authorization: NOT_EVALUATED`; protected effects STOP; **NCS M0 INCOMPLETO**.
