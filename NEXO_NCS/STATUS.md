@@ -4025,3 +4025,28 @@ Resolver primero la frontera de implementación sin tocar PR #110: identificar u
 **Disposición:** P05-C RATIFICADA / P05 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
 
 **Regla operativa reiterada:** antes de cualquier inspección, consultar STATUS/handoff/protocolo de no repetición y reutilizar blobs/SHAs vigentes. Cada avance o respuesta sustantiva se preservará con commit y verificación remota antes de continuar. No afirmar guardado hasta comprobar commit y contenido remoto.
+
+
+---
+
+## DELTA — PRECEDENCIA P07 V2.2+V2.3, DECISIONES OWNER Y TARGET B2/B3 (2026-11-28)
+
+**Corrección de precedencia:** el checkpoint anterior contenía una afirmación desactualizada al decir que P07 V2.3 no estaba ratificada. La decisión propietaria posterior prevalece: `NCS_M0_P07_V22_V23_OWNER_RATIFICATION_2026-11-27.md`, blob `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`, ratifica los tres documentos V2.2 y los tres deltas V2.3. La punta remota de la rama de ratificación es `c8bc045f1eabd584090f99e9c8092f80df433b60`. V2.3 es normativa vigente solo como delta en los puntos que corrige; no selecciona mecanismo ni cierra P07.
+
+**Decisiones propietarias ya ratificadas y no reabrir:**
+- P07-A: raíz única explícita; aliases/rutas ambiguas no aceptadas por defecto, STOP/UNKNOWN.
+- O6/G5: reclasificación manual del propietario por incidente, con expediente; ninguna señal técnica autoriza readmisión.
+- APP-OWNER: atribución estricta del objeto exacto a operación/rol/lifecycle; si no se demuestra, retener residuo.
+- Residuos: retención indefinida en M0; sin TTL, cuota ni purga automática.
+Fuente: `NCS_M0_P07_A_P05_O6_OWNER_DECISIONS_2026-11-27.md`, blob `6cc5b21448abc3d31e284aebda0d1b7be3e32514`.
+
+**Target de código identificado sin modificar PR #110:**
+- PR #110 permanece OPEN/DRAFT; head branch `ncs-lumina-decoupling-2026-10-29` en `d8b5ca8720908d926acc18130614cce132a43b5d`; base `ncs-clean-architecture` en `4d6432cd74af7c24c15b5a3c4bd1dbb79f181bc8`.
+- Su lista de cambios incluye `continuity-store.mjs`, `continuity-service.mjs` y `continuity-store.test.mjs`; la rama del PR y el objeto PR quedan inmutables.
+- `ncs-m0-active-closure-2026-11-28` desciende del snapshot de producto y los cinco blobs de Continuity/Chronicle y tests consultados coinciden exactamente con el head de PR #110. Por ello existe baseline reproducible para una rama hija M0 independiente. Ningún cambio se hará en la rama/head del PR ni se actualizará el PR.
+
+**Paquete de diseño preservado:** `BUILD/NCS_M0_B2_B3_VERIFIABLE_DESIGN_PACKAGE_2026-11-28.md`, creado en commit `d1efbce253bb87063ec1b784184acaeed9d0d83e`. Define oráculos B2/O4 y B3/O1-O2-O5-O6 a partir de V2.2+V2.3 y decisiones propietarias; no elige mecanismo, no implementa y no ejecuta pruebas.
+
+**Siguiente trabajo:** comparación de mecanismos contra criterios ratificados y la matriz Android/Termux ya existente, sin repetir el análisis de los mismos blobs ni el fingerprint histórico. Luego, solo si hay mecanismo compatible, rama hija independiente, implementación y tests con revisión independiente. O7/P09/O8/E2-E3/O9 y dependencias P05/P01/P02 permanecen gates separados.
+
+**Estado:** P05 OPEN; P07 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO. Sin cambios en runtime/tests/workflows/PR #110/#111/Termux/POCO; sin tests/CI/syscalls ni efectos protegidos.
