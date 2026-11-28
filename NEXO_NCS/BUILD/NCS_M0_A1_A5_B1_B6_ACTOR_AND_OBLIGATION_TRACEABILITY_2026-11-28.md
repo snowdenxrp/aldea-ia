@@ -80,13 +80,13 @@
 
 ## 6. Próxima decisión técnica permitida
 
-La trazabilidad muestra que la composición B2/B3 no puede avanzar a implementación mientras A1–A5 sigan sin un claim de despliegue demostrable. La siguiente unidad de trabajo debe limitarse a una pregunta verificable:
+La pregunta de alcance R1/RAW-1/RAW-2 quedó resuelta documentalmente en §8 y ya no debe repetirse. R1 no exige exclusión universal: acepta riesgos residuales UNKNOWN, pero exige control operacional delimitado y STOP ante actores relevantes no controlados. La evidencia actual no demuestra una ventana concreta ni excluye RAW-1 del perímetro O7.
 
-**¿Qué claim R1 exacto puede sostenerse sin incluir RAW-1/RAW-2 como escritores habilitados, y qué evidencia positiva excluye esos paths del activo protegido durante toda la ventana de operación?**
+La siguiente dependencia verificable es B1/O8: identificar el filesystem/namespace, raíz canónica, permisos y condiciones de durabilidad del target R1 real, vinculados a un SHA y a la ventana correspondiente. Esta evidencia no puede inferirse de un host de CI ni de una captura histórica del shell. Un scratch fixture aislado puede probar lógica local, pero no cerrar O8 ni caracterizar el target Android/Termux.
 
-La evidencia Termux UNSET no contesta esa pregunta. Tampoco la contesta una nueva búsqueda genérica de procesos. Se requiere un límite explícito de configuración/launchers y evidencia positiva compatible con A1–A5. Si no existe esa evidencia, el resultado correcto es O7 UNKNOWN/STOP y el claim universal no puede cerrarse.
+No hay en esta rama evidencia nueva de fingerprint del target real ni autorización para inspeccionar o modificar Termux/POCO desde esta revisión. No se inventa un target. La acción siguiente requiere evidencia read-only del propietario ligada a la ventana, o una fuente verificable equivalente ya preservada. Hasta entonces B1/O8 permanecen UNKNOWN y B5 no puede reclamar durabilidad del target.
 
-No se debe modificar `assistants.mjs`, `simulate.mjs`, Lúmina ni su configuración como parte de esta unidad. No se ha autorizado cambiar el alcance R1 ni excluir RAW-1 por conveniencia.
+La composición B2/B3 sigue siendo hipótesis; sin target y contrato de durabilidad demostrables no se selecciona mecanismo. RAW-1 no se modifica ni se excluye por conveniencia; P09/O7 siguen gates separados. No repetir búsquedas Termux, comparación de los mismos blobs ni inventarios ya preservados.
 
 ## 7. Estado y no ejecución
 
