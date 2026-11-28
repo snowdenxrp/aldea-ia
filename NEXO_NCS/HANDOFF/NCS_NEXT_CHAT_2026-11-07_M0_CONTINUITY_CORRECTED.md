@@ -185,12 +185,14 @@ Este handoff contiene decisiones históricas que fueron corregidas posteriorment
 - RAW-2: path capability confirmada; overwrite del Continuity existente NOT DEMONSTRATED.
 - O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL. No inferir PASS de UNSET, de ausencia de coincidencias puntuales ni de separación nominal Nexo/Lúmina.
 
-### 9.4 Siguiente unidad exacta — B1/O8 target fingerprint
+### 9.4 Siguiente unidad exacta — completar fingerprint parcial B1/O8
 No repetir la pregunta sobre qué claim R1 es defendible; ya está resuelta en §8 del documento de trazabilidad A1–A5/B1–B6.
 
-La dependencia siguiente es obtener fingerprint del **target R1 real**: filesystem/namespace, raíz canónica, permisos, objeto/target y condiciones de durabilidad, todos ligados a SHA y ventana concreta. La rama no contiene evidencia nueva suficiente. Un scratch fixture o CI puede probar lógica local, pero no cierra O8 ni caracteriza el target Android/Termux. No inventar target ni usar host CI como sustituto.
+**Ya existe fingerprint histórico parcial** de la publicación restringida del 2026-11-02: target `$HOME/.nexo-continuity.json`, root canónica `/data/data/com.termux/files/home`, Android 16/API36, UID/GID 10378, contexto SELinux observado, archivo regular/no symlink, UID coincidente, modo `0600`, tamaño 283 bytes y SHA-256 preservados. Fuente: `BUILD/NCS_M0_TERMUX_R1_OWNER_ACCEPTANCE_AND_E2_E3_EVIDENCE_2026-11-02.md`, blob `3ba45d5fd9e9e3912047f198fc2838e46849ed6f`.
 
-No modificar ni inspeccionar Termux/POCO desde esta revisión. La continuación necesita evidencia read-only del propietario ligada a la ventana o una fuente verificable equivalente ya preservada. Sin ella B1/O8 permanecen UNKNOWN y B5 GAP/UNKNOWN. No iniciar implementación B2/B3 ni seleccionar mecanismo sin target/contrato de durabilidad.
+**Faltan** `st_dev/st_ino`, mount ID/context, filesystem/opciones de montaje, kernel/runtime exactos vinculados al mismo target/ventana, continuidad R-OBJ/R-NAME y evidencia fsync(file)/fsync(directory)/power-loss. El preflight del 2026-11-27 pertenece a un checkout local histórico distinto y no completa esos campos.
+
+No repetir publicación, lectura o modificación del objeto protegido. No modificar ni inspeccionar Termux/POCO desde esta revisión. Solo evidencia read-only adicional ya preservada o una futura captura expresamente autorizada y ligada a una ventana puede completar el fingerprint. Un scratch fixture o CI puede probar lógica local, pero no cierra O8 ni caracteriza el target Android/Termux. B1/O8 permanecen UNKNOWN; B5 GAP/UNKNOWN. No iniciar implementación B2/B3 ni seleccionar mecanismo sin target/contrato de durabilidad.
 
 ### 9.5 Gates actuales — sin promoción
 - P05 OPEN; P07 OPEN; P07-C UNKNOWN/BLOCKING.
