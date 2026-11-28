@@ -96,3 +96,44 @@ The ratification record was independently fetched from GitHub at the exact repos
 Interpretation for external/adversarial review: absence of this earlier conversation from another agent's context is not evidence that the owner never ratified V2.1. The documentary record is now independently fetch-verified. Do not misrepresent conversational ratification as a cryptographic signature. V2.1 remains limited to its bounded M0 technical-work authorization; it does not close M0, change `authorization: NOT_EVALUATED`, lift commissioning/protected-effects STOP, or authorize excluded work.
 
 This verification is documentary only. It does not change any technical gate or claim technical closure.
+
+
+## 9. Latest M0 continuation point — baseline recovery before technical work (2026-11-28)
+
+### 9.1 P07 authority and current technical evaluation
+
+- P07 V2.2 + V2.3 owner ratification was independently fetched at commit `228df5e100fa969b99e6acdfc746cb690307427c`; ratification record path `NEXO_NCS/DECISIONS/NCS_M0_P07_V22_V23_OWNER_RATIFICATION_2026-11-27.md`; verified blob `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`.
+- The ratification covers the three V2.2 base documents and three V2.3 deltas, with V2.3 prevailing only where it corrects V2.2. It does not select a mechanism, close P05/P07/P09/O7/E2/E3, change `authorization: NOT_EVALUATED`, lift STOP, or independently authorize work outside existing M0 authorization.
+- Latest traceability evaluation fetched at commit `e10f9586bee15dcc2806c99e6a05fdec766e1c53`; path `NEXO_NCS/BUILD/NCS_M0_O7_P07C_P05_TRACEABILITY_EVALUATION_2026-11-27.md`; verified blob `1106b0a6a05078b7598665dfc77758715e80262c`. Its code evidence remains pinned to product snapshot `d8b5ca8720908d926acc18130614cce132a43b5d`.
+- Reusable technical conclusion: P07-C UNKNOWN/BLOCKING; B2 replacement-safe cleanup unresolved; B3 durable BLOCKED state across processes unresolved; P05 OPEN; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; no mechanism selected; no tests executed by that evaluation.
+- The evaluation's opening paragraph still contains a stale statement that V2.3 is unratified; its later disposition and the separately fetched owner ratification record supersede that sentence. Do not repeat the stale statement as current.
+- The current STATUS source on branch `ncs-m0-p07-v22-v23-final-ratification-review-2026-11-27` was fetched; STATUS blob `10264429e7e1b404281d7f5e2b475295f3da5b56`. It records the owner's 2026-11-27 decisions P07-A=A, P05 O6/G5=A, APP-OWNER cleanup=A+B, residues=A. Those are policy decisions, not implementation or closure.
+
+### 9.2 Remote baseline comparison
+
+- Latest remote `main` commit verified through repository commit search: `49495f8105e80ad5a98c63fe5cc0ed64ecfd7cb6`.
+- Compare `d8b5ca8720908d926acc18130614cce132a43b5d...49495f8105e80ad5a98c63fe5cc0ed64ecfd7cb6`: status DIVERGED; main is 750 commits ahead and 4,373 behind; merge base `d2d2a3ab551fd3c8e61fd8aa27aa76698b10416b`. The comparison includes product source and state-file changes. Therefore neither remote main nor local dirty Termux worktree may be selected as an implementation baseline by inference.
+- The local Termux repository was previously reported as branch `main`, HEAD `1834182a2eaf4b1bfe59f9802ce3e49fc89b2ca7`, dirty, with 8 modified files (+297/-29), 17 `.bak*` files and 2 anomalous files. This prior inventory was not re-run in this session and must be treated as reported historical state until a new read-only inventory is returned.
+- Preserve all local changes. Prohibited during recovery: `git pull`, `git reset --hard`, `git clean`, checkout/restore operations that overwrite files, or any modification before validation. Do not use the dirty worktree as a source baseline.
+
+### 9.3 Next single action — read-only local inventory
+
+Before selecting a clean baseline or doing B2/B3 design/implementation work, obtain a fresh, non-destructive inventory of the existing Termux worktree. The following command is read-only and is not an instruction to use this checkout as the baseline:
+
+```sh
+cd "$HOME/aldea-ia" || exit 1
+printf '%s\\n' '===== NCS M0 / READ-ONLY WORKTREE PREFLIGHT ====='
+printf 'ROOT: '; git rev-parse --show-toplevel
+printf 'BRANCH: '; git branch --show-current
+printf 'HEAD: '; git rev-parse HEAD
+printf '%s\\n' '--- STATUS ---'
+git status --short --branch
+printf '%s\\n' '--- UNSTAGED DIFF STAT ---'
+git diff --stat
+printf '%s\\n' '--- STAGED DIFF STAT ---'
+git diff --cached --stat
+```
+
+Do not run any destructive or mutating Git command after this inventory. Review the returned paths and state first; then determine a preservation/reconciliation method and verify a clean, explicitly pinned baseline before any code or test work. The next technical objective remains mechanism-neutral B2/B3 decomposition under the ratified P07 V2.2+V2.3 contract; no primitive or architecture is selected.
+
+**No implementation, tests, CI, runtime, device operation, cleanup, readmission, commissioning, or protected effects are authorized by this continuity update.**
