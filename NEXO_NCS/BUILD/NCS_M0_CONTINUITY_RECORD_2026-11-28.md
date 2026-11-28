@@ -137,3 +137,51 @@ git diff --cached --stat
 Do not run any destructive or mutating Git command after this inventory. Review the returned paths and state first; then determine a preservation/reconciliation method and verify a clean, explicitly pinned baseline before any code or test work. The next technical objective remains mechanism-neutral B2/B3 decomposition under the ratified P07 V2.2+V2.3 contract; no primitive or architecture is selected.
 
 **No implementation, tests, CI, runtime, device operation, cleanup, readmission, commissioning, or protected effects are authorized by this continuity update.**
+
+
+## 10. Termux read-only worktree preflight — owner-returned output (2026-11-28)
+
+The owner executed the read-only preflight in the existing Termux checkout and returned the following results. This is a fresh observation for this session, not a claim that the worktree is clean.
+
+- Repository root: `/data/data/com.termux/files/home/aldea-ia`
+- Branch: `main`
+- HEAD: `1834182a2eaf4b1bfe59f9802ce3e49fc89b2ca7`
+- Branch status: `main...origin/main`, with local changes listed below.
+- Staged changes: `tests/settlement-state-audit.test.mjs` — 42 lines changed (30 insertions, 12 deletions).
+- Unstaged tracked changes:
+  - `src/exploration.js` — 3 lines changed (1 +/-)
+  - `src/main-stable.js` — 4 lines changed (2 +/-)
+  - `src/movement.js` — 24 lines changed (12 +/-)
+  - `src/simulation.js` — 238 lines changed (large change; 238 insertions shown by stat)
+  - `tests/village-visual-audit.test.mjs` — 6 lines changed
+  - `tests/visual-detail-audit.test.mjs` — 22 lines changed
+  - `tests/visual-role-accessories-audit.test.mjs` — 25 lines changed
+  - Aggregate unstaged stat: 295 insertions, 27 deletions across 7 files.
+- Untracked paths returned by `git status --short --branch`:
+  - malformed/suspicious filename: `how-ref | grep -E 'ncs-lumina|ncs-clean-architecture|719ba206|b8353435'`
+  - `lumina-test.log`
+  - `src/movement.js.bak-target`
+  - `src/needs.js.bak-survival-final`
+  - `src/simulation.js.bak-discovery-priority`
+  - `src/simulation.js.bak-emergency-rest`
+  - `src/simulation.js.bak-emergency-rest-v2`
+  - `src/simulation.js.bak-emergency-rest-v3`
+  - `src/simulation.js.bak-energy`
+  - `src/simulation.js.bak-food-priority`
+  - `src/simulation.js.bak-rest-loop`
+  - `src/simulation.js.bak-rest-movement`
+  - `src/simulation.js.bak-survival-cycle-v2`
+  - `src/simulation.js.bak-survival-cycle-v3`
+  - `src/simulation.js.bak-survival-cycle-v3b`
+  - `src/simulation.js.bak-survival-final`
+  - `src/simulation.js.bak-survival-hysteresis`
+  - `src/simulation.js.bak-survival-priority`
+  - `src/spatial.js.bak`
+  - malformed/suspicious filename: `te esa referencia remota en la copia local"`
+- No unstaged or staged diff content was inspected in this preflight. No files were modified, staged, unstaged, deleted, renamed, reset, or restored by the preflight.
+- The command transcript began with malformed shell text (`===' `) before the requested preflight output; nevertheless, the root, branch, HEAD, status, and both diff stats were returned and are recorded above.
+- Interpretation: this checkout is **DIRTY / NOT A BASELINE**. Preserve all staged, unstaged, and untracked material. The staged test change must remain separately distinguished from unstaged changes. The anomalous filenames and `.bak*` files are data to inventory, not disposable clutter. Do not infer whether the changes are valid, related to M0, or safe to discard from filenames/statistics alone.
+
+### Next bounded action
+
+Capture the staged diff for `tests/settlement-state-audit.test.mjs` as a read-only, bounded output first, then capture unstaged diffs one file at a time. Do not modify the worktree or switch branches. For each captured diff, preserve its exact content and classify its relevance before deciding how to make a byte-preserving backup/recovery copy. Keep output segmented to avoid truncation. The objective remains preservation and clean-baseline selection; this preflight does not authorize implementation or tests.
