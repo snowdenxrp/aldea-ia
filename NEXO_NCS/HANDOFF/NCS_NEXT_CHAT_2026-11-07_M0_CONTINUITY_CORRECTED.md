@@ -213,3 +213,12 @@ Documento: `BUILD/NCS_M0_P01_G_AUTHORIZATION_BOUNDARY_REVIEW_2026-11-28.md`, com
 - Pero `bootstrapNexoContinuityStore(options)` está exportada desde `continuity-service.mjs` sin ceremonia humana; el wrapper `scripts/nexo-continuity.mjs` la reexporta; `createNexoContinuityStore` expone `initializeExclusive`. Capacidad estática de bypass confirmada; no se observó que se usara en la publicación real.
 - P01-G: regla ratificada + CLI ejercitado, pero enforcement completo de la frontera UNKNOWN/GAP. P09 OPEN/UNKNOWN; E2/E3 PARTIAL.
 - Siguiente trabajo: comparar diseños de no-bypass y cobertura del universo P09. No modificar todavía el código, PR #110/#111, Termux/POCO ni el objeto Continuity real. No re-publicar ni iniciar STEP 7.
+
+
+### 9.8 P01-G: superficie completa de bypass (2026-11-28)
+
+La revisión ampliada está en `BUILD/NCS_M0_P01_G_AUTHORIZATION_BOUNDARY_REVIEW_2026-11-28.md`, commit `f69e0e3c21873c567b9abb32be09ca29e72ff3cd`.
+
+Además de bootstrapNexoContinuityStore directo y createNexoContinuityStore().initializeExclusive(), openNexoContinuityOwner acepta allowEmptyInitialization:true y puede inicializar snapshot vacío; legacyMemory también inicia una ruta de proyección/migración. No hay evidencia de uso runtime de estas rutas, pero son superficies write-capable estáticamente presentes. P01-G no-bypass sigue GAP/UNKNOWN y P09 OPEN/UNKNOWN.
+
+Se compararon cuatro cierres sin seleccionar ninguno. Un parámetro caller-supplied authorized/token/digest no es solución; la ceremonia humana debe estar impuesta en todas las rutas de primera creación o las rutas alternativas deben quedar fuera mediante una frontera y cobertura verificables. No reabrir el diseño sin antes cerrar el universo de callers y restricciones D0-C4.
