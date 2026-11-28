@@ -4151,3 +4151,16 @@ Se creó `BUILD/NCS_M0_P01_G_AUTHORIZATION_BOUNDARY_REVIEW_2026-11-28.md`, commi
 **Disposición:** P01-G = regla humana ratificada + camino CLI ejercitado + enforcement de frontera incompleto/UNKNOWN. RE-01/RE-02 no cierran el no-bypass. P09 OPEN/UNKNOWN; E2/E3 PARTIAL; P05 OPEN; P07-C UNKNOWN/BLOCKING; `authorization: NOT_EVALUATED`; ROOT_READY no establecido; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
 
 **Siguiente unidad:** comparar diseños acotados para cerrar no-bypass en primera creación y mapearlos contra el universo P09 declarado. No re-publicar ni tocar el objeto real; no modificar PR #110/#111, Lúmina ni Termux/POCO; no iniciar STEP 7. Sin código/tests/CI en esta unidad documental.
+
+
+---
+
+## DELTA — P01-G: SUPERFICIES ADICIONALES DE PRIMERA CREACIÓN (2026-11-28)
+
+La revisión P01-G se amplió en commit `f69e0e3c21873c567b9abb32be09ca29e72ff3cd`, blob `4b38e36d477bf03d65b1c8e909024b9bf2f3b76f`.
+
+Además del bootstrap directo y de la fábrica con initializeExclusive, continuity-service.mjs permite openNexoContinuityOwner({allowEmptyInitialization:true}) para crear snapshot vacío cuando falta el store; legacyMemory también puede activar una ruta de inicialización/migración. No se afirma que estas rutas hayan sido usadas en el objeto real. Su capacidad estática confirma que el launcher CLI no es la única superficie write-capable.
+
+Comparación documental de cierres A–D quedó registrada sin seleccionar mecanismo: confirmación humana en cada API; encapsular inicialización; argumento/token/capability caller-supplied (rechazado por autocertificable); o confiar solo en el CLI (insuficiente sin cobertura). El alcance debe incluir initialize, initializeExclusive, bootstrapNexoContinuityStore, allowEmptyInitialization, legacyMemory y todos los reexports/callers.
+
+**Estado:** P01-G RULE RATIFIED / CLI PATH EXERCISED / NO-BYPASS GAP UNKNOWN; RE-01/RE-02 IMPLEMENTED/EXERCISED; E2/E3 PARTIAL; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETO. Sin cambios ejecutables ni pruebas. No repetir la publicación histórica ni tocar el objeto real.
