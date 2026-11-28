@@ -4190,3 +4190,14 @@ Recomendación técnica: encapsular las superficies write-capable de primera cre
 No se recomienda authorized/token/digest como argumento caller-supplied. ESM internal no es aislamiento absoluto; el claim queda limitado a R1/P09, no a procesos hostiles same-UID excluidos por R1.
 
 **No está seleccionado ni implementado.** Antes de código: reconciliar callers exactos P09, comprobar que el cambio puede ir en rama hija sin modificar PR #110/#111 y preservar todos los oráculos de store. P01-G enforcement GAP/UNKNOWN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; P05 OPEN; P07-C UNKNOWN/BLOCKING; M0 INCOMPLETO.
+
+
+---
+
+## DELTA — P09 AMPLIADO PARA NO-BYPASS DE PRIMERA CREACIÓN (2026-11-28)
+
+Se actualizó el expediente P09 existente (sin repetir el grafo general) en commit `d8c85455329c39202c82e08d1da7d893adb2ae46`, blob `a3502b8a6db8435e56ca02ec787aa2262bcc43d1`.
+
+Se añadieron las superficies exactas: bootstrapNexoContinuityStore directo, reexport de compatibilidad, initialize/initializeExclusive del store factory, allowEmptyInitialization y legacyMemory; y se contrastaron con tests existentes que permiten bootstrap directo en fixtures sin TTY. El guard de import graph actual clasifica dominios/roots pero no impone que solo el launcher pueda alcanzar la primitive de primera creación.
+
+**Resultado:** P09 general OPEN/UNKNOWN; P09 bootstrap no-bypass GAP/UNKNOWN; P01-G regla ratificada + CLI path ejercitado + enforcement completo no demostrado; RE-01/RE-02 IMPLEMENTED/EXERCISED en alcance histórico; E2/E3 PARTIAL. Sin código/tests/CI ni acceso al objeto real. No se promueve ningún gate.
