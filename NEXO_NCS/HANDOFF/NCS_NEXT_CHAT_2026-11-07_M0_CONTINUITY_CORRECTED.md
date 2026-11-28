@@ -251,3 +251,12 @@ El expediente P09 existente fue actualizado incrementalmente en commit `d8c85455
 La delta cubre bootstrapNexoContinuityStore directo, reexport de compatibilidad, initialize/initializeExclusive, allowEmptyInitialization, legacyMemory y los tests que crean fixtures por API directa. El guard P09 actual no impone todavía que solo el launcher alcance primera creación.
 
 Estado: P09 general OPEN/UNKNOWN; subgate bootstrap no-bypass GAP/UNKNOWN; P01-G enforcement incompleto. Próxima acción: cerrar diseño de encapsulación contra estos callers y preservar tests de store; no modificar runtime/tests hasta confirmar el diff separado y su revisión.
+
+
+### 9.12 Precisión final de callers P01-G/P09 (2026-11-28)
+
+Commits:
+- P09 caller attribution: `64df5dd58bf5afd1d3b5af1516f10370384ad3b4`.
+- P01-G review: `4917318efb21b607d06fb843a3d751d832e0b00d`.
+
+Chronicle append bloquea initializeContinuity=true antes de store I/O; no contarlo como caller que ejerce auto-init. En los archivos de producto revisados, el caller productivo visible de bootstrap directo es el CLI; los otros usos directos observados son tests sobre fixtures. No hay evidencia de uso alterno en el objeto real. La brecha es de superficie exportada y consumidores externos/dinámicos aún UNKNOWN, no un caller productivo alterno observado. Mantener P01-G/P09 abiertos.
