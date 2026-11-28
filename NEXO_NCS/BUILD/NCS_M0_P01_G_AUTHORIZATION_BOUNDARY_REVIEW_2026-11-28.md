@@ -137,3 +137,16 @@ La decisión D0-C4 excluye migración automática/dual-write/merge heurístico d
 - P09: OPEN / UNKNOWN.
 - P05: OPEN; P07-C: UNKNOWN / BLOCKING.
 - No se selecciona A/B/C/D. No se modifica runtime, tests, workflows, launcher, package scripts, Lúmina, Termux/POCO, stores ni PR #110/#111.
+
+
+## 9. Contraste con los tests existentes — sin ejecutarlos
+
+La inspección estática de tests existentes aporta una confirmación adicional de la superficie API:
+
+- `tests/nexo/continuity-bootstrap-launcher.test.mjs`, blob `ad470a44fbd98ee465baedd55ef3ffe4ccf2d590`, primero comprueba que ejecutar el launcher sin TTY devuelve `INTERACTIVE_TERMINAL_REQUIRED` y no crea el archivo. Después importa directamente `bootstrapNexoContinuityStore` desde el servicio y lo usa para crear con éxito un fixture temporal sin pasar por el launcher/TTY. Esto es evidencia de que el contrato de la API directa es deliberadamente no interactivo; no es una ejecución nueva ni uso del objeto real.
+- `tests/nexo/continuity-contract.test.mjs`, blob `05f406fae4ed177a78fe976c5b140dda79e4f405`, importa el store factory y el servicio directamente y ejercita initializeExclusive/bootstrap sobre fixtures temporales. Confirma que esas APIs son parte de la superficie de test del producto.
+- `tests/nexo/continuity-service-options-input-guard.test.mjs`, blob `277cb0d2974609a85693bef27446a2f9f9b3d1da`, cubre getters/prototipos y una ruta legacyMemory. No cubre una prueba positiva de allowEmptyInitialization propio; el soporte se confirma en la implementación de continuity-service, no en un test ejecutado aquí.
+
+**Lectura correcta:** los tests prueban que la CLI requiere terminal, pero no establecen que la inicialización de producto solo pueda ocurrir a través de esa CLI. Al contrario, ejercitan la API directa en scratch fixtures. No se debe cambiar estos tests ni su intención por inferencia; una futura modificación requeriría mapear el requisito exacto, preservar la prueba de lógica de store y añadir una prueba separada de no-bypass del entrypoint de producción, con revisión independiente.
+
+No se ejecutó ningún test. Los blobs de tests son referencias estáticas del snapshot y sus resultados no se promocionan a PASS en este bloque.
