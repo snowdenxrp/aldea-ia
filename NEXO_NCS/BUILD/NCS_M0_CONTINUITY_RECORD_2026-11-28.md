@@ -265,3 +265,30 @@ git diff --no-ext-diff --no-color -- src/spatial.js
 The command returned no diff output. This establishes only that there is no **unstaged tracked diff** for `src/spatial.js` in the current worktree. It does not establish that the file matches the pinned baseline, that there is no staged change to it, or that the implementation is correct. No source content was changed and no test was run.
 
 The staged test's new use of `getRegionKey(origin, world)` therefore needs source-context inspection against the current local `src/spatial.js` and `src/world.js` (read-only), including the region geometry/configuration and the function implementation. Preserve staged/unstaged separation. No test execution, CI, commit of product changes, or baseline claim is authorized by this observation.
+
+
+## 13. Current `getRegionKey` implementation inspection — 2026-11-28
+
+The owner returned the output of:
+
+```bash
+grep -n -A 25 -B 8 "function getRegionKey\\|const getRegionKey\\|getRegionKey" src/spatial.js
+```
+
+Relevant source lines as observed locally:
+
+```js
+// Arquitectura espacial escalable de Lúmina.
+export const DEFAULT_REGION_SIZE=8;
+export function normalizeSpatialWorld(world){world.bounds??={minX:-64,maxX:64,minZ:-64,maxZ:64};world.spatial??={};const s=world.spatial;s.regionSize=Math.max(1,Number(s.regionSize??DEFAULT_REGION_SIZE));s.version??=1;s.activeRegionPadding=Math.max(0,Number(s.activeRegionPadding??2));s.activeRegions??=[];s.knownRegions??=[];s.regions??={};s.biomes??={};s.regionVersion??=1;s.settlementDefaults??={activity:0,structures:0,population:0};s.runtimeActive??=false;return s;}
+export function getRegionKey(position,world){const s=normalizeSpatialWorld(world),size=s.regionSize;const x=Math.floor((Number(position?.x??0)-world.bounds.minX)/size),z=Math.floor((Number(position?.z??0)-world.bounds.minZ)/size);return x+":"+z;}
+```
+
+Static implications:
+- `getRegionKey` derives indices from `world.bounds.minX/minZ` and `world.spatial.regionSize`, using `Math.floor`.
+- If bounds are absent and normalization supplies `minX=minZ=-64`, with default region size 8, the origin maps to `8:8`, not `5:5`.
+- Therefore the staged test's `5:5` assertion depends on `baseWorld` supplying different bounds and/or region size. The implementation excerpt alone does not establish the correct expected key.
+- The source file labels this spatial architecture as Lúmina. This and the settlement-audit test look potentially outside the current NCS M0 mission; classify their M0 relevance as **UNCLASSIFIED / SCOPE REVIEW REQUIRED**, not as approved M0 work.
+- No source edit, staging change, test execution, CI, or product commit occurred.
+
+Next read-only inspection: obtain the `bounds` and `spatial.regionSize` configuration from `src/world.js` (and any relevant initialization path if the values are not declared there). Do not alter the worktree or run tests.
