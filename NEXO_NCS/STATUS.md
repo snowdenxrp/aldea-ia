@@ -1,3 +1,15 @@
+## DELTA — INICIO DE RAMA HIJA PARA IMPLEMENTACIÓN P01-G (2026-11-28)
+
+Se creó la rama hija `ncs-m0-p01g-no-bypass-implementation-2026-11-28` desde el SHA exacto posterior a la ratificación `d69f1e3b9f97a39a225a0c35a6145ca125c304b5`. PR #110/#111 no se modifican.
+
+Checkpoint y descomposición de implementación: [NCS_M0_P01_G_IMPLEMENTATION_EXECUTION_CHECKPOINT_2026-11-28.md](BUILD/NCS_M0_P01_G_IMPLEMENTATION_EXECUTION_CHECKPOINT_2026-11-28.md), commit `31be0d695e4e6ed06b6b33ef5a949a4c470e7cfa`.
+
+Los ocho blobs fuente del readiness audit fueron recuperados y coinciden exactamente; no repetir esa auditoría. En este checkpoint aún no hay cambios de código, tests, runtime o CI. P01-G enforcement sigue GAP/UNKNOWN; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; B1/O8 UNKNOWN; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETO**.
+
+La siguiente unidad es la refactorización acotada descrita en el checkpoint. No se inicia R1 ni se toca el objeto protegido; no se alteran PR #110/#111.
+
+---
+
 ## DELTA PRIORITARIA — RATIFICACIÓN DEL MECANISMO P01-G NO-BYPASS (2026-11-28)
 
 El propietario ratificó expresamente el mecanismo de implementación P01-G/P09 documentado en `BUILD/NCS_M0_P01_G_P09_NO_BYPASS_IMPLEMENTATION_READINESS_2026-11-28.md`.
