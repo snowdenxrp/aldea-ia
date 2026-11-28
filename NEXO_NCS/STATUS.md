@@ -4061,3 +4061,14 @@ Conclusión técnica: ningún candidato individual documentado satisface B2/O4 +
 B2 requiere APP-OWNER, seam interno real y oráculo del objeto efectivamente afectado; ante atribución ambigua se retiene el residuo. B3 requiere BLOCKED fuera del proceso, crash real y lectura independiente, sin readmisión por PID/edad/ausencia/ENOENT; O6 exige decisión manual del propietario por incidente. D4 mantiene retención indefinida.
 
 **Mecanismo seleccionado: NINGUNO.** B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09/O7 OPEN/UNKNOWN; O8 UNKNOWN; O9 PARTIAL. Sin cambios ejecutables ni pruebas/CI/syscalls/Termux/POCO.
+
+
+### DELTA — DESCOMPOSICIÓN ADVERSARIAL DE COMPOSICIÓN B2/B3 Y CORTES DE CRASH (2026-11-28)
+
+Se preservó `BUILD/NCS_M0_COMPOSED_ADMISSION_CRASH_CUT_ANALYSIS_2026-11-28.md`, commit `7bc596e0904594adce97aee42166884bcea6bef2`. Reutiliza la matriz O1–O9 reconciliada y los deltas P07 V2.3 ratificados; no reabre los blobs de implementación ya auditados.
+
+Hallazgo: la composición debe separar admisión viva, estado persistente, resolución anclada, APP-OWNER y oráculo del seam real. Un lock de kernel solo serializa mientras vive; un registro transaccional podría conservar un estado no disponible, pero necesita CAS/linealización, anclaje de namespace, VFS/sidecars, durabilidad y anti-reinitialization probados. dirfd/openat2 no vuelve unlinkat una operación compare-and-unlink. Se documentaron nueve contraejemplos, incluidos crash tras lock, carrera de CAS, sustitución de registro/lock, cleanup de sustituto, ENOENT fail-open, APP-OWNER inferido y RAW-1.
+
+Se explicitó la máquina semántica candidata AVAILABLE / OWNED / BLOCKED-UNKNOWN y sus cortes de crash, sin escoger representación ni afirmar que OWNED satisface automáticamente la literalidad O1. Se requiere demostrar que toda nueva invocación interpreta cualquier estado durable no resuelto como STOP/BLOCKED, y que no hay recreación silenciosa como AVAILABLE.
+
+**Resultado:** composición = HIPÓTESIS DE TRABAJO, no arquitectura seleccionada. Mecanismo NINGUNO. B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; O7/P09 UNKNOWN/OPEN y claim amplio afectado por RAW-1; O8 UNKNOWN; O9 PARTIAL; P05/P07 OPEN; P07-C UNKNOWN/BLOCKING; M0 INCOMPLETO. Sin cambios ejecutables ni pruebas/CI/syscalls/crash injection/Termux/POCO.
