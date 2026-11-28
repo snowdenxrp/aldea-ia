@@ -233,3 +233,12 @@ El expediente P01-G, actualizado en commit `fa30906f1c00b9014c3f12a2147503b575c3
 - No se ejecutaron tests en esta revisión. Esto demuestra superficie API no interactiva en el contrato de tests, no uso sobre Continuity real.
 
 Siguiente diseño: separar la interfaz/ceremonia de producción de las APIs internas usadas para tests, sin destruir los tests de store ni debilitar su intención; añadir en su momento una prueba distinta de no-bypass y revisión independiente. No modificar tests/código todavía; P01-G GAP/UNKNOWN, P09 OPEN/UNKNOWN.
+
+
+### 9.10 Candidato preferido de diseño P01-G (2026-11-28)
+
+Diseño documental: `BUILD/NCS_M0_P01_G_NO_BYPASS_DESIGN_CANDIDATE_2026-11-28.md`, commit `a280822d3a639b97cc426289b8ceff402cd95916`.
+
+Recomendación: encapsular inicialización, dejar un único entrypoint de producción detrás de la ceremonia humana, retirar superficies write-capable de la API general, impedir auto-init/legacy migration en M0 y añadir guard de import graph P09. Mantener tests de store reales con helper interno de test separado y prueba específica no-bypass; revisión independiente de tests.
+
+No usar boolean/token/digest caller-supplied. No declarar el módulo ESM internal como aislamiento absoluto; claim acotado a R1/P09. Es solo diseño preferido, NO selección propietaria ni implementación. Antes de código: reconciliar callers exactos P09 y confirmar rama hija separada sin tocar PR #110/#111.
