@@ -169,3 +169,21 @@ La encapsulación ESM y el guard estático no son aislamiento absoluto frente a 
 - E2/E3: PARTIAL / NOT CLOSED.
 - No se selecciona mecanismo ni se cambia el alcance D0-C4.
 - No se modificó código/tests/workflows, no se ejecutó test/CI, no se tocó Termux/POCO/Continuity real ni PR #110/#111.
+
+
+## 9. DELTA — RECONCILIACIÓN DEL CALLER DE CHRONICLE Y LÍMITE DE LA BRECHA (2026-11-28)
+
+La lectura focalizada de `src/nexo/application/chronicle-append.mjs`, blob `c1964467d68043d06e035ad59720f8cec2e52e52`, añade una precisión importante:
+- El caller valida `initializeContinuity` y, si es true, devuelve `NEXO_M0_CONTINUITY_BOOTSTRAP_OPERATION_SEPARATION_REQUIRED` antes de abrir stores o inicializar.
+- Más abajo pasa el valor a `openNexoContinuityOwner({allowEmptyInitialization: initializeContinuity})`; por el guard anterior, esa ruta productiva conocida no alcanza el auto-init con valor true.
+- Por tanto, no clasificar Chronicle append como evidencia de que se haya ejercido el bypass allowEmptyInitialization. El API de servicio sigue permitiendo ese valor cuando se invoca directamente, pero su uso runtime no está observado.
+
+En el grafo de archivos revisado, el caller productivo visible de bootstrap directo es el CLI dedicado; el test suite también importa el servicio/store directamente para fixtures. El reexport de compatibilidad y las APIs ESM inferiores siguen siendo importables, y los consumidores externos/dinámicos no están cerrados. No afirmar que se ha encontrado otro caller productivo ni afirmar que no existe fuera del universo revisado.
+
+**Clasificación afinada:**
+- CLI productivo conocido: HUMAN-APPROVAL PATH.
+- APIs directas de bootstrap/store: STATICALLY WRITE-CAPABLE; test callers confirmados en fuente; uso runtime sobre target real NO OBSERVADO.
+- Chronicle append con initializeContinuity=true: BLOQUEADO por guard antes de I/O en el caller revisado.
+- P09 bootstrap no-bypass: UNKNOWN/GAP por superficie exportada y universo externo no cerrado, no por evidencia de un caller productivo alterno ya observado.
+
+No se ejecutaron tests ni código. Esta delta corrige la atribución de callers; no cierra P09 ni P01-G.
