@@ -4085,3 +4085,20 @@ B1 permanece UNKNOWN por target/namespace; B2 CONTRADICTED-CODE/GAP por cleanup 
 **Siguiente cuestión verificable:** definir qué claim R1 exacto puede sostenerse sin incluir RAW-1/RAW-2 como escritores habilitados y qué evidencia positiva los excluye del activo protegido durante toda la ventana. UNSET no es prueba de exclusión. No modificar Lúmina, sus scripts ni configuración como parte de esta unidad.
 
 **Estado:** P09 OPEN/UNKNOWN; O7 CONTRADICTED para claim amplio con RAW-1 y UNKNOWN/STOP para alcance estrecho no probado; B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; P05/P07 OPEN; P07-C UNKNOWN/BLOCKING; M0 INCOMPLETO. Sin cambios ejecutables ni pruebas/CI/syscalls/crash injection/Termux/POCO.
+
+
+---
+
+## DELTA — ALCANCE R1 RECONCILIADO CON RAW-1 / RAW-2 (2026-11-28)
+
+Se actualizó el documento canónico de trazabilidad existente `BUILD/NCS_M0_A1_A5_B1_B6_ACTOR_AND_OBLIGATION_TRACEABILITY_2026-11-28.md` en commit `e3af8bb6d0324d17247cfd36dadd6865543ec156`, blob `ce84de19346fc57341d18d736d9d5b7b051fd994`, sección 8. Esta reconciliación reutiliza las decisiones R1 del 2026-11-02, el perímetro O7/P07 ratificado el 2026-11-27 y las pruebas ya preservadas; no crea una nueva decisión propietaria ni repite inventarios.
+
+**Conclusión precisa:** R1 sí permite sostener un claim normativo de autorización/control operacional delimitado: durante una ventana identificada, el propietario es el único lanzador autorizado desde una sesión interactiva Termux manual; ningún otro escritor está autorizado; actores relevantes no controlados o no clasificables activan STOP; los riesgos residuales UNKNOWN aceptados permanecen explícitos. R1 no es una garantía de aislamiento técnico ni afirma que todas las rutas de código sean incapaces de alcanzar el activo.
+
+**Aplicación al perímetro ratificado:** cualquier capacidad Lúmina, alias, path, launcher o proceso que pueda afectar Continuity, sus locks/temporales/publicación/root/namespace sigue dentro de O7. RAW-1 no se excluye por separación de stores ni por variables UNSET: su capacidad estática condicional está confirmada en snapshot `d8b5ca8`, pero uso runtime no observado y exclusión no demostrada. RAW-2 mantiene clasificación más estrecha: path configurable confirmado, overwrite del Continuity existente NOT DEMONSTRATED por la validación de schema previa. La captura UNSET en shell no es invocation-bound y pertenece al HEAD local histórico `1834182a`, distinto del snapshot estático `d8b5ca8`.
+
+**Evidencia que falta:** vincular en una ventana R1 concreta el destino/objeto exacto, launcher autorizado, proceso y entorno efectivo del hijo; demostrar que RAW-1 no se lanzó o que su path efectivo no puede resolver al perímetro protegido; y mantener control de actores relevantes durante la ventana. La evidencia actual no satisface esos puntos. No se ordena ni autoriza una nueva operación Termux.
+
+**Estado sin promoción:** R1 ACCEPTED BY OWNER (normativo); E2/E3 PARTIAL/NOT CLOSED; RAW-1 STATIC CONDITIONAL WRITER CONFIRMED / runtime NOT OBSERVED / exclusion NOT DEMONSTRATED; RAW-2 overwrite NOT DEMONSTRATED; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
+
+No hubo cambios ejecutables, tests, CI, workflows, PR #110/#111, Termux/POCO ni stores. No se declaró PASS ni cierre de gate.
