@@ -99,3 +99,46 @@ No se debe modificar `assistants.mjs`, `simulate.mjs`, Lúmina ni su configuraci
 - `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
 
 No se modificó código, tests, workflows, configuración, PR #110/#111, Termux/POCO ni stores. No se ejecutaron pruebas, CI, syscalls, crash injection, bootstrap, cleanup ni readmisión. Este documento no selecciona mecanismo ni modifica gates.
+
+
+## 8. Resolución del alcance R1 frente a RAW-1 / RAW-2 (2026-11-28)
+
+**Clasificación:** reconciliación documental de decisiones propietarias y evidencia existente. No es una nueva ratificación, una prueba de exclusión ni una modificación del modelo R1.
+
+### 8.1 Decisiones existentes que gobiernan esta cuestión
+
+1. **R1 fue aceptado por el propietario el 2026-11-02.** El único lanzador autorizado durante la ventana es el propietario desde una sesión interactiva Termux iniciada manualmente; ningún otro escritor está autorizado. La detección de un escritor/lanzador relevante no controlado activa STOP. Se aceptan riesgos residuales UNKNOWN y no se exige exclusión universal ni inventario exhaustivo de Android. El límite excluye OS comprometido/root y procesos maliciosos bajo el mismo UID/dominio Termux. Fuente: `PROOF/NCS_M0_TERMUX_R1_OWNER_ACCEPTANCE_AND_E2_E3_EVIDENCE_2026-11-02.md`, blob `3ba45d5fd9e9e3912047f198fc2838e46849ed6f`; decisión también registrada en STATUS, líneas 275–283.
+2. **El perímetro O7/P07 fue ratificado el 2026-11-27.** Incluye Continuity principal, locks/objetos de coordinación, temporales/publicación/reemplazo, root/namespace y Chronicle separado protegido contra colisiones. Cualquier capacidad de Lúmina —alias, path, launcher o proceso— que pueda escribir o afectar ese perímetro permanece dentro del análisis O7. Capacidad no equivale a uso runtime. Fuente: `DECISIONS/NCS_M0_O7_P07_PROTECTED_ASSET_PERIMETER_OWNER_RATIFICATION_2026-11-27.md`, blob `ddb026275b64027f9fc95aab3861ed0614143c34`.
+
+### 8.2 Claim R1 defendible — y límite exacto
+
+El claim normativo defendible es **de autorización y control operacional delimitado**, no de aislamiento técnico:
+
+> Durante una ventana R1 identificada, el propietario es el único lanzador autorizado de la operación NCS desde una sesión interactiva Termux iniciada manualmente. Ningún otro escritor está autorizado. Los actores legítimos relevantes conocidos deben estar controlados; si aparece un actor relevante no controlado o no clasificable, la operación se detiene. Se conservan explícitamente los riesgos residuales UNKNOWN aceptados por R1. No se afirma inexistencia universal de procesos, APIs, scripts o capacidades fuera del límite observable.
+
+Este claim **no** significa que RAW-1/RAW-2 hayan sido técnicamente deshabilitados, que sus procesos sean incapaces de alcanzar el activo, ni que el perímetro O7 pueda excluirlos por pertenecer a Lúmina. La decisión de perímetro obliga a conservar toda capacidad concreta que pueda afectar el activo dentro del análisis O7.
+
+### 8.3 Diferencia probatoria RAW-1 vs RAW-2
+
+- **RAW-1:** en snapshot de producto `d8b5ca8720908d926acc18130614cce132a43b5d`, `scripts/assistants.mjs` lee `NEXO_LUMINA_MEMORY_PATH` y escribe directamente al path configurado; la capacidad condicional está CONFIRMADA. El package script `assistants` también está confirmado. No se observó alias efectivo ni escritura sobre Continuity. La captura Termux del 2026-11-27 registra ambas variables UNSET en shell, pero no ejecutó el launcher; su HEAD local `1834182a...` no es el snapshot `d8b5ca8`. Por tanto, no prueba el entorno efectivo del hijo, uso/no uso de RAW-1 ni exclusión del activo.
+- **RAW-2:** `NEXO_STATE_PATH` alcanza `persistState()`, pero el caller revisado hace `loadStateStrict()` sobre el archivo existente y no se demostró compatibilidad del envelope Continuity con el schema de simulación. El overwrite del Continuity existente por RAW-2 permanece **NOT DEMONSTRATED**; no debe elevarse a la misma clasificación de RAW-1.
+- La separación de stores Nexo/Lúmina no invalida estas capacidades ni las convierte en uso efectivo. P09 (callers/imports) y O7 (actores/capacidades que afectan el perímetro) siguen siendo universos distintos.
+
+### 8.4 Evidencia que falta para cerrar la ventana — sin repetir inventarios
+
+Para una ventana R1 concreta, la evidencia positiva aún ausente debe estar ligada al mismo snapshot/target y a la misma ventana: (a) destino canónico y objeto protegido exactos; (b) launcher NCS autorizado y proceso/árbol de invocación efectivo; (c) entorno efectivo del proceso hijo relevante, no solo el shell padre; (d) evidencia de que RAW-1 no se lanzó durante la ventana o de que su path efectivo no puede resolver al perímetro protegido; y (e) ausencia de actor relevante no controlado durante esa ventana, con STOP ante cualquier cambio o incertidumbre material. La captura UNSET existente no satisface (b)–(e). Esto es una lista de suficiencia probatoria, no una instrucción para ejecutar Termux ni autorización de una nueva ventana.
+
+No se requiere volver a buscar procesos genéricamente, repetir el inventario Android, ni reauditar los blobs ya citados. La condición de reapertura es una nueva evidencia invocation-bound, una modificación exacta de source/launcher/config, o una decisión propietaria posterior.
+
+### 8.5 Disposición
+
+- R1 normativo: **ACCEPTED BY OWNER**; claim delimitado de autorización/control operacional definido.
+- E2/E3: **PARTIAL / NOT CLOSED**; no existe evidencia sostenida de ventana que satisfaga el control.
+- RAW-1: **STATIC CONDITIONAL WRITER CONFIRMED; runtime use NOT OBSERVED; exclusion NOT DEMONSTRATED**.
+- RAW-2: **path capability CONFIRMED; overwrite of existing Continuity NOT DEMONSTRATED**.
+- O7: **UNKNOWN / OPEN**; no se excluye RAW-1 del perímetro O7 ni se declara que se haya ejercido.
+- P09: **OPEN / UNKNOWN**.
+- P07-C: **UNKNOWN / BLOCKING**; P05: **OPEN**; B2/O4 y B3/O1/O2/O5 permanecen en sus estados previos.
+- `authorization: NOT_EVALUATED`; commissioning/protected effects **STOP**; NCS M0 **INCOMPLETE**.
+
+Sin cambios de runtime, tests, workflows, configuración, PR #110/#111, Termux/POCO o stores. Sin ejecución, bootstrap, cleanup, readmission, CI ni efectos protegidos.
