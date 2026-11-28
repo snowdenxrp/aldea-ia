@@ -4164,3 +4164,16 @@ Además del bootstrap directo y de la fábrica con initializeExclusive, continui
 Comparación documental de cierres A–D quedó registrada sin seleccionar mecanismo: confirmación humana en cada API; encapsular inicialización; argumento/token/capability caller-supplied (rechazado por autocertificable); o confiar solo en el CLI (insuficiente sin cobertura). El alcance debe incluir initialize, initializeExclusive, bootstrapNexoContinuityStore, allowEmptyInitialization, legacyMemory y todos los reexports/callers.
 
 **Estado:** P01-G RULE RATIFIED / CLI PATH EXERCISED / NO-BYPASS GAP UNKNOWN; RE-01/RE-02 IMPLEMENTED/EXERCISED; E2/E3 PARTIAL; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETO. Sin cambios ejecutables ni pruebas. No repetir la publicación histórica ni tocar el objeto real.
+
+
+---
+
+## DELTA — EVIDENCIA ESTÁTICA DE TESTS SOBRE LA API P01-G (2026-11-28)
+
+Se amplió el expediente P01-G en commit `fa30906f1c00b9014c3f12a2147503b575c346b5`, blob `07f734e121412326b68ba94774fa9386d960caee`.
+
+La prueba existente `continuity-bootstrap-launcher.test.mjs` verifica que el CLI sin TTY se detiene; después llama directamente a `bootstrapNexoContinuityStore` y crea un fixture temporal sin ceremonia CLI. `continuity-contract.test.mjs` también ejercita directamente bootstrap y `initializeExclusive` sobre fixtures. Esto confirma por el propio contrato de tests que la API de servicio/store es no interactiva. No es ejecución nueva ni evidencia de que se haya usado para el objeto real. El test de opciones no prueba positivamente `allowEmptyInitialization: true`; esa capacidad se mantiene como hallazgo estático del servicio.
+
+**Consecuencia:** la brecha P01-G no es solo teórica: el camino de test/producto admite inicialización directa en fixtures, mientras el CLI aplica TTY/digest. Para cerrar no-bypass se requiere separar el test seam de la interfaz de producción y mapear todos los callers; no borrar pruebas de store ni cambiar su intención. Tests modificados requieren justificación por requisito y revisión independiente. Ningún test se ejecutó en esta revisión.
+
+Estado sin promoción: P01-G RULE RATIFIED / CLI PATH EXERCISED / NO-BYPASS GAP UNKNOWN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; P05 OPEN; P07-C UNKNOWN/BLOCKING; M0 INCOMPLETO.
