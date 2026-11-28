@@ -150,3 +150,10 @@ La inspección estática de tests existentes aporta una confirmación adicional 
 **Lectura correcta:** los tests prueban que la CLI requiere terminal, pero no establecen que la inicialización de producto solo pueda ocurrir a través de esa CLI. Al contrario, ejercitan la API directa en scratch fixtures. No se debe cambiar estos tests ni su intención por inferencia; una futura modificación requeriría mapear el requisito exacto, preservar la prueba de lógica de store y añadir una prueba separada de no-bypass del entrypoint de producción, con revisión independiente.
 
 No se ejecutó ningún test. Los blobs de tests son referencias estáticas del snapshot y sus resultados no se promocionan a PASS en este bloque.
+
+
+## 10. Reconciliación de callers conocidos (2026-11-28)
+
+La lectura de Chronicle append confirma que su caller productivo conocido bloquea explícitamente cuando initializeContinuity=true, antes de store I/O, con NEXO_M0_CONTINUITY_BOOTSTRAP_OPERATION_SEPARATION_REQUIRED. El paso posterior a openNexoContinuityOwner pasa ese valor, pero solo después de la condición que bloquea true. No atribuir a Chronicle append un uso real de allowEmptyInitialization.
+
+En el conjunto de archivos de producto revisado, el caller productivo visible de bootstrap directo es el CLI dedicado; las llamadas directas adicionales observadas están en tests sobre fixtures. Esto reduce el claim de bypass: no hay evidencia de un caller productivo alterno ya observado. Sin embargo, los exports directos/reexports siguen siendo importables y consumidores externos/dinámicos permanecen UNKNOWN bajo P09. La brecha es de capacidad exportada + cobertura incompleta, no evidencia de uso runtime no autorizado.
