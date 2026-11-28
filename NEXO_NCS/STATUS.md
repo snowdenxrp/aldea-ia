@@ -1,3 +1,21 @@
+## DELTA PRIORITARIA — RATIFICACIÓN DEL MECANISMO P01-G NO-BYPASS (2026-11-28)
+
+El propietario ratificó expresamente el mecanismo de implementación P01-G/P09 documentado en `BUILD/NCS_M0_P01_G_P09_NO_BYPASS_IMPLEMENTATION_READINESS_2026-11-28.md`.
+
+Registro de decisión: [NCS_M0_P01_G_NO_BYPASS_MECHANISM_OWNER_RATIFICATION_2026-11-28.md](DECISIONS/NCS_M0_P01_G_NO_BYPASS_MECHANISM_OWNER_RATIFICATION_2026-11-28.md), commit `75021bacfb745dc3f71fb9b5288d396128f55951`.
+
+**Mecanismo ratificado:** encapsular las primitivas de primera creación; mantener una sola ruta productiva detrás de la ceremonia CLI confirmada por el propietario; hacer load-only la apertura ordinaria; eliminar rutas públicas de bypass/reexports y runner programático no restringido; añadir guard arquitectónico de imports/exports/entrypoints conforme al universo P09; preservar pruebas reales con fixtures y aislar test support del grafo productivo.
+
+**Autoridad:** implementación acotada P01-G/P09 en una rama hija nueva desde esta rama activa, conforme a la autorización M0 V2.1 ya registrada. No modificar PR #110/#111. No cambiar el diseño ratificado sin nueva decisión del propietario.
+
+**Límites:** no autoriza P07 V2.3, nueva ventana/captura R1, acceso o modificación del objeto protegido, bootstrap real, commissioning ni efectos protegidos. No autoriza Lúmina, M1, STEP 7 ni rediseño amplio. No permite debilitar pruebas ni afirmar cobertura universal fuera del universo P09.
+
+**Estado tras ratificación (sin promoción automática):** P01-G mecanismo RATIFICADO / implementación pendiente; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; B1/O8 UNKNOWN; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETO**.
+
+La decisión es autorización de implementación, no evidencia de implementación, PASS, TESTED ni CI-VERIFIED.
+
+---
+
 ## DELTA — RECONCILIACIÓN C3 / P07-21 HARDLINK-NLINK (2026-11-25)
 
 - C3 **NO ESTÁ PENDIENTE**: la decisión del propietario del 2026-11-07 ya establece que cualquier modificación de `nlink` del objeto protegido constituye afectación, aunque sea reversible.
