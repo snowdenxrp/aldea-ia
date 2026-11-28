@@ -242,3 +242,12 @@ Diseño documental: `BUILD/NCS_M0_P01_G_NO_BYPASS_DESIGN_CANDIDATE_2026-11-28.md
 Recomendación: encapsular inicialización, dejar un único entrypoint de producción detrás de la ceremonia humana, retirar superficies write-capable de la API general, impedir auto-init/legacy migration en M0 y añadir guard de import graph P09. Mantener tests de store reales con helper interno de test separado y prueba específica no-bypass; revisión independiente de tests.
 
 No usar boolean/token/digest caller-supplied. No declarar el módulo ESM internal como aislamiento absoluto; claim acotado a R1/P09. Es solo diseño preferido, NO selección propietaria ni implementación. Antes de código: reconciliar callers exactos P09 y confirmar rama hija separada sin tocar PR #110/#111.
+
+
+### 9.11 P09 reconciliado con no-bypass P01-G (2026-11-28)
+
+El expediente P09 existente fue actualizado incrementalmente en commit `d8c85455329c39202c82e08d1da7d893adb2ae46`. No repetir el grafo general de callers.
+
+La delta cubre bootstrapNexoContinuityStore directo, reexport de compatibilidad, initialize/initializeExclusive, allowEmptyInitialization, legacyMemory y los tests que crean fixtures por API directa. El guard P09 actual no impone todavía que solo el launcher alcance primera creación.
+
+Estado: P09 general OPEN/UNKNOWN; subgate bootstrap no-bypass GAP/UNKNOWN; P01-G enforcement incompleto. Próxima acción: cerrar diseño de encapsulación contra estos callers y preservar tests de store; no modificar runtime/tests hasta confirmar el diff separado y su revisión.
