@@ -203,3 +203,13 @@ No repetir publicación, lectura o modificación del objeto protegido. No modifi
 
 ### 9.6 Regla de ejecución y guardado
 Cada hallazgo o decisión sustantiva debe quedar en GitHub antes de continuar, con commit remoto y contenido recuperado para verificarlo. No declarar guardado solo por una respuesta de escritura. No repetir auditorías documentadas, no tocar ramas/PR excluidos, y no promover ningún gate sin evidencia admisible ligada a target/SHA/run.
+
+
+### 9.7 Hallazgo posterior — P01-G no-bypass de API (2026-11-28)
+
+Documento: `BUILD/NCS_M0_P01_G_AUTHORIZATION_BOUNDARY_REVIEW_2026-11-28.md`, commit `8d428ef424ce12a26c0bdc6e393a0ccf405fe6e4`.
+
+- El launcher CLI sí exige TTY y confirmación humana literal ligada al digest de root/path/destino/snapshot/ventana; RE-01/RE-02 IMPLEMENTED/EXERCISED en el alcance histórico.
+- Pero `bootstrapNexoContinuityStore(options)` está exportada desde `continuity-service.mjs` sin ceremonia humana; el wrapper `scripts/nexo-continuity.mjs` la reexporta; `createNexoContinuityStore` expone `initializeExclusive`. Capacidad estática de bypass confirmada; no se observó que se usara en la publicación real.
+- P01-G: regla ratificada + CLI ejercitado, pero enforcement completo de la frontera UNKNOWN/GAP. P09 OPEN/UNKNOWN; E2/E3 PARTIAL.
+- Siguiente trabajo: comparar diseños de no-bypass y cobertura del universo P09. No modificar todavía el código, PR #110/#111, Termux/POCO ni el objeto Continuity real. No re-publicar ni iniciar STEP 7.
