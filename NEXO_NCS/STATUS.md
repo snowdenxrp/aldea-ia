@@ -4201,3 +4201,18 @@ Se actualizó el expediente P09 existente (sin repetir el grafo general) en comm
 Se añadieron las superficies exactas: bootstrapNexoContinuityStore directo, reexport de compatibilidad, initialize/initializeExclusive del store factory, allowEmptyInitialization y legacyMemory; y se contrastaron con tests existentes que permiten bootstrap directo en fixtures sin TTY. El guard de import graph actual clasifica dominios/roots pero no impone que solo el launcher pueda alcanzar la primitive de primera creación.
 
 **Resultado:** P09 general OPEN/UNKNOWN; P09 bootstrap no-bypass GAP/UNKNOWN; P01-G regla ratificada + CLI path ejercitado + enforcement completo no demostrado; RE-01/RE-02 IMPLEMENTED/EXERCISED en alcance histórico; E2/E3 PARTIAL. Sin código/tests/CI ni acceso al objeto real. No se promueve ningún gate.
+
+
+---
+
+## DELTA CORRECTIVA — ATRIBUCIÓN DE CALLERS P01-G / P09 (2026-11-28)
+
+Las revisiones P09 y P01-G se precisaron en commits:
+- P09: `64df5dd58bf5afd1d3b5af1516f10370384ad3b4`, blob `2fe73631565e24aa9f09d15e1c40345dd6289f9f`.
+- P01-G: `4917318efb21b607d06fb843a3d751d832e0b00d`, blob `fecfde36b74c39fdf385c90c4309dd01ee6db3da`.
+
+El caller productivo conocido Chronicle append bloquea `initializeContinuity=true` antes de store I/O; no atribuirle ejercicio del bypass allowEmptyInitialization. En el set de archivos revisado, el caller productivo visible de bootstrap directo es el CLI; las llamadas directas adicionales observadas son tests sobre fixtures. No hay evidencia de uso runtime alterno sobre el objeto real.
+
+La brecha permanece porque bootstrap/store/initialize APIs y reexports son superficies importables, y consumidores externos/dinámicos no están cerrados por P09. La clasificación correcta es capacidad estática + cobertura incompleta, no explotación ni caller productivo alterno observado.
+
+Estados: P01-G enforcement GAP/UNKNOWN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; P05 OPEN; P07-C UNKNOWN/BLOCKING; M0 INCOMPLETO. Sin ejecución de tests/código ni cambios runtime.
