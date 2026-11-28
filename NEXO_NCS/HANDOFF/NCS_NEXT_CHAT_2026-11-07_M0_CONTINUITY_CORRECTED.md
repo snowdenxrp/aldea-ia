@@ -158,3 +158,46 @@ NCS
 Continuar: NEXO_NCS/STATUS.md → MASTER → CORE → este HANDOFF → BUILD/tarea vigente.
 
 **Misión única: cerrar NCS M0. No empezar M1 ni repetir trabajo ya documentado.**
+
+
+---
+
+## 9. DELTA VIGENTE — CONTINUIDAD M0 AL 2026-11-28 (PREVALECE SOBRE SECCIONES HISTÓRICAS)
+
+Este handoff contiene decisiones históricas que fueron corregidas posteriormente. Para continuar, STATUS y los commits citados abajo prevalecen sobre cualquier frase anterior de este archivo.
+
+### 9.1 Precedencia normativa y autoridad
+- P07 V2.2 + delta V2.3 **SÍ están ratificados** por el propietario. Referencia: decisión blob `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`, rama de ratificación HEAD `c8bc045f1eabd584090f99e9c8092f80df433b60`. Cualquier frase histórica de este handoff que diga V2.3 NO RATIFICADA está supersedida.
+- V2.1 constitucional autoriza trabajo M0 acotado según la declaración ratificada; no autoriza commissioning, efectos protegidos, cambios a PR #110, modificaciones de Termux/POCO ni ampliación a M1.
+- Decisiones propietarias P07-A/O6/APP-OWNER/retención indefinida siguen vigentes; no pedir nueva ratificación ni reabrirlas.
+
+### 9.2 Rama y preservación más recientes
+- Rama activa: `ncs-m0-active-closure-2026-11-28`.
+- Reconciliación R1/RAW-1/RAW-2: commit `e3af8bb6d0324d17247cfd36dadd6865543ec156`.
+- Consistencia de trazabilidad y estados: commit `f3992b14a8ad356c5de7f4485ef9c6306a5d075d`.
+- Actualización de siguiente dependencia B1/O8: commit `e31ee40c73b140d1543a94705a11ef751cbc3c2b`.
+- STATUS con delta de consistencia: commit `12c6c68a388f4eef9503ca08ee0e54fe75b41216`.
+- No modificar PR #110/#111 ni el checkout local Termux. Los documentos de diseño B2/B3, composición crash-cut y trazabilidad A1–A5/B1–B6 ya existen; no repetirlos.
+
+### 9.3 R1 / RAW — conclusión vigente
+- R1 ACCEPTED BY OWNER como autorización/control operacional delimitado, no aislamiento técnico ni exclusión universal de Android.
+- RAW-1: capacidad condicional de escritura estática confirmada en snapshot `d8b5ca8`; runtime no observado; exclusión del perímetro O7 no demostrada.
+- RAW-2: path capability confirmada; overwrite del Continuity existente NOT DEMONSTRATED.
+- O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL. No inferir PASS de UNSET, de ausencia de coincidencias puntuales ni de separación nominal Nexo/Lúmina.
+
+### 9.4 Siguiente unidad exacta — B1/O8 target fingerprint
+No repetir la pregunta sobre qué claim R1 es defendible; ya está resuelta en §8 del documento de trazabilidad A1–A5/B1–B6.
+
+La dependencia siguiente es obtener fingerprint del **target R1 real**: filesystem/namespace, raíz canónica, permisos, objeto/target y condiciones de durabilidad, todos ligados a SHA y ventana concreta. La rama no contiene evidencia nueva suficiente. Un scratch fixture o CI puede probar lógica local, pero no cierra O8 ni caracteriza el target Android/Termux. No inventar target ni usar host CI como sustituto.
+
+No modificar ni inspeccionar Termux/POCO desde esta revisión. La continuación necesita evidencia read-only del propietario ligada a la ventana o una fuente verificable equivalente ya preservada. Sin ella B1/O8 permanecen UNKNOWN y B5 GAP/UNKNOWN. No iniciar implementación B2/B3 ni seleccionar mecanismo sin target/contrato de durabilidad.
+
+### 9.5 Gates actuales — sin promoción
+- P05 OPEN; P07 OPEN; P07-C UNKNOWN/BLOCKING.
+- P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL.
+- B1 UNKNOWN; B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; B4 política ratificada/enforcement GAP; B5 GAP/UNKNOWN; B6 UNKNOWN/BLOCKING.
+- E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
+- **NCS M0 INCOMPLETO.**
+
+### 9.6 Regla de ejecución y guardado
+Cada hallazgo o decisión sustantiva debe quedar en GitHub antes de continuar, con commit remoto y contenido recuperado para verificarlo. No declarar guardado solo por una respuesta de escritura. No repetir auditorías documentadas, no tocar ramas/PR excluidos, y no promover ningún gate sin evidencia admisible ligada a target/SHA/run.
