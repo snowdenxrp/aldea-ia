@@ -185,3 +185,69 @@ The owner executed the read-only preflight in the existing Termux checkout and r
 ### Next bounded action
 
 Capture the staged diff for `tests/settlement-state-audit.test.mjs` as a read-only, bounded output first, then capture unstaged diffs one file at a time. Do not modify the worktree or switch branches. For each captured diff, preserve its exact content and classify its relevance before deciding how to make a byte-preserving backup/recovery copy. Keep output segmented to avoid truncation. The objective remains preservation and clean-baseline selection; this preflight does not authorize implementation or tests.
+
+
+## 11. Staged diff inspection — `tests/settlement-state-audit.test.mjs` (2026-11-28)
+
+The owner returned the complete staged diff for this file. It is recorded verbatim below; no test was executed.
+
+```diff
+diff --git a/tests/settlement-state-audit.test.mjs b/tests/settlement-state-audit.test.mjs
+index 5700a07a..14e9dd70 100644
+--- a/tests/settlement-state-audit.test.mjs
++++ b/tests/settlement-state-audit.test.mjs
+@@ -1,14 +1,32 @@
+ import assert from "node:assert/strict";
+-import { updateSettlementState } from "../src/spatial.js";
++import { updateSettlementState, getRegionKey } from "../src/spatial.js";
+ import { world as baseWorld } from "../src/world.js";
+-const world=structuredClone(baseWorld);
+-world.structures={shelters:[{id:"s1",position:{x:0,z:0}}],farms:[]};
+-const agents=[{id:"a",alive:true,position:{x:0,z:0}}];
+-updateSettlementState(world,agents);
+-const key="4:4";
+-const state=world.spatial.regions[key];
+-assert.equal(state.population,1);
+-assert.equal(state.structures,1);
+-assert.ok(state.settlementLevel>=1);
+-assert.ok(state.activity>0);
+-console.log(JSON.stringify({audit:"settlement-state",region:key,level:state.settlementLevel,verdict:"PASS"},null,2));
++
++const world = structuredClone(baseWorld);
++const origin = { x: 0, z: 0 };
++
++world.structures = {
++  shelters: [{ id: "s1", position: origin }],
++  farms: []
++};
++
++const agents = [{ id: "a", alive: true, position: origin }];
++
++updateSettlementState(world, agents);
++
++const key = getRegionKey(origin, world);
++assert.equal(key, "5:5", "El origen debe pertenecer a la región 5:5");
++
++const state = world.spatial.regions[key];
++assert.ok(state, `Debe existir el estado de la región ${key}`);
++assert.equal(state.population, 1);
++assert.equal(state.structures, 1);
++assert.ok(state.settlementLevel >= 1);
++assert.ok(state.activity > 0);
++
++console.log(JSON.stringify({
++  audit: "settlement-state",
++  region: key,
++  level: state.settlementLevel,
++  verdict: "PASS"
++}, null, 2));
+```
+
+### Static classification (not a correctness verdict)
+
+- The staged change replaces a hard-coded region key `4:4` with a call to `getRegionKey(origin, world)` and an explicit expectation `5:5`.
+- It adds a guard that the computed region state exists and reformats the setup/assertions/output.
+- This appears to be a settlement/spatial audit test, not demonstrably related to the NCS M0 protected-state / B2 / B3 / O7 contract. Its relevance to M0 is **UNCLASSIFIED**, not presumed irrelevant or relevant.
+- The staged index is separate from the seven unstaged modified files. Preserve that distinction; do not stage/unstage/reset or execute this test.
+- To assess the expected region mapping, the next safe inspection is the read-only diff for `src/spatial.js` (if modified or otherwise implicated) and the relevant definitions in the current checked-out source. Do not infer correctness from the test's asserted `5:5` value.
+- No implementation, test execution, CI, commit, or baseline selection occurred as part of this inspection.
