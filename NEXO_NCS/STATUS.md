@@ -3992,3 +3992,36 @@ Do not repeat the variable check, launcher declaration check, or source comparis
 Use NUL-delimited path handling (git ls-files -z --others --exclude-standard) to inventory anomalous names safely, then inspect the tracked diff read-only to identify its project/functionality and whether any NCS-relevant path or protected-store reference exists. Do not execute project code. No need to repeat the branch/remote/HEAD ancestry check.
 
 Gate disposition unchanged: O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; authorization: NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+
+---
+
+## DELTA — CONTINUACIÓN DE CIERRE M0 Y RECUPERACIÓN DEL ÁRBOL LOCAL (2026-11-28)
+
+**Punto remoto de partida:** rama documental/técnica `ncs-m0-o7-p07c-traceability-2026-11-27`, HEAD anterior `602afee4e0b8d995b7eafd98add338831dc100b2`. Esta continuación se preserva en una rama separada `ncs-m0-active-closure-2026-11-28`; no modifica PR #110 ni PR #111.
+
+### Evidencia local proporcionada por el propietario
+- Checkout Termux: rama `main`, HEAD local `1834182a2eaf4b1bfe59f9802ce3e49fc89b2ca7`.
+- Cambios tracked: 7 archivos modificados sin preparar y `tests/settlement-state-audit.test.mjs` preparado (42 líneas, +30/-12).
+- Diff no preparado: 295 inserciones / 27 eliminaciones en 7 archivos.
+- 17 archivos auxiliares `.bak*` y 2 rutas anómalas sin seguimiento; también `lumina-test.log`.
+- No se ejecutó reset, clean, checkout, stash, stage, commit ni modificación del árbol. Todo permanece intacto y su procedencia sigue sin clasificarse por completo.
+
+### Reutilización de evidencia técnica existente — NO REABRIR D5/D6
+- D5/D6, geometría `-46..46`, región 8, origen `5:5`, uso dinámico de `getRegionKey()` y test settlement 1 PASS/0 FAIL permanecen como evidencia ya documentada. No repetir la auditoría.
+- C3/G2 permanece resuelto en `87decf9ec993b24f88ab2fb38bdeb117f458df3a`.
+- P07-C/B2/B3: reutilizar la inspección estática fijada al snapshot de producto `d8b5ca8720908d926acc18130614cce132a43b5d`; blobs Continuity `c1eb81bf74d2df576079b3269ac4db22d87fe7b6`, Chronicle `59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a`, tests Continuity `1219b88a78d4c2994e004566905a778ad3b67183`, tests Chronicle `8e182932ae98ad40c3655f6be3bf5e0585bfac26`. Estos son los mismos objetos identificados por la reconciliación previa; no representan una nueva auditoría ni un PASS.
+- Los gaps siguen siendo: B2 no demuestra identidad atómica entre objeto validado y objeto eliminado frente a sustitución TOCTOU; B3 no demuestra BLOCKED durable después de restart/crash en proceso independiente; no hay evidencia de fsync/power-loss.
+- O7 sigue UNKNOWN/OPEN: la configuración efectiva durante la invocación R1 no está demostrada.
+
+### Autoridad y límites aplicados
+- Ratificación V2.1 registrada en commit `7d89f37f14f81c9eb25e051515a91d3e931cd13d`: permite trabajo técnico M0 acotado sobre contratos ratificados, cambios de código/tests/workflows y CI con sus salvaguardas.
+- V2.1 no ratifica P07 V2.3, no cambia `authorization: NOT_EVALUATED`, no levanta STOP y excluye cambios a PR #110, modificaciones del entorno Termux/POCO, commissioning y efectos protegidos.
+- No se seleccionó mecanismo nuevo. No se modificó código ni tests. No se ejecutó CI ni runtime.
+
+### Próxima unidad de trabajo
+Resolver primero la frontera de implementación sin tocar PR #110: identificar un target de código M0 autorizado y separable del PR excluido, y evaluar los oráculos vigentes de P07 V2.2 sin aplicar normativamente V2.3 no ratificada. Después abordar B2/B3 con un candidato que satisfaga O1–O9; no inventar marker, lock hermano, tombstone, epoch, daemon o journal ni convertir detección/retención en PASS.
+
+**Disposición:** P05-C RATIFICADA / P05 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
+
+**Regla operativa reiterada:** antes de cualquier inspección, consultar STATUS/handoff/protocolo de no repetición y reutilizar blobs/SHAs vigentes. Cada avance o respuesta sustantiva se preservará con commit y verificación remota antes de continuar. No afirmar guardado hasta comprobar commit y contenido remoto.
