@@ -251,3 +251,17 @@ index 5700a07a..14e9dd70 100644
 - The staged index is separate from the seven unstaged modified files. Preserve that distinction; do not stage/unstage/reset or execute this test.
 - To assess the expected region mapping, the next safe inspection is the read-only diff for `src/spatial.js` (if modified or otherwise implicated) and the relevant definitions in the current checked-out source. Do not infer correctness from the test's asserted `5:5` value.
 - No implementation, test execution, CI, commit, or baseline selection occurred as part of this inspection.
+
+
+## 12. Read-only check of unstaged `src/spatial.js` diff — 2026-11-28
+
+The owner ran:
+
+```bash
+cd "$HOME/aldea-ia" || exit 1
+git diff --no-ext-diff --no-color -- src/spatial.js
+```
+
+The command returned no diff output. This establishes only that there is no **unstaged tracked diff** for `src/spatial.js` in the current worktree. It does not establish that the file matches the pinned baseline, that there is no staged change to it, or that the implementation is correct. No source content was changed and no test was run.
+
+The staged test's new use of `getRegionKey(origin, world)` therefore needs source-context inspection against the current local `src/spatial.js` and `src/world.js` (read-only), including the region geometry/configuration and the function implementation. Preserve staged/unstaged separation. No test execution, CI, commit of product changes, or baseline claim is authorized by this observation.
