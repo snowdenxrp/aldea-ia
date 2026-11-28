@@ -292,3 +292,32 @@ Static implications:
 - No source edit, staging change, test execution, CI, or product commit occurred.
 
 Next read-only inspection: obtain the `bounds` and `spatial.regionSize` configuration from `src/world.js` (and any relevant initialization path if the values are not declared there). Do not alter the worktree or run tests.
+
+
+## 14. `src/world.js` bounds inspection — 2026-11-28
+
+The owner ran:
+
+```bash
+cd "$HOME/aldea-ia" || exit 1
+grep -n -A 18 -B 5 "bounds:\\|regionSize:" src/world.js
+```
+
+Returned configuration:
+
+```js
+// Territorio jugable de Lúmina. La exploración no puede sacar a los habitantes
+// de la zona física representada por el terreno.
+bounds: {
+  minX: -46,
+  maxX: 46,
+  minZ: -46,
+  maxZ: 46
+},
+```
+
+The displayed match did not show a `regionSize` declaration. If `normalizeSpatialWorld` therefore supplies `DEFAULT_REGION_SIZE=8`, the origin maps as `floor((0 - (-46))/8) = floor(5.75) = 5` on both axes, so the staged test's expected key `5:5` is mathematically consistent with these bounds and the default region size.
+
+This resolves the apparent arithmetic discrepancy conditionally, but does not yet establish that no later initialization sets a different region size. Nor does it establish that the test should be part of NCS M0. The source comments explicitly describe the world as Lúmina territory; M0 relevance remains **UNCLASSIFIED / SCOPE REVIEW REQUIRED**.
+
+No files were modified locally; no test or CI was run; no product change was staged or committed. Next read-only check: locate all `regionSize` declarations/assignments in `src/world.js` and relevant initialization code, then stop before execution pending scope classification.
