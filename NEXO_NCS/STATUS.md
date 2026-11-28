@@ -4136,3 +4136,18 @@ No hubo cambios de código/tests/workflows/configuración, no se ejecutaron test
 El documento de trazabilidad fue actualizado en commit `3f9b1a35e7aa42869b7706642766bc97e03392d7`, blob `65ab25ffcba51f17ddf94777eaa1ead9ded65129`, con el fingerprint parcial y la lista precisa de faltantes. B1/O8 siguen UNKNOWN; B5 GAP/UNKNOWN. No se inicia una nueva ventana ni se solicita repetir publicación/lectura del objeto. Solo evidencia read-only adicional ya preservada o una futura captura expresamente autorizada y ligada a una ventana podría cerrar la brecha.
 
 Sin acceso al objeto protegido, sin Termux/POCO, sin runtime/tests/CI/syscalls/crash injection y sin cambio de gates. `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
+
+
+---
+
+## DELTA — P01-G: CEREMONIA CLI PRESENTE, BYPASS DE API SIN CERRAR (2026-11-28)
+
+Se creó `BUILD/NCS_M0_P01_G_AUTHORIZATION_BOUNDARY_REVIEW_2026-11-28.md`, commit `8d428ef424ce12a26c0bdc6e393a0ccf405fe6e4`. Reutiliza la regla P01-G ratificada y el ejercicio histórico; no repite bootstrap ni toca el objeto real.
+
+**Lo que sí está demostrado:** el package script `nexo:continuity:bootstrap` existe; el launcher CLI exige TTY, presenta root/path/destino/snapshot/ventana, calcula digest y exige `PUBLICAR <digest>`. La publicación restringida histórica y su verificación independiente están documentadas. RE-01/RE-02 permanecen IMPLEMENTED/EXERCISED en sus alcances documentados.
+
+**Brecha nueva y concreta:** `continuity-service.mjs` exporta `bootstrapNexoContinuityStore(options)` sin exigir TTY ni confirmación humana; `scripts/nexo-continuity.mjs` reexporta esa API; `createNexoContinuityStore` devuelve `initializeExclusive` directamente. Son superficies estáticas capaces de alcanzar la primera creación sin pasar por la ceremonia CLI. No hay evidencia de que se hayan usado para la publicación real; es capacidad de bypass, no uso runtime demostrado. El digest/expectedDestination no constituye identidad ni autoridad. P09 no demuestra ausencia de consumidores alternos.
+
+**Disposición:** P01-G = regla humana ratificada + camino CLI ejercitado + enforcement de frontera incompleto/UNKNOWN. RE-01/RE-02 no cierran el no-bypass. P09 OPEN/UNKNOWN; E2/E3 PARTIAL; P05 OPEN; P07-C UNKNOWN/BLOCKING; `authorization: NOT_EVALUATED`; ROOT_READY no establecido; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
+
+**Siguiente unidad:** comparar diseños acotados para cerrar no-bypass en primera creación y mapearlos contra el universo P09 declarado. No re-publicar ni tocar el objeto real; no modificar PR #110/#111, Lúmina ni Termux/POCO; no iniciar STEP 7. Sin código/tests/CI en esta unidad documental.
