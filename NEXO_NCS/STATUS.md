@@ -4072,3 +4072,16 @@ Hallazgo: la composición debe separar admisión viva, estado persistente, resol
 Se explicitó la máquina semántica candidata AVAILABLE / OWNED / BLOCKED-UNKNOWN y sus cortes de crash, sin escoger representación ni afirmar que OWNED satisface automáticamente la literalidad O1. Se requiere demostrar que toda nueva invocación interpreta cualquier estado durable no resuelto como STOP/BLOCKED, y que no hay recreación silenciosa como AVAILABLE.
 
 **Resultado:** composición = HIPÓTESIS DE TRABAJO, no arquitectura seleccionada. Mecanismo NINGUNO. B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; O7/P09 UNKNOWN/OPEN y claim amplio afectado por RAW-1; O8 UNKNOWN; O9 PARTIAL; P05/P07 OPEN; P07-C UNKNOWN/BLOCKING; M0 INCOMPLETO. Sin cambios ejecutables ni pruebas/CI/syscalls/crash injection/Termux/POCO.
+
+
+### DELTA — TRAZABILIDAD A1–A5 / B1–B6 DE ACTORES Y OBLIGACIONES (2026-11-28)
+
+Se preservó `BUILD/NCS_M0_A1_A5_B1_B6_ACTOR_AND_OBLIGATION_TRACEABILITY_2026-11-28.md`, commit `0fd2bf856cf944e1e7deaadb4230586f90e9ed54`. Esta unidad ejecuta la siguiente acción indicada por el contrato O7/P07-C del 2026-11-26: correlaciona el inventario ya existente de actors/paths, RAW-1/RAW-2, entrypoints y O1–O9 con A1–A5/B1–B6. No repite búsquedas Termux ni auditoría de los mismos blobs.
+
+Hallazgos de trazabilidad: los entrypoints Nexo/Chronicle y APIs inferiores path-based están identificados, pero P09 sigue OPEN/UNKNOWN por pre-read, loaders no literales y consumidores externos. RAW-1 (`assistants.mjs` + `NEXO_LUMINA_MEMORY_PATH`) es una capacidad de escritura directa por alias; su ausencia en el shell Termux capturado solo acota ese instante. Por tanto, el claim amplio que incluya esa capacidad sin exclusión/enforcement está CONTRADICTED; un claim R1 más estrecho permanece UNKNOWN/STOP hasta demostrar exclusiones positivas. RAW-2 y `simulate.persistState(statePath)` se mantienen como capacidades condicionales, no como alias activos observados.
+
+B1 permanece UNKNOWN por target/namespace; B2 CONTRADICTED-CODE/GAP por cleanup por nombre y falta de seam APP-OWNER; B3 GAP/CONTRADICTED-CODE por estado process-local, PID/edad y ENOENT; B4 política manual por incidente ratificada, enforcement/procedimiento verificable GAP; B5 sin crash tests/target durability; B6 bloqueado por conjunto. O7/P09 son gates separados.
+
+**Siguiente cuestión verificable:** definir qué claim R1 exacto puede sostenerse sin incluir RAW-1/RAW-2 como escritores habilitados y qué evidencia positiva los excluye del activo protegido durante toda la ventana. UNSET no es prueba de exclusión. No modificar Lúmina, sus scripts ni configuración como parte de esta unidad.
+
+**Estado:** P09 OPEN/UNKNOWN; O7 CONTRADICTED para claim amplio con RAW-1 y UNKNOWN/STOP para alcance estrecho no probado; B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; P05/P07 OPEN; P07-C UNKNOWN/BLOCKING; M0 INCOMPLETO. Sin cambios ejecutables ni pruebas/CI/syscalls/crash injection/Termux/POCO.
