@@ -91,3 +91,49 @@ No se selecciona aquí un mecanismo de encapsulación ni se modifica código. La
 - `authorization: NOT_EVALUATED`; ROOT_READY no establecido; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
 
 **Siguiente trabajo permitido:** preparar una comparación acotada de diseños de no-bypass para la frontera de bootstrap y reconciliarla con el universo P09 declarado. No repetir la auditoría de root/path ni el ejercicio histórico; no re-publicar ni tocar el objeto real. No iniciar STEP 7, no modificar Lúmina, no tocar PR #110/#111 ni Termux/POCO. No ejecutar tests/CI ni cambios de runtime como parte de esta revisión documental.
+
+
+## 7. Ampliación de la superficie de bypass y comparación de cierres posibles
+
+### 7.1 Superficie adicional confirmada
+
+La lectura de continuity-service.mjs también muestra que openNexoContinuityOwner(options) acepta allowEmptyInitialization. Si el caller lo establece en true y el store no existe, el servicio crea un snapshot vacío mediante store.initialize(snapshot). Si el caller suministra legacyMemory, también puede proyectar e inicializar desde ese valor. Esto añade rutas de escritura distintas del launcher dedicado.
+
+Clasificación:
+- allowEmptyInitialization: true: capacidad estática de primera creación por la API normal de apertura; no se afirma uso runtime.
+- legacyMemory: capacidad de inicialización/migración; su uso para M0 debe reconciliarse con D0-C4 y el alcance excluido de migración, sin asumir que está activo.
+- createNexoContinuityStore().initialize() y .initializeExclusive(): superficies de escritura de bajo nivel expuestas por la fábrica.
+- bootstrapNexoContinuityStore(): superficie de bootstrap directa sin ceremonia humana.
+- Caller graph completo y uso de cada superficie: no demostrado por este análisis; P09 sigue OPEN/UNKNOWN.
+
+### 7.2 Comparación de enfoques — ninguno seleccionado
+
+| Enfoque candidato | Posible ventaja | Riesgo / condición que debe resolver |
+|---|---|---|
+| A. Confirmación humana en cada API de primera creación | Cada ruta write-capable exige TTY y aprobación de la operación exacta; no depende de que el caller recuerde llamar al launcher correcto | Acopla interacción humana a la capa de servicio; requiere que no quede otra primitive write-capable sin gate y que tests no creen un bypass de producción |
+| B. Encapsular inicialización y exponer solo un entrypoint controlado | Reduce las superficies públicas; el flujo de bootstrap y la aprobación quedan en una frontera única | ESM no crea por sí solo una barrera de seguridad frente a imports internos; se requiere cerrar exports, callers, opciones de auto-init y probar el grafo declarado |
+| C. Mantener las APIs y añadir authorized, token, digest o capability como argumento | Cambio local aparentemente pequeño | No aceptable por sí solo: el caller podría autocertificar o reproducir el valor; un digest de destino no es autoridad ni identidad humana |
+| D. Confiar únicamente en que el propietario use el CLI | No cambia código | No satisface el requisito de no-bypass si hay rutas directas alcanzables por callers legítimos; solo podría ser un supuesto operacional con alcance expresamente limitado y evidencia P09/E2/E3 suficiente |
+
+### 7.3 Requisitos de no-bypass adicionales
+
+Cualquier diseño debe abarcar conjuntamente:
+1. bootstrapNexoContinuityStore;
+2. createNexoContinuityStore().initializeExclusive();
+3. createNexoContinuityStore().initialize();
+4. openNexoContinuityOwner({ allowEmptyInitialization: true });
+5. inicialización desde legacyMemory, sin convertir migración excluida en una ruta M0;
+6. reexports y callers directos/indirectos, incluyendo imports dinámicos y consumidores externos que sigan UNKNOWN.
+
+La decisión D0-C4 excluye migración automática/dual-write/merge heurístico del alcance operativo M0; la presencia de una ruta legacy no la convierte en autorizada. No cambiar el alcance por inferencia.
+
+**Resultado actualizado:** el bypass no depende de una sola función. El launcher interactivo es un camino válido, pero el conjunto de superficies de inicialización permanece mayor que ese launcher. No existe evidencia de uso de las rutas alternas en la publicación histórica, ni prueba de que estén inalcanzables en el universo P09.
+
+## 8. Estado actualizado
+
+- P01-G: RULE RATIFIED; CLI PATH EXERCISED; no-bypass enforcement GAP / UNKNOWN.
+- RE-01/RE-02: IMPLEMENTED / EXERCISED en el alcance histórico; no prueban unicidad de la frontera.
+- E2/E3: PARTIAL / NOT CLOSED.
+- P09: OPEN / UNKNOWN.
+- P05: OPEN; P07-C: UNKNOWN / BLOCKING.
+- No se selecciona A/B/C/D. No se modifica runtime, tests, workflows, launcher, package scripts, Lúmina, Termux/POCO, stores ni PR #110/#111.
