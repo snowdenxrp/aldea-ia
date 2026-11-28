@@ -55,7 +55,7 @@
 
 | Contrato | Evidencia vigente | Gap concreto | Estado |
 |---|---|---|---|
-| B1 — identidad coordinador/datos | Escenarios O3 definidos; resolución de root/path revisada; FS-OWNER y APP-OWNER separados por V2.3 | Target real/fingerprint UNKNOWN; caller-supplied paths y aliases; identidad estable del namespace no demostrada | UNKNOWN |
+| B1 — identidad coordinador/datos | Target histórico identificado: `$HOME/.nexo-continuity.json`; root canónica, archivo regular/no symlink, UID y modo 0600 verificados el 2026-11-02 | Fingerprint incompleto: sin `st_dev/st_ino` preservados, mount ID/namespace, filesystem/opciones, kernel/target runtime vinculados al mismo SHA/ventana; aliases y continuidad R-OBJ/R-NAME no demostrados | UNKNOWN |
 | B2 — cleanup replacement-safe | Matriz O4 y V2.3 exigen seam interno real, syscall exacta, APP-OWNER y oráculo R-OBJ/R-NAME/fd/nlink/centinelas | Validación por token/path seguida de cleanup por nombre; seam de producto no demostrado; operación compare-and-unlink no disponible en API Node path-based documentada | CONTRADICTED-CODE / GAP |
 | B3 — BLOCKED durable | O1/O2/O5 y crash-cut matrix definidos; hipótesis de estado persistente modelada documentalmente | Estado process-local; lock efímero; predicado PID/edad; ENOENT/readmission; sin prueba crash+reaping+proceso independiente | GAP / CONTRADICTED-CODE |
 | B4 — recuperación/reclasificación | Propietario ratificó resolución manual por incidente, expediente y decisión expresa antes de cleanup/readmission; retención indefinida | No existe enforcement/procedimiento operativo implementado y verificable; ningún proceso/lock/TTL puede sustituir la autoridad | Política ratificada; enforcement GAP |
@@ -73,7 +73,7 @@
 | O5 | B3; K2: ENOENT puede borrar marca/readmitir | CONTRADICTED-CODE / GAP |
 | O6 | Decisión manual por incidente ratificada; requiere expediente y decisión expresa | POLICY RATIFIED; enforcement/procedure GAP |
 | O7 | A1–A5; RAW-1 capacidad condicional confirmada, runtime no observado; ventana R1 no demostrada | UNKNOWN/OPEN |
-| O8 | R1 aceptado, pero target fingerprint y permisos/actores reproducibles no vinculados a SHA | UNKNOWN |
+| O8 | Hay fingerprint histórico parcial del destino y FS-OWNER básico (root, tipo, UID, modo, tamaño/hash); faltan filesystem/mount/namespace, identidad contextual R-OBJ/R-NAME, kernel/runtime y vínculo completo al SHA/ventana R1 | UNKNOWN |
 | O9a | Commit de negocio separado en rutas observadas | PARTIAL |
 | O9b | Release no puede autorizar readmisión | GAP |
 | O9c | Readmisión requiere procedimiento O6 | GAP |
@@ -82,9 +82,9 @@
 
 La pregunta de alcance R1/RAW-1/RAW-2 quedó resuelta documentalmente en §8 y ya no debe repetirse. R1 no exige exclusión universal: acepta riesgos residuales UNKNOWN, pero exige control operacional delimitado y STOP ante actores relevantes no controlados. La evidencia actual no demuestra una ventana concreta ni excluye RAW-1 del perímetro O7.
 
-La siguiente dependencia verificable es B1/O8: identificar el filesystem/namespace, raíz canónica, permisos y condiciones de durabilidad del target R1 real, vinculados a un SHA y a la ventana correspondiente. Esta evidencia no puede inferirse de un host de CI ni de una captura histórica del shell. Un scratch fixture aislado puede probar lógica local, pero no cerrar O8 ni caracterizar el target Android/Termux.
+La siguiente dependencia verificable es completar —no redescubrir— el fingerprint histórico parcial del target R1: `$HOME/.nexo-continuity.json`, raíz canónica `/data/data/com.termux/files/home`, archivo regular/no symlink, UID Termux coincidente, modo `0600`, tamaño 283 bytes y SHA-256 preservados en el expediente de 2026-11-02. Ese expediente también registra Android 16/API 36, UID 10378 y contexto SELinux observado.
 
-No hay en esta rama evidencia nueva de fingerprint del target real ni autorización para inspeccionar o modificar Termux/POCO desde esta revisión. No se inventa un target. La acción siguiente requiere evidencia read-only del propietario ligada a la ventana, o una fuente verificable equivalente ya preservada. Hasta entonces B1/O8 permanecen UNKNOWN y B5 no puede reclamar durabilidad del target.
+Lo que sigue sin evidencia admisible es el contexto filesystem/mount/namespace (incluido `st_dev/st_ino` y mount ID), filesystem y opciones de montaje, kernel/runtime exactos, y vínculo completo de esos datos al mismo SHA y ventana R1. Tampoco se demuestra continuidad simultánea de R-OBJ y R-NAME ni durabilidad fsync(file)/fsync(directory)/power-loss. No usar el scratch fixture o CI como sustituto del target Android/Termux. No volver a publicar, leer, modificar ni inspeccionar el objeto protegido. La acción siguiente requiere únicamente evidencia read-only ya preservada o una captura read-only futura del propietario, expresamente ligada a la ventana; no se autoriza iniciar una nueva ventana. Hasta entonces B1/O8 UNKNOWN y B5 GAP/UNKNOWN.
 
 La composición B2/B3 sigue siendo hipótesis; sin target y contrato de durabilidad demostrables no se selecciona mecanismo. RAW-1 no se modifica ni se excluye por conveniencia; P09/O7 siguen gates separados. No repetir búsquedas Termux, comparación de los mismos blobs ni inventarios ya preservados.
 
