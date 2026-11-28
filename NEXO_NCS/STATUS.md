@@ -1,3 +1,15 @@
+## DELTA — EXPANSIÓN DE DEPENDENCIAS P01-G/P09 (2026-11-28)
+
+Durante la planificación de implementación se detectaron dependencias de pruebas no incluidas en el inventario inicial de ocho archivos. No se repitió la auditoría previa; se amplió el universo con los archivos nuevos, incluidos `continuity-store.test.mjs`, `continuity-migration.test.mjs`, `continuity-contract.test.mjs`, `continuity-bootstrap-launcher.test.mjs` y el guard de imports existente.
+
+Registro y secuencia corregida: [NCS_M0_P01_G_P09_IMPLEMENTATION_DEPENDENCY_EXPANSION_2026-11-28.md](BUILD/NCS_M0_P01_G_P09_IMPLEMENTATION_DEPENDENCY_EXPANSION_2026-11-28.md), commit `cfa77a7dba59bb8c252daefa65c535fb27dc25e9`.
+
+Hallazgo crítico: pruebas existentes inicializan directamente el store y esperan migración/empty-init desde el API productivo. El refactor debe ser atómico entre facade productiva, bootstrap CLI, compat exports, soporte exclusivo de fixtures y pruebas. No se deben borrar/debilitar oráculos. La prueba de migración debe convertirse en prueba negativa del API productivo más seed explícito solo en test support.
+
+Estado: solo inventario adicional; no hubo cambios de código ni tests/runtime/CI. P01-G RATIFICADO / implementación pendiente; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; B1/O8 UNKNOWN; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETO**.
+
+---
+
 ## DELTA — INICIO DE RAMA HIJA PARA IMPLEMENTACIÓN P01-G (2026-11-28)
 
 Se creó la rama hija `ncs-m0-p01g-no-bypass-implementation-2026-11-28` desde el SHA exacto posterior a la ratificación `d69f1e3b9f97a39a225a0c35a6145ca125c304b5`. PR #110/#111 no se modifican.
