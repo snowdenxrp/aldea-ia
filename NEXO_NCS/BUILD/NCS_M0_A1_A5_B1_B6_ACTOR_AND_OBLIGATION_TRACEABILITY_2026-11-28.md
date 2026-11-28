@@ -1,0 +1,101 @@
+# NCS M0 — Trazabilidad A1–A5 / B1–B6 de actores, paths y obligaciones O1–O9 (2026-11-28)
+
+**Tipo:** reconciliación documental de trazabilidad.  
+**Fuentes base:** contrato O7/P07-C/P05 blob `43f83749350705c1e1cfc698032652b27228acf4`; frontera writer/reader post-Termux blob `864296afb12a10642799a010ef7d7378f0d7c2cd`; caller graph P09 blob `a9bcd78d8ddf6f27ebfec427aed0750b57bed714`; delta adversarial Claude blob `fcb9d0e1c816a5a0e5574aae642d00eab9e9aab7`; matriz O1–O9 reconciliada blob `44559bd80a6872cdc0a6a4621953de0d7facba6b).  
+**Límite:** no repite búsquedas ni el inventario Termux; correlaciona evidencias ya preservadas con criterios A1–A5/B1–B6. No es decisión propietaria, implementación ni prueba runtime.
+
+## 1. A1 — Alcance que puede afirmarse hoy
+
+- **Entorno R1:** Android sandbox + HOME privado Termux + invocación manual foreground única, según aceptación previa del propietario. R1 excluye root/OS comprometido y procesos hostiles con mismo UID; no equivale a evidencia de que no existan procesos auxiliares, scripts RAW o aliases configurables.
+- **Activo:** Continuity y su perímetro de coordinación/temporales/publicación/reemplazo; Chronicle debe conservar separación de dominio y se incluye en el inventario de actores/paths donde pueda alcanzar el mismo namespace.
+- **Ventana:** no hay evidencia de una sesión/ventana de despliegue continuamente exclusiva más allá de las capturas puntuales Termux preservadas.
+- **Exclusiones:** no hay evidencia positiva suficiente para excluir de forma universal launchers alternos, variables heredadas, APIs importables o todos los consumidores externos.
+- **Resultado A1:** el límite nominal R1 está definido; el alcance operativo completo del claim O7 permanece **UNKNOWN/STOP**.
+
+## 2. A2/A3 — Matriz de actores y capacidades conocidas
+
+| Actor / entrypoint | Capacidad conocida y path | Relación con Continuity | Clase/evidencia | Estado A2/A3 |
+|---|---|---|---|---|
+| `scripts/nexo.mjs` | CLI Nexo; crea proceso hijo Chronicle | Caller conocido; root/pre-read admission no demostrada en el grafo histórico | COVERED solo si se demuestra que usa la frontera ratificada; no inferirlo del nombre Nexo | PARTIAL |
+| `scripts/nexo-chronicle-session.mjs` | Entry point directo de Chronicle append | Caller distinto; debe pasar admisión por sí mismo antes de cualquier I/O persistente | Caller estático confirmado; pre-read/owner sequencing pendiente | PARTIAL / CONTRADICTED para pre-read |
+| `scripts/nexo-continuity.mjs` | Reexporta owner/bootstrap | API de compatibilidad invocable; no es frontera de admisión | Exposición estática conocida | UNKNOWN para consumidores externos |
+| `src/nexo/application/chronicle-append.mjs` | Construye stores por path; `loadCurrent()` antes de abrir owner | Lectura persistente anterior a admisión común | Brecha concreta de pre-read en snapshot citado | CONTRADICTED para claim pre-read |
+| Factories/stores/owner de core | Exports ESM path-based; rutas suministradas por caller | APIs de bajo nivel importables fuera del grafo CLI conocido | No existe barrera de visibilidad ESM que cierre imports externos | UNKNOWN |
+| `scripts/assistants.mjs` / RAW-1 | `NEXO_LUMINA_MEMORY_PATH` controla `MEMORY_PATH`; `fs.writeFile` puede escribir en un path configurado | Puede alcanzar Continuity por alias sin importar Nexo ni usar su lock/admisión | Capacidad estática CONFIRMADA; Claude reporta reproducción dinámica scratchpad; alias NO OBSERVADO en shell Termux capturado (variable UNSET) | **CONTRADICTED** para claim amplio que incluya esa capacidad sin exclusión; UNKNOWN para claim más estrecho hasta demostrar exclusión |
+| `scripts/assistants.mjs` / RAW-2 | `NEXO_STATE_PATH` dirige persistencia world-state; `persistState()` usa lock independiente y rename | Path configurable puede colisionar con objeto protegido si alias se configura; no se demostró que lo hiciera en Termux | Capacidad estática CONFIRMADA; variable UNSET en captura | UNKNOWN/STOP para alcance que no excluya positivamente |
+| `scripts/simulate.mjs` | `persistState(statePath,...)` acepta path de caller; CLI normal usa world-state predeterminado | Capacidad path-based; no usa necesariamente admisión Continuity | Función y entrypoint conocidos; alias real al objeto protegido no observado | UNKNOWN/STOP hasta delimitar/excluir |
+| Chronicle stores/entrypoints | Paths configurables; `loadCurrent()` puede rechazar schema ajeno; actor y entrypoint conocidos | Lectura/rechazo de schema observado en informe externo; no prueba escritura inversa sobre Continuity | No afirmar overwrite sin evidencia; no omitir del inventario | PARTIAL / UNKNOWN |
+| `lumina-simulation.yml` | Workflow externo con permiso de escritura en repositorio/estado Lúmina | Fuera de R1; no se demostró escritura directa al archivo Continuity del despliegue | Actor de repo confirmado; impacto indirecto en objeto desplegado UNKNOWN | OUTSIDE R1; no usar como prueba de escritor directo |
+| Package scripts | Declara `assistants`, `simulate`, `nexo:continuity:bootstrap` | Entry points habilitables; el bootstrap Nexo es ruta de Continuity | Los comandos conocidos no fueron inventariados exhaustivamente en la captura Termux | PARTIAL |
+| Launchers/shortcuts/bin, tareas, servicios, jobs, addons y consumidores externos | Pueden lanzar scripts o invocar APIs / modificar namespace | No hay universo completo ni exclusiones positivas | Captura Termux: sin coincidencias para patrones/targets concretos; no demuestra ausencia global | UNKNOWN |
+
+**Regla de clasificación:** no promover a COVERED a un actor por compartir UID, estar bajo Termux o importar una API Nexo. COVERED requiere atravesar la admisión ratificada; RAW ignora esa frontera; UNCLASSIFIABLE permanece UNKNOWN-STOP. No cambiar la clase después de observar el resultado.
+
+## 3. A4/A5 — Qué está incluido, excluido y qué bloquea
+
+### Evidencia de inclusión
+- Los entrypoints Nexo/Chronicle y los exports path-based están identificados estáticamente en el snapshot P09.
+- RAW-1 ofrece una ruta concreta de escritura configurable hacia un path arbitrario; la evidencia dinámica recibida pertenece al scratchpad de Claude, mientras que el source path está confirmado en el artefacto.
+- RAW-2 y `simulate.persistState(statePath)` ofrecen capacidades configurables/path-based; no hay evidencia de que apunten al objeto Continuity en el shell Termux capturado.
+- La limpieza de temporales por nombre/prefijo está identificada en los blobs de stores; su impacto sobre un objeto ajeno requiere seam/oráculo y no debe describirse como explotación efectiva sin reproducción.
+
+### Evidencia de exclusión insuficiente
+- `NEXO_LUMINA_MEMORY_PATH=UNSET` y `NEXO_STATE_PATH=UNSET` solo describen el shell/instante capturado.
+- La consulta de procesos sin coincidencias solo cubre los patrones/ventana observados.
+- La ausencia de coincidencias en shortcuts/bin no inventaría package scripts, servicios habilitables, variables heredadas ni APIs importables.
+- El workflow CI está fuera de R1, pero su existencia no excluye ni incluye automáticamente un escritor directo del objeto desplegado.
+- No existe evidencia positiva de que todos los consumidores externos de las APIs inferiores sean inexistentes o incapaces de mutar el objeto.
+
+### Salida A5
+- P09: **OPEN/UNKNOWN** por imports no literales, exports/factories importables, pre-read y consumidores externos.
+- O7: **CONTRADICTED** para el claim amplio que incluye RAW-1 sin enforcement/exclusión; para un claim R1 más estrecho permanece **UNKNOWN/STOP** hasta declarar y probar las exclusiones.
+- No se declara O7 CLOSED ni se usa el grafo P09 como sustituto de inventario de escritores.
+
+## 4. B1–B6 — Trazabilidad de las obligaciones técnicas
+
+| Contrato | Evidencia vigente | Gap concreto | Estado |
+|---|---|---|---|
+| B1 — identidad coordinador/datos | Escenarios O3 definidos; resolución de root/path revisada; FS-OWNER y APP-OWNER separados por V2.3 | Target real/fingerprint UNKNOWN; caller-supplied paths y aliases; identidad estable del namespace no demostrada | UNKNOWN |
+| B2 — cleanup replacement-safe | Matriz O4 y V2.3 exigen seam interno real, syscall exacta, APP-OWNER y oráculo R-OBJ/R-NAME/fd/nlink/centinelas | Validación por token/path seguida de cleanup por nombre; seam de producto no demostrado; operación compare-and-unlink no disponible en API Node path-based documentada | CONTRADICTED-CODE / GAP |
+| B3 — BLOCKED durable | O1/O2/O5 y crash-cut matrix definidos; hipótesis de estado persistente modelada documentalmente | Estado process-local; lock efímero; predicado PID/edad; ENOENT/readmission; sin prueba crash+reaping+proceso independiente | GAP / CONTRADICTED-CODE |
+| B4 — recuperación/reclasificación | Propietario ratificó resolución manual por incidente, expediente y decisión expresa antes de cleanup/readmission; retención indefinida | No existe enforcement/procedimiento operativo implementado y verificable; ningún proceso/lock/TTL puede sustituir la autoridad | Política ratificada; enforcement GAP |
+| B5 — crash consistency | Cortes teóricos documentados; separación process crash/restart/fsync/power-loss establecida | No hay secuencia persistente elegida ni crash tests ejecutados; target FS/kernel y fsync directory unknown | GAP / UNKNOWN |
+| B6 — cierre conjunto | O1–O9, P09 y gates E2/E3 definidos | B1–B5 y O7/P09 no cerrados; ningún mecanismo seleccionado | UNKNOWN/BLOCKING |
+
+## 5. Relación con O1–O9 (sin volver a auditar el código)
+
+| Obligación | Trazabilidad actual | Estado |
+|---|---|---|
+| O1 | B3; no hay BLOCKED durable observado después de muerte del dueño | GAP |
+| O2 | K3: PID+edad en rutas inspeccionadas; nueva invocación no debe inferir por esas señales | CONTRADICTED-CODE / GAP |
+| O3 | B1; escenarios de sustitución definidos; target real unknown | DEFINED-NOT-EXECUTED / UNKNOWN |
+| O4 | B2; K1: token + cleanup por nombre; seam exacto ausente | CONTRADICTED-CODE / GAP |
+| O5 | B3; K2: ENOENT puede borrar marca/readmitir | CONTRADICTED-CODE / GAP |
+| O6 | Decisión manual por incidente ratificada; requiere expediente y decisión expresa | POLICY RATIFIED; enforcement/procedure GAP |
+| O7 | A1–A5; RAW-1 y universo de actores incompleto | CONTRADICTED para claim amplio / UNKNOWN para alcance acotado |
+| O8 | R1 aceptado, pero target fingerprint y permisos/actores reproducibles no vinculados a SHA | UNKNOWN |
+| O9a | Commit de negocio separado en rutas observadas | PARTIAL |
+| O9b | Release no puede autorizar readmisión | GAP |
+| O9c | Readmisión requiere procedimiento O6 | GAP |
+
+## 6. Próxima decisión técnica permitida
+
+La trazabilidad muestra que la composición B2/B3 no puede avanzar a implementación mientras A1–A5 sigan sin un claim de despliegue demostrable. La siguiente unidad de trabajo debe limitarse a una pregunta verificable:
+
+**¿Qué claim R1 exacto puede sostenerse sin incluir RAW-1/RAW-2 como escritores habilitados, y qué evidencia positiva excluye esos paths del activo protegido durante toda la ventana de operación?**
+
+La evidencia Termux UNSET no contesta esa pregunta. Tampoco la contesta una nueva búsqueda genérica de procesos. Se requiere un límite explícito de configuración/launchers y evidencia positiva compatible con A1–A5. Si no existe esa evidencia, el resultado correcto es O7 UNKNOWN/STOP y el claim universal no puede cerrarse.
+
+No se debe modificar `assistants.mjs`, `simulate.mjs`, Lúmina ni su configuración como parte de esta unidad. No se ha autorizado cambiar el alcance R1 ni excluir RAW-1 por conveniencia.
+
+## 7. Estado y no ejecución
+
+- P09: OPEN/UNKNOWN.
+- O7: CONTRADICTED para claim amplio con RAW-1; UNKNOWN/STOP para claim más estrecho no probado.
+- B2/O4: UNKNOWN/BLOCKING con contradicción de implementación heredada.
+- B3/O1/O2/O5: GAP/UNKNOWN con contradicciones de implementación heredadas.
+- O8: UNKNOWN; O9: PARTIAL.
+- P05 OPEN; P07 OPEN; P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETO.
+- `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
+
+No se modificó código, tests, workflows, configuración, PR #110/#111, Termux/POCO ni stores. No se ejecutaron pruebas, CI, syscalls, crash injection, bootstrap, cleanup ni readmisión. Este documento no selecciona mecanismo ni modifica gates.
