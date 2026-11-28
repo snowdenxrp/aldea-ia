@@ -122,15 +122,15 @@ Before selecting a clean baseline or doing B2/B3 design/implementation work, obt
 
 ```sh
 cd "$HOME/aldea-ia" || exit 1
-printf '%s\\n' '===== NCS M0 / READ-ONLY WORKTREE PREFLIGHT ====='
+printf '%s\n' '===== NCS M0 / READ-ONLY WORKTREE PREFLIGHT ====='
 printf 'ROOT: '; git rev-parse --show-toplevel
 printf 'BRANCH: '; git branch --show-current
 printf 'HEAD: '; git rev-parse HEAD
-printf '%s\\n' '--- STATUS ---'
+printf '%s\n' '--- STATUS ---'
 git status --short --branch
-printf '%s\\n' '--- UNSTAGED DIFF STAT ---'
+printf '%s\n' '--- UNSTAGED DIFF STAT ---'
 git diff --stat
-printf '%s\\n' '--- STAGED DIFF STAT ---'
+printf '%s\n' '--- STAGED DIFF STAT ---'
 git diff --cached --stat
 ```
 
