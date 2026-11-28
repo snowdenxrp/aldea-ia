@@ -4102,3 +4102,20 @@ Se actualizó el documento canónico de trazabilidad existente `BUILD/NCS_M0_A1_
 **Estado sin promoción:** R1 ACCEPTED BY OWNER (normativo); E2/E3 PARTIAL/NOT CLOSED; RAW-1 STATIC CONDITIONAL WRITER CONFIRMED / runtime NOT OBSERVED / exclusion NOT DEMONSTRATED; RAW-2 overwrite NOT DEMONSTRATED; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
 
 No hubo cambios ejecutables, tests, CI, workflows, PR #110/#111, Termux/POCO ni stores. No se declaró PASS ni cierre de gate.
+
+
+---
+
+## DELTA — CONSISTENCIA DE TRAZABILIDAD R1 Y SIGUIENTE DEPENDENCIA B1/O8 (2026-11-28)
+
+Se corrigieron dos conclusiones heredadas en `BUILD/NCS_M0_A1_A5_B1_B6_ACTOR_AND_OBLIGATION_TRACEABILITY_2026-11-28.md` que habían quedado desactualizadas tras la reconciliación R1 §8. La actualización se preservó en:
+- commit `f3992b14a8ad356c5de7f4485ef9c6306a5d075d`, blob `3e95def180627a54dd5f2066604126d5f4747d52`: separa aceptación normativa R1 de evidencia operacional E2/E3 y corrige la clasificación de O7 a UNKNOWN/OPEN.
+- commit `e31ee40c73b140d1543a94705a11ef751cbc3c2b`, blob `2afc6e439bfc585fa5ee45250141f0b16cb0f021`: sustituye la pregunta R1 ya resuelta por la siguiente dependencia real B1/O8.
+
+**Corrección de consistencia:** R1 ACCEPTED BY OWNER es una decisión de autorización/control operacional delimitado, no una garantía de aislamiento. No exige inventario/exclusión universal de Android. RAW-1 mantiene capacidad estática condicional confirmada; uso runtime no observado y exclusión del perímetro no demostrada. O7 permanece UNKNOWN/OPEN; no se cambia a PASS ni se atribuye escritura efectiva.
+
+**Siguiente dependencia concreta:** B1/O8 requieren fingerprint del target R1 real, filesystem/namespace, raíz canónica, permisos y condiciones de durabilidad ligados a SHA y ventana. Un scratch fixture o CI puede probar lógica, pero no cerrar el target Android/Termux ni O8. La rama no contiene evidencia nueva suficiente de ese fingerprint; no se inventa target ni se inspecciona/modifica Termux/POCO desde esta revisión. B5 tampoco puede reclamar durabilidad del target sin esta base.
+
+**Estado sin promoción:** B1 UNKNOWN; O8 UNKNOWN; B5 GAP/UNKNOWN; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; E2/E3 PARTIAL; O9 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
+
+No hubo cambios de código/tests/workflows/configuración, no se ejecutaron tests/CI/syscalls/crash injection, no se modificaron PR #110/#111 ni Termux/POCO/stores. No se declaró PASS ni cierre de gate.
