@@ -4050,3 +4050,14 @@ Fuente: `NCS_M0_P07_A_P05_O6_OWNER_DECISIONS_2026-11-27.md`, blob `6cc5b21448abc
 **Siguiente trabajo:** comparación de mecanismos contra criterios ratificados y la matriz Android/Termux ya existente, sin repetir el análisis de los mismos blobs ni el fingerprint histórico. Luego, solo si hay mecanismo compatible, rama hija independiente, implementación y tests con revisión independiente. O7/P09/O8/E2-E3/O9 y dependencias P05/P01/P02 permanecen gates separados.
 
 **Estado:** P05 OPEN; P07 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO. Sin cambios en runtime/tests/workflows/PR #110/#111/Termux/POCO; sin tests/CI/syscalls ni efectos protegidos.
+
+
+### DELTA — SUFICIENCIA DE CANDIDATOS B2/B3 (2026-11-28)
+
+Se preservó `BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md`, commit `6f3562244522550406acc00a349f7a3d80da3d26`. Es una evaluación incremental contra V2.2+V2.3 y las decisiones D1–D4/O6 ratificadas; reutiliza la comparación Android/Termux previa y la matriz O1–O9, sin repetir el barrido de código ni el fingerprint.
+
+Conclusión técnica: ningún candidato individual documentado satisface B2/O4 + B3/O1/O2/O5 y sus dependencias. Node path APIs/token/unlink y lock file/PID/TTL son insuficientes; dirfd/openat2 solo restringe resolución; flock/fcntl/OFD solo coordina participantes cooperativos mientras vive el lock; SQLite podría persistir estado si se configura/verifica, pero no resuelve por sí sola el namespace externo ni cleanup replacement-safe. La composición dirfd/openat2 + lock de kernel + estado transaccional independiente queda como hipótesis de investigación, no arquitectura seleccionada ni demostrada.
+
+B2 requiere APP-OWNER, seam interno real y oráculo del objeto efectivamente afectado; ante atribución ambigua se retiene el residuo. B3 requiere BLOCKED fuera del proceso, crash real y lectura independiente, sin readmisión por PID/edad/ausencia/ENOENT; O6 exige decisión manual del propietario por incidente. D4 mantiene retención indefinida.
+
+**Mecanismo seleccionado: NINGUNO.** B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09/O7 OPEN/UNKNOWN; O8 UNKNOWN; O9 PARTIAL. Sin cambios ejecutables ni pruebas/CI/syscalls/Termux/POCO.
