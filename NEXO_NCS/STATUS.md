@@ -4119,3 +4119,20 @@ Se corrigieron dos conclusiones heredadas en `BUILD/NCS_M0_A1_A5_B1_B6_ACTOR_AND
 **Estado sin promoción:** B1 UNKNOWN; O8 UNKNOWN; B5 GAP/UNKNOWN; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; E2/E3 PARTIAL; O9 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
 
 No hubo cambios de código/tests/workflows/configuración, no se ejecutaron tests/CI/syscalls/crash injection, no se modificaron PR #110/#111 ni Termux/POCO/stores. No se declaró PASS ni cierre de gate.
+
+
+---
+
+## DELTA CORRECTIVA — FINGERPRINT HISTÓRICO PARCIAL DEL TARGET R1 (2026-11-28)
+
+**Corrección de precisión:** la delta anterior dijo que no había evidencia nueva suficiente de fingerprint del target; eso no debe interpretarse como ausencia de fingerprint histórico. El expediente `BUILD/NCS_M0_TERMUX_R1_OWNER_ACCEPTANCE_AND_E2_E3_EVIDENCE_2026-11-02.md`, blob `3ba45d5fd9e9e3912047f198fc2838e46849ed6f`, sí contiene una caracterización parcial de la publicación restringida previamente autorizada:
+- Destino: `$HOME/.nexo-continuity.json`; root canónica `/data/data/com.termux/files/home`.
+- Android 16/API 36; UID/GID 10378; contexto SELinux observado `u:r:untrusted_app_27:s0:c122,c257,c512,c768`.
+- Verificación independiente posterior: archivo regular, no symlink, UID propietario coincidente con UID Termux, modo `0600`, tamaño 283 bytes y SHA-256 `3a1d5f25f00c7ba0e030fe8b99dda074b48f9b7950bd80d8a86f46de36236a81`.
+- La publicación fue una inicialización vacía restringida en la ventana documentada del 2026-11-02; no repetirla ni tocar el objeto.
+
+**Fingerprint aún incompleto para B1/O8/B5:** el expediente no preserva un fingerprint suficiente del filesystem/mount/namespace: `st_dev/st_ino`, mount ID/context, filesystem y opciones de montaje, kernel/runtime exactos vinculados al mismo target/ventana, ni evidencia de fsync(file)/fsync(directory) o power-loss durability. Tampoco demuestra simultáneamente R-OBJ/R-NAME ni que el target histórico sea equivalente al snapshot SHA actual de producto. El preflight del 2026-11-27 pertenece a un checkout local histórico distinto y solo observa variables UNSET; no completa esos campos.
+
+El documento de trazabilidad fue actualizado en commit `3f9b1a35e7aa42869b7706642766bc97e03392d7`, blob `65ab25ffcba51f17ddf94777eaa1ead9ded65129`, con el fingerprint parcial y la lista precisa de faltantes. B1/O8 siguen UNKNOWN; B5 GAP/UNKNOWN. No se inicia una nueva ventana ni se solicita repetir publicación/lectura del objeto. Solo evidencia read-only adicional ya preservada o una futura captura expresamente autorizada y ligada a una ventana podría cerrar la brecha.
+
+Sin acceso al objeto protegido, sin Termux/POCO, sin runtime/tests/CI/syscalls/crash injection y sin cambio de gates. `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
