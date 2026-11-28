@@ -4177,3 +4177,16 @@ La prueba existente `continuity-bootstrap-launcher.test.mjs` verifica que el CLI
 **Consecuencia:** la brecha P01-G no es solo teórica: el camino de test/producto admite inicialización directa en fixtures, mientras el CLI aplica TTY/digest. Para cerrar no-bypass se requiere separar el test seam de la interfaz de producción y mapear todos los callers; no borrar pruebas de store ni cambiar su intención. Tests modificados requieren justificación por requisito y revisión independiente. Ningún test se ejecutó en esta revisión.
 
 Estado sin promoción: P01-G RULE RATIFIED / CLI PATH EXERCISED / NO-BYPASS GAP UNKNOWN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; P05 OPEN; P07-C UNKNOWN/BLOCKING; M0 INCOMPLETO.
+
+
+---
+
+## DELTA — CANDIDATO PREFERIDO DE DISEÑO NO-BYPASS P01-G (2026-11-28)
+
+Se preservó `BUILD/NCS_M0_P01_G_NO_BYPASS_DESIGN_CANDIDATE_2026-11-28.md`, commit `a280822d3a639b97cc426289b8ceff402cd95916`.
+
+Recomendación técnica: encapsular las superficies write-capable de primera creación y dejar un único entrypoint de producción detrás de la ceremonia humana ya ejercitada, con guard arquitectónico del import graph P09. La fábrica general no debe exponer initialize/initializeExclusive; open owner no debe auto-inicializar por allowEmptyInitialization ni usar legacyMemory como migración M0; el wrapper de compatibilidad no debe reexportar bootstrap. Los tests de store deben conservar fixtures reales mediante soporte interno de test separado y una prueba adicional de no-bypass, con revisión independiente.
+
+No se recomienda authorized/token/digest como argumento caller-supplied. ESM internal no es aislamiento absoluto; el claim queda limitado a R1/P09, no a procesos hostiles same-UID excluidos por R1.
+
+**No está seleccionado ni implementado.** Antes de código: reconciliar callers exactos P09, comprobar que el cambio puede ir en rama hija sin modificar PR #110/#111 y preservar todos los oráculos de store. P01-G enforcement GAP/UNKNOWN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; P05 OPEN; P07-C UNKNOWN/BLOCKING; M0 INCOMPLETO.
