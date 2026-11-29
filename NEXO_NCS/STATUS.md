@@ -4304,3 +4304,23 @@ Cambios principales: store público load/conditional-commit solamente; inicializ
 La primera ejecución CI en SHA anterior detectó un import duplicado en `simulation-restart-persistence.test.mjs`; se corrigió y la nueva ejecución de nueve checks en `e356f625...` quedó completamente verde.
 
 **Límite:** CI-VERIFIED aplica a ese SHA y al universo probado. P09 general continúa OPEN/UNKNOWN para imports dinámicos calculados, consumidores externos y cargas no soportadas. La revisión independiente de cambios de tests exigida por la ratificación sigue PENDING. No hubo nueva ventana R1, acceso/escritura al objeto real, bootstrap real, commissioning ni efectos protegidos. `authorization: NOT_EVALUATED`; ROOT_READY no establecido; protected effects STOP. P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; B1/O8 UNKNOWN. **NCS M0 permanece INCOMPLETO.**
+
+
+---
+
+## DELTA — P01-G ADVERSARIAL TEST CORRECTIONS AND EXACT-SHA CI (2026-11-29)
+
+La revisión adversarial de tests se amplió con correcciones focalizadas, sin mezclar P05 ni P07 en la rama P01-G.
+
+SHA exacto de código/tests: `49796e164b4fd34fa9dcd252055414fa1d3143f1`. GitHub Actions confirmó 9/9 workflows SUCCESS con `head_sha` idéntico. El workflow determinista ejecutó `npm test`, el guard P01-G en un paso independiente, el contrato runtime de la fachada pública, las pruebas del CLI foreground (digest correcto, digest incorrecto y expiración), y la regresión de cleanup temporal.
+
+Correcciones:
+- El helper de fixtures exige igualdad profunda del snapshot persistido cuando la publicación devuelve conflicto.
+- CI invoca el guard P01-G de forma independiente.
+- La fachada pública se verifica en runtime: solo `loadCurrent` y `commitIfCurrent`, objeto congelado y sin inicialización al construir.
+- El CLI real se prueba con pseudo-terminal sin exportar el runner privado; confirmación exacta publica, digest incorrecto bloquea y ventana expirada bloquea sin escribir.
+- El guard canonicaliza rutas relativas/absolutas/`file://`, rechaza aliases no soportados, incluye CommonJS, bloquea loaders calculados en el universo declarado y sigue el cierre transitivo de imports locales.
+
+Checkpoint de revisión: `BUILD/NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md`. Run determinista exacto: https://github.com/snowdenxrp/aldea-ia/actions/runs/46225039562.
+
+**Límite de aceptación:** el autor realizó revisión de fuente/diff, pero no se autoaprueba. La aprobación del propietario sobre las modificaciones de tests sigue pendiente conforme a la declaración de autorización M0 ratificada. P01-G no se declara cerrado hasta esa aprobación y la revisión del límite de claim. P09 continúa OPEN/UNKNOWN para consumidores externos y loaders no demostrados; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL. NCS M0 permanece INCOMPLETO. No hubo merge a `main`, nueva ventana R1, operación Termux/POCO, acceso/bootstrap real de Continuity, commissioning, repair ni efectos protegidos. `authorization: NOT_EVALUATED`; protected effects STOP.
