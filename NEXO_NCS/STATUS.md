@@ -4390,3 +4390,18 @@ Alcance: decisiones de contrato/política; no seleccionan mecanismo, no demuestr
 La secuencia continúa con reconciliación focalizada de B2/B3 y O1/O2/O4/O5/O6 contra las decisiones del 27-11, sin repetir el inventario estático ni el análisis crash-cut existentes. No runtime/tests/CI/Termux/POCO/stores/bootstrap/cleanup/readmission/commissioning ni efectos protegidos en esta actualización.
 
 NCS M0 permanece **INCOMPLETO**; `authorization: NOT_EVALUATED`; commissioning y efectos protegidos **STOP**.
+
+## DELTA — CRUCE B2/B3 CONTRA DECISIONES RATIFICADAS (2026-11-29)
+
+Se completó la reconciliación focalizada de las decisiones del 27-11 con los gates B2/B3 y O1/O2/O4/O5/O6, sin repetir inventarios ni crash-cut analysis.
+
+Artefacto: [NCS_M0_B2_B3_RATIFIED_DECISIONS_TO_EVIDENCE_CROSSWALK_2026-11-29.md](BUILD/NCS_M0_B2_B3_RATIFIED_DECISIONS_TO_EVIDENCE_CROSSWALK_2026-11-29.md), commit `174947d127e0d22f9f9186ff1fed837d60c02816`.
+
+Resultado:
+- B2/P07-C sigue UNKNOWN/BLOCKING: APP-OWNER/FS-OWNER, R-OBJ/R-NAME y el seam real deben demostrar que el objeto comprobado es el afectado. Ninguna familia de mecanismos evaluada satisface esa atribución/replacement-safe cleanup.
+- B3/P05 sigue OPEN: ningún mecanismo demuestra BLOCKED durable, observable por proceso independiente, anti-reinitialization y crash consistency en el target.
+- O1/O4/O5 continúan GAP/UNKNOWN; O2 está decidido como política pero enforcement abierto; O6/G5 tiene autoridad manual ratificada, con evidencia operativa por incidente pendiente.
+- P07 V2.2+V2.3, P07-A, O6/G5, APP-OWNER y retención de residuos permanecen ratificados solo dentro de sus límites. Mecanismo seleccionado: NINGUNO.
+- Próximo paso permitido: prueba de suficiencia/no-suficiencia de la composición candidata por propiedad y contraejemplo, sin seleccionar ni implementar primitiva. Cualquier claim de syscall/binding/filesystem real requiere fingerprint/ventana R1.
+
+No hubo cambios runtime/tests/workflows ni ejecución CI, R1, Termux/POCO, stores, bootstrap, cleanup, readmission o commissioning. NCS M0 sigue INCOMPLETO; `authorization: NOT_EVALUATED`; commissioning/efectos protegidos STOP.
