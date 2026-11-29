@@ -4291,3 +4291,16 @@ Hallazgos adicionales: `src/nexo/application/chronicle-append.mjs` es consumidor
 La reconciliación ya no se limita a los cinco tests iniciales. Próximo paso de implementación: diseñar un seam test-only común y migrar todos los fixtures afectados preservando oráculos; confirmar métodos usados por cada consumidor productivo antes de reducir la facade; implementar el cambio atómico y ampliar guard P09 sobre source/package/workflow universe. El inventario estático no demuestra ausencia de imports calculados ni consumidores externos.
 
 No hubo cambios ejecutables ni tests/CI/runtime/Termux/R1/objeto protegido. P01-G RATIFICADO / enforcement NOT IMPLEMENTED; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; B1/O8 UNKNOWN; `authorization: NOT_EVALUATED`; protected effects STOP; **NCS M0 INCOMPLETO**.
+
+
+## DELTA — IMPLEMENTACIÓN P01-G/P09 Y CI DEL SHA EXACTO (2026-11-29)
+
+Se implementó en la rama hija `ncs-m0-p01g-no-bypass-implementation-2026-11-28` el mecanismo ratificado de encapsulación + CLI único + guard arquitectónico. El registro detallado está en [NCS_M0_P01_G_IMPLEMENTATION_PROGRESS_2026-11-29.md](BUILD/NCS_M0_P01_G_IMPLEMENTATION_PROGRESS_2026-11-29.md).
+
+SHA de código probado: `e356f62560d4eb107bd57f2c5ffc341e8893b91d`. Los nueve checks de GitHub Actions asociados a ese SHA terminaron SUCCESS, incluido el workflow determinista que ejecutó `npm test` completo. El log de ese run confirma que el guard P01-G pasó para los roots estáticos y los imports dinámicos literales declarados, y que las pruebas de store, owner, Chronicle, reparación y cleanup pasaron.
+
+Cambios principales: store público load/conditional-commit solamente; inicializadores movidos a módulo interno; bootstrap de producción alcanzable únicamente desde el CLI foreground confirmado; owner open load-only y rechazo de `legacyMemory`/`allowEmptyInitialization`; retirada de reexports de bootstrap y del runner CLI inyectable; fixtures de tests aislados en `tests/nexo/support`; caller Chronicle append ajustado; tests y workflows M0 actualizados.
+
+La primera ejecución CI en SHA anterior detectó un import duplicado en `simulation-restart-persistence.test.mjs`; se corrigió y la nueva ejecución de nueve checks en `e356f625...` quedó completamente verde.
+
+**Límite:** CI-VERIFIED aplica a ese SHA y al universo probado. P09 general continúa OPEN/UNKNOWN para imports dinámicos calculados, consumidores externos y cargas no soportadas. La revisión independiente de cambios de tests exigida por la ratificación sigue PENDING. No hubo nueva ventana R1, acceso/escritura al objeto real, bootstrap real, commissioning ni efectos protegidos. `authorization: NOT_EVALUATED`; ROOT_READY no establecido; protected effects STOP. P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; B1/O8 UNKNOWN. **NCS M0 permanece INCOMPLETO.**
