@@ -80,3 +80,12 @@ Corrections: fixture conflicts now require exact persisted-snapshot equality; CI
 Exact-SHA CI: 9/9 workflows SUCCESS at `49796e164b4fd34fa9dcd252055414fa1d3143f1`. Deterministic workflow run: https://github.com/snowdenxrp/aldea-ia/actions/runs/46225039562. Its log confirms `npm test`, independent P01-G guard, runtime facade test, positive/expired/mismatched CLI protocol tests, and bounded cleanup test all passed.
 
 This is not a self-approval. The author performed a source/diff review, but owner approval of modified tests remains pending under the ratified M0 authorization declaration. P01-G is not declared closed until that approval and the bounded claim review are complete. P09 remains OPEN/UNKNOWN for external consumers and unsupported runtime loading; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; NCS M0 INCOMPLETE. No merge to main, R1/device operation, real Continuity access/bootstrap, commissioning, or protected effect occurred.
+
+
+## R-TEST-03 deterministic conflict test — 2026-11-29
+
+Added a test-only pre-initialization seam and a deterministic competing-writer test. The test creates a different valid persisted snapshot after the fixture helper observes the destination as missing but before its own initialization. The helper must reject the conflict as `NEXO_TEST_CONTINUITY_FIXTURE_CONFLICT_MISMATCH`, and the test verifies that the competing snapshot remains intact.
+
+Exact code/test SHA: `ce2f32b7f5f47eb8122c184e11de2f0718c390e1`. All four workflows triggered by the change passed; deterministic run: https://github.com/snowdenxrp/aldea-ia/actions/runs/46225217972. Logs confirm `npm test`, independent P01-G guard, facade runtime test, fixture-conflict test, positive/expired/mismatched CLI tests, and bounded cleanup regression all passed.
+
+Owner review/approval of modified tests remains pending; no self-approval is claimed. P01-G is not yet closed. P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; M0 INCOMPLETE.
