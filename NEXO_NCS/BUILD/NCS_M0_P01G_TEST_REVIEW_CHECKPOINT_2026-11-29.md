@@ -170,3 +170,20 @@ The correction diff was compared against the implementation baseline and source-
 The guard proves only the declared repository product roots and their statically resolved local dependency closure. It does not prove the absence of external consumers, arbitrary reflective loaders, or actors outside the declared universe. Therefore P09 remains OPEN/UNKNOWN; no universal no-bypass claim is made.
 
 P01-G implementation and its bounded tests are technically corrected and CI-verified at the exact SHA above, but the P01-G review gate remains pending owner approval of the test modifications and reconciliation of its declared-universe boundary. P05 remains OPEN; P07-C remains UNKNOWN/BLOCKING; E2/E3 remain PARTIAL; NCS M0 remains INCOMPLETE. No merge to `main`, new R1 window, protected Continuity access, real bootstrap, commissioning, repair execution, or protected effect occurred. `authorization: NOT_EVALUATED`; protected effects STOP.
+
+
+## Fixture-conflict race oracle added — 2026-11-29
+
+A deterministic test-only seam was added to `tests/nexo/support/continuity-test-support.mjs` so the R-TEST-03 conflict branch is exercised rather than only source-reviewed. The new test injects a competing writer after the helper's missing-path preflight but before fixture initialization. It verifies that a different persisted snapshot produces `NEXO_TEST_CONTINUITY_FIXTURE_CONFLICT_MISMATCH` and that the competing writer's state remains unchanged.
+
+Test: `tests/nexo/continuity-test-support-fixture-conflict.test.mjs`. It is included in `npm test`.
+
+Exact code/test SHA: `ce2f32b7f5f47eb8122c184e11de2f0718c390e1`. All four workflows triggered for this change completed SUCCESS with the exact `head_sha`; importantly, the deterministic persistence workflow completed `npm test`, independent P01-G guard, and bounded cleanup regression successfully. Its log explicitly contains:
+- fixture conflict mismatch rejected and competing state preserved;
+- public facade runtime contract passed;
+- positive, expired, and mismatched foreground CLI protocol tests completed;
+- P01-G no-bypass architecture guard passed.
+
+Deterministic workflow: https://github.com/snowdenxrp/aldea-ia/actions/runs/46225217972
+
+This closes the behavioral test gap for the fixture-conflict correction at the test level. It does not replace the required owner review/approval of all test modifications. P01-G remains pending that approval and bounded claim acceptance; P09 remains OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; NCS M0 INCOMPLETE.
