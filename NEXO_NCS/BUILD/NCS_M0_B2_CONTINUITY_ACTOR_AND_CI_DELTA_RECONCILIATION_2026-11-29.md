@@ -134,3 +134,21 @@ State unchanged: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NO
 **Límites:** este cambio solo aplica la semántica ratificada de lectura del owner record. No corrige ni demuestra R1–R5, R-OBJ/R-NAME, reachability, actor classification, P09, durabilidad B3/P05, ni el comportamiento de Node/libuv/filesystem objetivo. No modifica el seam `rename`, no selecciona mecanismo P07 y no autoriza cleanup destructivo, readmission, commissioning o efectos protegidos.
 
 **Estado sin promoción:** B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETE**.
+
+
+## 8. Aprobación del propietario y ampliación adversarial de pruebas — 2026-11-29
+
+El propietario aprobó explícitamente los cambios de pruebas en la conversación activa. La aprobación quedó registrada en `NEXO_NCS/DECISIONS/NCS_M0_B2_OWNER_APPROVAL_LOCK_OWNER_TEST_CHANGES_2026-11-29.md`, commit `73037cb87a85d720ec49c6df91e719fbf701e130`, blob `b8b61e21d7bb61687a93a15fffbe05566eaffb5e`.
+
+Se ampliaron los casos de ambos stores para comprobar además que ENOENT originado durante `read()` no se confunda con ausencia confirmada en `open()`, y que un owner record superior al límite se clasifique UNKNOWN. El conjunto cubre ENOENT/EACCES en apertura, EIO/ENOENT en lectura, EIO en cierre, JSON malformado y registro oversized.
+
+| Archivo de prueba | Commit de extensión | Blob remoto verificado |
+|---|---|---|
+| `tests/nexo/continuity-store.test.mjs` | `950de01ce8daebdb1786759b8ec239e5b614c1e9` | `b434443a3ff970e100273ddfa6f5fabc0c1fbe4f` |
+| `tests/nexo/chronicle-store.test.mjs` | `cfcdcf8e0a09654a651416b1ce148979c019f68e` | `e70f989aef612d9e2790b36dd94d6a4868ab3d5c` |
+
+**Ejecución:** no se ejecutaron las pruebas. El entorno de trabajo disponible no tiene resolución de red para clonar el repositorio; los checks consultados para ambos commits no devuelven estados, y no hay una acción de dispatch de workflow disponible en la integración actual. No se declara PASS, TESTED ni CI-VERIFIED. No se traslada esta ejecución a R1/Termux/POCO, porque esa validación es una frontera separada.
+
+**Próxima validación:** ejecutar exactamente `node tests/nexo/continuity-store.test.mjs` y `node tests/nexo/chronicle-store.test.mjs` en un entorno local/CI autorizado, registrando Node y SHA exactos. Después, revisar fallos sin debilitar oráculos. La aprobación del propietario autoriza la revisión/ejecución; no anticipa el resultado.
+
+El estado de B2/P07-C permanece UNKNOWN/BLOCKING; NCS M0 permanece INCOMPLETE.
