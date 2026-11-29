@@ -1,3 +1,13 @@
+## DELTA — VALIDACIÓN CI EXACT-SHA DE LA CORRECCIÓN CHRONICLE (2026-11-29)
+
+GitHub Actions run [46324636724](https://github.com/snowdenxrp/aldea-ia/actions/runs/46324636724), job `141540486384`, terminó `success` sobre el HEAD exacto `74452d987bda950c5e442d8014458571e6bc37c8` de la rama `ncs-m0-b2-chronicle-lock-release-race-2026-11-29`.
+
+Los pasos 5–9 del workflow integrado completaron correctamente. Los logs confirman `chronicle-store.test.mjs`, `chronicle-runtime.test.mjs` y `entrypoint.test.mjs` PASS, además de continuidad, reconstrucción/transiciones protegidas, crash cuts/owner recovery y goal verification/outcome classification. Runner Ubuntu 26.04.1; Node `v22.23.5`.
+
+Esto acredita **CI-VERIFIED PASS para el workflow integrado en ese SHA**, incluida la corrección Chronicle. No demuestra runtime Termux/POCO, ni satisface por sí solo R1–R5, R-OBJ/R-NAME, APP-OWNER/FS-OWNER, clasificación de actores o cierre B2/P07-C. No cambia `authorization: NOT_EVALUATED`, commissioning/protected effects STOP ni el estado **NCS M0 INCOMPLETE**. Registro detallado: [NCS_M0_B2_CHRONICLE_LOCK_RELEASE_RACE_CORRECTION_2026-11-29.md](BUILD/NCS_M0_B2_CHRONICLE_LOCK_RELEASE_RACE_CORRECTION_2026-11-29.md).
+
+---
+
 ## DELTA PRIORITARIA — CORRECCIÓN DE CARRERA EN LIBERACIÓN DEL LOCK CHRONICLE (2026-11-29)
 
 Se preservó la corrección acotada y su prueba determinista en la rama hija `ncs-m0-b2-chronicle-lock-release-race-2026-11-29`, creada desde el SHA exacto `501964b081b5929b3dcb980ceb45e9b995517a9a`.
