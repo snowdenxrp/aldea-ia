@@ -1,3 +1,21 @@
+## DELTA PRIORITARIA — CORRECCIÓN DE CARRERA EN LIBERACIÓN DEL LOCK CHRONICLE (2026-11-29)
+
+Se preservó la corrección acotada y su prueba determinista en la rama hija `ncs-m0-b2-chronicle-lock-release-race-2026-11-29`, creada desde el SHA exacto `501964b081b5929b3dcb980ceb45e9b995517a9a`.
+
+Registro canónico: [NCS_M0_B2_CHRONICLE_LOCK_RELEASE_RACE_CORRECTION_2026-11-29.md](BUILD/NCS_M0_B2_CHRONICLE_LOCK_RELEASE_RACE_CORRECTION_2026-11-29.md), commit `59ecbde305d2a5efbdf43c5ee5fc2e75d1640f66`.
+
+Cambios:
+- Chronicle: ante `owner.json` ausente, comprobar primero si el directorio lock sigue existiendo. Si existe, esperar dentro del deadline; si desapareció (ENOENT), reintentar adquisición; otros errores de inspección => UNKNOWN/STOP.
+- Test: crear una ventana determinista entre la desaparición de `owner.json` y la eliminación del directorio, y comprobar que el competidor espera, ambos appends persisten y no queda lock residual.
+- Commits: implementación `79c86350f0b4ff72002b26841d89ecefb026b2c0`; prueba `86aff15c9097589488482739ba6c83564b34ef0e`; ajuste de bounded probe `6988fb9e99f8530a08701d0fc0544a7dac6eefd9`.
+- Blobs finales: fuente `a239e50a1d9420337864d84f22c31391858cb820`; test `de93c0e84cba9da1eb7ba6cfa8c5342ce1460c84`. Compare frente a base: 3 commits ahead, 0 behind; dos archivos modificados.
+
+**Validación:** NO EJECUTADA todavía. No se declara TESTED ni CI-VERIFIED. El entorno no pudo clonar por DNS y la conexión GitHub disponible no expone dispatch de workflows. El workflow [Nexo M0 integrated acceptance](https://github.com/snowdenxrp/aldea-ia/actions/workflows/nexo-m0-acceptance.yml) admite `workflow_dispatch`; debe ejecutarse seleccionando esta rama para validar el SHA resultante. Deben pasar también `chronicle-runtime.test.mjs` y `entrypoint.test.mjs`; el test de store aislado no basta.
+
+La corrección no cierra B2/P07-C ni demuestra R1–R5, R-OBJ/R-NAME, APP-OWNER/FS-OWNER, clasificación de actores, P05/B3 o P09. B2 permanece UNKNOWN/BLOCKING; B3/P05 OPEN; P09 OPEN/UNKNOWN; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETE**.
+
+---
+
 ## DELTA PRIORITARIA — IMPLEMENTACIÓN DEL CONTRATO DE LECTURA LOCK-OWNER (2026-11-29)
 
 El contrato ratificado por el propietario para Continuity y Chronicle ya tiene una implementación acotada preservada en esta rama. La semántica aplicada es: ENOENT confirmado al abrir `owner.json` => `not_owned`; cualquier error de lectura/cierre, límite o parseo => `UNKNOWN`; UNKNOWN conserva el lock y bloquea el handoff/readmission.
