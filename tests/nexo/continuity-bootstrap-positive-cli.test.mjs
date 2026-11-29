@@ -128,5 +128,50 @@ process.stdout.write = (chunk, ...args) => {
   } finally {
     await fs.rm(expiryRoot, { recursive: true, force: true });
   }
+
+  const mismatchRoot = await fs.mkdtemp(path.join(os.tmpdir(), "nexo-bootstrap-mismatch-cli-"));
+  try {
+    const launcher = fileURLToPath(new URL("../../scripts/nexo-continuity-bootstrap.mjs", import.meta.url));
+    const quote = value => "'" + String(value).replace(/'/g, "'\\''") + "'";
+    const command = [process.execPath, launcher, "--root", mismatchRoot, "--relative-path", "mismatch.json"].map(quote).join(" ");
+    const child = spawn("script", ["-q", "-e", "-c", command, "/dev/null"], {
+      stdio: ["pipe", "pipe", "pipe"]
+    });
+    let output = "";
+    let approvalSent = false;
+    child.stdout.setEncoding("utf8");
+    child.stdout.on("data", chunk => {
+      output += chunk;
+      const match = output.match(/PUBLICAR ([a-f0-9]{64})/);
+      if (match && !approvalSent) {
+        approvalSent = true;
+        child.stdin.write("PUBLICAR " + "0".repeat(64) + "\n");
+        child.stdin.end();
+      }
+    });
+    const exit = await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => {
+        child.kill("SIGKILL");
+        reject(new Error("mismatched foreground CLI protocol timed out"));
+      }, 15000);
+      child.once("error", error => { clearTimeout(timeout); reject(error); });
+      child.once("close", (code, signal) => {
+        clearTimeout(timeout);
+        resolve({ code, signal });
+      });
+    });
+    assert.equal(approvalSent, true, "mismatch CLI test must wait until the real digest is displayed");
+    assert.deepEqual(exit, { code: 1, signal: null });
+    const resultLine = output.split(/\\r?\\n/).map(line => line.trim()).filter(line => line.startsWith('{"status"')).at(-1);
+    assert.ok(resultLine, "mismatched CLI must emit its blocked result");
+    const result = JSON.parse(resultLine);
+    assert.equal(result.status, "blocked");
+    assert.equal(result.code, "NEXO_CONTINUITY_BOOTSTRAP_CONFIRMATION_NOT_MATCHED");
+    assert.equal(result.writeAttempted, false);
+    await assert.rejects(fs.access(path.join(mismatchRoot, "mismatch.json")), { code: "ENOENT" },
+      "a mismatched confirmation must not publish the continuity store");
+  } finally {
+    await fs.rm(mismatchRoot, { recursive: true, force: true });
+  }
 }
-console.log("Nexo positive and expired foreground bootstrap CLI protocol tests completed.");
+console.log("Nexo positive, expired, and mismatched foreground bootstrap CLI protocol tests completed.");
