@@ -101,3 +101,14 @@ The review checkpoint documentation commit `03e5679d7358ee7bebb75c8b5d5fa70078a1
 ## Current review disposition
 
 The first diff-review pass over the changed test files is complete. The remaining work is adversarial validation of the guard's blind spots, deciding the narrowest test-only corrections for R-TEST-03 through R-TEST-06, and reviewing the relevant tests' behavioral adequacy. No implementation or test code has been modified by this review. P01-G gate review remains pending; P09 and global M0 remain open/incomplete.
+
+
+### R-TEST-07 — Absolute and non-relative module specifiers are silently skipped by the resolver (medium/high guard-evasion gap)
+
+The guard's `resolve(from, spec)` immediately returns `null` unless the specifier starts with `.`. Consequently, a literal `file://` URL, absolute filesystem path, or package-import alias that targets `continuity-store-internal.mjs` or `continuity-bootstrap-internal.mjs` is collected by the import regex but never resolved into the importer map. It is neither classified as computed nor rejected. This is a concrete static-analysis blind spot in the guard. No such importer was found in the production files inspected, so it is not a confirmed live production bypass.
+
+### R-TEST-08 — Computed imports are only rejected in a short sensitive-file allowlist (medium/high guard-evasion gap)
+
+The scanner collects computed dynamic imports across all `productFiles`, but asserts only that none occur in the `sensitive` set of six fixed paths. A computed import added to another product file (for example, a new module under `src/nexo/**` or a Nexo script) is not rejected by this assertion and does not create an importer edge. The final log says computed imports outside the checked boundary remain UNKNOWN-STOP, but the test itself passes rather than failing or explicitly blocking the gate when that unknown surface is present. This is consistent with leaving the broader universe unknown, but it prevents the guard from proving a no-bypass property across all declared product roots.
+
+These two findings sharpen R-TEST-01: the guard is a useful bounded regression check for ordinary relative imports, but its current parser/resolver does not fail closed for every alternate specifier form. P01-G must not be described as universally no-bypass on the strength of this guard alone.
