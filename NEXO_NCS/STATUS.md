@@ -4499,3 +4499,17 @@ Lectura estática focalizada de fuentes de la rama:
 No se reprodujo RAW-1/RAW-2; no se afirma activación en producción ni solapamiento con el objeto protegido. Pendiente: módulo interno Continuity, callers/factories de repair protocol, workflow CI exacto, fuente/seam de P07-18a/18b y revisión completa APP-OWNER/O6 §7/D6.
 
 Estado sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE. Sin runtime/tests/CI/R1/Termux/POCO/stores/cleanup/readmission/commissioning.
+
+
+## DELTA — TRAZA DE FUENTE INTERNA, SEAM RENAME, REPAIR Y CI B2 (2026-11-29)
+
+Se preservó `BUILD/NCS_M0_B2_INTERNAL_SOURCE_SEAM_REPAIR_CI_TRACE_2026-11-29.md`, commit `0332dd1780741637257cfa03e8b3036939025e85`.
+
+Hallazgos estáticos:
+- `src/nexo/core/continuity-store-internal.mjs` (blob `129ece5a2cd3d7cbe05e6cdac1dc7be653eb46d7`) confirma publicación `writeFile(tempPath)` + `rename(tempPath,filePath)`, barrido/cleanup de temporales por nombre y cleanup de temp por nombre. No demuestra R-OBJ fd-based, APP-OWNER del destino ni continuidad temporal R-NAME.
+- `tests/nexo/continuity-store.test.mjs` (blob `5c622a3c3bd95ba996b57e7ee7037f43e33f06da`) y Chronicle test (blob `8e182932ae98ad40c3655f6be3bf5e0585bfac26`) prueban fallos/respuestas perdidas y outcomes después de rename; no se encontró sustitución adversarial antes del rename real. `fsModule.rename` es un punto de inyección candidato, aún no seam P07 V2.3 validado.
+- Repair protocol recibe `statePath`/`persistState`/`loadStateStrict` por inyección; wrappers públicos dispatch/entrypoint/session bloquean Option A y runtime-session retorna BLOCKED. El actor para B2 queda UNCLASSIFIABLE hasta trazar callers/factories; no clasificarlo RAW/COVERED por inferencia.
+- `chronicle-append.mjs` (blob `898c5af1e93734666e2924a675503739ed17e9bf`) prelee Chronicle y Continuity antes de `openNexoContinuityOwner`; P09 pre-read OPEN/NOT ENFORCED queda corroborado.
+- Los cuatro workflows NCS inspeccionados usan Node 22 y no incluyen la rama B2 en sus triggers push. Tienen workflow_dispatch, pero no se ejecutó ni se afirma CI exact-SHA para este checkpoint.
+
+No se modifica código/tests/workflows ni se ejecuta CI/R1/Termux/POCO. Siguiente paso: diseñar y validar documentalmente si el punto `fsModule.rename` puede servir para un seam real con filesystem real y observación R-OBJ/R-NAME; completar trace de callers/factories repair. B2 UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; mecanismo NONE; authorization NOT_EVALUATED; protected effects/commissioning STOP; NCS M0 INCOMPLETE.
