@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { openNexoContinuityOwner } from "../../scripts/nexo-continuity.mjs";
+import { openNexoContinuityOwnerWithTestFixture as openNexoContinuityOwner } from "./support/continuity-test-support.mjs";
+import { openNexoContinuityOwner as openNexoContinuityOwnerProduction } from "../../scripts/nexo-continuity.mjs";
 
 const dir = await fs.mkdtemp(path.join(os.tmpdir(), "nexo-continuity-migration-"));
 const filePath = path.join(dir, ".nexo-continuity.json");
@@ -36,6 +37,14 @@ const legacyMemory = {
 };
 
 try {
+// Production opening must not treat legacy data or a caller flag as bootstrap approval.
+const deniedLegacyPath = path.join(dir, "production-legacy-must-not-create.json");
+await assert.rejects(openNexoContinuityOwnerProduction({ filePath: deniedLegacyPath, legacyMemory }), error => error?.code === "NEXO_STORE_OPTIONS_INVALID");
+await assert.rejects(fs.access(deniedLegacyPath), { code: "ENOENT" });
+const deniedEmptyPath = path.join(dir, "production-empty-must-not-create.json");
+await assert.rejects(openNexoContinuityOwnerProduction({ filePath: deniedEmptyPath, allowEmptyInitialization: true }), error => error?.code === "NEXO_STORE_OPTIONS_INVALID");
+await assert.rejects(fs.access(deniedEmptyPath), { code: "ENOENT" });
+
   const migrated = await openNexoContinuityOwner({ filePath, legacyMemory });
   assert.equal(migrated.current.storeRevision, 0);
   assert.deepEqual(migrated.current.snapshot.missions, legacyMemory.nexo.missions);
@@ -1012,7 +1021,7 @@ try {
   await fs.rm(missionStateAdmissionDir, { recursive: true, force: true });
 }
 
-console.log("Nexo continuity migration: legacy transfer, prepared-obligation preservation, canonical reopen, corrupt-store fail-closed, explicit empty bootstrap, execution-lineage isolation, durable owner outcome recording, PREPARED admission guard and observed-settlement no-redispatch OK.");
+console.log("Nexo continuity owner fixture tests: reconstruction, load-only production opening, canonical reopen, corrupt-store fail-closed, execution-lineage isolation and PREPARED admission guard OK.");
 
 const verifierBootstrapDir = await fs.mkdtemp(path.join(os.tmpdir(), "nexo-continuity-verifier-bootstrap-"));
 try {

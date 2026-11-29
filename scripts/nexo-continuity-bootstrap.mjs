@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { createInterface } from "node:readline/promises";
-import { bootstrapNexoContinuityStore, preflightNexoContinuityBootstrap } from "./nexo-continuity.mjs";
+import { bootstrapNexoContinuityStoreInternal } from "../src/nexo/core/continuity-bootstrap-internal.mjs";
+import { preflightNexoContinuityBootstrap } from "../src/nexo/core/continuity-bootstrap-contract.mjs";
 import { NEXO_CONTINUITY_SCHEMA, NEXO_CONTINUITY_SCHEMA_VERSION } from "../src/nexo/core/continuity-snapshot.mjs";
 
 export function parseNexoContinuityBootstrapArguments(argv) {
@@ -37,7 +38,7 @@ function operationDigest(destination, windowStartedAt, expiresAt) {
   return createHash("sha256").update(JSON.stringify(operation), "utf8").digest("hex");
 }
 
-export async function runNexoContinuityBootstrapCli(argv, io = process) {
+async function runNexoContinuityBootstrapCli(argv, io = process) {
   const parsed = parseNexoContinuityBootstrapArguments(argv);
   if (parsed.status !== "ready") {
     io.stdout.write(JSON.stringify(parsed) + "\n");
@@ -78,7 +79,7 @@ export async function runNexoContinuityBootstrapCli(argv, io = process) {
       io.stdout.write(JSON.stringify({ status: "blocked", code: "NEXO_CONTINUITY_BOOTSTRAP_CONFIRMATION_NOT_MATCHED", writeAttempted: false }) + "\n");
       return 1;
     }
-    const result = await bootstrapNexoContinuityStore({ root: parsed.root, relativePath: parsed.relativePath, expectedDestination: destination.filePath });
+    const result = await bootstrapNexoContinuityStoreInternal({ root: parsed.root, relativePath: parsed.relativePath, expectedDestination: destination.filePath });
     io.stdout.write(JSON.stringify({ ...result, authorization: "NOT_EVALUATED", continuation: "STOPPED" }) + "\n");
     return result.status === "committed" ? 0 : 1;
   } catch (error) {

@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { assertNexoContinuityMemoryShape } from "../../src/nexo/core/continuity-contract.mjs";
 import { assertNexoContinuitySnapshot, projectNexoContinuitySnapshot, NEXO_CONTINUITY_SCHEMA } from "../../src/nexo/core/continuity-snapshot.mjs";
-import { createNexoContinuityStore } from "../../src/nexo/core/continuity-store.mjs";
 import { createNexoContinuityOwner } from "../../src/nexo/core/continuity-owner.mjs";
 import { recordNexoMissionInSnapshot, recordNexoExecutionInSnapshot, recordNexoOutcomeInSnapshot, reconstructNexoMissionFromSnapshot } from "../../src/nexo/core/continuity-operations.mjs";
-import { openNexoContinuityOwner } from "../../scripts/nexo-continuity.mjs";
-import { bootstrapNexoContinuityStore } from "../../src/nexo/core/continuity-service.mjs";
+import {
+  createNexoContinuityStoreForTest as createNexoContinuityStore,
+  bootstrapNexoContinuityStoreForTest as bootstrapNexoContinuityStore,
+  openNexoContinuityOwnerWithTestFixture as openNexoContinuityOwner
+} from "./support/continuity-test-support.mjs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";

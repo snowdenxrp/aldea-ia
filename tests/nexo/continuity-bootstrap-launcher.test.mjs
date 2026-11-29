@@ -3,7 +3,8 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { preflightNexoContinuityBootstrap, bootstrapNexoContinuityStore } from "../../src/nexo/core/continuity-service.mjs";
+import { preflightNexoContinuityBootstrap } from "../../src/nexo/core/continuity-service.mjs";
+import { bootstrapNexoContinuityStoreForTest as bootstrapNexoContinuityStore } from "./support/continuity-test-support.mjs";
 import { parseNexoContinuityBootstrapArguments } from "../../scripts/nexo-continuity-bootstrap.mjs";
 
 assert.deepEqual(parseNexoContinuityBootstrapArguments(["--root", "/tmp/root", "--relative-path", "continuity/store.json"]), {

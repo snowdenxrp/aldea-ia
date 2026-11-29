@@ -3,7 +3,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { createNexoContinuityStore } from "../../src/nexo/core/continuity-store.mjs";
+import { createNexoContinuityStoreForTest as createNexoContinuityStore } from "./support/continuity-test-support.mjs";
 import { NEXO_RESOURCE_LIMITS, assertContinuityResourceLimits } from "../../src/nexo/core/resource-limits.mjs";
 import { NEXO_CONTINUITY_SCHEMA, assertNexoContinuitySnapshot } from "../../src/nexo/core/continuity-snapshot.mjs";
 
@@ -354,7 +354,7 @@ const childScript = [
 const child = spawn(process.execPath, ["--input-type=module", "-e", childScript], {
   env: {
     ...process.env,
-    NEXO_STORE_MODULE_URL: new URL("../../src/nexo/core/continuity-store.mjs", import.meta.url).href,
+    NEXO_STORE_MODULE_URL: new URL("./support/continuity-test-support.mjs", import.meta.url).href,
     NEXO_STORE_FILE: crossProcessPath,
     NEXO_STORE_SNAPSHOT: JSON.stringify(candidateA)
   },

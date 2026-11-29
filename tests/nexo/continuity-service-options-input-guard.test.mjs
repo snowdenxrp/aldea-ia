@@ -47,17 +47,23 @@ try {
   );
   await assert.rejects(fs.access(path.join(root, "inherited.json")), { code: "ENOENT" });
 
-  const validPath = path.join(root, "valid-continuity.json");
-  const opened = await openNexoContinuityOwner({
-    filePath: validPath,
-    legacyMemory: {
-      version: 4, runs: [], lessons: [], patterns: [],
-      nexo: { missions: [], attempts: [], doNotRepeat: [], executions: [], effectJournal: [] }
-    }
-  });
-  assert.equal(opened.current.status, "loaded");
-  assert.equal(opened.current.storeRevision, 0);
-  assert.equal(opened.current.snapshot.missions.length, 0);
+  const legacyPath = path.join(root, "legacy-memory-must-not-initialize.json");
+  await assert.rejects(openNexoContinuityOwner({
+    filePath: legacyPath,
+    legacyMemory: { version: 4, runs: [], lessons: [], patterns: [], nexo: { missions: [], attempts: [], doNotRepeat: [], executions: [], effectJournal: [] } }
+  }), error => error.code === "NEXO_STORE_OPTIONS_INVALID");
+  await assert.rejects(fs.access(legacyPath), { code: "ENOENT" });
+
+  const emptyPath = path.join(root, "empty-flag-must-not-initialize.json");
+  await assert.rejects(openNexoContinuityOwner({ filePath: emptyPath, allowEmptyInitialization: true }),
+    error => error.code === "NEXO_STORE_OPTIONS_INVALID");
+  await assert.rejects(fs.access(emptyPath), { code: "ENOENT" });
+
+  const missingPath = path.join(root, "missing-remains-unknown.json");
+  await assert.rejects(openNexoContinuityOwner({ filePath: missingPath }),
+    error => error.code === "NEXO_CONTINUITY_INITIAL_STATE_UNKNOWN");
+  await assert.rejects(fs.access(missingPath), { code: "ENOENT" });
+
 } finally {
   await fs.rm(root, { recursive: true, force: true });
 }

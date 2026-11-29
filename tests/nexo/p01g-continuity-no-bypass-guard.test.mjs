@@ -1,0 +1,80 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const internalStore = "src/nexo/core/continuity-store-internal.mjs";
+const internalBootstrap = "src/nexo/core/continuity-bootstrap-internal.mjs";
+async function walk(dir) {
+  const out = [];
+  for (const item of await fs.readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, item.name);
+    if (item.isDirectory()) out.push(...await walk(full));
+    else if (item.isFile() && /\.(mjs|js|cjs)$/.test(item.name)) out.push(full);
+  }
+  return out;
+}
+function specifiers(source) {
+  const out = new Set();
+  for (const re of [
+    /(?:^|\n)\s*(?:import|export)\s+(?:[\s\S]*?\s+from\s*)?["']([^"']+)["']/g,
+    /\bimport\(\s*["']([^"']+)["']\s*\)/g
+  ]) { let m; while ((m = re.exec(source))) out.add(m[1]); }
+  return [...out];
+}
+async function resolve(from, spec) {
+  if (!spec.startsWith(".")) return null;
+  const base = path.resolve(path.dirname(from), spec);
+  for (const candidate of [base, base+".mjs", base+".js", path.join(base,"index.mjs")]) {
+    try { if ((await fs.stat(candidate)).isFile()) return candidate; } catch {}
+  }
+  return null;
+}
+const productFiles = [
+  ...await walk(path.join(root,"src/nexo")),
+  ...(await fs.readdir(path.join(root,"scripts"))).filter(n=>n.startsWith("nexo")&&n.endsWith(".mjs")).map(n=>path.join(root,"scripts",n))
+];
+const imports = new Map(), computed = [];
+for (const file of productFiles) {
+  const source = await fs.readFile(file,"utf8");
+  const rel = path.relative(root,file).split(path.sep).join("/");
+  if (/\bimport\(\s*(?!["'])/.test(source)) computed.push(rel);
+  for (const spec of specifiers(source)) {
+    const target = await resolve(file,spec);
+    if (!target) continue;
+    const key = path.relative(root,target).split(path.sep).join("/");
+    if (!imports.has(key)) imports.set(key,new Set());
+    imports.get(key).add(rel);
+  }
+}
+const sorted = s => [...s].sort();
+assert.deepEqual(sorted(imports.get(internalStore)??[]),["src/nexo/core/continuity-bootstrap-internal.mjs"],
+  "private store initializer may be imported only by the private bootstrap implementation from product roots");
+assert.deepEqual(sorted(imports.get(internalBootstrap)??[]),["scripts/nexo-continuity-bootstrap.mjs"],
+  "private bootstrap primitive may be imported only by the foreground CLI from product roots");
+const publicStore=await fs.readFile(path.join(root,"src/nexo/core/continuity-store.mjs"),"utf8");
+assert.match(publicStore,/loadCurrent:\s*store\.loadCurrent/);
+assert.match(publicStore,/commitIfCurrent:\s*store\.commitIfCurrent/);
+assert.doesNotMatch(publicStore,/initializeExclusive|\binitialize\s*:/);
+const service=await fs.readFile(path.join(root,"src/nexo/core/continuity-service.mjs"),"utf8");
+assert.doesNotMatch(service,/legacyMemory|allowEmptyInitialization|bootstrapNexoContinuityStore/);
+assert.match(service,/NEXO_CONTINUITY_INITIAL_STATE_UNKNOWN/);
+const compat=await fs.readFile(path.join(root,"scripts/nexo-continuity.mjs"),"utf8");
+assert.doesNotMatch(compat,/bootstrapNexoContinuityStore|initializeExclusive/);
+const cli=await fs.readFile(path.join(root,"scripts/nexo-continuity-bootstrap.mjs"),"utf8");
+assert.match(cli,/bootstrapNexoContinuityStoreInternal/);
+assert.doesNotMatch(cli,/export\s+(?:async\s+)?function\s+runNexoContinuityBootstrapCli/);
+const supportPath=path.join(root,"tests/nexo/support/continuity-test-support.mjs");
+assert.ok((await fs.stat(supportPath)).isFile());
+for (const file of productFiles) {
+  const source=await fs.readFile(file,"utf8");
+  assert.equal(source.includes("tests/nexo/support/continuity-test-support"),false,
+    path.relative(root,file)+" must not import test-only fixture support");
+}
+const pkg=JSON.parse(await fs.readFile(path.join(root,"package.json"),"utf8"));
+assert.equal(pkg.scripts["nexo:continuity:bootstrap"],"node scripts/nexo-continuity-bootstrap.mjs");
+assert.equal(Object.values(pkg.scripts).some(v=>/continuity-(?:store|bootstrap)-internal/.test(v)),false);
+const sensitive=new Set(["src/nexo/core/continuity-service.mjs","src/nexo/core/continuity-store.mjs",internalStore,internalBootstrap,"scripts/nexo-continuity.mjs","scripts/nexo-continuity-bootstrap.mjs"]);
+assert.deepEqual(computed.filter(p=>sensitive.has(p)),[],
+  "computed dynamic imports in the bootstrap boundary are unsupported and remain STOP/UNKNOWN");
+console.log("P01-G no-bypass architecture guard passed for declared static and literal-dynamic import roots. Computed specifiers outside the checked bootstrap boundary and external consumers remain UNKNOWN-STOP.");
