@@ -1,0 +1,125 @@
+# NCS M0 — B2 oracle specification and actor-boundary matrix (2026-11-29)
+
+**Status:** working evidence specification; not implementation authorization and not gate closure.  
+**Base:** crosswalk B2/B3 blob 4eff5909770e88fd3457ad9b2003f32c1bbbd442; P09 checkpoint blob d4cf2c8568465b656ff6b592e4ffedcb28b4647f; B2 cross-review blob 0456599ae97d07e824e07b5868835536c707f926; sufficiency matrix commit b74c000a89119c3a18a22575ef3834af522e1424.  
+**Scope:** B2 only. B3 remains deferred until B2's oracle and actor boundary are sufficiently specified.  
+**Execution status:** no tests, CI, R1, Termux/POCO, store operation, cleanup, or protected effect performed.
+
+## 1. Purpose and claim boundary
+
+This document defines what evidence a future B2 verification would have to collect. It does not assert that the current implementation has the required seam or that the target exposes the necessary syscall/bindings.
+
+The narrow claim under evaluation is:
+
+> For a specifically classified operation and actor, cleanup/release either affects only the exact object attributed to that operation under APP-OWNER, while preserving the protected name/namespace requirements, or fails closed and retains the residue. No broader actor-coverage claim is made without evidence.
+
+A result for one COVERED actor cannot be generalized to RAW, privileged, external, dynamic, or unclassifiable participants.
+
+## 2. Required observation model
+
+A valid oracle must distinguish four identities that must not be conflated:
+
+1. **Operation identity:** unique admitted operation and lifecycle; not merely PID/token.
+2. **APP-OWNER attribution:** why the exact object belongs to this operation, including role and lifecycle.
+3. **Object identity (R-OBJ):** identity of the object actually affected by the destructive operation.
+4. **Name/namespace identity (R-NAME):** identity and continuity of the protected name and its parent namespace across the critical interval.
+
+FS-OWNER (UID/GID/mode/ACL/permissions) is recorded separately. It cannot substitute for APP-OWNER.
+
+## 3. Minimum event timeline
+
+A future verification record must capture, from the real product seam and not solely from an external harness hook:
+
+| Event | Required observation | Failure interpretation |
+|---|---|---|
+| T0 — operation admission | operation ID, actor classification, admitted public entrypoint, admission object identity | Missing admission evidence => UNKNOWN |
+| T1 — object attribution | object identity, APP-OWNER evidence, role/lifecycle, FS-OWNER separately | Missing APP-OWNER => no cleanup authority |
+| T2 — protected name baseline | parent namespace identity, protected name, resolution result, object identity, relevant nlink/centinels | Ambiguous namespace => STOP/UNKNOWN |
+| T3 — immediately pre-destructive seam | exact operation about to execute, resolved name/parent, object identity observed at the seam, actor and operation still valid | If seam is outside real product path => invalid oracle |
+| T4 — destructive syscall result | actual syscall/API path, result/error, target runtime/library context, object identity affected if observable | If actual affected object cannot be established => UNKNOWN |
+| T5 — post-operation | protected name resolution, namespace identity, object/centinel identities, nlink changes, residue state | Any unexplained displacement/affectation => BLOCKED |
+| T6 — release outcome | business result, release result, readmission result separately | Uncertain release => UNKNOWN/BLOCKED; no retry inferred |
+| T7 — evidence binding | source SHA, test SHA, runtime fingerprint, environment, actor classification, raw evidence hashes | Missing exact identity => evidence not admissible for gate closure |
+
+The timeline must detect temporary displacement even if the original name/object is restored before T5. A final-state-only check is insufficient.
+
+## 4. Required assertions
+
+A future oracle is acceptable only if it can independently evaluate all of these:
+
+- The object attributed at T1 is the object actually affected at T4.
+- The protected name and namespace do not undergo a prohibited temporary displacement between T2 and T5.
+- The destructive operation is the real product operation, at the internal seam immediately before the effective syscall/API call.
+- APP-OWNER is supported by operation/role/lifecycle evidence; token, PID, path string, hash, inode alone, or FS-OWNER alone do not satisfy it.
+- nlink and centinels are observed where relevant to the ratified P07 V2.3 contract; restoration after an intermediate violation does not erase the violation.
+- On any ambiguity, the product retains the residue and remains UNKNOWN/BLOCKED; no retry-by-name or automatic cleanup is inferred.
+- The actor tested is classified before interpreting the result. A test with a cooperating actor proves no property about a non-cooperating RAW actor.
+- Business completion, release completion, and subsequent readmission are separate outcomes.
+
+## 5. Actor/routing matrix — current evidence only
+
+This is not a new caller census. It reuses the P09 checkpoint and the already-preserved O7/RAW-1 findings. It records only what can currently be supported.
+
+| Actor / route | Evidence currently available | COVERED / RAW disposition | What is still required |
+|---|---|---|---|
+| Public application APIs in P09 scope | P09 checkpoint identifies public query/preview APIs and Chronicle append paths; checkpoint reports missing pre-read admission at that source snapshot | Not demonstrated COVERED; source-level gap documented at checkpoint SHA | Current-source implementation evidence showing admission at each public entry before first store read and held through last use |
+| Chronicle direct caller | P09 checkpoint states public runNexoChronicleAppend is the admission owner; direct imports must be covered, CLI-only wrapping is insufficient | Not demonstrated COVERED | Evidence that direct invocation traverses the same admission boundary |
+| CLI parent/child | P09 checkpoint documents spawnSync child boundary and says parent must not hold child's admission while waiting | Not independently COVERED by parent wrapper | Evidence from public child API boundary and result propagation |
+| RAW-1: scripts/assistants.mjs direct persistence | Existing O7 evidence identifies capability to write MEMORY_PATH/world-state.json through persistState when configured; prior R1 observation had NEXO_STATE_PATH and NEXO_LUMINA_MEMORY_PATH UNSET | RAW capability; not observed active in that R1 observation; do not call COVERED | Delimit protected target overlap, all activation paths, and whether capability can mutate the protected object/namespace |
+| External launchers / installed consumers | P09 checkpoint explicitly leaves external/dynamic/indirect consumers UNKNOWN | UNKNOWN / UNCLASSIFIABLE | Evidence inventory and boundary proof; do not infer absence |
+| Runtime-generated or dynamic modules | P09 checkpoint says bounded guard does not prove these consumers | UNKNOWN / UNCLASSIFIABLE | Evidence of generation/loading and target access paths |
+| Privileged/root or out-of-bound actors | R1 boundary is non-root Android sandbox; D6 limits the admitted threat model but does not prove all in-bound writers are covered | Outside the stated non-root claim only where D6 explicitly excludes them; otherwise do not infer | Exact threat-model clause and proof the actor is actually outside the claimed boundary |
+
+**Rule:** no row is promoted to COVERED from naming, intended design, a repository guard, or a passing harness alone. Evidence must show the effective route is controlled at the real public boundary.
+
+## 6. R1-specific evidence still missing
+
+No R1 inspection is performed by this document. A future separately authorized evidence window would need to identify:
+
+- exact POCO/Android/Termux runtime fingerprint;
+- Node.js and libuv versions in the actual process;
+- effective filesystem and mount/namespace context for the protected path;
+- actual syscall/API used by the product's destructive operation;
+- whether the real seam can expose object and namespace identity without changing the operation's semantics;
+- whether the test actor is within the ratified R1 threat model and whether all relevant participants are cooperating.
+
+CI Node.js 22 evidence is not a substitute for R1 Node.js 26.4 evidence.
+
+## 7. Fail-closed result classes
+
+| Observation | Required classification |
+|---|---|
+| APP-OWNER absent or ambiguous | UNKNOWN/BLOCKED; retain residue |
+| Object checked differs from object affected | B2 failure; protected object must remain untouched; gate stays BLOCKING |
+| Protected name/namespace displaced, even temporarily | B2 failure under ratified contract |
+| Actual destructive seam/syscall not observed | Invalid/incomplete evidence; UNKNOWN |
+| Actor classification unknown | UNKNOWN-STOP; no coverage claim |
+| RAW actor can affect target and is not excluded/contained | No universal B2 claim; O7/P09 remains open |
+| Cleanup error or release uncertainty | UNKNOWN/BLOCKED; no automatic retry/readmission |
+| Exact SHA/runtime/evidence binding missing | Evidence not admissible for gate closure |
+
+## 8. Evidence packaging requirements
+
+Every future result package must include:
+- exact source commit SHA and file/blob identities;
+- exact test commit SHA and independently reviewed test changes;
+- runtime/environment fingerprint;
+- actor/routing classification and its source;
+- event timeline T0–T7 with raw observation references;
+- object/name/namespace/APP-OWNER/FS-OWNER fields kept separate;
+- syscall/API result and errors;
+- residue and fail-closed behavior;
+- explicit statement of what the result does not prove.
+
+No PASS_GATE or CI-VERIFIED may be inferred from a document-only oracle specification.
+
+## 9. Current disposition and next step
+
+- B2: **UNKNOWN / BLOCKING**.
+- B2 oracle: **SPECIFIED AT CONTRACT LEVEL; REAL SEAM AND TARGET OBSERVABILITY NOT DEMONSTRATED**.
+- Actor coverage: **NO UNIVERSAL COVERED CLAIM**; RAW-1 capability remains a separate concern; external/dynamic actors UNKNOWN.
+- B3: **DEFERRED** until B2's evidence boundary is sufficiently specified; its existing status remains GAP/UNKNOWN.
+- Mechanism: **NONE SELECTED**.
+- No implementation or target execution authorized by this document.
+
+Next permissible step: adversarially review this oracle specification against the ratified P07 V2.2+V2.3 normative/oracle documents and the exact P09/O7 actor evidence, then record only concrete discrepancies. Do not repeat the caller census or static lock-remover inventory.
