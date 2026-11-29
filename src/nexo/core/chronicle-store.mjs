@@ -107,7 +107,21 @@ async function acquireLock(fsModule, filePath, deadlineAt, timeoutCode) {
     } catch (error) {
       if (error?.code !== "EEXIST") throw error;
       const ownerRead = await readLockOwner(fsModule, lock);
-      if (ownerRead.status === "not_owned") continue;
+      if (ownerRead.status === "not_owned") {
+        // A missing owner record is also observable while another process is
+        // creating or releasing this directory. Do not race its in-flight
+        // directory operation by immediately attempting mkdir again.
+        try {
+          await fsModule.stat(lock);
+        } catch (error) {
+          if (error?.code === "ENOENT") continue;
+          throw fail("NEXO_CHRONICLE_LOCK_STATE_UNKNOWN");
+        }
+        const remainingMs = remainingNexoLockWaitMs(deadlineAt);
+        if (remainingMs <= 0) throw fail(timeoutCode);
+        await new Promise(resolve => setTimeout(resolve, Math.min(LOCK_RETRY_MS, remainingMs)));
+        continue;
+      }
       if (ownerRead.status === "unknown") {
         throw fail("NEXO_CHRONICLE_LOCK_STATE_UNKNOWN");
       }
