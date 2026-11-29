@@ -4353,3 +4353,14 @@ P01-G OPEN hasta CI exacto y aceptación del límite de claim; P09 OPEN/UNKNOWN;
 La nota anterior que dejaba CI del SHA `68bb9469cac6f186c637f84a0d4a5417655d1446` como pendiente queda SUPERADA. Se recuperaron los check-runs y workflow-runs de GitHub: **9/9 SUCCESS**, todos con `head_sha` idéntico al SHA de código/tests. El workflow determinista ejecutó `npm test`, guard P01-G independiente y cleanup bounds; su log confirma además facade runtime, fixture conflict oracle y CLI positivo/expirado/digest incorrecto. Runs: 46229820067, 46229820049, 46229820097, 46229820066, 46229820094, 46229820085, 46229820077, 46229820140, 46229820084.
 
 Disposición: P01-G no-bypass enforcement CI-VERIFIED dentro de los roots/universo de repositorio declarados. No prueba ausencia universal de loaders calculados no reconocidos, consumidores externos/procesos fuera del repositorio ni evidencia de ventana R1. P09 general permanece OPEN/UNKNOWN. La última rama remota continúa aislada; no se modifica `main`, PR #110 ni PR #111. P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; O7 UNKNOWN/OPEN; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
+
+
+## DELTA — P09 PRE-READ ADMISSION DEPENDENCY CHECKPOINT (2026-11-29)
+
+Se creó rama hija aislada `ncs-m0-p09-pre-read-admission-implementation-2026-11-29` desde el checkpoint P01-G documental `b2e4238fc645d2717476a89acb74cc3bf681d0ea`. Se preservó [NCS_M0_P09_PRE_READ_ADMISSION_DEPENDENCY_CHECKPOINT_2026-11-29.md](BUILD/NCS_M0_P09_PRE_READ_ADMISSION_DEPENDENCY_CHECKPOINT_2026-11-29.md), commit `327712f6ea7e60f660a5d7fbcf0cd59be1da77e2`, blob `333e9924368c95d33fb7f91af3e5afe181b0e317`.
+
+Reutiliza D1–D6 ratificadas y los inventarios existentes. La inspección focalizada del source actual confirma que las cinco APIs públicas de query/preview siguen path-based y hacen `loadCurrent()` sin contexto de admisión; Chronicle crea stores y lee ambos (`chronicleStore.loadCurrent` línea 319, `continuityStore.loadCurrent` línea 324) antes de `openNexoContinuityOwner` línea 335. No se repitió el censo de 188 archivos ni el grafo histórico.
+
+No se implementa todavía la admisión: P05 sigue OPEN (C ratificada, enforcement durable/interproceso y readmission sin resolver); P07-C sigue UNKNOWN/BLOCKING y P07 V2.3 no está ratificada; P08 conserva cuestiones de gramática/compatibilidad CLI; P09 externo/dinámico permanece UNKNOWN. Inventar un lock o cleanup path-based aquí violaría los gates. La rama queda como preparación controlada; sin cambios runtime/tests/workflows ni operación de dispositivo.
+
+P01-G bootstrap no-bypass: CI-VERIFIED dentro de roots/sintaxis declarados en SHA `68bb9469cac6f186c637f84a0d4a5417655d1446` (9/9 Actions exact-SHA). P09 pre-read: OPEN/NOT ENFORCED; P09 externo/dinámico: UNKNOWN/OPEN. P05 OPEN; P07-C UNKNOWN/BLOCKING; P08 OPEN; O7 UNKNOWN/OPEN; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETO**.
