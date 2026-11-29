@@ -3,13 +3,9 @@ import { NEXO_DEFAULT_LOCK_WAIT_MS } from "./lock-deadline.mjs";
 import { createNexoContinuityOwner } from "./continuity-owner.mjs";
 
 /**
- * Open the independent Nexo operational store.
- *
- * Legacy memory is imported only when the separate store does not exist.
- * Once the store exists, it is the canonical operational-continuity source;
- * legacy copies are not merged or dual-written. Empty bootstrap is permitted
- * only when the caller has independently established that no prior world-state
- * file exists.
+ * Open the independent Nexo operational store without first-creation behavior.
+ * The service is load-only: missing state remains STOP/UNKNOWN. Bootstrap and
+ * legacy migration are deliberately outside this production API.
  */
 function continuityServiceError(code) {
   const error = new Error(code);

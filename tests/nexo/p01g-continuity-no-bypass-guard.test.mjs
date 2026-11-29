@@ -48,10 +48,27 @@ for (const file of productFiles) {
   }
 }
 const sorted = s => [...s].sort();
-assert.deepEqual(sorted(imports.get(internalStore)??[]),["src/nexo/core/continuity-bootstrap-internal.mjs"],
-  "private store initializer may be imported only by the private bootstrap implementation from product roots");
+assert.deepEqual(sorted(imports.get(internalStore)??[]),["src/nexo/core/continuity-bootstrap-internal.mjs","src/nexo/core/continuity-store.mjs"],
+  "private store implementation may be imported only by the bootstrap primitive and the restricted production facade");
 assert.deepEqual(sorted(imports.get(internalBootstrap)??[]),["scripts/nexo-continuity-bootstrap.mjs"],
   "private bootstrap primitive may be imported only by the foreground CLI from product roots");
+
+const testRoots = await walk(path.join(root,"tests/nexo"));
+const testImporters = new Map();
+for (const file of testRoots) {
+  const rel = path.relative(root,file).split(path.sep).join("/");
+  const source = await fs.readFile(file,"utf8");
+  for (const spec of specifiers(source)) {
+    const target = await resolve(file,spec);
+    if (!target) continue;
+    const key = path.relative(root,target).split(path.sep).join("/");
+    if (!testImporters.has(key)) testImporters.set(key,new Set());
+    testImporters.get(key).add(rel);
+  }
+}
+assert.deepEqual(sorted(testImporters.get(internalStore)??[]),["tests/nexo/support/continuity-test-support.mjs"]);
+assert.deepEqual(sorted(testImporters.get(internalBootstrap)??[]),["tests/nexo/support/continuity-test-support.mjs"]);
+
 const publicStore=await fs.readFile(path.join(root,"src/nexo/core/continuity-store.mjs"),"utf8");
 assert.match(publicStore,/loadCurrent:\s*store\.loadCurrent/);
 assert.match(publicStore,/commitIfCurrent:\s*store\.commitIfCurrent/);
