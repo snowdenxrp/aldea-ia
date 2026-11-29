@@ -117,7 +117,7 @@ process.stdout.write = (chunk, ...args) => {
     });
     assert.equal(approvalSent, true, "expired CLI test must submit the exact displayed digest");
     assert.deepEqual(exit, { code: 1, signal: null });
-    const resultLine = output.split(/\\r?\\n/).map(line => line.trim()).filter(line => line.startsWith('{"status"')).at(-1);
+    const resultLine = output.split(/\r?\n/).map(line => line.trim()).filter(line => line.startsWith('{"status"')).at(-1);
     assert.ok(resultLine, "expired CLI must emit its blocked result");
     const result = JSON.parse(resultLine);
     assert.equal(result.status, "blocked");
