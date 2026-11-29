@@ -4324,3 +4324,16 @@ Correcciones:
 Checkpoint de revisión: `BUILD/NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md`. Run determinista exacto: https://github.com/snowdenxrp/aldea-ia/actions/runs/46225039562.
 
 **Límite de aceptación:** el autor realizó revisión de fuente/diff, pero no se autoaprueba. La aprobación del propietario sobre las modificaciones de tests sigue pendiente conforme a la declaración de autorización M0 ratificada. P01-G no se declara cerrado hasta esa aprobación y la revisión del límite de claim. P09 continúa OPEN/UNKNOWN para consumidores externos y loaders no demostrados; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL. NCS M0 permanece INCOMPLETO. No hubo merge a `main`, nueva ventana R1, operación Termux/POCO, acceso/bootstrap real de Continuity, commissioning, repair ni efectos protegidos. `authorization: NOT_EVALUATED`; protected effects STOP.
+
+
+---
+
+## DELTA — P01-G FIXTURE CONFLICT ORACLE AND REVALIDATION (2026-11-29)
+
+Se añadió una prueba determinista del caso de carrera R-TEST-03: un escritor competidor publica un snapshot distinto después del preflight de ausencia y antes de la inicialización del fixture. El helper rechaza el conflicto con `NEXO_TEST_CONTINUITY_FIXTURE_CONFLICT_MISMATCH`; la prueba comprueba que el snapshot competidor permanece intacto. El nuevo test está incluido en `npm test`.
+
+SHA exacto de código/tests: `ce2f32b7f5f47eb8122c184e11de2f0718c390e1`. Los cuatro workflows disparados por este cambio terminaron SUCCESS con ese `head_sha`; el workflow determinista confirmó `npm test`, guard P01-G independiente, contrato runtime de la fachada, fixture-conflict test, CLI positivo/expirado/digest incorrecto y cleanup temporal.
+
+Run determinista: https://github.com/snowdenxrp/aldea-ia/actions/runs/46225217972.
+
+La aprobación del propietario sobre las modificaciones de tests sigue pendiente; no hay autoaprobación del autor. P01-G no se declara cerrado. P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; NCS M0 INCOMPLETO. `authorization: NOT_EVALUATED`; commissioning y protected effects STOP.
