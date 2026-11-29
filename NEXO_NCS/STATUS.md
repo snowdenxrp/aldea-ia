@@ -4481,3 +4481,21 @@ El addendum corrige documentalmente: (1) C-SAFE separado de C-GATE; (2) enumerac
 Límites: no se reprodujeron las pruebas dinámicas RAW-1/RAW-2 reportadas por Claude; CI, repair-protocol, P07-18a y ciertos estados APP-OWNER requieren inspección de fuente adicional antes de fijarlos como hechos. No se ejecutó R1 ni pruebas. El addendum no se declara integración final del oráculo: resta completar la matriz 22/22 y verificar esas filas/fuentes.
 
 Estado: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN y diferido; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; protected effects/commissioning STOP; **NCS M0 INCOMPLETE**. Sin runtime/tests/CI/R1/Termux/POCO/stores/cleanup/readmission.
+
+
+## DELTA — CLASIFICACIÓN P07-01…22 Y VERIFICACIÓN FOCALIZADA DE FUENTES B2 (2026-11-29)
+
+Se preservó `BUILD/NCS_M0_B2_P07_01_22_CLASSIFICATION_AND_SOURCE_VERIFICATION_2026-11-29.md` en commit `5810a63188334369ff70da61f9e0aa8b5b0bede6`.
+
+La matriz clasifica explícitamente P07-01…22 para el claim B2: 21 APPLICABLE y P07-20 NOT_APPLICABLE al gate B2 por tratar fsync/durabilidad (permanece en P07-D/B3). Los estados BLOCKED describen falta de evidencia/condiciones de ejecución; no son PASS. No se ejecutó ningún escenario.
+
+Lectura estática focalizada de fuentes de la rama:
+- RAW-1 `scripts/assistants.mjs` (blob `5d773332acf1f762ea9e2eb48dfcf5a5267470d6`): escritura configurable por `NEXO_LUMINA_MEMORY_PATH` mediante `fs.writeFile`; separada de persistState.
+- RAW-2 `scripts/simulate.mjs` (blob `ec322cdff76392d7c99a4f45bf35f76a8b91b667`): `persistState(statePath)` path-based, lock por nombre, temporal + rename y cleanup por nombre.
+- `scripts/nexo-repair-protocol.mjs` (blob `aff2cf14a30d49668a30167476c34a51400874d9`): usa `statePath` y `persistState` inyectados; queda UNCLASSIFIABLE hasta trazar callers/factories.
+- `src/nexo/core/chronicle-store.mjs` (blob `59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a`): barrido/cleanup de temporales por nombre y publicación por rename; actor/admisión/seam siguen UNKNOWN.
+- `src/nexo/core/continuity-store.mjs` (blob `b573d1dc73292dcc07e4742c8ad1a95a64e80d41`): solo fachada; no atribuirle directamente la implementación interna.
+
+No se reprodujo RAW-1/RAW-2; no se afirma activación en producción ni solapamiento con el objeto protegido. Pendiente: módulo interno Continuity, callers/factories de repair protocol, workflow CI exacto, fuente/seam de P07-18a/18b y revisión completa APP-OWNER/O6 §7/D6.
+
+Estado sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE. Sin runtime/tests/CI/R1/Termux/POCO/stores/cleanup/readmission/commissioning.
