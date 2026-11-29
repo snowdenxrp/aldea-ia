@@ -4405,3 +4405,22 @@ Resultado:
 - Próximo paso permitido: prueba de suficiencia/no-suficiencia de la composición candidata por propiedad y contraejemplo, sin seleccionar ni implementar primitiva. Cualquier claim de syscall/binding/filesystem real requiere fingerprint/ventana R1.
 
 No hubo cambios runtime/tests/workflows ni ejecución CI, R1, Termux/POCO, stores, bootstrap, cleanup, readmission o commissioning. NCS M0 sigue INCOMPLETO; `authorization: NOT_EVALUATED`; commissioning/efectos protegidos STOP.
+
+
+## DELTA — RECONCILIACIÓN B2 CLAUDE Y SUFICIENCIA B2/B3 (2026-11-29)
+
+Rama aislada: `ncs-m0-b2-claude-delta-reconciliation-2026-11-29`. Se conserva la base del cross-review B2 commit `9430fb680715f194653d97572a57f6fa34166930`; no se modifican main ni PR #110/#111.
+
+Artefactos nuevos registrados y verificados por lectura remota:
+- `BUILD/NCS_M0_B2_CLAUDE_DELTA_RECONCILIATION_2026-11-29.md`: commit `172c968503ad076bc3cbc57f192a93e5fcbc9224`, blob `87f5f5b2f5a9434e2e9234bf99ea7eef72b42afe`.
+- `BUILD/NCS_M0_B2_B3_COMPOSITION_SUFFICIENCY_MATRIX_2026-11-29.md`: commit `b74c000a89119c3a18a22575ef3834af522e1424`, blob `adecd73aa5dcc15984b0cee0812b6d9950a741aa`.
+- `BUILD/NCS_M0_B2_ORACLE_SPEC_AND_ACTOR_BOUNDARY_2026-11-29.md`: commit `7152becd8f0bf04aab699d7119e988a529803342`, blob `4770e293d036f94aba9642a9e5ccce093309b892`.
+
+Resultado:
+- El inventario estático completo de cinco removedores de locks ya estaba preservado en el cross-review base; no se repite.
+- La composición candidata no demuestra B2 ni B3. Esto es insuficiencia de evidencia/diseño actual, no prueba de imposibilidad.
+- B2 oracle quedó especificado a nivel contractual (T0–T7, APP-OWNER, R-OBJ/R-NAME, seam destructivo real, nlink/centinelas y fail-closed); el seam real y la observabilidad target siguen sin demostrarse.
+- No se declara ningún actor COVERED sin evidencia de control efectivo. RAW-1 mantiene su capacidad documentada; su observación previa con variables UNSET no elimina esa capacidad. Externos/dinámicos permanecen UNKNOWN.
+- B2: UNKNOWN/BLOCKING. B3: GAP/UNKNOWN, diferido hasta completar la frontera de evidencia B2. Mecanismo seleccionado: NONE.
+- Siguiente paso: revisión adversarial focalizada del oráculo B2 contra los documentos normativos ratificados y evidencia P09/O7 exacta; registrar solo discrepancias concretas, sin repetir caller census ni inventario de removedores.
+- No hubo implementación, tests, CI, R1/Termux/POCO, operación de stores, cleanup/reclaim/readmission, commissioning ni efectos protegidos. `authorization: NOT_EVALUATED`; protected effects STOP; NCS M0 INCOMPLETE.
