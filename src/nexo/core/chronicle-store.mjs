@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { NEXO_RESOURCE_LIMITS, readUtf8FileBounded, serializedUtf8Bytes, assertUtf8ByteLimit, assertChronicleResourceLimits } from "./resource-limits.mjs";
+import { NEXO_RESOURCE_LIMITS, readUtf8FileBounded, readUtf8FileBoundedWithOpenDisposition, serializedUtf8Bytes, assertUtf8ByteLimit, assertChronicleResourceLimits } from "./resource-limits.mjs";
 import { NEXO_DEFAULT_LOCK_WAIT_MS, resolveNexoLockDeadline, remainingNexoLockWaitMs, nexoLockDeadlineExpired } from "./lock-deadline.mjs";
 
 export const NEXO_CHRONICLE_SCHEMA = "NEXO_CHRONICLE";
@@ -46,14 +46,24 @@ function processIsAlive(pid) {
 }
 
 async function readLockOwner(fsModule, lock) {
-  try {
-    return JSON.parse(await readUtf8FileBounded(
-      fsModule,
-      path.join(lock, "owner.json"),
-      NEXO_RESOURCE_LIMITS.lockOwnerBytes,
-      "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN"
-    ));
-  } catch { return null; }
+  const result = await readUtf8FileBoundedWithOpenDisposition(
+    fsModule,
+    path.join(lock, "owner.json"),
+    NEXO_RESOURCE_LIMITS.lockOwnerBytes,
+    "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN"
+  );
+  if (result.status === "not_found") return { status: "not_owned" };
+  if (result.status !== "read") return { status: "unknown" };
+
+  let owner;
+  try { owner = JSON.parse(result.value); }
+  catch { return { status: "unknown" }; }
+  if (!owner || typeof owner !== "object" || Array.isArray(owner) ||
+      !Number.isSafeInteger(owner.pid) || owner.pid <= 0 ||
+      typeof owner.token !== "string" || !owner.token.trim()) {
+    return { status: "unknown" };
+  }
+  return { status: "read", owner };
 }
 
 async function acquireLock(fsModule, filePath, deadlineAt, timeoutCode) {
@@ -72,8 +82,12 @@ async function acquireLock(fsModule, filePath, deadlineAt, timeoutCode) {
         throw error;
       }
       const release = async () => {
-        const owner = await readLockOwner(fsModule, lock);
-        if (owner?.token !== token) return { status: "not_owned" };
+        const ownerRead = await readLockOwner(fsModule, lock);
+        if (ownerRead.status === "not_owned") return { status: "not_owned" };
+        if (ownerRead.status === "unknown") {
+          return { status: "unknown", code: "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN" };
+        }
+        if (ownerRead.owner.token !== token) return { status: "not_owned" };
         try {
           await fsModule.rm(lock, { recursive: true, force: true });
           return { status: "released" };
@@ -92,24 +106,12 @@ async function acquireLock(fsModule, filePath, deadlineAt, timeoutCode) {
       return release;
     } catch (error) {
       if (error?.code !== "EEXIST") throw error;
-      let owner = await readLockOwner(fsModule, lock);
-      if (!owner) {
-        let rawOwner;
-        try {
-          rawOwner = await readUtf8FileBounded(
-            fsModule,
-            path.join(lock, "owner.json"),
-            NEXO_RESOURCE_LIMITS.lockOwnerBytes,
-            "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN"
-          );
-        } catch (error) {
-          // A lock creator may still be writing owner.json; retry only when absent.
-          if (error?.code === "ENOENT") continue;
-          throw fail("NEXO_CHRONICLE_LOCK_STATE_UNKNOWN");
-        }
-        try { owner = JSON.parse(rawOwner); }
-        catch { throw fail("NEXO_CHRONICLE_LOCK_STATE_UNKNOWN"); }
+      const ownerRead = await readLockOwner(fsModule, lock);
+      if (ownerRead.status === "not_owned") continue;
+      if (ownerRead.status === "unknown") {
+        throw fail("NEXO_CHRONICLE_LOCK_STATE_UNKNOWN");
       }
+      const owner = ownerRead.owner;
       if (!owner || typeof owner !== "object" || Array.isArray(owner) ||
           !Number.isSafeInteger(owner.pid) || owner.pid <= 0 ||
           typeof owner.token !== "string" || !owner.token.trim()) {
@@ -281,7 +283,7 @@ export function createNexoChronicleStore(options = {}) {
     } finally {
       lockRelease = await release();
     }
-    if (lockRelease?.status === "failed" || lockRelease?.status === "not_owned") {
+    if (lockRelease?.status === "failed" || lockRelease?.status === "not_owned" || lockRelease?.status === "unknown") {
       return {
         status: "blocked",
         code: "NEXO_CHRONICLE_LOCK_RELEASE_FAILED",
@@ -376,7 +378,7 @@ export function createNexoChronicleStore(options = {}) {
     } finally {
       lockRelease = await release();
     }
-    if (lockRelease?.status === "failed" || lockRelease?.status === "not_owned") {
+    if (lockRelease?.status === "failed" || lockRelease?.status === "not_owned" || lockRelease?.status === "unknown") {
       return {
         status: "blocked",
         code: "NEXO_CHRONICLE_LOCK_RELEASE_FAILED",
