@@ -188,3 +188,42 @@ La matriz de actores de este documento es una matriz de evidencia disponible, no
 - R-OBJ y R-NAME continúan separados.
 - B2 permanece UNKNOWN/BLOCKING; no existe seam real ni evidencia target que cierre el claim.
 - No se selecciona mecanismo ni se autoriza implementación/ejecución.
+
+
+## 12. Trazabilidad del oráculo con escenarios P07 aplicables a B2
+
+La especificación T0–T7 es transversal. No sustituye la matriz ratificada P07-01…22. Para B2, los subcasos deben mapearse como mínimo a los escenarios siguientes cuando su operación/objeto esté dentro del claim:
+
+| Escenario | Obligación que alimenta B2 | Aplicación al oráculo | Límite de resultado |
+|---|---|---|---|
+| P07-04 | Separación FS-OWNER / APP-OWNER | Fixtures separados: owner ausente, parcial, ilegible, corrupto, ajeno; identificar qué capa se altera | PASS_CARAC salvo que atribución y contrato completos satisfagan gate |
+| P07-05 | Intercalación entre última verificación y syscall destructiva | Seam interno real; subcasos COVERED y RAW separados | COVERED puede producir SERIALIZATION; RAW solo caracteriza límite |
+| P07-06 | Cleanup bajo fallo con fd/no-fd/foreign-fd | Matriz cutpoint × handler × tipo de referencia; comprobar atribución del objeto | RETENTION_VERIFIED no equivale a PASS_GATE |
+| P07-07 | Objeto huérfano/owner incierto | Token/nombre/PID/hash no bastan; residuo ambiguo se conserva | RETENTION_VERIFIED o PASS_CARAC; no cleanup por inferencia |
+| P07-08 | Writer directo que ignora protocolo | Caracterizar escritor RAW separado del control COVERED | PASS_CARAC; no PASS_GATE contra RAW |
+| P07-11 | Descriptor e identidad del objeto | Registrar fd1=I1/fd2=I2 y evitar confundir descriptor con nombre | PASS_CARAC; no claim automático de R-NAME |
+| P07-12 | Sustitución del objeto de coordinación/lock | Demostrar que los participantes no terminan coordinando inodes distintos | PASS_CARAC; no extrapolar a RAW |
+| P07-15 | Divergencia fd frente a path | Comparar objeto retenido por fd con resolución actual del nombre | PASS_CARAC; R-OBJ y R-NAME separados |
+| P07-16 | Cambio de raíz/namespace | Registrar root_claim R-OBJ/R-NAME/BOTH y eventos de namespace | DETECTION_ONLY no satisface P07-C |
+| P07-18b | Protección del destino ante rename | Centinela destino con fd/hash/identidad/nombre/nlink; separar rename normal y NOREPLACE | Detección/retención no equivalen a prevención |
+| P07-19 | Fallo → sustitución → cleanup | Identificar A-temp, Library-temp, B-sentinel y cleanup owner; seam exacto | Sin seam interno observable: UNKNOWN/INVALID |
+| P07-21 | Hardlinks y nlink por rol | Verificar n1, n2, fd y delta nlink por separado | Eliminar nombre ajeno sin autoridad es FAIL aunque n2 sobreviva |
+
+No todos los escenarios son necesariamente ejecutables en un mismo subcaso. El plan futuro debe justificar cuáles aplican al objeto y operación concreta. No se debe crear un “PASS agregado” que oculte un escenario requerido no ejecutado, un actor sin clasificar o un oráculo inválido.
+
+### 12.1 Campos por subcaso
+
+Cada subcaso que se derive de esta tabla conservará los campos exactos exigidos por V2.3: harness_verdict, result_class, product_state, actor_B_class, root_claim cuando aplique, gate_basis para PASS_GATE, fixture_fs_source/fixture_fs_destination y tipos cuando aplique rename, y baseline/post de nombres, fd, identidad contextual, hash y nlink según el escenario.
+
+### 12.2 Criterio de agregación B2
+
+B2 no puede declararse PASS_GATE por aprobar solo P07-05 o por serializar actores COVERED. La agregación exige:
+- APP-OWNER exacto y FS-OWNER separado;
+- R-OBJ y R-NAME satisfechos según el claim;
+- seam real de cada operación destructiva incluida en el alcance;
+- todos los escenarios aplicables cubiertos con actor fijado antes del subcaso;
+- RAW/PRIVILEGED/UNCLASSIFIABLE tratados según el contrato, sin generalizar prevención;
+- dependencias O7/P09 y O8/E2-E3 cerradas para el alcance declarado;
+- resultado de negocio/release/readmission separado conforme a O9.
+
+Si cualquier condición necesaria falta, el resultado agregado permanece UNKNOWN/BLOCKING.
