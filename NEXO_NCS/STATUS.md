@@ -4542,3 +4542,19 @@ Se precisa que D6 no excluye automáticamente todo proceso del mismo UID ni hace
 La fuente `chronicle-append.mjs` (blob `898c5af1e93734666e2924a675503739ed17e9bf`) confirma pre-read de ambos stores antes de abrir owner, incompatible con D1 como evidencia de COVERED en esa ruta; P09 pre-read sigue OPEN/NOT ENFORCED.
 
 No cambia ningún gate ni autoriza ejecución. B2 UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; authorization NOT_EVALUATED; protected effects/commissioning STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — INVENTARIO COMPLETO DE OPERACIONES REMOVEDORAS B2 Y RECONCILIACIÓN CLAUDE (2026-11-29)
+
+Se preservó `BUILD/NCS_M0_B2_REMOVED_OPERATION_INVENTORY_AND_CLAUDE_DELTA_2026-11-29.md`, commit `235847143c77d1fb1db7475d32f0109d4ff1c318`, blob verificado `bdc8c840a220b68b9a3fdfedfd7471880afdfc0a`.
+
+Inventario estático de los blobs completos inspeccionados:
+- Continuity `continuity-store-internal.mjs`: tres removedores de lock por `rm(lockPath)): cleanup de acquire tras fallo de owner write (R5), release inicial (R1) y retry (R2). Los demás `rm/unlink` son limpieza de temporales de documentos; `rename` publica el documento, no elimina locks.
+- Chronicle `chronicle-store.mjs`: dos removedores de lock por `rm(lock)): cleanup de acquire tras fallo de owner write (R4) y release (R3). Los demás `rm` son limpieza de temporales; `rename` publica el documento. No hay `unlink` ni `rmdir` en estos dos blobs.
+- Ambos módulos fallan cerrados ante stale lock con `*_LOCK_STALE_RECOVERY_REQUIRED`; no se observó reclaim automático mediante rm.
+- Los cinco call sites R1–R5 son path-based y no muestran revalidación de identidad del objeto en el instante de borrar. Esto no demuestra alcanzabilidad ni explotación.
+- Matiz Chronicle: `readLockOwner` convierte errores de lectura/parseo en null, que release convierte en `not_owned`; la ruta de acquire hace una segunda lectura y sí propaga `NEXO_CHRONICLE_LOCK_STATE_UNKNOWN` para errores distintos de ENOENT. La exigencia de propagar UNKNOWN desde release requiere resolver contrato/decisión del propietario.
+
+No se ejecutaron tests, runtime, R1, Termux, POCO, cleanup, readmission ni commissioning. Este informe es inventario estático, no validación del seam `fsModule.rename`. El dictamen Claude sobre el seam sigue pendiente por separado.
+
+Estado sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; mecanismo NONE; authorization NOT_EVALUATED; protected effects/commissioning STOP; NCS M0 INCOMPLETE.
