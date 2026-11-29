@@ -142,6 +142,57 @@ await assert.rejects(() => fs.access(ownerFailurePath + ".lock"), error => error
 
 // OS-level lock acquisition failures must not leak through either public
 // operation: initialize() and commitIfCurrent() share a structured result contract.
+// Owner-record reads must distinguish confirmed absence from every other failure.
+for (const scenario of [
+  { name: "enoent", kind: "open-enoent", expected: { status: "not_owned" } },
+  { name: "read-eio", kind: "read-eio", expected: { status: "unknown", code: "NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN" } },
+  { name: "malformed", kind: "malformed", expected: { status: "unknown", code: "NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN" } }
+]) {
+  const targetPath = path.join(directory, `owner-read-${scenario.name}.json`);
+  const lockPath = targetPath + ".lock";
+  const ownerPath = path.join(lockPath, "owner.json");
+  const fsWithOwnerReadDisposition = {
+    ...fs,
+    open: async (target, ...args) => {
+      if (String(target) !== ownerPath) return fs.open(target, ...args);
+      if (scenario.kind === "open-enoent") {
+        throw Object.assign(new Error("simulated missing owner record"), { code: "ENOENT" });
+      }
+      if (scenario.kind === "read-eio") {
+        return {
+          read: async () => { throw Object.assign(new Error("simulated owner read failure"), { code: "EIO" }); },
+          close: async () => {}
+        };
+      }
+      const bytes = Buffer.from("{broken");
+      let offset = 0;
+      return {
+        read: async (buffer, bufferOffset, length) => {
+          const bytesRead = Math.min(length, bytes.length - offset);
+          if (bytesRead > 0) bytes.copy(buffer, bufferOffset, offset, offset + bytesRead);
+          offset += bytesRead;
+          return { bytesRead };
+        },
+        close: async () => {}
+      };
+    }
+  };
+  const scenarioStore = createNexoContinuityStore({
+    filePath: targetPath,
+    fsModule: fsWithOwnerReadDisposition
+  });
+  const scenarioResult = await scenarioStore.initialize(emptySnapshot);
+  assert.equal(scenarioResult.status, "failed");
+  assert.equal(scenarioResult.code, "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED");
+  assert.deepEqual(scenarioResult.lockRelease, scenario.expected,
+    `Continuity owner-read disposition must be ${scenario.expected.status} for ${scenario.kind}`);
+  await assert.doesNotReject(() => fs.access(lockPath),
+    "Continuity must preserve the lock after absent or UNKNOWN owner reads");
+  await assert.doesNotReject(() => fs.access(targetPath),
+    "Continuity must disclose persisted initialization while blocking handoff");
+  await fs.rm(lockPath, { recursive: true, force: true });
+}
+
 const lockAcquisitionFailureDir = path.join(directory, "lock-acquisition-eacces");
 await fs.mkdir(lockAcquisitionFailureDir);
 const lockAcquisitionFailurePath = path.join(lockAcquisitionFailureDir, "continuity.json");
