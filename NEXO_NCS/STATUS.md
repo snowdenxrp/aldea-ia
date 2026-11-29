@@ -4558,3 +4558,18 @@ Inventario estático de los blobs completos inspeccionados:
 No se ejecutaron tests, runtime, R1, Termux, POCO, cleanup, readmission ni commissioning. Este informe es inventario estático, no validación del seam `fsModule.rename`. El dictamen Claude sobre el seam sigue pendiente por separado.
 
 Estado sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; mecanismo NONE; authorization NOT_EVALUATED; protected effects/commissioning STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — CONTINUITY OWNER PATHS, R1/COVERED/RAW AND CI NODE BASELINE (2026-11-29)
+
+Se preservó `BUILD/NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md`, commit `414f5f022eb5228fb6986540c9fb638503e268d7`.
+
+Resultados estáticos sobre blobs completos:
+- Continuity `readLockOwner` convierte cualquier error en null; release convierte null/token mismatch en `not_owned`. Acquire hace una segunda lectura: ENOENT reintenta durante mkdir→owner write; otros errores/JSON inválido producen `NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN`.
+- Continuity stale path termina en `NEXO_CONTINUITY_STORE_LOCK_STALE_RECOVERY_REQUIRED`; no se observó reclaim automático. R5 acquire cleanup, R1 release y R2 retry ya están en el inventario completo.
+- Chronicle release también convierte helper-null en `not_owned`; acquire sí diferencia ENOENT (retry) de otros errores (UNKNOWN). No generalizar el swallowing de release a todo acquire.
+- P07 V2.3 ratificado define COVERED como ruta demostrablemente sometida a admisión P-03/P-04; RAW ignora el protocolo; PRIVILEGED queda separado; UNCLASSIFIABLE = UNKNOWN-STOP. No inferir COVERED por UID, instalación, nombre de proceso o pertenencia al repo.
+- R1 fue aceptado por el propietario: Android sandbox + HOME privado Termux; excluye root/OS comprometido y procesos maliciosos del mismo UID. La aceptación del límite no demuestra enforcement ni cobertura efectiva.
+- Cinco workflows NCS inspeccionados declaran `actions/setup-node@v4` con `node-version: 22`. Es configuración de CI major-only, no patch exacto ni evidencia de ejecución/histórico; no verifica Node 26.4 en Termux/POCO ni semántica fs.rm en target.
+
+Claude items 1–4 quedan contestados en el plano de fuentes estáticas/configuración. No hay cambio de gates: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; mecanismo NONE; authorization NOT_EVALUATED; protected effects/commissioning STOP; NCS M0 INCOMPLETE. El seam fsModule.rename sigue pendiente de dictamen separado.
