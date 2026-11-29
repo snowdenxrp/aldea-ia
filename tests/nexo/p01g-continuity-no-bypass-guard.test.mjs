@@ -19,15 +19,17 @@ function specifiers(source) {
   for (const re of [
     /(?:^|\n)\s*(?:import|export)\s+(?:[\s\S]*?\s+from\s*)?["']([^"']+)["']/g,
     /\bimport\(\s*["']([^"']+)["']\s*\)/g,
-    /\brequire\(\s*["']([^"']+)["']\s*\)/g
+    /\brequire\(\s*["']([^"']+)["']\s*\)/g,
+    /\bmodule\s*\.\s*require\(\s*["']([^"']+)["']\s*\)/g,
+    /\bprocess\s*\.\s*mainModule\s*\.\s*require\(\s*["']([^"']+)["']\s*\)/g
   ]) { let m; while ((m = re.exec(source))) out.add(m[1]); }
   return [...out];
 }
 function hasComputedLoader(source) {
-  return /\\bimport\\s*(?:\\/\\*[\\s\\S]*?\\*\\/\\s*)?\\(\\s*(?!["'])/.test(source)
-    || /\\brequire\\s*(?:\\/\\*[\\s\\S]*?\\*\\/\\s*)?\\(\\s*(?!["'])/.test(source)
-    || /\\b(?:module\\s*\\.\\s*require|process\\s*\\.\\s*mainModule\\s*\\.\\s*require)\\s*\\(\\s*(?!["'])/.test(source)
-    || /\\bcreateRequire\\s*(?:\\/\\*[\\s\\S]*?\\*\\/\\s*)?\\(/.test(source);
+  return /\bimport\s*(?:\/\*[\s\S]*?\*\/\s*)?\(\s*(?!["'])/.test(source)
+    || /\brequire\s*(?:\/\*[\s\S]*?\*\/\s*)?\(\s*(?!["'])/.test(source)
+    || /\b(?:module\s*\.\s*require|process\s*\.\s*mainModule\s*\.\s*require)\s*\(\s*(?!["'])/.test(source)
+    || /\bcreateRequire\s*(?:\/\*[\s\S]*?\*\/\s*)?\(/.test(source);
 }
 async function resolve(from, spec) {
   if (spec.startsWith("node:")) return null;
