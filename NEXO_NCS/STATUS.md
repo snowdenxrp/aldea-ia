@@ -2,7 +2,7 @@
 
 El contrato ratificado por el propietario para Continuity y Chronicle ya tiene una implementación acotada preservada en esta rama. La semántica aplicada es: ENOENT confirmado al abrir `owner.json` => `not_owned`; cualquier error de lectura/cierre, límite o parseo => `UNKNOWN`; UNKNOWN conserva el lock y bloquea el handoff/readmission.
 
-Registro técnico canónico: [NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md](BUILD/NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md), secciones 7–8, commit `858b5294e0341e17bccd5d5935779dd06baed8fb`, blob `895536efb840b3cb3848a2dd4160e283723f3c3f`.
+Registro técnico canónico: [NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md](BUILD/NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md), secciones 7–9, commit `d8bcd2ae1c91ec0ef0eb6e28e088a98f832d909d`, blob `95b168c53c3d2e4a0fbf288d5fd2d51ad7a3a76a`.
 
 Commits de implementación y tests:
 - lector bounded con distinción de error de apertura: `960376f48d4285827abeea45e20045c9287d1c64`;
@@ -14,6 +14,8 @@ Commits de implementación y tests:
 HEAD remoto de la rama tras el checkpoint documental: `3979e18d9530ba5ed4b565f881274b90607aa965`. Snapshot de código/tests: `dcf842d96279e1d3c23e07be516ffb68152255c9`.
 
 Aprobación de pruebas registrada: [NCS_M0_B2_OWNER_APPROVAL_LOCK_OWNER_TEST_CHANGES_2026-11-29.md](DECISIONS/NCS_M0_B2_OWNER_APPROVAL_LOCK_OWNER_TEST_CHANGES_2026-11-29.md), commit `73037cb87a85d720ec49c6df91e719fbf701e130`, blob `b8b61e21d7bb61687a93a15fffbe05566eaffb5e`.
+
+HEAD remoto actual: `d8bcd2ae1c91ec0ef0eb6e28e088a98f832d909d` (21 commits ahead, 0 behind de la base documental). Snapshot de código/tests aprobado: `a562df1825b780960aa81932ab8a1a63e1faf6e2`. Workflow CI Node 22 con `workflow_dispatch`: [Nexo M0 integrated acceptance](https://github.com/snowdenxrp/aldea-ia/actions/workflows/nexo-m0-acceptance.yml); ejecución manual pendiente sobre la rama actual.
 
 **Estado de validación:** cambios de código y pruebas preservados y verificados en remoto. Las modificaciones de pruebas permanecen pendientes de revisión/aprobación del propietario conforme a V2.1 §4. No se ejecutaron tests locales ni CI; los estados de checks consultados están vacíos y el entorno no pudo clonar por falta de resolución de red. No se ejecutaron R1, Termux, POCO ni experimentos de filesystem. No declarar TESTED ni CI-VERIFIED.
 
