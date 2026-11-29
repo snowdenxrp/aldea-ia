@@ -187,3 +187,41 @@ En el grafo de archivos revisado, el caller productivo visible de bootstrap dire
 - P09 bootstrap no-bypass: UNKNOWN/GAP por superficie exportada y universo externo no cerrado, no por evidencia de un caller productivo alterno ya observado.
 
 No se ejecutaron tests ni código. Esta delta corrige la atribución de callers; no cierra P09 ni P01-G.
+
+
+---
+
+## DELTA — P01-G BOOTSTRAP NO-BYPASS CI VERIFIED; REMAINING P09 GATES (2026-11-29)
+
+This delta reuses the P01-G implementation and its exact-SHA evidence; it does not repeat the historical 188-file census or caller inventory.
+
+### 1. Newly verified bounded subproperty
+
+Code/test SHA `68bb9469cac6f186c637f84a0d4a5417655d1446` has 9/9 GitHub Actions check runs SUCCESS, all with exactly that `head_sha`. The deterministic workflow ran `npm test` and the P01-G architecture guard independently. Its log confirms the guard pass, public store facade runtime contract, fixture-conflict preservation, and positive/expired/mismatched CLI protocol tests. The source diff adds literal `module.require` and `process.mainModule.require` import edges and rejects computed calls through those forms.
+
+The implementation closes the ratified first-creation exposure within the declared repository roots: production store facade exposes only `loadCurrent` and `commitIfCurrent`; ordinary owner open is load-only; test fixture initialization is isolated in `tests/nexo/support`; the single first-publication route is the dedicated foreground CLI; public compatibility/bootstrap re-exports and injectable runner were removed; the dedicated guard scans declared roots and fails closed for unsupported computed-loader forms it recognizes.
+
+**Claim limit:** this is CI-VERIFIED repository enforcement for the declared roots and supported syntax, not proof that all possible computed mechanisms, runtime code generation, external package consumers, installed launchers, same-UID processes, or the Android/Termux R1 environment are absent. Keep unresolved external/process/runtime edges UNKNOWN; do not claim universal no-bypass.
+
+### 2. Current P09 gaps still independently present
+
+Re-read of current branch source after P01-G shows:
+
+- `src/nexo/application/continuity-queries.mjs` still exports path-based query/preview functions that accept a raw `continuityPath`, create the public store facade and call `loadCurrent()` directly. The five public query/preview operations remain outside a common admitted-instance context.
+- `src/nexo/application/chronicle-append.mjs` still constructs path-based Continuity and Chronicle stores and performs persistent preflight/read operations as part of its own public operation. The caller ledger requires admission before the first protected read, not merely before a later owner/commit phase.
+- `scripts/nexo.mjs` exposes status/mission-status/mission-plan/draft-preview/request-preview commands that call those path-based APIs; `scripts/nexo-chronicle-session.mjs` is independently executable and calls append. Parent/child process boundaries must be treated as separate admission entrypoints unless the ratified contract proves a safe handoff.
+- `src/nexo/application/index.mjs` remains a public re-export surface. P01-G's bootstrap facade restriction does not by itself make these path-based APIs admission-bound.
+
+These are current source facts, not a new full graph census. The older P09 reconciliation already defines the obligation and the required pre-read order; do not repeat the same inventory. The D1-D6 ratification is the design authority. The next implementation unit should be a separate child branch from the current P01-G branch and should address only the admission context/API boundary plus its affected tests/workflows, after a focused exact-caller and lock-order contract is captured. Do not modify P05/P07-C or invoke the real target.
+
+### 3. Disposition
+
+- P01-G bootstrap no-bypass: **CI-VERIFIED within declared repository roots/syntax**; not a universal absence claim.
+- P09 static declared-root/bootstrap subproperty: **improved / bounded CI evidence**.
+- P09 pre-read admission across query/preview/Chronicle APIs: **OPEN / NOT ENFORCED**.
+- P09 external consumers, unsupported loaders, deployed launchers/processes: **UNKNOWN**.
+- P09 overall: **OPEN / UNKNOWN**.
+- P05: OPEN; P07-C: UNKNOWN/BLOCKING; O7: UNKNOWN/OPEN; E2/E3: PARTIAL; NCS M0: INCOMPLETE.
+- `authorization: NOT_EVALUATED`; commissioning and protected effects STOP.
+
+No real R1 window, target access, bootstrap, cleanup, repair, commissioning, or protected effect occurred.
