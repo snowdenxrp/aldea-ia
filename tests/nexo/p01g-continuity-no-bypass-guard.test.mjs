@@ -33,7 +33,7 @@ async function resolve(from, spec) {
 const packageConfig = JSON.parse(await fs.readFile(path.join(root,"package.json"),"utf8"));
 const packageEntryFiles = Object.entries(packageConfig.scripts)
   .filter(([name]) => name !== "test")
-  .flatMap(([,command]) => [...command.matchAll(/node\\s+(scripts\\/[A-Za-z0-9_./-]+\\.mjs)/g)].map(match => path.join(root,match[1])));
+  .flatMap(([,command]) => [...command.matchAll(/node\s+(scripts\/[A-Za-z0-9_./-]+\.mjs)/g)].map(match => path.join(root,match[1])));
 const productFiles = [...new Set([
   ...await walk(path.join(root,"src/nexo")),
   ...(await fs.readdir(path.join(root,"scripts"))).filter(n=>n.startsWith("nexo")&&n.endsWith(".mjs")).map(n=>path.join(root,"scripts",n)),
