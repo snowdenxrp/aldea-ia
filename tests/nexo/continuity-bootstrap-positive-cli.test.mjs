@@ -68,5 +68,65 @@ if (scriptProbe.status !== 0) {
   } finally {
     await fs.rm(root, { recursive: true, force: true });
   }
+
+  // Expire the approval window only after the real CLI has displayed the
+  // digest. The process still receives the exact digest, so this isolates
+  // expiry enforcement from confirmation-mismatch handling.
+  const expiryRoot = await fs.mkdtemp(path.join(os.tmpdir(), "nexo-bootstrap-expired-cli-"));
+  try {
+    const launcher = fileURLToPath(new URL("../../scripts/nexo-continuity-bootstrap.mjs", import.meta.url));
+    const preloadPath = path.join(expiryRoot, "expire-after-prompt.mjs");
+    await fs.writeFile(preloadPath, `
+const realNow = Date.now.bind(Date);
+let expired = false;
+Date.now = () => expired ? realNow() + 6 * 60 * 1000 : realNow();
+const originalWrite = process.stdout.write.bind(process.stdout);
+process.stdout.write = (chunk, ...args) => {
+  const result = originalWrite(chunk, ...args);
+  if (String(chunk).includes("Para confirmar esta única operación")) expired = true;
+  return result;
+};
+`, "utf8");
+    const quote = value => "'" + String(value).replace(/'/g, "'\\''") + "'";
+    const command = [process.execPath, "--import", preloadPath, launcher, "--root", expiryRoot, "--relative-path", "expired.json"].map(quote).join(" ");
+    const child = spawn("script", ["-q", "-e", "-c", command, "/dev/null"], {
+      stdio: ["pipe", "pipe", "pipe"]
+    });
+    let output = "";
+    let approvalSent = false;
+    child.stdout.setEncoding("utf8");
+    child.stdout.on("data", chunk => {
+      output += chunk;
+      const match = output.match(/PUBLICAR ([a-f0-9]{64})/);
+      if (match && !approvalSent) {
+        approvalSent = true;
+        child.stdin.write("PUBLICAR " + match[1] + "\n");
+        child.stdin.end();
+      }
+    });
+    const exit = await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => {
+        child.kill("SIGKILL");
+        reject(new Error("expired foreground CLI protocol timed out"));
+      }, 15000);
+      child.once("error", error => { clearTimeout(timeout); reject(error); });
+      child.once("close", (code, signal) => {
+        clearTimeout(timeout);
+        resolve({ code, signal });
+      });
+    });
+    assert.equal(approvalSent, true, "expired CLI test must submit the exact displayed digest");
+    assert.deepEqual(exit, { code: 1, signal: null });
+    const resultLine = output.split(/\\r?\\n/).map(line => line.trim()).filter(line => line.startsWith('{"status"')).at(-1);
+    assert.ok(resultLine, "expired CLI must emit its blocked result");
+    const result = JSON.parse(resultLine);
+    assert.equal(result.status, "blocked");
+    assert.equal(result.code, "NEXO_CONTINUITY_BOOTSTRAP_APPROVAL_WINDOW_EXPIRED");
+    assert.equal(result.writeAttempted, false);
+    await assert.rejects(fs.access(path.join(expiryRoot, "expired.json")), { code: "ENOENT" },
+      "an expired approval must not publish the continuity store");
+  } finally {
+    await fs.rm(expiryRoot, { recursive: true, force: true });
+  }
 }
-console.log("Nexo positive foreground bootstrap CLI protocol test completed.");
+console.log("Nexo positive and expired foreground bootstrap CLI protocol tests completed.");
