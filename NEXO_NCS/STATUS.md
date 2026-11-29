@@ -4513,3 +4513,16 @@ Hallazgos estáticos:
 - Los cuatro workflows NCS inspeccionados usan Node 22 y no incluyen la rama B2 en sus triggers push. Tienen workflow_dispatch, pero no se ejecutó ni se afirma CI exact-SHA para este checkpoint.
 
 No se modifica código/tests/workflows ni se ejecuta CI/R1/Termux/POCO. Siguiente paso: diseñar y validar documentalmente si el punto `fsModule.rename` puede servir para un seam real con filesystem real y observación R-OBJ/R-NAME; completar trace de callers/factories repair. B2 UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; mecanismo NONE; authorization NOT_EVALUATED; protected effects/commissioning STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — DISEÑO DE VALIDACIÓN DEL SEAM B2 EN fsModule.rename (2026-11-29)
+
+Se preservaron:
+- Diseño: `BUILD/NCS_M0_B2_RENAME_SEAM_VALIDATION_DESIGN_2026-11-29.md`, commit `721440f83f48effefaf3c5bf3565cfda11a0914d`.
+- Encargo de revisión adversarial Claude: `BUILD/NCS_M0_B2_RENAME_SEAM_ADVERSARIAL_REVIEW_REQUEST_CLAUDE_2026-11-29.md`, commit `1845009c80372d51109be52c7111cd58b7c0327c`.
+
+Se propone validar el punto de inyección `fsModule.rename` mediante un wrapper que coordine B y reenvíe exactamente una vez a `fs.rename` real, con filesystem de fixture, descriptor retenido y observación T3/T4/T5. Se separan subcasos B=RAW (caracterización) y B=COVERED (posible SERIALIZATION entre procesos). La validez del seam sigue NO EVALUADA hasta revisión adversarial; no se ha escrito ni ejecutado ningún test.
+
+El diseño exige R-OBJ por fd/fstat, R-NAME/namespace, nlink, APP-OWNER/FS-OWNER separados, IPC sin sleeps, control sin intercalación y enlace al SHA/runtime. No usa stores reales ni autoriza R1/POCO. Próximo paso: obtener dictamen Claude sobre la validez del seam antes de implementar cualquier prueba.
+
+Estado sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; authorization NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
