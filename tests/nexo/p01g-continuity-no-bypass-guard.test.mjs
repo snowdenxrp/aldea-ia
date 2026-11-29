@@ -30,10 +30,15 @@ async function resolve(from, spec) {
   }
   return null;
 }
-const productFiles = [
+const packageConfig = JSON.parse(await fs.readFile(path.join(root,"package.json"),"utf8"));
+const packageEntryFiles = Object.entries(packageConfig.scripts)
+  .filter(([name]) => name !== "test")
+  .flatMap(([,command]) => [...command.matchAll(/node\\s+(scripts\\/[A-Za-z0-9_./-]+\\.mjs)/g)].map(match => path.join(root,match[1])));
+const productFiles = [...new Set([
   ...await walk(path.join(root,"src/nexo")),
-  ...(await fs.readdir(path.join(root,"scripts"))).filter(n=>n.startsWith("nexo")&&n.endsWith(".mjs")).map(n=>path.join(root,"scripts",n))
-];
+  ...(await fs.readdir(path.join(root,"scripts"))).filter(n=>n.startsWith("nexo")&&n.endsWith(".mjs")).map(n=>path.join(root,"scripts",n)),
+  ...packageEntryFiles
+])];
 const imports = new Map(), computed = [];
 for (const file of productFiles) {
   const source = await fs.readFile(file,"utf8");
@@ -88,9 +93,32 @@ for (const file of productFiles) {
   assert.equal(source.includes("tests/nexo/support/continuity-test-support"),false,
     path.relative(root,file)+" must not import test-only fixture support");
 }
-const pkg=JSON.parse(await fs.readFile(path.join(root,"package.json"),"utf8"));
+const pkg=packageConfig;
 assert.equal(pkg.scripts["nexo:continuity:bootstrap"],"node scripts/nexo-continuity-bootstrap.mjs");
 assert.equal(Object.values(pkg.scripts).some(v=>/continuity-(?:store|bootstrap)-internal/.test(v)),false);
+
+for (const workflow of [
+  ".github/workflows/nexo-m0-acceptance.yml",
+  ".github/workflows/nexo-m0-chronicle.yml",
+  ".github/workflows/nexo-m0-mission-status.yml",
+  ".github/workflows/nexo-m0-repair-crash-cuts.yml",
+  ".github/workflows/nexo-m0-settlement-replay.yml",
+  ".github/workflows/nexo-mission-admission-continuity.yml"
+]) {
+  const source = await fs.readFile(path.join(root,workflow),"utf8");
+  for (const requiredPath of ["src/nexo/core/**","src/nexo/application/**","scripts/nexo-continuity*.mjs","tests/nexo/**"]) {
+    assert.equal(source.includes(requiredPath),true,workflow+" must trigger for P01-G boundary changes: "+requiredPath);
+  }
+}
+for (const requiredTest of [
+  "tests/nexo/p01g-continuity-no-bypass-guard.test.mjs",
+  "tests/nexo/continuity-store.test.mjs",
+  "tests/nexo/continuity-migration.test.mjs",
+  "tests/nexo/continuity-bootstrap-launcher.test.mjs",
+  "tests/nexo/continuity-contract.test.mjs",
+  "tests/nexo/continuity-service-options-input-guard.test.mjs"
+]) assert.equal(pkg.scripts.test.includes(requiredTest),true,"npm test must include "+requiredTest);
+
 const sensitive=new Set(["src/nexo/core/continuity-service.mjs","src/nexo/core/continuity-store.mjs",internalStore,internalBootstrap,"scripts/nexo-continuity.mjs","scripts/nexo-continuity-bootstrap.mjs"]);
 assert.deepEqual(computed.filter(p=>sensitive.has(p)),[],
   "computed dynamic imports in the bootstrap boundary are unsupported and remain STOP/UNKNOWN");
