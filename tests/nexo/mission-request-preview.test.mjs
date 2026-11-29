@@ -5,7 +5,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { parseNexoEntrypointArguments } from "../../scripts/nexo.mjs";
-import { openNexoContinuityOwner } from "../../scripts/nexo-continuity.mjs";
+import { openNexoContinuityOwnerWithTestFixture as openNexoContinuityOwner } from "./support/continuity-test-support.mjs";
 import { previewNexoMissionRequest } from "../../src/nexo/application/mission-request-preview.mjs";
 import { assertNexoMissionAdmission, NEXO_MISSION_ADMISSION_LIMITS } from "../../src/nexo/core/mission-admission-contract.mjs";
 

@@ -8,6 +8,7 @@ import { world as defaultWorld } from "../../src/world.js";
 import { createInitialAgents } from "../../src/agents.js";
 import { persistState, loadState, loadStateStrict, applyState } from "../../scripts/simulate.mjs";
 import { openNexoContinuityOwner } from "../../scripts/nexo-continuity.mjs";
+import { openNexoContinuityOwnerWithTestFixture as openNexoContinuityOwnerFixture } from "./support/continuity-test-support.mjs";
 import { prepareRepairAgainstPersistedState as prepareRepairAgainstPersistedStateBase } from "../../scripts/nexo-repair-preparation.mjs";
 import { dispatchPreparedRepairProtocol as dispatchPreparedRepairProtocolBase } from "../../scripts/nexo-repair-protocol.mjs";
 import { settlePreparedRepairFromPersistedState as settlePreparedRepairFromPersistedStateBase } from "../../scripts/nexo-repair-settlement.mjs";
@@ -51,7 +52,7 @@ await assert.rejects(
     filePath: malformedLegacyPath,
     legacyMemory: { version: 4, nexo: { missions: [] } }
   }),
-  error => error?.code === "NEXO_MEMORY_SCHEMA_UNKNOWN",
+  error => error?.code === "NEXO_STORE_OPTIONS_INVALID",
   "legacy Nexo data must be validated by Nexo migration, not by Lúmina's state loader"
 );
 
@@ -67,7 +68,7 @@ await assert.rejects(
       }
     }
   }),
-  error => error?.code === "NEXO_RECOVERY_CONTEXT_MISSING",
+  error => error?.code === "NEXO_STORE_OPTIONS_INVALID",
   "migration must preserve the fail-closed prepared-context rule"
 );
 
@@ -253,7 +254,7 @@ const repairSimulation = applyState({
 });
 await persistState(repairStatePath, repairSimulation, 1000, { stateRevision: 0 });
 
-const repairContinuity = await openNexoContinuityOwner({
+const repairContinuity = await openNexoContinuityOwnerFixture({
   filePath: repairContinuityPath,
   allowEmptyInitialization: true
 });

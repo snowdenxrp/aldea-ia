@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { openNexoContinuityOwner } from "../../scripts/nexo-continuity.mjs";
+import { openNexoContinuityOwnerWithTestFixture as openNexoContinuityOwner } from "./support/continuity-test-support.mjs";
 import { settlePreparedRepairFromPersistedState as settlePreparedRepairFromPersistedStateBase } from "../../scripts/nexo-repair-settlement.mjs";
 import { repairProtocolTestCapabilities } from "./repair-protocol-test-capabilities.mjs";
 const settlePreparedRepairFromPersistedState = options => settlePreparedRepairFromPersistedStateBase({ ...options, loadStateStrict: repairProtocolTestCapabilities.loadStateStrict });

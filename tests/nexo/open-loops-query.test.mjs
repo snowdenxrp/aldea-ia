@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { createNexoContinuityStore } from "../../src/nexo/core/continuity-store.mjs";
+import { createNexoContinuityStoreForTest as createNexoContinuityStore } from "./support/continuity-test-support.mjs";
 import { NEXO_CONTINUITY_SCHEMA } from "../../src/nexo/core/continuity-snapshot.mjs";
 import { recordNexoMissionInSnapshot } from "../../src/nexo/core/continuity-operations.mjs";
 import { NEXO_RESOURCE_LIMITS } from "../../src/nexo/core/resource-limits.mjs";

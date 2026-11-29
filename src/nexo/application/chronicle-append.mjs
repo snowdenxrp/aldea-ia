@@ -334,7 +334,6 @@ export async function runNexoChronicleAppend(options) {
   try {
     opened = await openNexoContinuityOwner({
       filePath: continuityPath,
-      allowEmptyInitialization: initializeContinuity,
       effectVerifiers: contracts.verifiers,
       lockDeadline, lockWaitMs
     });

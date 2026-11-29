@@ -5,7 +5,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { NEXO_RESOURCE_LIMITS } from "../../src/nexo/core/resource-limits.mjs";
-import { openNexoContinuityOwner } from "../../scripts/nexo-continuity.mjs";
+import { openNexoContinuityOwnerWithTestFixture as openNexoContinuityOwner } from "./support/continuity-test-support.mjs";
 
 const root = await fs.mkdtemp(path.join(os.tmpdir(), "nexo-preview-input-limit-"));
 const limit = NEXO_RESOURCE_LIMITS.missionPreviewInputBytes;

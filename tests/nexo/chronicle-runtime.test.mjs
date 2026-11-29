@@ -3,9 +3,9 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { openNexoContinuityOwner } from "../../scripts/nexo-continuity.mjs";
+import { openNexoContinuityOwnerWithTestFixture as openNexoContinuityOwner, createNexoContinuityStoreForTest as createNexoContinuityStore } from "./support/continuity-test-support.mjs";
 import { createNexoContinuityOwner } from "../../src/nexo/core/continuity-owner.mjs";
-import { createNexoContinuityStore } from "../../src/nexo/core/continuity-store.mjs";
+
 import { createNexoChronicleStore } from "../../src/nexo/core/chronicle-store.mjs";
 import { createNexoChronicleEffectContracts } from "../../src/nexo/adapters/chronicle-effect.mjs";
 import { createEffectAdapter } from "../../src/nexo/effect-adapter.js";
