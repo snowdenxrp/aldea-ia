@@ -4573,3 +4573,17 @@ Resultados estáticos sobre blobs completos:
 - Cinco workflows NCS inspeccionados declaran `actions/setup-node@v4` con `node-version: 22`. Es configuración de CI major-only, no patch exacto ni evidencia de ejecución/histórico; no verifica Node 26.4 en Termux/POCO ni semántica fs.rm en target.
 
 Claude items 1–4 quedan contestados en el plano de fuentes estáticas/configuración. No hay cambio de gates: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; mecanismo NONE; authorization NOT_EVALUATED; protected effects/commissioning STOP; NCS M0 INCOMPLETE. El seam fsModule.rename sigue pendiente de dictamen separado.
+
+
+## 2026-11-29 — Claude fragment review intake and next instructions
+
+Incoming Claude review again concludes B2 UNKNOWN/BLOCKING and explicitly states it lacked branch/repository access and normative source documents. Its inventory is fragment-limited; it does not supersede the complete source inventory and Continuity/actor/CI reconciliations already committed on this branch.
+
+Preserved report reconciliation and delta-only Claude instructions:
+- `NEXO_NCS/BUILD/NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md`
+- Commit: `1aa1fcc2b24f86eaddb360f5b9dba0c08bd25205`
+- Blob: `1583a991ff15182f271345cd315924dde7daf301`
+
+No source changes, tests, runtime, Termux/device operations, R1 experiments, lock cleanup/reclaim, or protected effects were performed. Claude's R5/Continuity acquire-cleanup and missing full acquireLock/readLockOwner requests are already covered by the previously committed complete evidence documents; do not repeat those audits. Next Claude task is to verify and reconcile the existing committed evidence against its fragment report, then provide a B2 evidence-sufficiency verdict. Keep the fsModule.rename seam review separate. Chronicle release error propagation remains an owner decision; no behavior change is authorized here.
+
+State unchanged: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; authorization NOT_EVALUATED; protected effects/commissioning STOP; NCS M0 INCOMPLETE.
