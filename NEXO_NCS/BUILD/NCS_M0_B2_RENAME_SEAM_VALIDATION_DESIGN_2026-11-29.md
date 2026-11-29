@@ -93,3 +93,69 @@ Si el entorno no puede demostrar identidad del objeto realmente afectado o conti
 Este documento no autoriza ejecutar el test, modificar runtime/tests/workflows, abrir una ventana R1, operar Continuity real, cleanup/readmission, bootstrap, commissioning ni efectos protegidos. La autorización M0 existente no elimina la necesidad de validar el diseño del oráculo.
 
 B2/P07-C sigue UNKNOWN/BLOCKING. B3/P05 sigue GAP/UNKNOWN/OPEN. Mecanismo seleccionado: NONE.
+
+---
+
+## 9. Revisión adversarial del diseño — disposición documental (2026-11-29)
+
+**Base revisada:** rama `ncs-m0-b2-claude-delta-reconciliation-2026-11-29`; diseño blob previo `5745fb810472cccf47489d6d539ede6a8593da92`; Continuity internal source blob `129ece5a2cd3d7cbe05e6cdac1dc7be653eb46d7`; Continuity test blob `5c622a3c3bd95ba996b57e7ee7037f43e33f06da`; P07 V2.3 normative blob `7a6fcd2e3d1c93fc725b43dd903f1d117efb9ee3`; V2.3 oracle blob `b6c4cdcfce1b21d8a6bba23d8df056b763cf002b`; B2 oracle blob `77de4871c87dd3faca295a570b281994a3ea8517`; ratified owner-policy application blob `4531aa5712622ccacbb1f71a8c08217ff8994843`.
+
+### Dictamen
+
+**VALID WITH CONDITIONS — únicamente como seam de caracterización de la operación de publicación `rename(tempPath,filePath)` para P07-18a/18b. NO ES un seam suficiente para validar cleanup/release de locks R1–R5 ni para cerrar B2/P07-C.**
+
+La inyección `fsModule.rename` no es un hook enteramente externo: `continuity-store-internal.mjs` recibe `fsModule` y `writeEnvelope()` invoca `fsModule.rename(tempPath,filePath)` en la ruta de persistencia del producto. Un wrapper que reciba esos argumentos y reenvíe exactamente una vez a `node:fs/promises.rename(from,to)` puede observar/intercalar en el límite de API real invocado por esa ruta. El test existente ya usa esta dependencia para simular fallo previo y respuesta perdida posterior a `fs.rename`; no contiene la sustitución adversarial propuesta.
+
+La validez es estrecha: demuestra el comportamiento de esa llamada de publicación, no la identidad/seguridad de los removedores de lock. Los cinco removedores R1–R5 son llamadas `fsModule.rm(...)` en otras rutas. Ningún wrapper de `rename` las intercepta. Tampoco convierte un `stat(path)` previo en prueba de identidad atómica en el instante de la syscall.
+
+### Hallazgos y corrección mínima
+
+| Severidad | Hallazgo | Disposición / corrección mínima |
+|---|---|---|
+| CRÍTICA | El diseño puede confundirse con evidencia B2 cleanup/release. `rename` no es ninguno de los removedores R1–R5. | Etiquetar todos los resultados como P07-18a/18b / publicación. No usarlos como prueba de R1–R5, P07-19 cleanup, R-OBJ/R-NAME de `rm` ni PASS agregado B2. |
+| ALTA | T3 propuesto (`fstat(B-fd)` + `stat(filePath)`) acredita igualdad observada en ese instante, no continuidad del nombre hasta la operación interna de Node/libuv. | Mantener fd/dirfd del padre y del sentinel; registrar mount/namespace y resolución; incorporar observación de eventos de namespace o syscall tracing validado en el entorno. Si no puede demostrarse la continuidad requerida, R-NAME = UNKNOWN. No afirmar que `stat` y `rename` forman una operación atómica. |
+| ALTA | APP-OWNER del destino protegido no nace de que B haya creado un sentinel ni de que el hash/token/path coincidan. | Registrar operación, rol y lifecycle de A-temp y B-sentinel por separado; demostrar la autoridad de A sobre el destino conforme al contrato. El sentinel adversarial no es atribuible a A. FS-OWNER permanece separado. |
+| ALTA | El subcaso COVERED no demuestra que B entra por P-03/P-04 antes de cualquier store read. El lock interno del store no equivale por sí solo a admisión de aplicación. | No etiquetar B como COVERED hasta probar la ruta pública efectiva, admisión antes del primer read y retención hasta el último uso. Con evidencia actual P09, clase conservadora = UNCLASSIFIABLE; no reclamar SERIALIZATION. |
+| MEDIA | La sustitución del destino debe respetar condiciones reales de `rename`. | Declarar source/destination en el mismo filesystem, tipos compatibles, destino preexistente, mount context y separar rename normal de NOREPLACE. `EXDEV`/tipos incompatibles = BLOCKED o INVALID, no evidencia de atomicidad. |
+| MEDIA | El diseño no define suficientemente el vínculo entre el resultado de negocio, release y readmission. | Registrar T6 como tres resultados independientes; ningún commit local implica release confirmado ni readmission segura. |
+| MEDIA | El diseño no vincula todavía evidencia a runtime/libuv y al target reclamado. | T7 debe fijar SHA de source/test, Node, libuv, filesystem/mount, entorno, actor class y evidencia cruda. Node 22 CI no caracteriza Node 26.4/Termux. |
+
+### Evaluación por actor
+
+**RAW:** el proceso B del fixture puede declararse RAW por construcción solo para el subcaso aislado si efectivamente ignora el protocolo. El resultado posible es caracterización del límite de `rename`; si el rename real desplaza el sentinel, es un contraejemplo para cualquier claim que pretenda proteger ese destino frente a ese actor. No demuestra que RAW-1/RAW-2 actuales alcancen el mismo objeto protegido ni permite generalizar a todo R1. No convertirlo en COVERED ni en PASS_GATE.
+
+**COVERED:** el diseño actual no demuestra esta clase. Un segundo proceso que simplemente llama al store o espera en un lock no es automáticamente participante cubierto. Debe acreditarse la ruta pública ratificada y la admisión P-03/P-04 antes de cualquier lectura persistente. Hasta entonces: `actor_B_class=UNCLASSIFIABLE`, `harness_verdict=UNKNOWN`, `result_class=NONE`, `product_state=UNKNOWN`; no se permite resultado SERIALIZATION.
+
+### Resultado V2.3 que el diseño podría producir
+
+| Subcaso / observación | harness_verdict | result_class | product_state | Límite |
+|---|---|---|---|---|
+| Wrapper ejecuta rename real y caracteriza reemplazo normal del destino, sin claim de protección | PASS | PASS_CARAC | UNKNOWN | Solo semántica de publicación en fixture |
+| RAW reemplaza el nombre destino y rename real desplaza el sentinel | FAIL si el claim exige proteger ese destino; PASS si solo caracteriza la primitiva | NONE en el contraejemplo; PASS_CARAC en caracterización | STOP para claim de protección; UNKNOWN para caracterización | No prueba prevalencia de RAW en target ni cierra B2 |
+| B supuestamente COVERED, pero no se demuestra admisión pública P-03/P-04 | UNKNOWN | NONE | UNKNOWN | No SERIALIZATION |
+| Wrapper no reenvía exactamente una vez, altera argumentos/orden o no alcanza rename real | INVALID | NONE | UNKNOWN | Seam inválido |
+| T3/T4 no enlazan el objeto afectado o falta continuidad de namespace | UNKNOWN | NONE | UNKNOWN | R-OBJ/R-NAME no demostrados |
+| Todos los criterios P07-18b completos para el actor y alcance concreto | PASS solo si controles/oráculo/fingerprint son válidos | PASS_GATE solo con gate_basis y dependencias completas | ESTABLISHED solo para ese gate | El diseño actual no satisface estas precondiciones |
+
+No se asigna ahora ningún resultado de ejecución: no se escribió ni ejecutó el test.
+
+### Observables T0–T7 que siguen faltando para un claim B2 admisible
+
+- **T0:** operación admitida, entrypoint real y clase de B demostrada antes del subcaso.
+- **T1:** APP-OWNER de cada objeto/operación/rol/lifecycle; FS-OWNER por separado.
+- **T2:** parent dirfd/namespace, mount context, nombre protegido, identidad de source/destination, fd y nlink baseline.
+- **T3:** argumentos exactos de la llamada real y observación fd-based del objeto; evidencia de continuidad R-NAME entre observación y operación efectiva.
+- **T4:** resultado de la operación efectiva y evidencia del objeto realmente afectado; no solo retorno del wrapper.
+- **T5:** fd, nombres, namespace, nlink y eventos transitorios; no solo estado final.
+- **T6:** resultado de negocio, release y readmission independientes.
+- **T7:** source/test SHA, blobs, Node/libuv exactos, filesystem/mount, actor class, comando/entorno y evidencia cruda.
+
+Para B2 cleanup/release, además falta un seam equivalente en cada operación destructiva real `rm` R1–R5, o una justificación verificable de por qué una única abstracción de cleanup las cubre. Este diseño de rename no aporta esa evidencia.
+
+### Disposición final y límites
+
+1. Conservar el diseño como candidato condicionado para caracterizar P07-18a/18b en filesystem de fixture real.
+2. No implementar ni ejecutar hasta cerrar revisión del oráculo y precondiciones; esta revisión documental no amplía autorización.
+3. No repetir inventario de removedores, caller census ni crash cuts.
+4. La ratificación posterior del propietario sobre lectura de owner se aplica a Continuity y Chronicle: ENOENT confirmado → `not_owned`; otros errores de lectura/I/O/parseo → `UNKNOWN`; bajo UNKNOWN no borrar ni readmitir. Esta decisión resuelve el punto semántico, pero el código actual aún contiene helpers que colapsan errores a null; no hay evidencia de enforcement.
+5. B2/P07-C permanece UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
