@@ -48,16 +48,18 @@ The probe is bounded; it does not hang indefinitely if the expected directory in
 - Current code/test blobs: Chronicle source `a239e50a1d9420337864d84f22c31391858cb820`; Chronicle test `de93c0e84cba9da1eb7ba6cfa8c5342ce1460c84`.
 - Remote compare against base: 3 commits ahead, 0 behind; exactly two files changed (Chronicle source and its test).
 
-## Validation status — NOT YET EXECUTED
+## Validation status — CI-VERIFIED PASS (2026-11-29)
 
-No Node test or CI result is claimed for this correction. This environment cannot resolve `github.com` for a local checkout, and the available GitHub connection here supports reading and repository writes but does not expose a workflow-dispatch action. The integrated workflow has `workflow_dispatch`; it must be run manually with this branch selected to obtain exact-SHA evidence.
+GitHub Actions run [46324636724](https://github.com/snowdenxrp/aldea-ia/actions/runs/46324636724), job `141540486384`, workflow `Nexo M0 — integrated acceptance regression`:
 
-Required command in the workflow:
-```sh
-node tests/nexo/chronicle-store.test.mjs && node tests/nexo/chronicle-runtime.test.mjs && node tests/nexo/entrypoint.test.mjs
-```
+- Branch: `ncs-m0-b2-chronicle-lock-release-race-2026-11-29`.
+- Exact checked-out and tested HEAD: `74452d987bda950c5e442d8014458571e6bc37c8` (matches the expected branch HEAD).
+- Workflow conclusion: `success`; job conclusion: `success`.
+- Steps 5–9 all completed successfully: canonical continuity admission/store; reconstruction/protected transition contracts; Chronicle store/runtime/public entrypoints; crash cuts/owner recovery; goal verification/outcome classification.
+- Job logs explicitly show `Nexo Chronicle store contract tests passed`, `Nexo Chronicle owner-backed runtime tests passed`, and the independent entrypoint contract passed.
+- Node: `v22.23.5`; runner: Ubuntu 26.04.1.
 
-A successful Chronicle store test is necessary but not sufficient. The runtime and entrypoint tests must also run; then inspect the full workflow result on the exact resulting SHA. If the Chronicle test still fails, preserve the residual directory listing/contents and continue diagnosis rather than adding cleanup retries that mask the cause.
+This establishes exact-SHA CI success for the integrated workflow and the included regression sequence. It does not prove the target Termux/POCO runtime or the outstanding B2/P07-C oracles. No residual-directory workaround or retry was added; the original test sequence passed as written.
 
 ## Gate impact
 
