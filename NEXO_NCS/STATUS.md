@@ -4461,3 +4461,23 @@ Commit: `bc2e63e476bb0b4b715b589d86860be635f5c4c5`.
 Verificación: lectura remota posterior confirmada.
 
 Siguiente acción externa: entregar a Claude ese encargo y traer su respuesta para reconciliar únicamente defectos/gaps concretos. B2 UNKNOWN/BLOCKING; B3 GAP/UNKNOWN, diferido. M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.
+
+
+### DELTA — RECONCILIACIÓN ADVERSARIAL CLAUDE DEL ORÁCULO B2 (2026-11-29)
+
+Se recibió y contrastó el informe adversarial de Claude contra P07 V2.2 + V2.3 y las fuentes O7/P09 disponibles. Dictamen: **ORACLE INCOMPLETE**; el claim anterior permitía confundir retención/STOP con cierre P07-C, RAW-1/RAW-2 estaban fusionados y faltaban campos/escenarios normativos.
+
+Se verificaron por contenido primario los blobs de ratificación:
+- P07 V2.2 + V2.3: `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`.
+- P07-A / O6-G5 / APP-OWNER / retención: `6cc5b21448abc3d31e284aebda0d1b7be3e32514`.
+La primera acta ratifica expresamente V2.2 base + V2.3 delta y conserva todos los gates abiertos; la segunda ratifica política de atribución/retención, no enforcement.
+
+Artefacto de reconciliación y overlay correctivo:
+- `BUILD/NCS_M0_B2_ORACLE_CLAUDE_ADVERSARIAL_RECONCILIATION_AND_CORRECTION_ADDENDUM_2026-11-29.md`
+- Commit: `2238afe6828d2d37427d2f3c7aed4e4a7d9fff25`.
+
+El addendum corrige documentalmente: (1) C-SAFE separado de C-GATE; (2) enumeración cerrada actor_B_class y regla anti-inferencia por UID/proceso/instalación/repo; (3) RAW-1 assistants.mjs separado de RAW-2 simulate.mjs/persistState, con niveles de evidencia; (4) T0–T7 ampliado con fd/dirfd, mount/namespace, componentes de ruta y FS-OWNER por objeto/proceso; (5) R-OBJ en T3 debe ser fd-based; (6) predicado de centinela y cambios transitorios; (7) tabla de resultado V2.3 §5.4; (8) clasificación explícita obligatoria P07-01…22; (9) APP-OWNER y agregación; (10) citas de ratificación/D6 y timeline condicional al seam real.
+
+Límites: no se reprodujeron las pruebas dinámicas RAW-1/RAW-2 reportadas por Claude; CI, repair-protocol, P07-18a y ciertos estados APP-OWNER requieren inspección de fuente adicional antes de fijarlos como hechos. No se ejecutó R1 ni pruebas. El addendum no se declara integración final del oráculo: resta completar la matriz 22/22 y verificar esas filas/fuentes.
+
+Estado: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN y diferido; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; protected effects/commissioning STOP; **NCS M0 INCOMPLETE**. Sin runtime/tests/CI/R1/Termux/POCO/stores/cleanup/readmission.
