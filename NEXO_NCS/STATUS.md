@@ -4439,3 +4439,14 @@ Oráculo actualizado:
 - Blob: `85497ab4d7806d88e439d6bf58d7e4916a8078d8`.
 
 B2 continúa UNKNOWN/BLOCKING. B3 sigue GAP/UNKNOWN y diferido. Mecanismo NONE. Sin implementación, tests, CI, R1, Termux/POCO, stores, cleanup, readmission ni commissioning. `authorization: NOT_EVALUATED`; protected effects STOP; NCS M0 INCOMPLETE.
+
+
+### DELTA — TRAZABILIDAD DEL ORÁCULO B2 A ESCENARIOS P07 (2026-11-29)
+
+Se añadió mapeo del oráculo B2 a P07-04/05/06/07/08/11/12/15/16/18b/19/21, conservando los límites de actor y resultado de V2.3. La agregación B2 exige todos los escenarios aplicables, APP-OWNER, R-OBJ/R-NAME, seam real, cobertura de actores y dependencias O7/P09 y O8/E2-E3. No existe PASS agregado por aprobar solo serialización COVERED.
+
+Oráculo actualizado:
+- Commit: `0388566df7c20c63e9a17413a94b41fa9228f082`.
+- Blob: `77de4871c87dd3faca295a570b281994a3ea8517`.
+
+Estado: especificación documental más precisa; no es ejecución ni cierre. B2 UNKNOWN/BLOCKING; B3 GAP/UNKNOWN; mecanismo NONE; sin tests/CI/R1/Termux/POCO ni efectos protegidos.
