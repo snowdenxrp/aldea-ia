@@ -152,3 +152,12 @@ Se ampliaron los casos de ambos stores para comprobar además que ENOENT origina
 **Próxima validación:** ejecutar exactamente `node tests/nexo/continuity-store.test.mjs` y `node tests/nexo/chronicle-store.test.mjs` en un entorno local/CI autorizado, registrando Node y SHA exactos. Después, revisar fallos sin debilitar oráculos. La aprobación del propietario autoriza la revisión/ejecución; no anticipa el resultado.
 
 El estado de B2/P07-C permanece UNKNOWN/BLOCKING; NCS M0 permanece INCOMPLETE.
+
+
+## 9. Ruta CI disponible para ejecutar la aprobación — 2026-11-29
+
+El workflow existente `Nexo M0 — integrated acceptance regression` (`.github/workflows/nexo-m0-acceptance.yml`) existe en `main`, acepta `workflow_dispatch`, configura Node 22 e incluye tanto `node tests/nexo/continuity-store.test.mjs` como `node tests/nexo/chronicle-store.test.mjs`, además de regresiones M0 relacionadas. Puede seleccionarse la rama `ncs-m0-b2-claude-delta-reconciliation-2026-11-29` al iniciar manualmente la ejecución desde GitHub Actions.
+
+Enlace: https://github.com/snowdenxrp/aldea-ia/actions/workflows/nexo-m0-acceptance.yml
+
+HEAD de la rama al preparar esta ruta: `a562df1825b780960aa81932ab8a1a63e1faf6e2`; comparación con base documental `3c87315a1eaf706250645000a92bbff19b248e27`: `ahead_by=20`, `behind_by=0`. La ejecución debe usar exactamente ese HEAD. El workflow debe informar el SHA de checkout y todos los jobs deben finalizar satisfactoriamente para registrar el resultado CI en ese SHA. La ejecución no ha sido disparada desde esta integración y por tanto sigue pendiente.
