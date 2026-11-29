@@ -50,7 +50,7 @@ const imports = new Map(), computed = [];
 for (const file of productFiles) {
   const source = await fs.readFile(file,"utf8");
   const rel = path.relative(root,file).split(path.sep).join("/");
-  if (/\bimport\(\s*(?!["'])/.test(source) || /\brequire\(\s*(?!["'])/.test(source)) computed.push(rel);
+  if (/\bimport\(\s*(?!["'])/.test(source) || /\brequire\(\s*(?!["'])/.test(source) || /\bcreateRequire\s*\(/.test(source)) computed.push(rel);
   for (const spec of specifiers(source)) {
     const target = await resolve(file,spec);
     if (!target) continue;
@@ -71,7 +71,7 @@ const guardFixture = path.join(root, "tests/nexo/guard-resolver-fixture.mjs");
 const absoluteStore = path.join(root, internalStore);
 assert.equal(await resolve(guardFixture, absoluteStore), await fs.realpath(absoluteStore));
 assert.equal(await resolve(guardFixture, pathToFileURL(absoluteStore).href), await fs.realpath(absoluteStore));
-assert.equal(await resolve(guardFixture, "../src/nexo/core/continuity-store-internal.mjs"),
+assert.equal(await resolve(guardFixture, "../../src/nexo/core/continuity-store-internal.mjs"),
   await fs.realpath(absoluteStore));
 await assert.rejects(
   resolve(guardFixture, "#nexo/continuity-store-internal"),
