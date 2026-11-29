@@ -74,3 +74,48 @@ Therefore this branch is a controlled implementation-preparation branch, not per
 - **NCS M0: INCOMPLETE.**
 
 No runtime/test/workflow/device/Termux/target-store changes, no R1 window, no bootstrap, no cleanup/readmission, no commissioning or protected effect occurred in this checkpoint.
+
+
+## 7. CORRECCIÓN DE PRECEDENCIA — RATIFICACIONES P07 Y DECISIONES DEL PROPIETARIO (2026-11-29)
+
+La afirmación de §4 y §6 de que P07 V2.3 «no está ratificada» queda **SUPERADA** por el acta primaria posterior recuperada de GitHub:
+
+- Acta: `NEXO_NCS/DECISIONS/NCS_M0_P07_V22_V23_OWNER_RATIFICATION_2026-11-27.md`.
+- Blob SHA: `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`.
+- Rama de registro: `ncs-m0-p07-v22-v23-final-ratification-review-2026-11-27`.
+- La decisión registra la aceptación expresa del propietario («Si estás de acuerdo, ratifico!»): tres documentos V2.2 como base y tres documentos V2.3 como delta normativa/oráculos/trazabilidad, prevaleciendo solo donde V2.3 corrige V2.2.
+
+La ratificación es **documental y limitada**. No selecciona mecanismo, no declara participantes COVERED, no cierra P05/P07/P09/O7/O8/O9/E2/E3, no cambia `authorization: NOT_EVALUATED`, no levanta STOP y no autoriza por sí sola efectos protegidos.
+
+También se recuperó el acta primaria de decisiones reservadas:
+- `NEXO_NCS/DECISIONS/NCS_M0_P07_A_P05_O6_OWNER_DECISIONS_2026-11-27.md`, blob `6cc5b21448abc3d31e284aebda0d1b7be3e32514`.
+- P07-A: raíz única explícita; aliases/rutas/montajes ambiguos => STOP/UNKNOWN; hardlinks de archivos se clasifican por separado. No elige raíz constitucional P01/P02.
+- P05 O6/G5: reclasificación manual del propietario por incidente, con expediente de evidencia; ningún PID/lock/token/TTL/timestamp/ausencia autoriza reclasificación.
+- APP-OWNER: atribución exacta por operación/objeto/rol/lifecycle, separada de FS-OWNER; si no se demuestra, retener residuo y UNKNOWN/BLOCKED.
+- Residuos: retención indefinida durante M0; sin TTL/cuota/purga automática; presión de almacenamiento => STOP y revisión del propietario.
+- Estas decisiones fijan política/autoridad, no implementan enforcement ni seleccionan primitivas.
+
+**Efecto en este checkpoint:** eliminar P07 V2.3 no ratificada como dependencia de autoridad. La implementación de pre-read admission sigue bloqueada por dependencias técnicas reales: P05 enforcement durable/interproceso y resolución aprobada por incidente aún no implementados; P07-C/B2 replacement-safe cleanup y B3 durable BLOCKED siguen UNKNOWN/BLOCKING; P08 mapping está ratificado, pero resolver común, gramática CLI y compatibilidad efectiva siguen sin implementación/evidencia; P09 externo/dinámico sigue UNKNOWN. No se reabre ni repite el censo de callers.
+
+## 8. Secuencia técnica actualizada
+
+1. Tratar P07 V2.2+V2.3 y las decisiones P07-A/O6/APP-OWNER/residuos como contratos ratificados dentro de sus límites exactos.
+2. No seleccionar una primitiva por inferencia. Mantener mecanismo P07 = NONE SELECTED.
+3. La siguiente unidad de análisis será reconciliar los oráculos B2/B3 y O1/O2/O4/O5/O6 contra las decisiones ratificadas, identificando para cada uno: propiedad requerida, seam real, evidencia que ya existe, evidencia faltante y si puede probarse sin R1/target. No repetir los inventarios ni el crash-cut analysis existentes; solo registrar deltas que resulten de las decisiones del 27-11.
+4. Mantener separados O7/P09 (cobertura de actores), O8/E2-E3 (fingerprint/target R1) y O9 (resultado de negocio vs release/readmisión). Un PASS de harness o CI de repo no sustituye esas pruebas.
+5. No modificar runtime/tests/workflows ni ejecutar Termux/POCO, stores, bootstrap, cleanup, readmission o commissioning hasta que la unidad B2/B3 produzca un diseño suficiente, las dependencias aplicables estén resueltas y exista autorización concreta para el tipo de ejecución.
+
+## 9. Estado corregido
+
+- P07 V2.2+V2.3: **RATIFICADO como contrato documental limitado (2026-11-27)**.
+- P07-A: **política ratificada**; implementación/evidencia pendiente.
+- P05 O6/G5: **autoridad/procedimiento manual ratificado**; evidencia operativa pendiente.
+- APP-OWNER y retención de residuos: **política ratificada**; enforcement pendiente.
+- P05-C: **RATIFICADA**; P05: **OPEN**.
+- P07-C: **UNKNOWN / BLOCKING**; B2 y B3 no demostrados; mecanismo seleccionado: **NINGUNO**.
+- P09 pre-read: **OPEN / NOT ENFORCED**; externos/dinámicos: **UNKNOWN / OPEN**.
+- P08 mapping: **RATIFICADO**; implementación/resolución CLI: pendiente.
+- O7: **UNKNOWN / OPEN**; O8: **UNKNOWN**; O9: **PARTIAL**; E2/E3: **PARTIAL**.
+- `authorization: NOT_EVALUATED`; commissioning/efectos protegidos **STOP**; NCS M0 **INCOMPLETO**.
+
+No hubo cambios de runtime/tests/workflows, pruebas, CI, R1, Termux/POCO, stores, bootstrap, cleanup, readmisión ni efectos protegidos en esta corrección documental.
