@@ -136,3 +136,37 @@ The review fetched the guard, fixture helper, production facade/service, interna
 6. Only after those targeted corrections, rerun the relevant tests and exact-SHA CI, then perform independent review of the correction diff.
 
 This pass does not establish a live production bypass and does not authorize broad redesign. No implementation or test files were modified. P01-G remains pending independent test review; P09 remains OPEN/UNKNOWN; P05 remains OPEN; P07-C remains UNKNOWN/BLOCKING; NCS M0 remains INCOMPLETE. `authorization: NOT_EVALUATED`; commissioning and protected effects remain STOP.
+
+
+## Follow-up adversarial corrections and exact-SHA verification — 2026-11-29
+
+The bounded corrections for the previously recorded R-TEST-03 through R-TEST-08 were applied on this isolated branch. The compare range is implementation baseline `e356f62560d4eb107bd57f2c5ffc341e8893b91d` through code/test SHA `49796e164b4fd34fa9dcd252055414fa1d3143f1`; GitHub compare reports 22 commits ahead, 0 behind, and nine changed paths. No unrelated product/runtime surface was changed in this correction range.
+
+### Corrections present in the reviewed diff
+
+- **R-TEST-03:** on fixture initialization conflict, the test-only helper now loads the persisted snapshot and requires exact deep equality with the intended fixture; mismatch fails fixture setup.
+- **R-TEST-04:** deterministic CI invokes the P01-G guard in a separate workflow step after `npm test`; deleting it from `npm test` can no longer silently remove the CI guard execution.
+- **R-TEST-05:** the real foreground CLI is exercised through a pseudo-terminal without exporting the private runner. Tests cover exact displayed-digest confirmation and successful first publication, exact-digest confirmation after expiry (blocked/no write), and a mismatched digest (blocked/no write).
+- **R-TEST-06:** a runtime contract test asserts the production facade has exactly `loadCurrent` and `commitIfCurrent`, is frozen, and does not create the store on construction.
+- **R-TEST-07/08:** the guard canonicalizes relative, absolute, and `file://` paths with realpath; unsupported non-relative/package-alias specifiers fail closed; literal CommonJS `require()` is included; computed `import()`, computed `require()`, and `createRequire()` are rejected across the declared product roots; the scanner expands through the transitive local import closure and rejects local product imports escaping the repository root.
+
+### CI evidence
+
+Exact code/test SHA: `49796e164b4fd34fa9dcd252055414fa1d3143f1`.
+
+GitHub Actions returned **9/9 workflows completed SUCCESS**, each with `head_sha` equal to that exact SHA. The deterministic workflow's job log confirms:
+- `npm test` success;
+- independent P01-G architecture guard success;
+- public store facade runtime contract success;
+- positive, expired, and mismatched foreground bootstrap CLI protocol tests completed;
+- bounded temporary cleanup regression success.
+
+Deterministic workflow: https://github.com/snowdenxrp/aldea-ia/actions/runs/46225039562
+
+### Review disposition and claim boundary
+
+The correction diff was compared against the implementation baseline and source-reviewed for scope and assertion preservation. This source review was performed by the change author and **is not the independent approval required by the ratified M0 authorization declaration**. Owner review/approval of the test changes remains pending. The author does not self-approve these tests.
+
+The guard proves only the declared repository product roots and their statically resolved local dependency closure. It does not prove the absence of external consumers, arbitrary reflective loaders, or actors outside the declared universe. Therefore P09 remains OPEN/UNKNOWN; no universal no-bypass claim is made.
+
+P01-G implementation and its bounded tests are technically corrected and CI-verified at the exact SHA above, but the P01-G review gate remains pending owner approval of the test modifications and reconciliation of its declared-universe boundary. P05 remains OPEN; P07-C remains UNKNOWN/BLOCKING; E2/E3 remain PARTIAL; NCS M0 remains INCOMPLETE. No merge to `main`, new R1 window, protected Continuity access, real bootstrap, commissioning, repair execution, or protected effect occurred. `authorization: NOT_EVALUATED`; protected effects STOP.
