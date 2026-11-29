@@ -4607,3 +4607,16 @@ Se registran como observaciones estáticas no ejecutadas: posible lock-directory
 Decisión pendiente del propietario: semántica de release ante errores de lectura/parseo de owner distintos de ausencia confirmada, aclarando si aplica a Continuity y Chronicle. No se seleccionó alternativa ni se modificó comportamiento.
 
 Sin cambios de código/tests/runtime/CI/R1/Termux/POCO ni efectos protegidos. Estado sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+
+## B2 owner ratification — lock-owner read error contract (2026-11-29)
+
+The owner explicitly ratified the recommended policy for **both** Continuity and Chronicle:
+
+- Confirmed `ENOENT` when reading the lock-owner record maps to `not_owned`.
+- Any other read, I/O, or parse error maps to `UNKNOWN`; it must not be collapsed into `not_owned`.
+- Under `UNKNOWN`, do not delete the lock and do not permit readmission; preserve fail-closed behavior.
+- Apply the same semantic contract to both modules.
+- This is an owner-level semantic decision only. It does **not** authorize implementation, tests, runtime/R1/Termux execution, filesystem experiments, CI, commissioning, or protected effects. Any such work remains subject to the existing M0 authorization boundaries and evidence requirements.
+
+B2 remains **UNKNOWN/BLOCKING** until the outstanding reachability, destructive-syscall identity/ownership, target-runtime, adversarial, and exact-SHA CI evidence is established. This ratification does not constitute a B2 PASS or M0 closure.
