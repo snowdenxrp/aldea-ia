@@ -119,6 +119,22 @@ for (const requiredTest of [
   "tests/nexo/continuity-service-options-input-guard.test.mjs"
 ]) assert.equal(pkg.scripts.test.includes(requiredTest),true,"npm test must include "+requiredTest);
 
+
+const deterministicWorkflow = await fs.readFile(path.join(root,".github/workflows/nexo-deterministic-tests.yml"),"utf8");
+assert.equal(deterministicWorkflow.includes("ncs-m0-p01g-no-bypass-implementation-2026-11-28"),true,
+  "the exact implementation branch must run the full npm test suite in CI");
+for (const workflow of [
+  ".github/workflows/nexo-m0-acceptance.yml",
+  ".github/workflows/nexo-m0-chronicle.yml",
+  ".github/workflows/nexo-m0-mission-status.yml",
+  ".github/workflows/nexo-m0-repair-crash-cuts.yml",
+  ".github/workflows/nexo-m0-settlement-replay.yml"
+]) {
+  const source = await fs.readFile(path.join(root,workflow),"utf8");
+  assert.equal(source.includes("ncs-m0-p01g-no-bypass-implementation-2026-11-28"),true,
+    workflow+" must run on the isolated P01-G implementation branch");
+}
+
 const sensitive=new Set(["src/nexo/core/continuity-service.mjs","src/nexo/core/continuity-store.mjs",internalStore,internalBootstrap,"scripts/nexo-continuity.mjs","scripts/nexo-continuity-bootstrap.mjs"]);
 assert.deepEqual(computed.filter(p=>sensitive.has(p)),[],
   "computed dynamic imports in the bootstrap boundary are unsupported and remain STOP/UNKNOWN");
