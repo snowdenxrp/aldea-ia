@@ -15,7 +15,7 @@ HEAD remoto de la rama tras el checkpoint documental: `3979e18d9530ba5ed4b565f88
 
 Aprobación de pruebas registrada: [NCS_M0_B2_OWNER_APPROVAL_LOCK_OWNER_TEST_CHANGES_2026-11-29.md](DECISIONS/NCS_M0_B2_OWNER_APPROVAL_LOCK_OWNER_TEST_CHANGES_2026-11-29.md), commit `73037cb87a85d720ec49c6df91e719fbf701e130`, blob `b8b61e21d7bb61687a93a15fffbe05566eaffb5e`.
 
-HEAD remoto actual: `d8bcd2ae1c91ec0ef0eb6e28e088a98f832d909d` (21 commits ahead, 0 behind de la base documental). Snapshot de código/tests aprobado: `a562df1825b780960aa81932ab8a1a63e1faf6e2`. Workflow CI Node 22 con `workflow_dispatch`: [Nexo M0 integrated acceptance](https://github.com/snowdenxrp/aldea-ia/actions/workflows/nexo-m0-acceptance.yml); ejecución manual pendiente sobre la rama actual.
+Snapshot de código/tests aprobado: `a562df1825b780960aa81932ab8a1a63e1faf6e2`. El tip de documentación evoluciona con cada checkpoint; la comparación remota más reciente confirma que la rama está adelantada respecto de la base documental y no tiene commits por detrás. Workflow CI Node 22 con `workflow_dispatch`: [Nexo M0 integrated acceptance](https://github.com/snowdenxrp/aldea-ia/actions/workflows/nexo-m0-acceptance.yml); ejecución manual pendiente sobre la rama actual.
 
 **Estado de validación:** cambios de código y pruebas preservados y verificados en remoto. Las modificaciones de pruebas permanecen pendientes de revisión/aprobación del propietario conforme a V2.1 §4. No se ejecutaron tests locales ni CI; los estados de checks consultados están vacíos y el entorno no pudo clonar por falta de resolución de red. No se ejecutaron R1, Termux, POCO ni experimentos de filesystem. No declarar TESTED ni CI-VERIFIED.
 
