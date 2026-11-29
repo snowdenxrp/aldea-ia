@@ -4337,3 +4337,12 @@ SHA exacto de código/tests: `ce2f32b7f5f47eb8122c184e11de2f0718c390e1`. Los cua
 Run determinista: https://github.com/snowdenxrp/aldea-ia/actions/runs/46225217972.
 
 La aprobación del propietario sobre las modificaciones de tests sigue pendiente; no hay autoaprobación del autor. P01-G no se declara cerrado. P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; NCS M0 INCOMPLETO. `authorization: NOT_EVALUATED`; commissioning y protected effects STOP.
+
+
+## DELTA — P01-G OWNER APPROVAL AND FOLLOW-UP GUARD REVIEW (2026-11-29)
+
+El propietario aprobó expresamente las modificaciones de tests P01-G descritas en el checkpoint, limitado a continuar su revisión/cierre dentro de la autorización M0 ya ratificada. No aprueba P09/P05/P07-C ni commissioning/efectos protegidos; no sustituye revisión independiente ni CI exacto.
+
+La revisión independiente identificó una omisión adicional del guard: `module.require()` y `process.mainModule.require()`. Se añadieron extracción de imports literales y rechazo de llamadas calculadas, con self-checks, en SHA de código/tests `68bb9469cac6f186c637f84a0d4a5417655d1446`. La fuente se recuperó de GitHub y se confirmó la presencia de las correcciones. CI exacto para ese SHA está PENDIENTE; los checks del SHA anterior no se heredan.
+
+P01-G OPEN hasta CI exacto y aceptación del límite de claim; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETO. `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
