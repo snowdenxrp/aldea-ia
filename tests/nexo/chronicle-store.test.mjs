@@ -126,6 +126,86 @@ if (result.status !== "committed") process.exitCode = 1;`;
   assert.equal(crossProcessEntries.length, 2);
   assert.deepEqual(new Set(crossProcessEntries.map(entry => entry.operationKey)), new Set(["cross-process-a", "cross-process-b"]));
 
+  // A contender must not recreate a lock directory while its previous owner is
+  // removing owner.json and recursively releasing that same directory.
+  const releaseRacePath = path.join(root, "release-race.json");
+  const releaseRaceBase = createNexoChronicleStore({ filePath: releaseRacePath });
+  assert.equal((await releaseRaceBase.initialize()).status, "committed");
+  const releaseRaceLock = releaseRacePath + ".lock";
+  const releaseRaceOwnerPath = path.join(releaseRaceLock, "owner.json");
+  let releaseGapOpenedResolve;
+  const releaseGapOpened = new Promise(resolve => { releaseGapOpenedResolve = resolve; });
+  let allowReleaseResolve;
+  const allowRelease = new Promise(resolve => { allowReleaseResolve = resolve; });
+  const fsWithReleaseGap = {
+    ...fs,
+    rm: async (target, ...args) => {
+      if (String(target) === releaseRaceLock) {
+        await fs.rm(releaseRaceOwnerPath, { force: true });
+        releaseGapOpenedResolve();
+        await allowRelease;
+      }
+      return fs.rm(target, ...args);
+    }
+  };
+  const releasingStore = createNexoChronicleStore({
+    filePath: releaseRacePath,
+    fsModule: fsWithReleaseGap
+  });
+  const firstReleaseRaceAppend = releasingStore.append({
+    operationKey: "release-race:first",
+    content: "first owner commits"
+  });
+  await releaseGapOpened;
+
+  let missingOwnerObservedResolve;
+  const missingOwnerObserved = new Promise(resolve => { missingOwnerObservedResolve = resolve; });
+  let lockDirectoryObservedResolve;
+  const lockDirectoryObserved = new Promise(resolve => { lockDirectoryObservedResolve = resolve; });
+  const fsForReleaseRaceContender = {
+    ...fs,
+    open: async (target, ...args) => {
+      try {
+        return await fs.open(target, ...args);
+      } catch (error) {
+        if (String(target) === releaseRaceOwnerPath && error?.code === "ENOENT") {
+          missingOwnerObservedResolve();
+        }
+        throw error;
+      }
+    },
+    stat: async (target, ...args) => {
+      const result = await fs.stat(target, ...args);
+      if (String(target) === releaseRaceLock) lockDirectoryObservedResolve();
+      return result;
+    }
+  };
+  const contendingStore = createNexoChronicleStore({
+    filePath: releaseRacePath,
+    fsModule: fsForReleaseRaceContender,
+    lockWaitMs: 1000
+  });
+  const secondReleaseRaceAppend = contendingStore.append({
+    operationKey: "release-race:second",
+    content: "second owner commits"
+  });
+  await Promise.all([missingOwnerObserved, lockDirectoryObserved]);
+  allowReleaseResolve();
+  const releaseRaceResults = await Promise.all([
+    firstReleaseRaceAppend,
+    secondReleaseRaceAppend
+  ]);
+  assert.deepEqual(releaseRaceResults.map(result => result.status), ["committed", "committed"],
+    "a contender waits for the previous lock directory to disappear before acquiring it");
+  const releaseRaceObserved = await releaseRaceBase.loadCurrent();
+  assert.equal(releaseRaceObserved.storeRevision, 2);
+  assert.deepEqual(new Set(releaseRaceObserved.entries.map(entry => entry.operationKey)), new Set([
+    "release-race:first",
+    "release-race:second"
+  ]));
+  await assert.rejects(() => fs.access(releaseRaceLock), error => error?.code === "ENOENT",
+    "the completed release race leaves no replacement or orphan lock");
+
   // Failed lock owner-record creation must clean up the directory created by this process.
   const ownerFailurePath = path.join(root, "owner-write-failure.json");
   const fsWithOwnerWriteFailure = {
