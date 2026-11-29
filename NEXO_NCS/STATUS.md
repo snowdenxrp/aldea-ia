@@ -4622,3 +4622,23 @@ The owner explicitly ratified the recommended policy for **both** Continuity and
 B2 remains **UNKNOWN/BLOCKING** until the outstanding reachability, destructive-syscall identity/ownership, target-runtime, adversarial, and exact-SHA CI evidence is established. This ratification does not constitute a B2 PASS or M0 closure.
 
 Canonical decision record: `NEXO_NCS/DECISIONS/NCS_M0_B2_OWNER_RATIFICATION_LOCK_OWNER_READ_ERROR_CONTRACT_2026-11-29.md` (commit `3b7f44d44e6f571855a4312a2d422f999a85ba3e`).
+
+
+## DELTA — REVISIÓN ADVERSARIAL DEL SEAM fsModule.rename (2026-11-29)
+
+Se añadió la revisión adversarial al artefacto canónico existente:
+- BUILD/NCS_M0_B2_RENAME_SEAM_VALIDATION_DESIGN_2026-11-29.md
+- Commit: f95a08596956d2e91eb44f778daf9fafb9ca2364
+- Blob verificado remotamente: 1cbcc2a6f92cd7624f2516730e48c702d02eaa55
+
+Dictamen: VALID WITH CONDITIONS, limitado a caracterización de publicación rename(tempPath,filePath) para P07-18a/18b en fixture de filesystem real. No es seam de cleanup/release de locks R1–R5 y no cierra B2/P07-C. La llamada está dentro de la ruta real de writeEnvelope() y el wrapper puede reenviar a fs.rename real; sin embargo, T3 fstat(fd)+stat(path) no demuestra por sí solo continuidad R-NAME hasta la operación efectiva, ni APP-OWNER del destino.
+
+Disposiciones:
+- RAW: solo caracterización del límite; si el rename real desplaza el sentinel, es contraejemplo para cualquier claim de protección de ese destino. No demuestra por sí solo activación/alcance de RAW-1/RAW-2 en el target.
+- COVERED: no demostrado. El segundo proceso debe probar entrada por la ruta pública y admisión P-03/P-04 antes de cualquier store read. Con la evidencia actual, no asignar COVERED ni declarar SERIALIZATION.
+- Los resultados de esta prueba no pueden extrapolarse a los cinco removedores rm de lock ni a P07-19 cleanup.
+- No se implementó ni ejecutó test; no hubo CI/R1/Termux/POCO ni efectos protegidos.
+
+Corrección de precedencia: la decisión del propietario del 2026-11-29 sobre errores de lectura de lock-owner ya resuelve la cuestión semántica para ambos módulos. Cualquier mención anterior en esta rama a “decisión pendiente del propietario” queda SUPERSEDIDA. La implementación aún no demuestra enforcement del contrato ratificado.
+
+Estado sin promoción: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; authorization: NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE. Próximo paso seguro: resolver si el diseño se mantiene únicamente como prueba P07-18a/18b y completar el oráculo/observabilidad antes de cualquier autorización de implementación o ejecución.
