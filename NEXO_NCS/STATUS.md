@@ -4620,3 +4620,5 @@ The owner explicitly ratified the recommended policy for **both** Continuity and
 - This is an owner-level semantic decision only. It does **not** authorize implementation, tests, runtime/R1/Termux execution, filesystem experiments, CI, commissioning, or protected effects. Any such work remains subject to the existing M0 authorization boundaries and evidence requirements.
 
 B2 remains **UNKNOWN/BLOCKING** until the outstanding reachability, destructive-syscall identity/ownership, target-runtime, adversarial, and exact-SHA CI evidence is established. This ratification does not constitute a B2 PASS or M0 closure.
+
+Canonical decision record: `NEXO_NCS/DECISIONS/NCS_M0_B2_OWNER_RATIFICATION_LOCK_OWNER_READ_ERROR_CONTRACT_2026-11-29.md` (commit `3b7f44d44e6f571855a4312a2d422f999a85ba3e`).
