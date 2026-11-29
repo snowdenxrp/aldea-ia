@@ -4375,3 +4375,18 @@ GitHub confirmó tras crear y actualizar la rama hija P09:
 - Rama de trabajo P09 head: `c2e00f0a163ff14a205aebc4dfc7d9c43752b566`.
 
 No se modificaron main ni los heads/bases de PR #110/#111.
+
+## DELTA CORRECTIVA — PRECEDENCIA DE RATIFICACIONES P07 (2026-11-29)
+
+La nota del checkpoint P09 que afirmaba «P07 V2.3 no está ratificada» queda SUPERADA por el acta primaria del propietario recuperada directamente de GitHub:
+
+- `DECISIONS/NCS_M0_P07_V22_V23_OWNER_RATIFICATION_2026-11-27.md`, blob `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`: ratifica los tres documentos P07 V2.2 como base y los tres P07 V2.3 como delta normativa/oráculos/trazabilidad, solo en los puntos corregidos.
+- `DECISIONS/NCS_M0_P07_A_P05_O6_OWNER_DECISIONS_2026-11-27.md`, blob `6cc5b21448abc3d31e284aebda0d1b7be3e32514`: ratifica P07-A (raíz única; aliases ambiguos STOP/UNKNOWN), O6/G5 (reclasificación manual del propietario por incidente), APP-OWNER estricto (objeto/operación/rol/lifecycle) y retención indefinida de residuos durante M0.
+
+Alcance: decisiones de contrato/política; no seleccionan mecanismo, no demuestran enforcement, no declaran actores COVERED, no cierran P05/P07/P09/O7/O8/O9/E2/E3, no cambian `authorization: NOT_EVALUATED` ni levantan commissioning/efectos protegidos STOP.
+
+**Estado corregido de dependencias:** P07 V2.2+V2.3 documentalmente RATIFICADO; P07-A y O6/G5/APP-OWNER/residuos ratificados como política. P05 sigue OPEN por enforcement durable/interproceso y resolución no implementados; P07-C sigue UNKNOWN/BLOCKING (B2 replacement-safe y B3 durable BLOCKED no demostrados); P09 pre-read sigue OPEN/NOT ENFORCED y externos/dinámicos UNKNOWN; P08 mapping está RATIFICADO pero resolver/gramática/compatibilidad efectiva siguen pendientes. Mecanismo P07 seleccionado: NINGUNO.
+
+La secuencia continúa con reconciliación focalizada de B2/B3 y O1/O2/O4/O5/O6 contra las decisiones del 27-11, sin repetir el inventario estático ni el análisis crash-cut existentes. No runtime/tests/CI/Termux/POCO/stores/bootstrap/cleanup/readmission/commissioning ni efectos protegidos en esta actualización.
+
+NCS M0 permanece **INCOMPLETO**; `authorization: NOT_EVALUATED`; commissioning y efectos protegidos **STOP**.
