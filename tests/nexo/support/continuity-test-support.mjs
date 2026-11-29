@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { isDeepStrictEqual } from "node:util";
 import { createNexoContinuityStoreInternal } from "../../../src/nexo/core/continuity-store-internal.mjs";
 import { bootstrapNexoContinuityStoreInternal } from "../../../src/nexo/core/continuity-bootstrap-internal.mjs";
 import { openNexoContinuityOwner } from "../../../src/nexo/core/continuity-service.mjs";
@@ -23,7 +24,14 @@ export async function openNexoContinuityOwnerWithTestFixture(options = {}) {
   }
   if (snapshot) {
     const result = await createNexoContinuityStoreInternal({ filePath, lockDeadline, lockWaitMs }).initialize(snapshot);
-    if (result.status !== "committed" && result.status !== "conflict") {
+    if (result.status === "conflict") {
+      const persisted = await createNexoContinuityStoreInternal({ filePath, lockDeadline, lockWaitMs }).loadCurrent();
+      if (persisted.status !== "loaded" || !isDeepStrictEqual(persisted.snapshot, snapshot)) {
+        const error = new Error("NEXO_TEST_CONTINUITY_FIXTURE_CONFLICT_MISMATCH");
+        error.code = "NEXO_TEST_CONTINUITY_FIXTURE_CONFLICT_MISMATCH";
+        throw error;
+      }
+    } else if (result.status !== "committed") {
       const error = new Error(result.code ?? "NEXO_TEST_CONTINUITY_FIXTURE_SEED_FAILED");
       error.code = result.code ?? "NEXO_TEST_CONTINUITY_FIXTURE_SEED_FAILED";
       throw error;
