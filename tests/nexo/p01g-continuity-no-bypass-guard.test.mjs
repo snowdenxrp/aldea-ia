@@ -23,6 +23,12 @@ function specifiers(source) {
   ]) { let m; while ((m = re.exec(source))) out.add(m[1]); }
   return [...out];
 }
+function hasComputedLoader(source) {
+  return /\\bimport\\s*(?:\\/\\*[\\s\\S]*?\\*\\/\\s*)?\\(\\s*(?!["'])/.test(source)
+    || /\\brequire\\s*(?:\\/\\*[\\s\\S]*?\\*\\/\\s*)?\\(\\s*(?!["'])/.test(source)
+    || /\\b(?:module\\s*\\.\\s*require|process\\s*\\.\\s*mainModule\\s*\\.\\s*require)\\s*\\(\\s*(?!["'])/.test(source)
+    || /\\bcreateRequire\\s*(?:\\/\\*[\\s\\S]*?\\*\\/\\s*)?\\(/.test(source);
+}
 async function resolve(from, spec) {
   if (spec.startsWith("node:")) return null;
   let base;
@@ -53,7 +59,7 @@ const imports = new Map(), computed = [];
 for (const file of productFiles) {
   const source = await fs.readFile(file,"utf8");
   const rel = path.relative(root,file).split(path.sep).join("/");
-  if (/\bimport\s*(?:\/\*[\s\S]*?\*\/\s*)?\(\s*(?!["'])/.test(source) || /\brequire\s*(?:\/\*[\s\S]*?\*\/\s*)?\(\s*(?!["'])/.test(source) || /\bcreateRequire\s*(?:\/\*[\s\S]*?\*\/\s*)?\(/.test(source)) computed.push(rel);
+  if (hasComputedLoader(source)) computed.push(rel);
   for (const spec of specifiers(source)) {
     const target = await resolve(file,spec);
     if (!target) continue;
@@ -67,6 +73,13 @@ for (const file of productFiles) {
     imports.get(key).add(rel);
   }
 }
+assert.deepEqual(specifiers('module.require("./private.mjs"); process.mainModule.require("./other.mjs");'),
+  ["./private.mjs", "./other.mjs"],
+  "literal module.require and process.mainModule.require edges must be included");
+assert.equal(hasComputedLoader('module.require(target)'), true,
+  "computed module.require calls must fail closed");
+assert.equal(hasComputedLoader('process.mainModule.require(target)'), true,
+  "computed process.mainModule.require calls must fail closed");
 const sorted = s => [...s].sort();
 assert.deepEqual(sorted(imports.get(internalStore)??[]),["src/nexo/core/continuity-bootstrap-internal.mjs","src/nexo/core/continuity-store.mjs"],
   "private store implementation may be imported only by the bootstrap primitive and the restricted production facade");
