@@ -57,7 +57,7 @@ if (scriptProbe.status !== 0) {
     assert.equal(persisted.schema, "NEXO_CONTINUITY_STORE");
     assert.equal(persisted.storeRevision, 0);
     assert.deepEqual(persisted.snapshot, {
-      schema: "NEXO_CONTINUITY",
+      schema: "NEXO_OPERATIONAL_CONTINUITY",
       schemaVersion: 1,
       missions: [],
       attempts: [],
