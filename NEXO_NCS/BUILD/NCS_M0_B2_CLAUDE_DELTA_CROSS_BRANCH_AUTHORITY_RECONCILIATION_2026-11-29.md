@@ -85,3 +85,8 @@ No option is selected here and no code change is authorized by this report.
 - NCS M0: **INCOMPLETE**.
 
 Read-only review only. No code, tests, runtime, CI, R1, Termux/POCO, filesystem mutation, lock cleanup/reclaim, readmission, or protected effects were performed. No mechanism was selected. The `fsModule.rename` seam remains a separate publication question and is not B2 lock-cleanup evidence.
+
+
+## Subsequent owner ratification — 2026-11-29
+
+The owner explicitly ratified the lock-owner read-error contract for both Continuity and Chronicle: confirmed `ENOENT` → `not_owned`; all other read/I/O/parse errors → `UNKNOWN`; under `UNKNOWN`, do not delete the lock or permit readmission. The canonical decision record is `NEXO_NCS/DECISIONS/NCS_M0_B2_OWNER_RATIFICATION_LOCK_OWNER_READ_ERROR_CONTRACT_2026-11-29.md` (commit `3b7f44d44e6f571855a4312a2d422f999a85ba3e`). The ratification does not authorize implementation or execution and does not change B2's UNKNOWN/BLOCKING verdict.
