@@ -145,6 +145,57 @@ if (result.status !== "committed") process.exitCode = 1;`;
   );
   await assert.rejects(() => fs.access(String(ownerFailurePath) + ".lock"), error => error?.code === "ENOENT");
 
+  // Owner-record reads distinguish confirmed absence from I/O and parse uncertainty.
+  for (const scenario of [
+    { name: "enoent", kind: "open-enoent", expected: { status: "not_owned" } },
+    { name: "read-eio", kind: "read-eio", expected: { status: "unknown", code: "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN" } },
+    { name: "malformed", kind: "malformed", expected: { status: "unknown", code: "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN" } }
+  ]) {
+    const targetPath = path.join(root, `owner-read-${scenario.name}.json`);
+    const lockPath = targetPath + ".lock";
+    const ownerPath = path.join(lockPath, "owner.json");
+    const fsWithOwnerReadDisposition = {
+      ...fs,
+      open: async (target, ...args) => {
+        if (String(target) !== ownerPath) return fs.open(target, ...args);
+        if (scenario.kind === "open-enoent") {
+          throw Object.assign(new Error("simulated missing owner record"), { code: "ENOENT" });
+        }
+        if (scenario.kind === "read-eio") {
+          return {
+            read: async () => { throw Object.assign(new Error("simulated owner read failure"), { code: "EIO" }); },
+            close: async () => {}
+          };
+        }
+        const bytes = Buffer.from("{broken");
+        let offset = 0;
+        return {
+          read: async (buffer, bufferOffset, length) => {
+            const bytesRead = Math.min(length, bytes.length - offset);
+            if (bytesRead > 0) bytes.copy(buffer, bufferOffset, offset, offset + bytesRead);
+            offset += bytesRead;
+            return { bytesRead };
+          },
+          close: async () => {}
+        };
+      }
+    };
+    const scenarioStore = createNexoChronicleStore({
+      filePath: targetPath,
+      fsModule: fsWithOwnerReadDisposition
+    });
+    const scenarioResult = await scenarioStore.initialize();
+    assert.equal(scenarioResult.status, "blocked");
+    assert.equal(scenarioResult.code, "NEXO_CHRONICLE_LOCK_RELEASE_FAILED");
+    assert.deepEqual(scenarioResult.lockRelease, scenario.expected,
+      `Chronicle owner-read disposition must be ${scenario.expected.status} for ${scenario.kind}`);
+    await assert.doesNotReject(() => fs.access(lockPath),
+      "Chronicle must preserve the lock after absent or UNKNOWN owner reads");
+    await assert.doesNotReject(() => fs.access(targetPath),
+      "Chronicle must disclose persisted initialization while blocking handoff");
+    await fs.rm(lockPath, { recursive: true, force: true });
+  }
+
   // If the existing lock's age cannot be inspected, fail closed rather than wait forever.
   const lockStatFailurePath = path.join(root, "lock-stat-failure.json");
   const lockStatFailureLock = String(lockStatFailurePath) + ".lock";
