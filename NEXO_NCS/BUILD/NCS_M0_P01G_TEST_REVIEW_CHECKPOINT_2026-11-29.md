@@ -67,3 +67,22 @@ The guard scans `src/nexo/**`, selected `scripts/nexo*.mjs` files, and script en
 3. Determine whether the current repository contains any actual unsupported import mechanism or whether R-TEST-01/R-TEST-02 remain only bounded coverage gaps.
 4. Decide whether R-TEST-03 merits a narrow test-only correction; do not change code during review without recording the finding and scope.
 5. Persist final review results and any accepted correction in GitHub with commit and remote verification.
+
+
+### R-TEST-04 — The guard cannot enforce its own inclusion in the test command (medium-severity regression-resistance gap)
+
+The guard asserts that `package.json`'s `test` script contains its own path, but that assertion executes only if the guard is already invoked. If a later change removes the guard from `npm test`, the guard is no longer run and cannot detect its own omission. The inspected deterministic workflow invokes only `npm test` (plus a separate cleanup test), so it does not independently invoke the P01-G guard. The current package script does include the guard, and the reviewed SHA ran it successfully; this is a future-regression enforcement gap, not evidence that the current CI skipped it.
+
+### R-TEST-05 — Successful interactive bootstrap CLI path is not covered (confirmed coverage gap)
+
+`continuity-bootstrap-launcher.test.mjs` covers argument parsing, read-only preflight, non-interactive rejection, and the internal bootstrap primitive through the test helper. It does not exercise the successful foreground CLI branch that prints the operation digest, accepts the exact `PUBLICAR <digest>` response, enforces expiry, invokes bootstrap, and emits the resulting STOP/NOT_EVALUATED state. The CLI runner is deliberately no longer exported, and the current test invokes the real CLI only in a non-TTY process, so the positive confirmation path is not tested. No successful real bootstrap was run as part of this review.
+
+### R-TEST-06 — Production facade's restricted API is checked statically, not at runtime (low-to-medium coverage gap)
+
+The store contract tests now construct the internal store through the test-only helper because they require `initialize` and `initializeExclusive`. The production facade's absence of those methods is checked by source-text assertions in the P01-G guard, but there is no direct runtime assertion that `createNexoContinuityStore()` exposes exactly `loadCurrent` and `commitIfCurrent`. The current facade implementation visibly returns that exact frozen object; this finding concerns regression coverage, not a current exposure.
+
+## Review update — 2026-11-29
+
+The review has additionally compared the relevant changed test files at the base and implementation SHAs. The migrations to `continuity-test-support.mjs` preserve the existing filesystem/lock/race tests against the actual internal store implementation while moving fixture seeding behind a test-only helper. The migration and simulation-restart tests now explicitly assert production rejection of legacy-memory and empty-initialization options before using test-only fixture seeding for historical state scenarios. No changed assertion was found to turn a production rejection into a production success.
+
+The newly identified R-TEST-04 through R-TEST-06 are test-regression and coverage gaps. They do not demonstrate a current production bypass. Review remains IN PROGRESS; no P01-G/P09 closure is claimed.
