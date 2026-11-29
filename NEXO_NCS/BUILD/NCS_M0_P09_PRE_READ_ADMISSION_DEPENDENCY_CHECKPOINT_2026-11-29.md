@@ -119,3 +119,19 @@ También se recuperó el acta primaria de decisiones reservadas:
 - `authorization: NOT_EVALUATED`; commissioning/efectos protegidos **STOP**; NCS M0 **INCOMPLETO**.
 
 No hubo cambios de runtime/tests/workflows, pruebas, CI, R1, Termux/POCO, stores, bootstrap, cleanup, readmisión ni efectos protegidos en esta corrección documental.
+
+
+## 10. EJECUCIÓN DEL SIGUIENTE PASO — CROSSWALK B2/B3 (2026-11-29)
+
+La reconciliación focalizada prevista en §8 ya se completó y quedó preservada en:
+`BUILD/NCS_M0_B2_B3_RATIFIED_DECISIONS_TO_EVIDENCE_CROSSWALK_2026-11-29.md`, commit `174947d127e0d22f9f9186ff1fed837d60c02816`.
+
+Conclusiones del crosswalk:
+- B2: política APP-OWNER/FS-OWNER, R-OBJ/R-NAME y retención ratificadas; cleanup replacement-safe no demostrado. No se autoriza cleanup.
+- B3: P05-C y O6/G5 definen UNKNOWN/BLOCKED y autoridad manual, pero falta enforcement durable observable por proceso nuevo, anti-reinitialization y evidencia crash/target.
+- O1/O4/O5 GAP/UNKNOWN; O2 POLICY RATIFIED / ENFORCEMENT OPEN; O6 POLICY DECIDED / INCIDENT EVIDENCE PENDING.
+- Ninguna familia evaluada ni la composición candidata satisface conjuntamente B2+B3. Mecanismo seleccionado: NONE.
+
+**Siguiente unidad:** evaluación de suficiencia/no-suficiencia de la composición candidata, propiedad por propiedad, con contraejemplos residuales. Esta evaluación será documental y no elegirá arquitectura. Si el resultado sigue sin demostrar las propiedades, se registrará el límite como UNKNOWN/STOP y se pasará a la siguiente obligación M0 independiente que pueda avanzar sin R1 ni efectos protegidos.
+
+El STATUS canónico registra la corrección de ratificación y este crosswalk en los commits `876a4aadfa3d8d7b7c7b8dfba0d8490533401469` y `cc19b31604abf33a98b88cc1a04c470e2429f240`. La rama sigue aislada; `main` y PR #110/#111 no se modificaron.
