@@ -2,18 +2,20 @@
 
 El contrato ratificado por el propietario para Continuity y Chronicle ya tiene una implementación acotada preservada en esta rama. La semántica aplicada es: ENOENT confirmado al abrir `owner.json` => `not_owned`; cualquier error de lectura/cierre, límite o parseo => `UNKNOWN`; UNKNOWN conserva el lock y bloquea el handoff/readmission.
 
-Registro técnico canónico: [NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md](BUILD/NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md), sección 7, commit `3979e18d9530ba5ed4b565f881274b90607aa965`, blob `ce29edecb9099c4b6d50937106f1b3a102af441d`.
+Registro técnico canónico: [NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md](BUILD/NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md), secciones 7–8, commit `858b5294e0341e17bccd5d5935779dd06baed8fb`, blob `895536efb840b3cb3848a2dd4160e283723f3c3f`.
 
 Commits de implementación y tests:
 - lector bounded con distinción de error de apertura: `960376f48d4285827abeea45e20045c9287d1c64`;
 - Continuity: `23d0c814c4b7de15f2c8b0f2228154f19c127a83`;
 - Chronicle: `5dc7896777a3f8ee79bb34abf1cc0ba46a6bb5ff`;
 - pruebas Continuity: blob final `ce48688de513f93af3087d20644e50501ce960b6` en HEAD `dcf842d96279e1d3c23e07be516ffb68152255c9`;
-- pruebas Chronicle: blob final `c5190109f7da3b809b60cc04e68a43f92ca30bd5` en snapshot de código/tests `dcf842d96279e1d3c23e07be516ffb68152255c9`.
+- pruebas Chronicle: commit de ampliación `cfcdcf8e0a09654a651416b1ce148979c019f68e`, blob `e70f989aef612d9e2790b36dd94d6a4868ab3d5c`.
 
 HEAD remoto de la rama tras el checkpoint documental: `3979e18d9530ba5ed4b565f881274b90607aa965`. Snapshot de código/tests: `dcf842d96279e1d3c23e07be516ffb68152255c9`.
 
-**Estado de validación:** cambios de código y pruebas preservados y verificados en remoto. Las modificaciones de pruebas permanecen pendientes de revisión/aprobación del propietario conforme a V2.1 §4. No se ejecutaron tests locales, CI, R1, Termux, POCO ni experimentos de filesystem; no declarar TESTED ni CI-VERIFIED.
+Aprobación de pruebas registrada: [NCS_M0_B2_OWNER_APPROVAL_LOCK_OWNER_TEST_CHANGES_2026-11-29.md](DECISIONS/NCS_M0_B2_OWNER_APPROVAL_LOCK_OWNER_TEST_CHANGES_2026-11-29.md), commit `73037cb87a85d720ec49c6df91e719fbf701e130`, blob `b8b61e21d7bb61687a93a15fffbe05566eaffb5e`.
+
+**Estado de validación:** cambios de código y pruebas preservados y verificados en remoto. Las modificaciones de pruebas permanecen pendientes de revisión/aprobación del propietario conforme a V2.1 §4. No se ejecutaron tests locales ni CI; los estados de checks consultados están vacíos y el entorno no pudo clonar por falta de resolución de red. No se ejecutaron R1, Termux, POCO ni experimentos de filesystem. No declarar TESTED ni CI-VERIFIED.
 
 **Límites:** esto solo aplica la semántica de lectura ratificada. No demuestra R1–R5, R-OBJ/R-NAME, reachability, actor classification, P09, ni durabilidad P05/B3. No cambia el mecanismo P07 (NONE), no autoriza cleanup/readmission destructivo, commissioning ni efectos protegidos.
 
