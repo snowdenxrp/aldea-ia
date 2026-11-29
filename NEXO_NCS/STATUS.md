@@ -1,21 +1,21 @@
 ## DELTA PRIORITARIA — IMPLEMENTACIÓN DEL CONTRATO DE LECTURA LOCK-OWNER (2026-11-29)
 
-El contrato ratificado por el propietario para Continuity y Chronicle ya tiene una implementación acotada preservada en esta rama. La semántica aplicada es: ENOENT confirmado al abrir \`owner.json\` => \`not_owned\`; cualquier error de lectura/cierre, límite o parseo => \`UNKNOWN\`; UNKNOWN conserva el lock y bloquea el handoff/readmission.
+El contrato ratificado por el propietario para Continuity y Chronicle ya tiene una implementación acotada preservada en esta rama. La semántica aplicada es: ENOENT confirmado al abrir `owner.json` => `not_owned`; cualquier error de lectura/cierre, límite o parseo => `UNKNOWN`; UNKNOWN conserva el lock y bloquea el handoff/readmission.
 
-Registro técnico canónico: [NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md](BUILD/NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md), sección 7, commit \`50ac732c467ebc9e6da68441c429deecf8a37896\`, blob \`e7b4707b013a894414f42d5b609121ec85598317\`.
+Registro técnico canónico: [NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md](BUILD/NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md), sección 7, commit `3e10bfc5acc97b8bbc330617f8139778846d0e23`, blob `9c29bafd58e09cb9143723f5b3741133c561d9ad`.
 
 Commits de implementación y tests:
-- lector bounded con distinción de error de apertura: \`960376f48d4285827abeea45e20045c9287d1c64\`;
-- Continuity: \`23d0c814c4b7de15f2c8b0f2228154f19c127a83\`;
-- Chronicle: \`5dc7896777a3f8ee79bb34abf1cc0ba46a6bb5ff\`;
-- pruebas Continuity: \`378093aa38edac237ce3821d7b515fb5def3962c\`;
-- pruebas Chronicle: \`6da0352db33b86d44cac4ecf528e11126238e998\`.
+- lector bounded con distinción de error de apertura: `960376f48d4285827abeea45e20045c9287d1c64`;
+- Continuity: `23d0c814c4b7de15f2c8b0f2228154f19c127a83`;
+- Chronicle: `5dc7896777a3f8ee79bb34abf1cc0ba46a6bb5ff`;
+- pruebas Continuity: blob final `ce48688de513f93af3087d20644e50501ce960b6` en HEAD `dcf842d96279e1d3c23e07be516ffb68152255c9`;
+- pruebas Chronicle: blob final `c5190109f7da3b809b60cc04e68a43f92ca30bd5` en HEAD `dcf842d96279e1d3c23e07be516ffb68152255c9`.
 
 **Estado de validación:** cambios de código y pruebas preservados y verificados en remoto. Las modificaciones de pruebas permanecen pendientes de revisión/aprobación del propietario conforme a V2.1 §4. No se ejecutaron tests locales, CI, R1, Termux, POCO ni experimentos de filesystem; no declarar TESTED ni CI-VERIFIED.
 
 **Límites:** esto solo aplica la semántica de lectura ratificada. No demuestra R1–R5, R-OBJ/R-NAME, reachability, actor classification, P09, ni durabilidad P05/B3. No cambia el mecanismo P07 (NONE), no autoriza cleanup/readmission destructivo, commissioning ni efectos protegidos.
 
-Estado sin promoción: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; \`authorization: NOT_EVALUATED\`; commissioning/protected effects STOP; **NCS M0 INCOMPLETE**.
+Estado sin promoción: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETE**.
 
 ---
 
@@ -3169,9 +3169,9 @@ Corrección precisa del estado previo: sí hay guard de arquitectura parcial; fa
 
 # CHECKPOINT — D3: CONTRATO PÚBLICO DE INSTANCIA Y FRONTERA ASSISTANTS (2026-10-23)
 
-Se propuso el contexto único de instancia: raíz explícita y validada; paths Chronicle/Continuity derivados internamente; contexto de admisión no falsificable por un booleano; operaciones completas dentro de una frontera común; helpers sin reentrada. CLI inicial recomendada: \`--root\`, sin env override, raíz existente obligatoria y sin bootstrap implícito. Chronicle pasa solo la raíz al child, que es dueño del lock.
+Se propuso el contexto único de instancia: raíz explícita y validada; paths Chronicle/Continuity derivados internamente; contexto de admisión no falsificable por un booleano; operaciones completas dentro de una frontera común; helpers sin reentrada. CLI inicial recomendada: `--root`, sin env override, raíz existente obligatoria y sin bootstrap implícito. Chronicle pasa solo la raíz al child, que es dueño del lock.
 
-Se fijó propuesta explícita para \`scripts/assistants.mjs\`: integración compuesta; world-state y memoria Lúmina quedan fuera de la raíz Nexo en esta fase; solo la suboperación Continuity puede entrar a través de la API de instancia. No se promete atomicidad entre ficheros y \`NEXO_CONTINUITY_PATH\` no será override productivo del modo root. La exclusión \`NEXO_M0_OPTION_A_EFFECT_EXCLUDED\` permanece intacta.
+Se fijó propuesta explícita para `scripts/assistants.mjs`: integración compuesta; world-state y memoria Lúmina quedan fuera de la raíz Nexo en esta fase; solo la suboperación Continuity puede entrar a través de la API de instancia. No se promete atomicidad entre ficheros y `NEXO_CONTINUITY_PATH` no será override productivo del modo root. La exclusión `NEXO_M0_OPTION_A_EFFECT_EXCLUDED` permanece intacta.
 
 Se añadieron gates de inventario, API, lock, no-bypass, concurrencia, migración, seguridad y CI al contrato. Esto avanza el diseño pero no cierra D1/D2/D3: faltan cierre reproducible de callers, semántica probada de lock/canonicalización y decisión de compatibilidad de assistants. Runtime, tests y workflows sin cambios. Estado canónico: M0 INCOMPLETO; autorización NOT_EVALUATED; raíz legítima PENDING/UNKNOWN; efectos protegidos STOP.
 
