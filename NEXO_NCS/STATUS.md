@@ -4364,3 +4364,14 @@ Reutiliza D1–D6 ratificadas y los inventarios existentes. La inspección focal
 No se implementa todavía la admisión: P05 sigue OPEN (C ratificada, enforcement durable/interproceso y readmission sin resolver); P07-C sigue UNKNOWN/BLOCKING y P07 V2.3 no está ratificada; P08 conserva cuestiones de gramática/compatibilidad CLI; P09 externo/dinámico permanece UNKNOWN. Inventar un lock o cleanup path-based aquí violaría los gates. La rama queda como preparación controlada; sin cambios runtime/tests/workflows ni operación de dispositivo.
 
 P01-G bootstrap no-bypass: CI-VERIFIED dentro de roots/sintaxis declarados en SHA `68bb9469cac6f186c637f84a0d4a5417655d1446` (9/9 Actions exact-SHA). P09 pre-read: OPEN/NOT ENFORCED; P09 externo/dinámico: UNKNOWN/OPEN. P05 OPEN; P07-C UNKNOWN/BLOCKING; P08 OPEN; O7 UNKNOWN/OPEN; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETO**.
+
+
+### Verificación de aislamiento de ramas — 2026-11-29
+
+GitHub confirmó tras crear y actualizar la rama hija P09:
+- `main` permanece en `49495f8105e80ad5a98c63fe5cc0ed64ecfd7cb6`.
+- PR #110 permanece OPEN/DRAFT, head `d8b5ca8720908d926acc18130614cce132a43b5d`, base `4d6432cd74af7c24c15b5a3c4bd1dbb79f181bc8`.
+- PR #111 permanece OPEN/DRAFT, head `ae6234f71d773a4d9276bbc1810fa71edd6f1eee`, base `0ba10bdee61e34e8592fa3138499f5e6337d3b0a`.
+- Rama de trabajo P09 head: `c2e00f0a163ff14a205aebc4dfc7d9c43752b566`.
+
+No se modificaron main ni los heads/bases de PR #110/#111.
