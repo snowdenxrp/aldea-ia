@@ -112,3 +112,27 @@ The guard's `resolve(from, spec)` immediately returns `null` unless the specifie
 The scanner collects computed dynamic imports across all `productFiles`, but asserts only that none occur in the `sensitive` set of six fixed paths. A computed import added to another product file (for example, a new module under `src/nexo/**` or a Nexo script) is not rejected by this assertion and does not create an importer edge. The final log says computed imports outside the checked boundary remain UNKNOWN-STOP, but the test itself passes rather than failing or explicitly blocking the gate when that unknown surface is present. This is consistent with leaving the broader universe unknown, but it prevents the guard from proving a no-bypass property across all declared product roots.
 
 These two findings sharpen R-TEST-01: the guard is a useful bounded regression check for ordinary relative imports, but its current parser/resolver does not fail closed for every alternate specifier form. P01-G must not be described as universally no-bypass on the strength of this guard alone.
+
+
+## Adversarial source-validation pass — 2026-11-29
+
+The review fetched the guard, fixture helper, production facade/service, internal store/bootstrap primitive, launcher test, package manifest, and deterministic workflow directly at implementation SHA `e356f62560d4eb107bd57f2c5ffc341e8893b91d`. This was source inspection only; no code or tests were changed and no local execution is claimed.
+
+### Confirmed behavioral details
+
+- **R-TEST-03 strengthened:** the fixture helper first checks whether the target path is missing, then calls the internal `initialize(snapshot)`. If the store reports either `committed` or `conflict`, the helper proceeds to open the production owner. The internal store returns `conflict` when the destination exists. Therefore a file appearing between the helper's pre-check and initialization can be silently accepted as the fixture, without verifying snapshot equality. Narrow correction: on `conflict`, load the persisted snapshot through the internal store and require deep equality with the intended fixture; otherwise fail the fixture setup. This is a test-helper integrity issue, not a production API bypass.
+- **R-TEST-06 confirmed:** the production facade currently returns a frozen object containing exactly `loadCurrent` and `commitIfCurrent`. Its restricted runtime shape is correct in the inspected implementation, but the guard checks this with source regexes and no dedicated runtime contract assertion was found. Add a runtime test for exact own keys, method callability, and frozen status; this is regression coverage, not a current exposure.
+- **R-TEST-05 confirmed:** the launcher test invokes the real CLI only in a non-TTY process and tests the bootstrap primitive through test support. The foreground positive-confirmation branch (digest display, exact `PUBLICAR <digest>`, expiry enforcement, actual CLI result) remains untested. Preserve the private runner boundary; any added test must exercise the real foreground protocol without exporting an injectable production runner or widening private bootstrap reachability.
+- **R-TEST-04 confirmed:** the deterministic workflow runs `npm test` but does not independently invoke the P01-G guard. The guard's assertion that it appears in `npm test` cannot detect its own removal because it would then no longer execute. Narrow CI correction: add a separate explicit guard invocation to the deterministic workflow, in addition to the full suite.
+- **R-TEST-07/08 reconfirmed:** the resolver returns `null` for every specifier not beginning with `.`; computed imports are rejected only for the six hard-coded sensitive paths. Thus alternate literal specifiers and computed imports elsewhere in the declared product roots can evade importer accounting. No actual production importer using those forms was established by this source pass.
+
+### Disposition and correction order
+
+1. Treat R-TEST-07/08 as the primary guard-integrity blockers: make unsupported resolution forms fail closed or resolve them canonically, and reject computed imports across the full declared product roots unless explicitly justified and separately proven safe.
+2. Close R-TEST-04 with an independently invoked CI guard.
+3. Close R-TEST-03 by verifying the exact persisted fixture after a conflict.
+4. Add the runtime facade contract for R-TEST-06.
+5. Design a real positive CLI protocol test for R-TEST-05 without exposing the private runner.
+6. Only after those targeted corrections, rerun the relevant tests and exact-SHA CI, then perform independent review of the correction diff.
+
+This pass does not establish a live production bypass and does not authorize broad redesign. No implementation or test files were modified. P01-G remains pending independent test review; P09 remains OPEN/UNKNOWN; P05 remains OPEN; P07-C remains UNKNOWN/BLOCKING; NCS M0 remains INCOMPLETE. `authorization: NOT_EVALUATED`; commissioning and protected effects remain STOP.
