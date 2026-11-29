@@ -4450,3 +4450,14 @@ Oráculo actualizado:
 - Blob: `77de4871c87dd3faca295a570b281994a3ea8517`.
 
 Estado: especificación documental más precisa; no es ejecución ni cierre. B2 UNKNOWN/BLOCKING; B3 GAP/UNKNOWN; mecanismo NONE; sin tests/CI/R1/Termux/POCO ni efectos protegidos.
+
+
+### DELTA — PAQUETE DE REVISIÓN ADVERSARIAL CLAUDE B2 (2026-11-29)
+
+Se preparó un encargo puntual de solo lectura para Claude sobre el oráculo B2 actualizado, con referencias exactas a los documentos P07 V2.2+V2.3 ratificados, el crosswalk B2/B3 y la evaluación O7. No solicita repetir el inventario de locks, caller census ni crash cuts; no autoriza implementación ni R1.
+
+Artefacto: `BUILD/NCS_M0_B2_ORACLE_ADVERSARIAL_REVIEW_REQUEST_CLAUDE_2026-11-29.md`.
+Commit: `bc2e63e476bb0b4b715b589d86860be635f5c4c5`.
+Verificación: lectura remota posterior confirmada.
+
+Siguiente acción externa: entregar a Claude ese encargo y traer su respuesta para reconciliar únicamente defectos/gaps concretos. B2 UNKNOWN/BLOCKING; B3 GAP/UNKNOWN, diferido. M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.
