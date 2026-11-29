@@ -117,14 +117,14 @@ State unchanged: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NO
 
 **Autoridad aplicable:** ratificación del propietario del contrato de lectura `owner.json` para Continuity y Chronicle. ENOENT confirmado en `open()` => `not_owned`; cualquier otro error de I/O/lectura/cierre o parseo => `UNKNOWN`; ante UNKNOWN no borrar lock ni permitir readmission. Decisión preservada en `NEXO_NCS/DECISIONS/NCS_M0_B2_OWNER_RATIFICATION_LOCK_OWNER_READ_ERROR_CONTRACT_2026-11-29.md`, commit de ratificación `9b89b9efd0dd11264bf85ba5e1f76bdf7321c49b`.
 
-**Base de código:** rama `ncs-m0-b2-claude-delta-reconciliation-2026-11-29`, base documental `3c87315a1eaf706250645000a92bbff19b248e27`. Los nueve commits siguientes están en secuencia y el último fue comparado contra esa base: `ahead_by=9`, `behind_by=0`; HEAD verificado: `dcf842d96279e1d3c23e07be516ffb68152255c9`.
+**Base de código:** rama `ncs-m0-b2-claude-delta-reconciliation-2026-11-29`, base documental `3c87315a1eaf706250645000a92bbff19b248e27`. El snapshot de código/tests quedó en `dcf842d96279e1d3c23e07be516ffb68152255c9` (comparación contra la base: `ahead_by=9`, `behind_by=0`). Después se añadieron cuatro commits documentales; HEAD remoto de la rama en este checkpoint: `2101a922f23357925ba2fde1bb62a590e087562f` (`ahead_by=13`, `behind_by=0`).
 
 | Archivo | Commit | Blob remoto verificado | Cambio |
 |---|---|---|---|
 | `src/nexo/core/resource-limits.mjs` | `960376f48d4285827abeea45e20045c9287d1c64` | `a15fa2f7466fcf4dfeb901d6a919878455c5e16a` | Nuevo lector acotado que distingue ENOENT de apertura de errores de lectura/cierre/tamaño |
 | `src/nexo/core/continuity-store-internal.mjs` | `23d0c814c4b7de15f2c8b0f2228154f19c127a83` | `c13cfc2b14d46880307b73179bac9f9134dae894` | Resultado tipado `not_owned/read/unknown`; release no elimina bajo UNKNOWN; acquire falla cerrado |
 | `src/nexo/core/chronicle-store.mjs` | `5dc7896777a3f8ee79bb34abf1cc0ba46a6bb5ff` | `3b29a92075b7baaff86db09707e393cf7cff9a30` | Mismo contrato que Continuity; UNKNOWN bloquea handoff y readmission |
-| `tests/nexo/continuity-store.test.mjs` | versión final presente en HEAD `dcf842d96279e1d3c23e07be516ffb68152255c9` | `ce48688de513f93af3087d20644e50501ce960b6` | Casos ENOENT/EACCES de apertura, EIO de lectura/cierre y JSON malformado |
+| `tests/nexo/continuity-store.test.mjs` | blob final en snapshot de código/tests `dcf842d96279e1d3c23e07be516ffb68152255c9` | `ce48688de513f93af3087d20644e50501ce960b6` | Casos ENOENT/EACCES de apertura, EIO de lectura/cierre y JSON malformado |
 | `tests/nexo/chronicle-store.test.mjs` | `dcf842d96279e1d3c23e07be516ffb68152255c9` | `c5190109f7da3b809b60cc04e68a43f92ca30bd5` | Casos ENOENT/EACCES de apertura, EIO de lectura/cierre y JSON malformado |
 
 **Disposición del cambio:** implementación y pruebas propuestas preservadas remotamente; blobs verificados. La comparación GitHub de `3c87315...` a `dcf842d...` reporta exactamente siete archivos y nueve commits.
