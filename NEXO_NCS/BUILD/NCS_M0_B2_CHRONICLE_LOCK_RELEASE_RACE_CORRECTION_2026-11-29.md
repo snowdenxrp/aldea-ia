@@ -2,6 +2,8 @@
 
 ## Scope and provenance
 
+Owner authorization: the user explicitly instructed in this conversation, “Corrige y continúa en el cierre de M0”. This authorizes this bounded Chronicle correction and its regression test under the existing M0 V2.1 boundary; it does not ratify B2, authorize P07-C commissioning, or permit protected effects.
+
 - Work branch: `ncs-m0-b2-chronicle-lock-release-race-2026-11-29`
 - Exact base SHA: `501964b081b5929b3dcb980ceb45e9b995517a9a`
 - Code/test snapshot before this report: `6988fb9e99f8530a08701d0fc0544a7dac6eefd9`
