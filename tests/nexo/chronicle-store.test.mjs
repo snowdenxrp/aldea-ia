@@ -189,12 +189,18 @@ if (result.status !== "committed") process.exitCode = 1;`;
     operationKey: "release-race:second",
     content: "second owner commits"
   });
-  await Promise.all([missingOwnerObserved, lockDirectoryObserved]);
+  await missingOwnerObserved;
+  const lockDirectoryWasObserved = await Promise.race([
+    lockDirectoryObserved.then(() => true),
+    new Promise(resolve => setTimeout(() => resolve(false), 250))
+  ]);
   allowReleaseResolve();
   const releaseRaceResults = await Promise.all([
     firstReleaseRaceAppend,
     secondReleaseRaceAppend
   ]);
+  assert.equal(lockDirectoryWasObserved, true,
+    "a contender confirms the ownerless lock directory still exists before retrying acquisition");
   assert.deepEqual(releaseRaceResults.map(result => result.status), ["committed", "committed"],
     "a contender waits for the previous lock directory to disappear before acquiring it");
   const releaseRaceObserved = await releaseRaceBase.loadCurrent();
