@@ -2,14 +2,16 @@
 
 El contrato ratificado por el propietario para Continuity y Chronicle ya tiene una implementación acotada preservada en esta rama. La semántica aplicada es: ENOENT confirmado al abrir `owner.json` => `not_owned`; cualquier error de lectura/cierre, límite o parseo => `UNKNOWN`; UNKNOWN conserva el lock y bloquea el handoff/readmission.
 
-Registro técnico canónico: [NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md](BUILD/NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md), sección 7, commit `3e10bfc5acc97b8bbc330617f8139778846d0e23`, blob `9c29bafd58e09cb9143723f5b3741133c561d9ad`.
+Registro técnico canónico: [NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md](BUILD/NCS_M0_B2_CONTINUITY_ACTOR_AND_CI_DELTA_RECONCILIATION_2026-11-29.md), sección 7, commit `3979e18d9530ba5ed4b565f881274b90607aa965`, blob `ce29edecb9099c4b6d50937106f1b3a102af441d`.
 
 Commits de implementación y tests:
 - lector bounded con distinción de error de apertura: `960376f48d4285827abeea45e20045c9287d1c64`;
 - Continuity: `23d0c814c4b7de15f2c8b0f2228154f19c127a83`;
 - Chronicle: `5dc7896777a3f8ee79bb34abf1cc0ba46a6bb5ff`;
 - pruebas Continuity: blob final `ce48688de513f93af3087d20644e50501ce960b6` en HEAD `dcf842d96279e1d3c23e07be516ffb68152255c9`;
-- pruebas Chronicle: blob final `c5190109f7da3b809b60cc04e68a43f92ca30bd5` en HEAD `dcf842d96279e1d3c23e07be516ffb68152255c9`.
+- pruebas Chronicle: blob final `c5190109f7da3b809b60cc04e68a43f92ca30bd5` en snapshot de código/tests `dcf842d96279e1d3c23e07be516ffb68152255c9`.
+
+HEAD remoto de la rama tras el checkpoint documental: `3979e18d9530ba5ed4b565f881274b90607aa965`. Snapshot de código/tests: `dcf842d96279e1d3c23e07be516ffb68152255c9`.
 
 **Estado de validación:** cambios de código y pruebas preservados y verificados en remoto. Las modificaciones de pruebas permanecen pendientes de revisión/aprobación del propietario conforme a V2.1 §4. No se ejecutaron tests locales, CI, R1, Termux, POCO ni experimentos de filesystem; no declarar TESTED ni CI-VERIFIED.
 
