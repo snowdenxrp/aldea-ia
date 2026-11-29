@@ -4587,3 +4587,23 @@ Preserved report reconciliation and delta-only Claude instructions:
 No source changes, tests, runtime, Termux/device operations, R1 experiments, lock cleanup/reclaim, or protected effects were performed. Claude's R5/Continuity acquire-cleanup and missing full acquireLock/readLockOwner requests are already covered by the previously committed complete evidence documents; do not repeat those audits. Next Claude task is to verify and reconcile the existing committed evidence against its fragment report, then provide a B2 evidence-sufficiency verdict. Keep the fsModule.rename seam review separate. Chronicle release error propagation remains an owner decision; no behavior change is authorized here.
 
 State unchanged: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; authorization NOT_EVALUATED; protected effects/commissioning STOP; NCS M0 INCOMPLETE.
+
+## DELTA — RECONCILIACIÓN CRUZADA DE RATIFICACIONES Y DICTAMEN CLAUDE B2 (2026-11-29)
+
+Se verificó el informe delta de Claude contra las ramas remotas y se preservó:
+- `BUILD/NCS_M0_B2_CLAUDE_DELTA_CROSS_BRANCH_AUTHORITY_RECONCILIATION_2026-11-29.md`
+- Commit: `4d30d0370185c7214f6a69df92d7206ed01cd13a`.
+
+Corrección de procedencia: Claude encontró correctamente que las dos actas no están en la rama de revisión B2 ni en la rama P09 citada por el crosswalk. Sin embargo, ambas sí existen en la rama remota `ncs-m0-p07-v22-v23-final-ratification-review-2026-11-27`:
+- Ratificación P07 V2.2+V2.3: commit `228df5e100fa969b99e6acdfc746cb690307427c`, blob `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`.
+- Decisiones P07-A/P05-O6/APP-OWNER/residuos: commit `5fcf21c3aef51a66049b36f2dec7f5af09dfcdde`, blob `6cc5b21448abc3d31e284aebda0d1b7be3e32514`.
+
+Ambos commits y archivos se verificaron por SHA exacto. La objeción “no verificables en el repositorio” queda SUPERSEDED BY CROSS-BRANCH EVIDENCE; permanece la inconsistencia de navegación/procedencia del crosswalk, que debe citar la rama y commits de ratificación correctos. Esto no altera el alcance de las decisiones ni los gates.
+
+El dictamen global de Claude **INSUFFICIENT / UNKNOWN-BLOCKING** sigue siendo correcto para B2, pero no por ausencia de las ratificaciones. Persisten sin resolver la alcanzabilidad/runtime de R1–R5, R-OBJ/R-NAME y APP-OWNER en el seam destructivo real, la clasificación de actores y la semántica exacta del target. El seam `fsModule.rename` no intercepta los removedores de lock y permanece separado como asunto de publicación de documentos.
+
+Se registran como observaciones estáticas no ejecutadas: posible lock-directory sin owner tras crash entre mkdir y owner write (con timeout por ENOENT retry) y asimetría de retry entre Continuity y Chronicle. No se califican como violaciones demostradas.
+
+Decisión pendiente del propietario: semántica de release ante errores de lectura/parseo de owner distintos de ausencia confirmada, aclarando si aplica a Continuity y Chronicle. No se seleccionó alternativa ni se modificó comportamiento.
+
+Sin cambios de código/tests/runtime/CI/R1/Termux/POCO ni efectos protegidos. Estado sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
