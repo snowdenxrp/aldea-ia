@@ -192,3 +192,12 @@ This closes the behavioral test gap for the fixture-conflict correction at the t
 ## Owner approval — P01-G test modifications (2026-11-29)
 
 The repository owner explicitly approved the test modifications described in this checkpoint, in response to the request for owner approval. Scope is limited to accepting the P01-G test changes for continued review and closure within the already-ratified NCS M0 authorization boundary. This approval does not approve P09, P05, or P07-C; does not authorize changes outside the bounded P01-G scope; does not waive independent/adversarial review, exact-SHA CI evidence, or the declared-universe limitation; and does not alter `authorization: NOT_EVALUATED`, commissioning STOP, or protected-effects STOP. P01-G is not declared closed by this approval alone.
+
+
+## Owner approval and independent review continuation — 2026-11-29
+
+Owner approval of the bounded P01-G test modifications is recorded above. During independent source review of the corrected guard, an additional coverage gap was identified: literal/computed `module.require()` and `process.mainModule.require()` calls were not included in importer extraction or computed-loader rejection. No live product importer using these forms has been established; this is a guard-coverage gap, not a demonstrated production bypass.
+
+A narrow guard correction was committed at code/test SHA `68bb9469cac6f186c637f84a0d4a5417655d1446`: literal `module.require` and `process.mainModule.require` edges are now extracted, and computed calls are included in the fail-closed loader check. Self-check assertions were added for both literal extraction and computed rejection. The source was fetched back from GitHub and the expected regexes/assertions were confirmed present. **No local execution is claimed; exact-SHA CI for this new SHA is pending.** The previous CI results for `ce2f32b7f5f47eb8122c184e11de2f0718c390e1` do not transfer to this new SHA.
+
+P01-G remains OPEN pending successful exact-SHA CI and final bounded-claim review. P09 remains OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETE. `authorization: NOT_EVALUATED`; commissioning and protected effects remain STOP.
