@@ -4346,3 +4346,10 @@ El propietario aprobó expresamente las modificaciones de tests P01-G descritas 
 La revisión independiente identificó una omisión adicional del guard: `module.require()` y `process.mainModule.require()`. Se añadieron extracción de imports literales y rechazo de llamadas calculadas, con self-checks, en SHA de código/tests `68bb9469cac6f186c637f84a0d4a5417655d1446`. La fuente se recuperó de GitHub y se confirmó la presencia de las correcciones. CI exacto para ese SHA está PENDIENTE; los checks del SHA anterior no se heredan.
 
 P01-G OPEN hasta CI exacto y aceptación del límite de claim; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETO. `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
+
+
+## DELTA CORRECTIVA — P01-G CI EXACTO Y LÍMITE P09 (2026-11-29)
+
+La nota anterior que dejaba CI del SHA `68bb9469cac6f186c637f84a0d4a5417655d1446` como pendiente queda SUPERADA. Se recuperaron los check-runs y workflow-runs de GitHub: **9/9 SUCCESS**, todos con `head_sha` idéntico al SHA de código/tests. El workflow determinista ejecutó `npm test`, guard P01-G independiente y cleanup bounds; su log confirma además facade runtime, fixture conflict oracle y CLI positivo/expirado/digest incorrecto. Runs: 46229820067, 46229820049, 46229820097, 46229820066, 46229820094, 46229820085, 46229820077, 46229820140, 46229820084.
+
+Disposición: P01-G no-bypass enforcement CI-VERIFIED dentro de los roots/universo de repositorio declarados. No prueba ausencia universal de loaders calculados no reconocidos, consumidores externos/procesos fuera del repositorio ni evidencia de ventana R1. P09 general permanece OPEN/UNKNOWN. La última rama remota continúa aislada; no se modifica `main`, PR #110 ni PR #111. P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; O7 UNKNOWN/OPEN; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
