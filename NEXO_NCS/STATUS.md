@@ -4424,3 +4424,18 @@ Resultado:
 - B2: UNKNOWN/BLOCKING. B3: GAP/UNKNOWN, diferido hasta completar la frontera de evidencia B2. Mecanismo seleccionado: NONE.
 - Siguiente paso: revisión adversarial focalizada del oráculo B2 contra los documentos normativos ratificados y evidencia P09/O7 exacta; registrar solo discrepancias concretas, sin repetir caller census ni inventario de removedores.
 - No hubo implementación, tests, CI, R1/Termux/POCO, operación de stores, cleanup/reclaim/readmission, commissioning ni efectos protegidos. `authorization: NOT_EVALUATED`; protected effects STOP; NCS M0 INCOMPLETE.
+
+
+### DELTA CORRECTIVA — CONFORMIDAD DEL ORÁCULO B2 CON P07 V2.2+V2.3 (2026-11-29)
+
+Se revisaron directamente los documentos P07 V2.2 normativo/matriz y V2.3 normativo/oráculo/trazabilidad, además de la evaluación O7/P07-C/P05 del 2026-11-27. La ratificación propietaria del 27-11 hace aplicable V2.2+V2.3 en su alcance documental; los encabezados históricos “NO RATIFICADO” de V2.3 son fotografías previas.
+
+Se añadió al oráculo B2 la enumeración exacta actor_B_class (COVERED, RAW, PRIVILEGED, UNCLASSIFIABLE; NOT_PRESENT cuando no existe B), los campos obligatorios harness_verdict/result_class/product_state/gate_basis/root_claim y la precisión del predicado de centinela/nlink, A-temp/Library-temp/B-sentinel y cleanup owner.
+
+También se acotó RAW-1/RAW-2 al snapshot d8b5ca8720908d926acc18130614cce132a43b5d: RAW-1 es capacidad estática condicional confirmada en ese snapshot; uso runtime no observado en la captura Termux; variables UNSET no demuestran exclusión global. La matriz no es un caller census nuevo ni una declaración de cobertura.
+
+Oráculo actualizado:
+- Commit: `3b39bd45ebfa9437e9b57ef033c6bcac0b69c9c4`.
+- Blob: `85497ab4d7806d88e439d6bf58d7e4916a8078d8`.
+
+B2 continúa UNKNOWN/BLOCKING. B3 sigue GAP/UNKNOWN y diferido. Mecanismo NONE. Sin implementación, tests, CI, R1, Termux/POCO, stores, cleanup, readmission ni commissioning. `authorization: NOT_EVALUATED`; protected effects STOP; NCS M0 INCOMPLETE.
