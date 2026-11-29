@@ -86,3 +86,18 @@ The store contract tests now construct the internal store through the test-only 
 The review has additionally compared the relevant changed test files at the base and implementation SHAs. The migrations to `continuity-test-support.mjs` preserve the existing filesystem/lock/race tests against the actual internal store implementation while moving fixture seeding behind a test-only helper. The migration and simulation-restart tests now explicitly assert production rejection of legacy-memory and empty-initialization options before using test-only fixture seeding for historical state scenarios. No changed assertion was found to turn a production rejection into a production success.
 
 The newly identified R-TEST-04 through R-TEST-06 are test-regression and coverage gaps. They do not demonstrate a current production bypass. Review remains IN PROGRESS; no P01-G/P09 closure is claimed.
+
+
+## Diff-review pass — changed tests
+
+The complete list of 16 modified test files reported by the base-to-code compare has now been reviewed at both SHAs. The observed test-file changes are fixture/import redirections to the test-only helper, plus explicit negative assertions that the production owner rejects legacy-memory and empty-initialization inputs; the duplicate fixture import was removed in the final code commit. No deleted assertion or changed expected outcome was identified in this pass. This is a diff-level review of the changed test surface, not a line-by-line re-audit of all unchanged test logic.
+
+## CI evidence rechecked during review
+
+GitHub Actions check-runs for code SHA `e356f62560d4eb107bd57f2c5ffc341e8893b91d` returned 9/9 completed with conclusion `success`, each check's `head_sha` matching that exact SHA. The deterministic test job log contains both the `npm test` invocation and the P01-G guard success message.
+
+The review checkpoint documentation commit `03e5679d7358ee7bebb75c8b5d5fa70078a1ec6e` also has its deterministic `tests` check completed successfully; its job log again contains the guard success message. This confirms the guard ran in those two CI executions, while not curing the self-inclusion regression gap described in R-TEST-04.
+
+## Current review disposition
+
+The first diff-review pass over the changed test files is complete. The remaining work is adversarial validation of the guard's blind spots, deciding the narrowest test-only corrections for R-TEST-03 through R-TEST-06, and reviewing the relevant tests' behavioral adequacy. No implementation or test code has been modified by this review. P01-G gate review remains pending; P09 and global M0 remain open/incomplete.
