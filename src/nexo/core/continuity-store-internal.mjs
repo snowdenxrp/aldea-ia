@@ -3,7 +3,7 @@ import { constants as fsConstants } from "node:fs";
 import path from "node:path";
 import { NEXO_DEFAULT_LOCK_WAIT_MS, resolveNexoLockDeadline, remainingNexoLockWaitMs, nexoLockDeadlineExpired } from "./lock-deadline.mjs";
 import { assertNexoContinuitySnapshot } from "./continuity-snapshot.mjs";
-import { NEXO_RESOURCE_LIMITS, readUtf8FileBounded, serializedUtf8Bytes, assertContinuityResourceLimits } from "./resource-limits.mjs";
+import { NEXO_RESOURCE_LIMITS, readUtf8FileBounded, readUtf8FileBoundedWithOpenDisposition, serializedUtf8Bytes, assertContinuityResourceLimits } from "./resource-limits.mjs";
 
 export const NEXO_CONTINUITY_STORE_SCHEMA = "NEXO_CONTINUITY_STORE";
 export const NEXO_CONTINUITY_STORE_VERSION = 1;
@@ -28,14 +28,24 @@ function processIsAlive(pid) {
 }
 
 async function readLockOwner(fsModule, lockPath) {
-  try {
-    return JSON.parse(await readUtf8FileBounded(
-      fsModule,
-      path.join(lockPath, "owner.json"),
-      NEXO_RESOURCE_LIMITS.lockOwnerBytes,
-      "NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN"
-    ));
-  } catch { return null; }
+  const result = await readUtf8FileBoundedWithOpenDisposition(
+    fsModule,
+    path.join(lockPath, "owner.json"),
+    NEXO_RESOURCE_LIMITS.lockOwnerBytes,
+    "NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN"
+  );
+  if (result.status === "not_found") return { status: "not_owned" };
+  if (result.status !== "read") return { status: "unknown" };
+
+  let owner;
+  try { owner = JSON.parse(result.value); }
+  catch { return { status: "unknown" }; }
+  if (!owner || typeof owner !== "object" || Array.isArray(owner) ||
+      !Number.isSafeInteger(owner.pid) || owner.pid <= 0 ||
+      typeof owner.token !== "string" || !owner.token.trim()) {
+    return { status: "unknown" };
+  }
+  return { status: "read", owner };
 }
 
 async function acquireLock(fsModule, filePath, deadlineAt, timeoutCode) {
@@ -65,8 +75,12 @@ async function acquireLock(fsModule, filePath, deadlineAt, timeoutCode) {
         throw error;
       }
       const release = async () => {
-        const current = await readLockOwner(fsModule, lockPath);
-        if (current?.token !== token) return { status: "not_owned" };
+        const ownerRead = await readLockOwner(fsModule, lockPath);
+        if (ownerRead.status === "not_owned") return { status: "not_owned" };
+        if (ownerRead.status === "unknown") {
+          return { status: "unknown", code: "NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN" };
+        }
+        if (ownerRead.owner.token !== token) return { status: "not_owned" };
         try {
           await fsModule.rm(lockPath, { recursive: true, force: true });
           lockReleaseFailures.delete(lockPath);
@@ -99,24 +113,12 @@ async function acquireLock(fsModule, filePath, deadlineAt, timeoutCode) {
       return release;
     } catch (error) {
       if (error?.code !== "EEXIST") throw error;
-      let current = await readLockOwner(fsModule, lockPath);
-      if (!current) {
-        let rawOwner;
-        try {
-          rawOwner = await readUtf8FileBounded(
-            fsModule,
-            path.join(lockPath, "owner.json"),
-            NEXO_RESOURCE_LIMITS.lockOwnerBytes,
-            "NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN"
-          );
-        } catch (error) {
-          // A lock creator may still be writing owner.json; retry only when absent.
-          if (error?.code === "ENOENT") continue;
-          throw storeError("NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN");
-        }
-        try { current = JSON.parse(rawOwner); }
-        catch { throw storeError("NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN"); }
+      const ownerRead = await readLockOwner(fsModule, lockPath);
+      if (ownerRead.status === "not_owned") continue;
+      if (ownerRead.status === "unknown") {
+        throw storeError("NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN");
       }
+      const current = ownerRead.owner;
       if (!current || typeof current !== "object" || Array.isArray(current) ||
           !Number.isSafeInteger(current.pid) || current.pid <= 0 ||
           typeof current.token !== "string" || !current.token.trim()) {
@@ -385,7 +387,7 @@ export function createNexoContinuityStoreInternal(options = {}) {
     }
 
     const lockRelease = await releaseLock();
-    if (lockRelease?.status === "failed" || lockRelease?.status === "not_owned") {
+    if (lockRelease?.status === "failed" || lockRelease?.status === "not_owned" || lockRelease?.status === "unknown") {
       throw storeError("NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED");
     }
     if (readError) throw readError;
@@ -469,7 +471,7 @@ export function createNexoContinuityStoreInternal(options = {}) {
     } finally {
       lockRelease = await releaseLock();
     }
-    if (lockRelease?.status === "failed" || lockRelease?.status === "not_owned") {
+    if (lockRelease?.status === "failed" || lockRelease?.status === "not_owned" || lockRelease?.status === "unknown") {
       // Persistence may have committed, but the store transaction is not safe
       // to hand off as a successful operation while its lock remains unresolved.
       // Keep the persisted fact explicit while forcing callers to stop dispatch.
@@ -560,7 +562,7 @@ export function createNexoContinuityStoreInternal(options = {}) {
     } finally {
       lockRelease = await releaseLock();
     }
-    if (lockRelease?.status === "failed" || lockRelease?.status === "not_owned") {
+    if (lockRelease?.status === "failed" || lockRelease?.status === "not_owned" || lockRelease?.status === "unknown") {
       // Persistence may have committed, but the store transaction is not safe
       // to hand off as a successful operation while its lock remains unresolved.
       // Keep the persisted fact explicit while forcing callers to stop dispatch.
