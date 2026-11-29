@@ -187,3 +187,8 @@ Exact code/test SHA: `ce2f32b7f5f47eb8122c184e11de2f0718c390e1`. All four workfl
 Deterministic workflow: https://github.com/snowdenxrp/aldea-ia/actions/runs/46225217972
 
 This closes the behavioral test gap for the fixture-conflict correction at the test level. It does not replace the required owner review/approval of all test modifications. P01-G remains pending that approval and bounded claim acceptance; P09 remains OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; NCS M0 INCOMPLETE.
+
+
+## Owner approval — P01-G test modifications (2026-11-29)
+
+The repository owner explicitly approved the test modifications described in this checkpoint, in response to the request for owner approval. Scope is limited to accepting the P01-G test changes for continued review and closure within the already-ratified NCS M0 authorization boundary. This approval does not approve P09, P05, or P07-C; does not authorize changes outside the bounded P01-G scope; does not waive independent/adversarial review, exact-SHA CI evidence, or the declared-universe limitation; and does not alter `authorization: NOT_EVALUATED`, commissioning STOP, or protected-effects STOP. P01-G is not declared closed by this approval alone.
