@@ -201,3 +201,22 @@ Owner approval of the bounded P01-G test modifications is recorded above. During
 A narrow guard correction was committed at code/test SHA `68bb9469cac6f186c637f84a0d4a5417655d1446`: literal `module.require` and `process.mainModule.require` edges are now extracted, and computed calls are included in the fail-closed loader check. Self-check assertions were added for both literal extraction and computed rejection. The source was fetched back from GitHub and the expected regexes/assertions were confirmed present. **No local execution is claimed; exact-SHA CI for this new SHA is pending.** The previous CI results for `ce2f32b7f5f47eb8122c184e11de2f0718c390e1` do not transfer to this new SHA.
 
 P01-G remains OPEN pending successful exact-SHA CI and final bounded-claim review. P09 remains OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETE. `authorization: NOT_EVALUATED`; commissioning and protected effects remain STOP.
+
+
+## EXACT-SHA CI RECONCILIATION — P01-G FINAL GUARD CORRECTION (2026-11-29)
+
+The previous note that CI was pending is superseded by the subsequent GitHub Actions evidence retrieved for code/test SHA `68bb9469cac6f186c637f84a0d4a5417655d1446`. GitHub returned **9 check runs / 9 workflow runs, all completed SUCCESS, and every head_sha exactly equals `68bb9469cac6f186c637f84a0d4a5417655d1446`**:
+
+- deterministic persistence tests — run 4606 / 46229820067; job includes `npm test`, independent P01-G architecture guard, and bounded temporary cleanup regression;
+- integrated M0 acceptance — run 360 / 46229820049;
+- repair settlement crash cuts — run 379 / 46229820097;
+- STEP 4 semantic validation — run 980 / 46229820066;
+- mission admission continuity — run 668 / 46229820094;
+- Chronicle native vertical — run 315 / 46229820085;
+- STEP 5 outcome classification — run 973 / 46229820077;
+- canonical mission status — run 86 / 46229820140;
+- effect/settlement contract regressions — run 136 / 46229820084.
+
+The deterministic job log explicitly reports the P01-G architecture guard passed, the public facade runtime contract passed, fixture conflict mismatch rejected while preserving competing state, and positive/expired/mismatched foreground CLI protocol tests completed. The guard was run both as part of `npm test` and as an independent CI step. The exact commit diff confirms this SHA corrected the previously over-escaped computed-loader regexes and added literal edge extraction plus fail-closed checks for `module.require` and `process.mainModule.require`.
+
+**Disposition:** P01-G no-bypass enforcement is **CI-VERIFIED for the declared repository roots/universe exercised by this guard**. This does not prove absence of arbitrary computed loaders beyond the guard's recognized syntax, installed/external consumers, external processes, or a real R1 invocation. Those limitations remain P09/O7/E2-E3 gates and are not promoted by this CI. P01-G is not a declaration of M0 closure.
