@@ -41,12 +41,15 @@ const packageConfig = JSON.parse(await fs.readFile(path.join(root,"package.json"
 const packageEntryFiles = Object.entries(packageConfig.scripts)
   .filter(([name]) => name !== "test")
   .flatMap(([,command]) => [...command.matchAll(/node\s+(scripts\/[A-Za-z0-9_./-]+\.mjs)/g)].map(match => path.join(root,match[1])));
-const productFiles = [...new Set([
+const productFiles = new Set([
   ...await walk(path.join(root,"src/nexo")),
   ...(await fs.readdir(path.join(root,"scripts"))).filter(n=>n.startsWith("nexo")&&n.endsWith(".mjs")).map(n=>path.join(root,"scripts",n)),
   ...packageEntryFiles
-])];
+]);
 const imports = new Map(), computed = [];
+// Expand the declared entry roots through every statically resolved local
+// dependency. A helper outside src/nexo is still part of the product import
+// graph when a Nexo entrypoint can reach it.
 for (const file of productFiles) {
   const source = await fs.readFile(file,"utf8");
   const rel = path.relative(root,file).split(path.sep).join("/");
@@ -54,7 +57,12 @@ for (const file of productFiles) {
   for (const spec of specifiers(source)) {
     const target = await resolve(file,spec);
     if (!target) continue;
-    const key = path.relative(root,target).split(path.sep).join("/");
+    const relativeTarget = path.relative(root,target);
+    if (relativeTarget === ".." || relativeTarget.startsWith(".."+path.sep) || path.isAbsolute(relativeTarget)) {
+      throw new Error("product import resolves outside the repository boundary: " + spec + " from " + rel);
+    }
+    productFiles.add(target);
+    const key = relativeTarget.split(path.sep).join("/");
     if (!imports.has(key)) imports.set(key,new Set());
     imports.get(key).add(rel);
   }
