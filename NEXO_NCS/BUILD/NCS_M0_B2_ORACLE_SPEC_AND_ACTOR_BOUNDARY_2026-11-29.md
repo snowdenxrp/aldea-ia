@@ -123,3 +123,68 @@ No PASS_GATE or CI-VERIFIED may be inferred from a document-only oracle specific
 - No implementation or target execution authorized by this document.
 
 Next permissible step: adversarially review this oracle specification against the ratified P07 V2.2+V2.3 normative/oracle documents and the exact P09/O7 actor evidence, then record only concrete discrepancies. Do not repeat the caller census or static lock-remover inventory.
+
+
+## 10. Corrección de conformidad explícita con P07 V2.2 + V2.3 ratificado
+
+La lectura directa de los documentos normativos V2.2/V2.3 identifica campos y clases obligatorios que esta especificación debe conservar literalmente. La ratificación propietaria del 2026-11-27 hace aplicable el contrato documental V2.2 base + V2.3 delta dentro de sus límites; los encabezados históricos de V2.3 que dicen “NO RATIFICADO” son anteriores y quedan supersedidos por el acta primaria de ratificación.
+
+### 10.1 Actor B — enumeración exacta
+
+En cada subcaso con actor B registrar antes de ejecutar exactamente uno de:
+- COVERED
+- RAW
+- PRIVILEGED
+- UNCLASSIFIABLE
+
+Si no existe actor B, registrar NOT_PRESENT. No omitir el campo ni cambiar la clase después de observar el resultado. Si un escenario requiere más de una clase, separar subcasos.
+
+### 10.2 Campos de resultado obligatorios
+
+Cada subcaso debe conservar, de forma independiente:
+- harness_verdict: PASS | FAIL | UNKNOWN | BLOCKED | INVALID | NOT_APPLICABLE
+- result_class: PASS_CARAC | PASS_GATE | DETECTION_ONLY | SERIALIZATION | RETENTION_VERIFIED | NONE
+- product_state: ESTABLISHED | DEGRADED | UNKNOWN | STOP
+- gate_basis cuando result_class=PASS_GATE
+- actor_B_class con la enumeración anterior
+- root_claim: R-OBJ | R-NAME | BOTH | NOT_APPLICABLE, cuando afecte raíz
+- fixture_fs_source / fixture_fs_destination y tipos cuando aplique rename
+- baseline/post de nombres, fd, identidad contextual, hash y nlink cuando aplique
+
+Un harness PASS no implica PASS_GATE. DETECTION_ONLY y RETENTION_VERIFIED no satisfacen por sí solos P07-C. SERIALIZATION solo contribuye dentro del alcance completo de participantes demostrablemente COVERED y con las dependencias del gate cerradas.
+
+### 10.3 Predicado de centinela y nlink
+
+La especificación T0–T7 debe observar, según rol/operación:
+- descriptor retenido y objeto al que refiere;
+- hash/contenido por descriptor cuando el contrato exige inmutabilidad;
+- nlink esperado y su delta explicado por operación;
+- nombre protegido y objeto al que resuelve;
+- inventario de namespace antes/después;
+- eventos de namespace si existe mecanismo validado para observar desplazamiento transitorio.
+
+No exigir nlink inmutable para todos los roles: cleanup propio autorizado puede reducirlo legítimamente. El valor esperado depende de objeto, rol y operación. Si el claim exige excluir desplazamiento transitorio y no puede observarse, el resultado es UNKNOWN, no PASS.
+
+### 10.4 P07-19 y atribución del cleanup owner
+
+Cuando el escenario cubra cleanup de temporal, identificar por separado:
+- A-temp: temporal creado/abierto por el producto y atribuido a operación A;
+- Library-temp: temporal interno de Node/libuv, solo si la implementación exacta lo usa;
+- B-sentinel: objeto independiente creado por B;
+- cleanup owner: función/handler exacto que intenta eliminar qué nombre y bajo qué condición.
+
+No atribuir al producto cleanup interno de Node/libuv sin versión/build/fuente exactos. La intercalación debe ocurrir después del fallo real y antes de la operación destructiva del handler. Hook externo o barrera decorativa no es seam válido.
+
+### 10.5 Límite de la evidencia de actores
+
+RAW-1 y RAW-2 del informe O7 están ligados al snapshot de producto d8b5ca8720908d926acc18130614cce132a43b5d y a los blobs indicados en ese informe; no se proyectan automáticamente al HEAD actual. RAW-1 está confirmado como capacidad estática condicional en ese snapshot; la activación runtime no fue observada en la captura Termux citada. La captura de variables UNSET no demuestra ausencia global ni exclusión efectiva.
+
+La matriz de actores de este documento es una matriz de evidencia disponible, no un caller census nuevo ni una declaración de cobertura. Los participantes sin prueba efectiva de admisión/exclusión permanecen UNCLASSIFIABLE/UNKNOWN para cualquier claim de gate.
+
+## 11. Estado tras reconciliación normativa
+
+- La estructura de oráculo T0–T7 sigue siendo una especificación, no una prueba.
+- La enumeración de actor_B_class y los campos de resultado deben respetarse literalmente en cualquier futuro subcaso.
+- R-OBJ y R-NAME continúan separados.
+- B2 permanece UNKNOWN/BLOCKING; no existe seam real ni evidencia target que cierre el claim.
+- No se selecciona mecanismo ni se autoriza implementación/ejecución.
