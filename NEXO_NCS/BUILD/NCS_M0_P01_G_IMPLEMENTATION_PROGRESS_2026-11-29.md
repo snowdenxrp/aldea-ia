@@ -69,3 +69,14 @@ The first CI attempt at the earlier SHA `dff6bba93799a65b26da5cce71dfd73bf92152c
 - Exact CI-tested implementation SHA: `e356f62560d4eb107bd57f2c5ffc341e8893b91d`
 
 This record is a progress/evidence checkpoint, not a declaration that P01-G, P09, or NCS M0 is closed.
+
+
+## Independent test-review correction delta — 2026-11-29
+
+The implementation SHA `e356f62560d4eb107bd57f2c5ffc341e8893b91d` remains unchanged. The follow-up test/guard correction range culminates at `49796e164b4fd34fa9dcd252055414fa1d3143f1`.
+
+Corrections: fixture conflicts now require exact persisted-snapshot equality; CI invokes the architecture guard independently; runtime facade shape is asserted; the actual foreground CLI confirmation, wrong-digest rejection, and expiry behavior are exercised through a PTY without exporting its private runner; and the guard resolves alternate literal paths, rejects unsupported aliases and computed loaders, and traverses the transitive local dependency closure.
+
+Exact-SHA CI: 9/9 workflows SUCCESS at `49796e164b4fd34fa9dcd252055414fa1d3143f1`. Deterministic workflow run: https://github.com/snowdenxrp/aldea-ia/actions/runs/46225039562. Its log confirms `npm test`, independent P01-G guard, runtime facade test, positive/expired/mismatched CLI protocol tests, and bounded cleanup test all passed.
+
+This is not a self-approval. The author performed a source/diff review, but owner approval of modified tests remains pending under the ratified M0 authorization declaration. P01-G is not declared closed until that approval and the bounded claim review are complete. P09 remains OPEN/UNKNOWN for external consumers and unsupported runtime loading; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; NCS M0 INCOMPLETE. No merge to main, R1/device operation, real Continuity access/bootstrap, commissioning, or protected effect occurred.
