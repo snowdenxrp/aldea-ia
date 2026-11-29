@@ -145,7 +145,9 @@ await assert.rejects(() => fs.access(ownerFailurePath + ".lock"), error => error
 // Owner-record reads must distinguish confirmed absence from every other failure.
 for (const scenario of [
   { name: "enoent", kind: "open-enoent", expected: { status: "not_owned" } },
+  { name: "open-eacces", kind: "open-eacces", expected: { status: "unknown", code: "NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN" } },
   { name: "read-eio", kind: "read-eio", expected: { status: "unknown", code: "NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN" } },
+  { name: "close-eio", kind: "close-eio", expected: { status: "unknown", code: "NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN" } },
   { name: "malformed", kind: "malformed", expected: { status: "unknown", code: "NEXO_CONTINUITY_STORE_LOCK_STATE_UNKNOWN" } }
 ]) {
   const targetPath = path.join(directory, `owner-read-${scenario.name}.json`);
@@ -158,10 +160,23 @@ for (const scenario of [
       if (scenario.kind === "open-enoent") {
         throw Object.assign(new Error("simulated missing owner record"), { code: "ENOENT" });
       }
+      if (scenario.kind === "open-eacces") {
+        throw Object.assign(new Error("simulated owner open failure"), { code: "EACCES" });
+      }
       if (scenario.kind === "read-eio") {
         return {
           read: async () => { throw Object.assign(new Error("simulated owner read failure"), { code: "EIO" }); },
           close: async () => {}
+        };
+      }
+      if (scenario.kind === "close-eio") {
+        const handle = await fs.open(target, ...args);
+        return {
+          read: (...readArgs) => handle.read(...readArgs),
+          close: async () => {
+            await handle.close();
+            throw Object.assign(new Error("simulated owner close failure"), { code: "EIO" });
+          }
         };
       }
       const bytes = Buffer.from("{broken");
