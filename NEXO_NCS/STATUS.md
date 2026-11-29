@@ -4526,3 +4526,19 @@ Se propone validar el punto de inyección `fsModule.rename` mediante un wrapper 
 El diseño exige R-OBJ por fd/fstat, R-NAME/namespace, nlink, APP-OWNER/FS-OWNER separados, IPC sin sleeps, control sin intercalación y enlace al SHA/runtime. No usa stores reales ni autoriza R1/POCO. Próximo paso: obtener dictamen Claude sobre la validez del seam antes de implementar cualquier prueba.
 
 Estado sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; authorization NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — APLICACIÓN DE POLÍTICAS RATIFICADAS APP-OWNER/O6/G5/D1–D6 AL B2 (2026-11-29)
+
+Se preservó `BUILD/NCS_M0_B2_RATIFIED_OWNER_POLICY_APPLICATION_2026-11-29.md`, commit `17d8b565b26bc0b4d4c9f273559ed22f94d567c0`.
+
+Reconciliación de fuentes primarias:
+- P07 V2.2+V2.3 ratificado: blob `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`.
+- P07-A/O6/G5/APP-OWNER/residuos: blob `6cc5b21448abc3d31e284aebda0d1b7be3e32514`.
+- D1–D6 P03/P04: blob `bbea5dfba737c1bf584bc8d64b3437e491729687`.
+
+Se precisa que D6 no excluye automáticamente todo proceso del mismo UID ni hace COVERED a un proceso local. RAW-1/RAW-2 no pueden excluirse del claim por ser scripts locales; la clasificación depende de ruta efectiva y admisión demostrada. APP-OWNER exige objeto+operación+rol+lifecycle y se separa de FS-OWNER. O6/G5 requiere decisión manual del propietario por incidente antes de cleanup/readmission; residuos ambiguos se retienen indefinidamente.
+
+La fuente `chronicle-append.mjs` (blob `898c5af1e93734666e2924a675503739ed17e9bf`) confirma pre-read de ambos stores antes de abrir owner, incompatible con D1 como evidencia de COVERED en esa ruta; P09 pre-read sigue OPEN/NOT ENFORCED.
+
+No cambia ningún gate ni autoriza ejecución. B2 UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; authorization NOT_EVALUATED; protected effects/commissioning STOP; NCS M0 INCOMPLETE.
