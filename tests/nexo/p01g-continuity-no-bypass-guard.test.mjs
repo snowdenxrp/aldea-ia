@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const internalStore = "src/nexo/core/continuity-store-internal.mjs";
 const internalBootstrap = "src/nexo/core/continuity-bootstrap-internal.mjs";
@@ -18,15 +18,22 @@ function specifiers(source) {
   const out = new Set();
   for (const re of [
     /(?:^|\n)\s*(?:import|export)\s+(?:[\s\S]*?\s+from\s*)?["']([^"']+)["']/g,
-    /\bimport\(\s*["']([^"']+)["']\s*\)/g
+    /\bimport\(\s*["']([^"']+)["']\s*\)/g,
+    /\brequire\(\s*["']([^"']+)["']\s*\)/g
   ]) { let m; while ((m = re.exec(source))) out.add(m[1]); }
   return [...out];
 }
 async function resolve(from, spec) {
-  if (!spec.startsWith(".")) return null;
-  const base = path.resolve(path.dirname(from), spec);
+  if (spec.startsWith("node:")) return null;
+  let base;
+  if (spec.startsWith("file:")) base = fileURLToPath(spec);
+  else if (path.isAbsolute(spec)) base = spec;
+  else if (spec.startsWith(".")) base = path.resolve(path.dirname(from), spec);
+  else throw new Error("unsupported non-relative module specifier in product roots: " + spec + " from " + path.relative(root, from));
   for (const candidate of [base, base+".mjs", base+".js", path.join(base,"index.mjs")]) {
-    try { if ((await fs.stat(candidate)).isFile()) return candidate; } catch {}
+    try {
+      if ((await fs.stat(candidate)).isFile()) return await fs.realpath(candidate);
+    } catch {}
   }
   return null;
 }
@@ -43,7 +50,7 @@ const imports = new Map(), computed = [];
 for (const file of productFiles) {
   const source = await fs.readFile(file,"utf8");
   const rel = path.relative(root,file).split(path.sep).join("/");
-  if (/\bimport\(\s*(?!["'])/.test(source)) computed.push(rel);
+  if (/\bimport\(\s*(?!["'])/.test(source) || /\brequire\(\s*(?!["'])/.test(source)) computed.push(rel);
   for (const spec of specifiers(source)) {
     const target = await resolve(file,spec);
     if (!target) continue;
@@ -57,6 +64,20 @@ assert.deepEqual(sorted(imports.get(internalStore)??[]),["src/nexo/core/continui
   "private store implementation may be imported only by the bootstrap primitive and the restricted production facade");
 assert.deepEqual(sorted(imports.get(internalBootstrap)??[]),["scripts/nexo-continuity-bootstrap.mjs"],
   "private bootstrap primitive may be imported only by the foreground CLI from product roots");
+
+// Resolver self-checks: alternate literal forms must canonicalize to the same
+// importer edge, not disappear from the graph.
+const guardFixture = path.join(root, "tests/nexo/guard-resolver-fixture.mjs");
+const absoluteStore = path.join(root, internalStore);
+assert.equal(await resolve(guardFixture, absoluteStore), await fs.realpath(absoluteStore));
+assert.equal(await resolve(guardFixture, pathToFileURL(absoluteStore).href), await fs.realpath(absoluteStore));
+assert.equal(await resolve(guardFixture, "../src/nexo/core/continuity-store-internal.mjs"),
+  await fs.realpath(absoluteStore));
+await assert.rejects(
+  resolve(guardFixture, "#nexo/continuity-store-internal"),
+  /unsupported non-relative module specifier/,
+  "package-import aliases must fail closed unless explicitly resolved and accounted for"
+);
 
 const testRoots = await walk(path.join(root,"tests/nexo"));
 const testImporters = new Map();
@@ -135,7 +156,6 @@ for (const workflow of [
     workflow+" must run on the isolated P01-G implementation branch");
 }
 
-const sensitive=new Set(["src/nexo/core/continuity-service.mjs","src/nexo/core/continuity-store.mjs",internalStore,internalBootstrap,"scripts/nexo-continuity.mjs","scripts/nexo-continuity-bootstrap.mjs"]);
-assert.deepEqual(computed.filter(p=>sensitive.has(p)),[],
-  "computed dynamic imports in the bootstrap boundary are unsupported and remain STOP/UNKNOWN");
-console.log("P01-G no-bypass architecture guard passed for declared static and literal-dynamic import roots. Computed specifiers outside the checked bootstrap boundary and external consumers remain UNKNOWN-STOP.");
+assert.deepEqual(computed,[],
+  "computed import() and require() specifiers anywhere in the declared product roots are unsupported and must fail closed");
+console.log("P01-G no-bypass architecture guard passed for canonicalized static, literal-dynamic, and literal CommonJS imports across all declared product roots.");
