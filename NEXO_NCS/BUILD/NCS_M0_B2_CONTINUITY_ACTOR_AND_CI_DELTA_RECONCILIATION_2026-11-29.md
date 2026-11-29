@@ -111,3 +111,26 @@ CI config pins major line 22, not an exact patch release. This is configuration 
 - The candidate `flock` without unlink remains an unratified research idea only; no mechanism is selected.
 
 State unchanged: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mechanism NONE; `authorization: NOT_EVALUATED`; protected effects/commissioning STOP; NCS M0 INCOMPLETE.
+
+
+## 7. Implementación acotada del contrato ratificado de lectura de lock-owner — 2026-11-29
+
+**Autoridad aplicable:** ratificación del propietario del contrato de lectura \`owner.json\` para Continuity y Chronicle. ENOENT confirmado en \`open()\` => \`not_owned\`; cualquier otro error de I/O/lectura/cierre o parseo => \`UNKNOWN\`; ante UNKNOWN no borrar lock ni permitir readmission. Decisión preservada en \`NEXO_NCS/DECISIONS/NCS_M0_B2_OWNER_RATIFICATION_LOCK_OWNER_READ_ERROR_CONTRACT_2026-11-29.md\`, commit de ratificación \`9b89b9efd0dd11264bf85ba5e1f76bdf7321c49b\`.
+
+**Base de código:** rama \`ncs-m0-b2-claude-delta-reconciliation-2026-11-29\`, base documental \`3c87315a1eaf706250645000a92bbff19b248e27\`. Los cinco commits siguientes están en secuencia y el último fue comparado contra esa base: \`ahead_by=5\`, \`behind_by=0\`.
+
+| Archivo | Commit | Blob remoto verificado | Cambio |
+|---|---|---|---|
+| \`src/nexo/core/resource-limits.mjs\` | \`960376f48d4285827abeea45e20045c9287d1c64\` | \`a15fa2f7466fcf4dfeb901d6a919878455c5e16a\` | Nuevo lector acotado que distingue ENOENT de apertura de errores de lectura/cierre/tamaño |
+| \`src/nexo/core/continuity-store-internal.mjs\` | \`23d0c814c4b7de15f2c8b0f2228154f19c127a83\` | \`c13cfc2b14d46880307b73179bac9f9134dae894\` | Resultado tipado \`not_owned/read/unknown\`; release no elimina bajo UNKNOWN; acquire falla cerrado |
+| \`src/nexo/core/chronicle-store.mjs\` | \`5dc7896777a3f8ee79bb34abf1cc0ba46a6bb5ff\` | \`3b29a92075b7baaff86db09707e393cf7cff9a30\` | Mismo contrato que Continuity; UNKNOWN bloquea handoff y readmission |
+| \`tests/nexo/continuity-store.test.mjs\` | \`378093aa38edac237ce3821d7b515fb5def3962c\` | \`903ec78a470b9944eac375e915e424f2441925c9\` | Casos ENOENT de apertura, EIO de lectura y JSON malformado |
+| \`tests/nexo/chronicle-store.test.mjs\` | \`6da0352db33b86d44cac4ecf528e11126238e998\` | \`4d1062f584acd8021c173b43ec98b024783ab3d1\` | Mismos tres casos y oráculos |
+
+**Disposición del cambio:** implementación y pruebas propuestas preservadas remotamente; blobs verificados. La comparación GitHub de \`3c87315...\` a \`6da0352...\` reporta exactamente esos cinco archivos y cinco commits.
+
+**Revisión obligatoria pendiente:** conforme a V2.1 §4, las modificaciones de tests requieren revisión y aprobación del propietario o de una autoridad independiente expresamente designada. No se afirma esa aprobación en este registro. No se ejecutaron tests locales, CI, R1, Termux, POCO ni experimentos de filesystem en este bloque. No se declara TESTED ni CI-VERIFIED.
+
+**Límites:** este cambio solo aplica la semántica ratificada de lectura del owner record. No corrige ni demuestra R1–R5, R-OBJ/R-NAME, reachability, actor classification, P09, durabilidad B3/P05, ni el comportamiento de Node/libuv/filesystem objetivo. No modifica el seam \`rename\`, no selecciona mecanismo P07 y no autoriza cleanup destructivo, readmission, commissioning o efectos protegidos.
+
+**Estado sin promoción:** B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; \`authorization: NOT_EVALUATED\`; commissioning/protected effects STOP; **NCS M0 INCOMPLETE**.
