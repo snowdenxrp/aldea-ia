@@ -9,7 +9,6 @@ import { createInitialAgents } from "../../src/agents.js";
 import { persistState, loadState, loadStateStrict, applyState } from "../../scripts/simulate.mjs";
 import { openNexoContinuityOwner } from "../../scripts/nexo-continuity.mjs";
 import { openNexoContinuityOwnerWithTestFixture as openNexoContinuityOwnerFixture } from "./support/continuity-test-support.mjs";
-import { openNexoContinuityOwnerWithTestFixture as openNexoContinuityOwnerFixture } from "./support/continuity-test-support.mjs";
 import { prepareRepairAgainstPersistedState as prepareRepairAgainstPersistedStateBase } from "../../scripts/nexo-repair-preparation.mjs";
 import { dispatchPreparedRepairProtocol as dispatchPreparedRepairProtocolBase } from "../../scripts/nexo-repair-protocol.mjs";
 import { settlePreparedRepairFromPersistedState as settlePreparedRepairFromPersistedStateBase } from "../../scripts/nexo-repair-settlement.mjs";
