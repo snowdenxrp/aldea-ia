@@ -5,7 +5,12 @@ on:
     branches:
       - ncs-clean-architecture
       - ncs-lumina-decoupling-2026-10-29
+      - ncs-m0-p01g-no-bypass-implementation-2026-11-28
     paths:
+      - "src/nexo/core/**"
+      - "src/nexo/application/**"
+      - "scripts/nexo-continuity*.mjs"
+      - "tests/nexo/**"
       - "src/nexo/application/**"
       - "src/nexo/core/**"
       - "src/shared/effect-adapter.mjs"

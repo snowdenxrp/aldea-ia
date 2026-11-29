@@ -3,6 +3,10 @@ name: Nexo — bounded mission admission and restart continuity
 on:
   push:
     paths:
+      - 'src/nexo/core/**'
+      - 'src/nexo/application/**'
+      - 'scripts/nexo-continuity*.mjs'
+      - 'tests/nexo/**'
       - 'src/nexo/orchestrator.js'
       - 'src/assistants/memory.js'
       - 'tests/nexo/orchestrator.test.mjs'

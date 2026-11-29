@@ -2,8 +2,12 @@ name: Nexo M0 — canonical mission status projection
 
 on:
   push:
-    branches: [ncs-clean-architecture]
+    branches: [ncs-clean-architecture, ncs-m0-p01g-no-bypass-implementation-2026-11-28]
     paths:
+      - "src/nexo/core/**"
+      - "src/nexo/application/**"
+      - "scripts/nexo-continuity*.mjs"
+      - "tests/nexo/**"
       - "src/nexo/application/continuity-queries.mjs"
       - "src/nexo/core/continuity-operations.mjs"
       - "src/nexo/core/continuity-store.mjs"
