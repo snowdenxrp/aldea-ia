@@ -47,7 +47,7 @@ if (scriptProbe.status !== 0) {
     });
     assert.equal(approvalSent, true, "CLI must display the exact operation digest before requesting confirmation");
     assert.deepEqual(exit, { code: 0, signal: null }, "exact digest confirmation must complete the real foreground CLI");
-    const resultLine = output.split(/\\r?\\n/).map(line => line.trim()).filter(line => line.startsWith('{"status"')).at(-1);
+    const resultLine = output.split(/\r?\n/).map(line => line.trim()).filter(line => line.startsWith('{"status"')).at(-1);
     assert.ok(resultLine, "CLI must emit a machine-readable publication result; stderr: " + errorOutput);
     const result = JSON.parse(resultLine);
     assert.equal(result.status, "committed");
