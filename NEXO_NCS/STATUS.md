@@ -1,3 +1,19 @@
+## DELTA — RECIBO LOCAL DPKG DEL PAQUETE NODE TERMUX (2026-11-30)
+
+El propietario autorizó una consulta estrictamente de solo lectura. En Termux:
+- `dpkg-query -S "$(command -v node)"` → `nodejs: /data/data/com.termux/files/usr/bin/node`.
+- `dpkg-query -W -f='${Package} ${Version} ${Architecture}\\n' nodejs` → `nodejs 26.4.0-1 aarch64`.
+
+Se confirma que el ejecutable seleccionado pertenece al paquete dpkg local `nodejs`, versión/revisión `26.4.0-1`, arquitectura `aarch64`. Esto concuerda con Node v26.4.0 y Android/arm64 observados en R1, y cierra la laguna de identificación del recibo dpkg.
+
+Límites: no demuestra identidad byte-a-byte del binario con el artefacto de la receta, checksum del ejecutable ni contenido efectivo instalado de `internal/fs/rimraf.js`. No se ejecutó Node, no se descargó ni modificó ningún paquete, no hubo hashes, tracing, tests, CI, R1 experimental ni efectos protegidos.
+
+Registro: [NCS_M0_B2_TERMUX_DPKG_NODE_PACKAGE_RECEIPT_2026-11-30.md](BUILD/NCS_M0_B2_TERMUX_DPKG_NODE_PACKAGE_RECEIPT_2026-11-30.md), commit `4a99a5d82027e03f8bb7115656fedc3abb3c99cc`.
+
+Siguiente paso acotado: comparar el recibo con el archivo exacto del paquete Termux/build metadata y valorar verificación de artefactos instalados sin ejecutar Node ni alterar el dispositivo. Ningún gate cambia: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — PROVENANCE DE NODE TERMUX v26.4.0 (2026-11-30)
 
 Se cotejó la huella R1 existente (Node v26.4.0, libuv 1.52.1, Android/arm64) con el historial público del paquete Termux:
