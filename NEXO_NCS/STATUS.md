@@ -1,3 +1,20 @@
+## DELTA — P01-G R-TEST-10/R-TEST-11 CORREGIDOS + CI EXACT-SHA (2026-11-30)
+
+Se corrigió el scanner P01-G para reconocer comentarios de bloque/línea entre loaders y paréntesis, y canonicalizar URL imports con query, fragment y segmentos percent-encoded. Se añadieron self-tests para formas literales y calculadas. No hubo cambios de runtime/producto.
+
+- Código/tests SHA: `412a062b74f03b2662b34d5011887fcccaf8ba2c`.
+- Guard blob: `ccb3cdc4db5b3af51d43edf25b8dd36c2101b340`.
+- Informe actualizado: [NCS_M0_P01G_RTEST10_RTEST11_LITERAL_IMPORT_SCANNER_GAPS_2026-11-30.md](BUILD/NCS_M0_P01G_RTEST10_RTEST11_LITERAL_IMPORT_SCANNER_GAPS_2026-11-30.md), commit `94b39806016116e742298bd2a4d1a98a147600db`.
+- GitHub Actions: **9/9 check-runs SUCCESS**, todos con `head_sha` exacto `412a062b74f03b2662b34d5011887fcccaf8ba2c`.
+- Job determinista `tests` run `46521183256`, job `142210148180`: `npm test`, guard P01-G independiente y cleanup acotado, todos SUCCESS; log contiene el mensaje de éxito del guard y de los tests CLI.
+- Workflow integrado run `46521183437`: SUCCESS en el mismo SHA.
+
+**Disposición:** R-TEST-10 RESOLVED; R-TEST-11 RESOLVED en ese SHA. P01-G CI-VERIFIED dentro de las raíces declaradas y sintaxis reconocida. No se amplía a loaders reflectivos/aliasados arbitrarios, eval/código generado, procesos externos ni consumidores fuera del universo P09. P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+No se ejecutó runtime local, Termux/POCO, R1, stores, bootstrap, cleanup, readmission, tracing, commissioning ni efectos protegidos.
+
+---
+
 ## DELTA — P01-G R-TEST-10/R-TEST-11: HUECOS DEL SCANNER DE IMPORTS LITERALES (2026-11-30)
 
 La revisión estática independiente del guard en el SHA de código/tests `860062859b95b59265e6f1f8d0c9a3bec736a791` (blob `6cfd21fc9d1f1b8bbd5c30aa85d60b8eaff48bd8`) encontró dos huecos adicionales:
