@@ -62,3 +62,35 @@ If this cannot be demonstrated from existing code/contracts, record the exact mi
 - No mechanism selected; no source/tests/workflows modified; no tests/CI/runtime/Termux/POCO/trace/store/cleanup/readmission/commissioning/protected effects performed.
 
 Gate state unchanged: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED with external/dynamic routes UNKNOWN; P08 mapping RATIFIED but resolver/CLI compatibility pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+
+## 6. Existing-route feasibility result — no current COVERED pre-read path
+
+This is a synthesis of the already-committed P09 dependency checkpoint, not a new caller census. The relevant evidence is:
+
+- P09 checkpoint blob `d4cf2c8568465b656ff6b592e4ffedcb28b4647f`, §§2–4 and §7.
+- P09 caller reconciliation blob `70a32572a55900a049aa626fce394c8050fd533e`, especially its explicit finding that the path-based query APIs and Chronicle append remain outside a common admitted-instance context.
+- P01-G/P09 dependency expansion blob `fe0eb9cd10d161bf6d08d625b670d7568b4425f7`, which distinguishes first-publication no-bypass from pre-read admission.
+
+| Existing route class | Already-recorded source fact | D1–D6 status |
+|---|---|---|
+| Public Continuity query/preview APIs | Path-based functions accept `continuityPath`, construct the public facade and call `loadCurrent()` directly. | No common admission before first persistent read. |
+| Public Chronicle append API | Constructs path-based stores and performs persistent preflight/read as part of the public operation. | No admission context demonstrated before the first protected read. |
+| CLI callers | CLI commands call those public path-based APIs. | CLI wrapping alone cannot cover direct API imports. |
+| Direct Chronicle child entrypoint | Independently executable; delegates to public append. | Must be covered by admission owned by the public API, not by the parent waiting on the child. |
+| Public application exports | `application/index.mjs` re-exports query/preview/append APIs. | Exports remain directly callable without an admitted-instance context. |
+| P01-G bootstrap path | First-publication facade/CLI boundary is CI-verified within declared roots and supported syntax. | This is not the D1–D6 pre-read admission mechanism and does not close the routes above. |
+
+D1–D6 require one admission per public use case before the first persistent store read, held through the last snapshot use/write. The P09 checkpoint explicitly records that the admission primitive is not implemented and that its implementation is blocked by P05 durable/interprocess enforcement, P07-C replacement-safe identity/release, and the remaining P08 resolver/CLI compatibility work. P08's mapping decision is ratified; the common resolver and effective CLI/compatibility cutover are not yet implemented or evidenced.
+
+**Feasibility verdict:** the conditional `SERIALIZATION` route is a valid normative route in principle, but **no current protected-use route is demonstrated as COVERED under D1–D6 before its first persistent read**. Consequently, current code cannot claim P07 `PASS_GATE` on `gate_basis=SERIALIZATION`. This does not automatically classify a route as RAW; absent route-specific proof, the classification remains UNKNOWN/UNCLASSIFIABLE and the result remains STOP.
+
+The next dependency order is therefore not another R1 trace or a new caller inventory: resolve the P05/B3 and P07/B2 mechanism/evidence prerequisites; complete the already-ratified P08 resolver/CLI boundary; then implement D1–D6 as one atomic public-API admission unit and prove each known route before widening P09. External/dynamic consumers remain UNKNOWN until separately bounded.
+
+## 7. Final disposition of this delta
+
+- A syscall observer is not the only normative gate basis in the abstract.
+- The alternative serialization basis is **not currently available**, because the public pre-read routes are not admission-bound.
+- The `fsModule.rm` wrapper remains API-level characterization only.
+- Do not repeat the R1 preflight, Node package receipt, dpkg verification, APT policy, P09 caller census, or B2 crash-cut analysis.
+- No mechanism selected; no source/tests/workflows changed; no tests/CI/runtime/device/Termux/POCO/tracing/store/cleanup/readmission/commissioning/protected effects performed.
