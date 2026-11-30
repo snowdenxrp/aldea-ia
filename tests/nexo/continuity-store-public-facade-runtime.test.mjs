@@ -20,6 +20,44 @@ try {
   assert.equal(Object.hasOwn(store, "initializeExclusive"), false);
   await assert.rejects(fs.access(filePath), { code: "ENOENT" },
     "constructing the public facade must not create or initialize continuity state");
+
+  assert.throws(
+    () => createNexoContinuityStore({ filePath, fsModule: fs }),
+    error => error?.code === "NEXO_STORE_OPTIONS_INVALID",
+    "the production facade must not accept an injected filesystem implementation"
+  );
+  assert.throws(
+    () => createNexoContinuityStore({ filePath, unexpected: true }),
+    error => error?.code === "NEXO_STORE_OPTIONS_INVALID",
+    "the production facade must reject unknown options"
+  );
+
+  let fsModuleGetterEvaluated = false;
+  const getterOptions = { filePath };
+  Object.defineProperty(getterOptions, "fsModule", {
+    enumerable: true,
+    get() {
+      fsModuleGetterEvaluated = true;
+      return fs;
+    }
+  });
+  assert.throws(
+    () => createNexoContinuityStore(getterOptions),
+    error => error?.code === "NEXO_STORE_OPTIONS_INVALID",
+    "the production facade must reject filesystem injection accessors"
+  );
+  assert.equal(fsModuleGetterEvaluated, false,
+    "rejected filesystem injection accessors must not be evaluated");
+
+  const symbolOptions = { filePath };
+  symbolOptions[Symbol("fsModule")] = fs;
+  assert.throws(
+    () => createNexoContinuityStore(symbolOptions),
+    error => error?.code === "NEXO_STORE_OPTIONS_INVALID",
+    "the production facade must reject symbol-keyed options"
+  );
+  await assert.rejects(fs.access(filePath), { code: "ENOENT" },
+    "rejected options must not create or initialize continuity state");
 } finally {
   await fs.rm(root, { recursive: true, force: true });
 }
