@@ -1,3 +1,13 @@
+## DELTA — SOLICITUD DE REVISIÓN ADVERSARIAL INDEPENDIENTE R-TEST-09 (2026-11-29)
+
+Se preparó el encargo acotado para Claude: [NCS_M0_P01G_RTEST09_INDEPENDENT_REVIEW_REQUEST_2026-11-29.md](BUILD/NCS_M0_P01G_RTEST09_INDEPENDENT_REVIEW_REQUEST_2026-11-29.md), commit `a7b08bb9fa35b7a49db18b7b585400c7c480e272`.
+
+Target exacto de revisión: código/tests SHA `860062859b95b59265e6f1f8d0c9a3bec736a791`; no revisar los commits documentales posteriores como si fueran código probado. La revisión debe verificar la allowlist de la facade, todos los callers productivos relevantes, rechazo de `fsModule` y robustez de las pruebas. No se autoriza a Claude a modificar código/tests/workflows ni a operar R1/Termux/POCO.
+
+**Estado:** CI 9/9 PASS en el SHA exacto; R-TEST-09 corregido por el autor, pero la revisión independiente posterior al cambio sigue PENDIENTE. P01-G permanece CI-VERIFIED dentro del universo declarado, sin elevar P09 global ni cerrar M0.
+
+---
+
 ## DELTA — P01-G FACADE OPTIONS HARDENING + EXACT-SHA CI (2026-11-29)
 
 R-TEST-09 quedó corregido: la facade productiva `createNexoContinuityStore()` ahora acepta solo `filePath`, `lockDeadline`, `lockWaitMs`; rechaza `fsModule`, claves desconocidas, símbolos y accessors sin evaluarlos. La inyección permanece en el import interno de test support.
