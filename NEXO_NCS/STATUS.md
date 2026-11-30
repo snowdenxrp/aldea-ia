@@ -1,3 +1,17 @@
+## DELTA — P07 SERIALIZATION BASIS VS. OBSERVABILIDAD DE SYSCALLS (2026-11-30)
+
+La revisión cruzada de la normativa P07 V2.3 y su matriz de escenarios precisa la siguiente distinción: un observador de syscall no está definido como la única base posible para todo cierre P07-C. P07-05/06/16 permiten evaluar `SERIALIZATION` para participantes `COVERED`; `PASS_GATE` solo procede si el gate está completo, la cobertura P09 y el modelo están demostrados y todos los criterios —incluidos R-OBJ/R-NAME y APP-OWNER/FS-OWNER— se satisfacen. Un caso `RAW` solo produce caracterización; detección/STOP o retención aislada no cierran el gate.
+
+El wrapper inyectado `fsModule.rm` continúa limitado a caracterización API y no observa las operaciones internas de la eliminación recursiva Node. Un wrapper de operaciones individuales `unlink/rmdir` tampoco elimina por sí solo TOCTOU ni prueba continuidad del nombre.
+
+La ruta de serialización es condicional y hoy no puede cerrar P07-C: P09 pre-read permanece OPEN/NOT ENFORCED, los consumidores externos/dinámicos siguen UNKNOWN y el checkpoint de dependencias mantiene P05 durable/interproceso y P07-C como bloqueos previos. No se selecciona mecanismo ni se autoriza implementación. Se descarta repetir el preflight R1, `dpkg -V`, recibo dpkg o política APT ya capturados.
+
+Registro: [NCS_M0_B2_SERIALIZATION_BASIS_AND_OBSERVABILITY_DEPENDENCY_DELTA_2026-11-30.md](BUILD/NCS_M0_B2_SERIALIZATION_BASIS_AND_OBSERVABILITY_DEPENDENCY_DELTA_2026-11-30.md), commit `7667b46d0a419fcf6d4f173890bf0e4f40f15f6c`, blob `ed22b6782875976d90bc5e4531845ad777cfb750`.
+
+Sin cambios de código/tests/workflows, sin tests/CI/runtime/Termux/POCO/tracing/stores/cleanup/readmission/commissioning/efectos protegidos. Gates sin promoción: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; P08 mapping RATIFIED, resolver/CLI compatibility pendiente; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — RECONCILIACIÓN DE PROVENANCE NODE TERMUX CON RECIBO DPKG/APT (2026-11-30)
 
 Se corrigió una afirmación obsoleta en `BUILD/NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md`: ya no es correcto decir que falta el recibo local de dpkg. La evidencia posterior del propietario sí confirma `nodejs 26.4.0-1 aarch64`, `dpkg -V nodejs` sin discrepancias reportadas y la política APT actual (`26.13.1` candidato desde el mirror Termux configurado). Estos datos ya estaban registrados en la sección DPKG/APT de este STATUS; no se repitieron consultas.
