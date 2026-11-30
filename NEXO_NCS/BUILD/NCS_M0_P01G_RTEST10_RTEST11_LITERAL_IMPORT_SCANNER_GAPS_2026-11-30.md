@@ -15,7 +15,7 @@ Se identificaron dos huecos adicionales en la extracción/resolución de imports
 
 No se encontró evidencia de que el código de producto actual use esas formas para importar los módulos privados. Son huecos de cobertura del guard, no bypasses productivos demostrados. Sin embargo, impiden usar el guard como prueba exhaustiva incluso para todas las formas de imports literales dentro de las raíces declaradas.
 
-**Disposición:** R-TEST-10 OPEN; R-TEST-11 OPEN. La metadata CI 9/9 del SHA indicado sigue siendo válida para ese SHA, pero no compensa estos huecos de análisis. P01-G queda CI-VERIFIED únicamente para las formas realmente reconocidas; la revisión del claim no puede recibir PASS incondicional hasta corregir o excluir expresamente estas formas con una regla fail-closed.
+**Disposición inicial:** R-TEST-10 y R-TEST-11 fueron identificados como huecos y posteriormente corregidos, según la sección 6. La revisión permanece condicionada a los límites del universo P09 y a la sintaxis que el guard reconoce.
 
 ## 2. Evidencia fuente exacta
 
@@ -86,3 +86,27 @@ Esta corrección debe permanecer en el guard/test scope ratificado. No requiere 
 - E2/E3: PARTIAL / NOT CLOSED.
 - `authorization: NOT_EVALUATED`; commissioning y protected effects STOP.
 - **NCS M0: INCOMPLETE.**
+
+
+## 6. Corrección aplicada y CI exact-SHA — 2026-11-30
+
+R-TEST-10 y R-TEST-11 quedaron corregidos en el guard, sin cambios de runtime/producto:
+
+- `specifiers()` y `hasComputedLoader()` ahora comparten una gramática de trivia que reconoce espacios, comentarios de bloque y comentarios de línea entre loaders y paréntesis. Los loaders literales se conservan como aristas; los loaders calculados se rechazan.
+- `resolve()` canonicaliza imports relativos/absolutos/file-URL usando semántica URL de archivo, limpia query/fragment antes de consultar el filesystem y decodifica segmentos URL percent-encoded antes de `realpath`.
+- Se añadieron self-tests para imports/require literales separados por comentarios, loaders calculados con comentarios, query, fragment y segmento codificado.
+
+**Código/tests SHA:** `412a062b74f03b2662b34d5011887fcccaf8ba2c`  
+**Blob del guard:** `ccb3cdc4db5b3af51d43edf25b8dd36c2101b340`  
+**Commit de corrección:** https://github.com/snowdenxrp/aldea-ia/commit/412a062b74f03b2662b34d5011887fcccaf8ba2c
+
+GitHub Actions: **9/9 check-runs completed SUCCESS**, todos con `head_sha` exactamente igual a `412a062b74f03b2662b34d5011887fcccaf8ba2c`. El job determinista `tests` (`46521183256`, job `142210148180`) confirma los pasos:
+- `Run tests`: SUCCESS.
+- `Run P01-G architecture guard independently`: SUCCESS.
+- `Bounded temporary cleanup regression`: SUCCESS.
+
+El log determinista contiene el mensaje de éxito del guard P01-G y el cierre de las pruebas CLI positiva/expirada/mismatch. El workflow integrado `46521183437` y los otros checks también terminaron SUCCESS sobre el mismo SHA.
+
+**Disposición:** R-TEST-10 RESOLVED y R-TEST-11 RESOLVED en el SHA indicado. P01-G conserva CI-VERIFIED para las raíces declaradas y las formas estáticas/literales que ahora reconoce el guard. No se amplía el claim a loaders reflectivos/aliasados arbitrarios, eval/código generado, procesos externos ni consumidores fuera del universo P09. P09 permanece OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+No se ejecutó Node localmente, Termux/POCO, R1, stores, bootstrap, cleanup, readmission, tracing, commissioning ni efectos protegidos.
