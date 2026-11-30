@@ -1,3 +1,18 @@
+## DELTA — LISTADO FILTRADO DE ARCHIVOS DEL PAQUETE NODE TERMUX (2026-11-30)
+
+El propietario ejecutó `dpkg-query -L nodejs` con filtro para el ejecutable, libnode y `rimraf.js`. La salida incluyó:
+- `/data/data/com.termux/files/usr/bin/node`
+- `/data/data/com.termux/files/usr/include/node`
+- `/data/data/com.termux/files/usr/share/doc/node`
+
+No apareció una ruta `rimraf.js` ni un archivo `libnode*` que coincida con el filtro. Esto es únicamente una observación del listado filtrado: **no demuestra que rimraf.js esté ausente del dispositivo**, ni establece cómo se empaquetan/embeben los scripts internos de Node. No ejecutar Node ni modificar el dispositivo.
+
+Registro: [NCS_M0_B2_TERMUX_NODE_PACKAGE_FILE_LIST_2026-11-30.md](BUILD/NCS_M0_B2_TERMUX_NODE_PACKAGE_FILE_LIST_2026-11-30.md), commit `8c0fb6ac694475c3fe18a4ceb9305935c347453a`.
+
+Siguiente paso documental: contrastar el manifiesto exacto del paquete Termux `nodejs 26.4.0-1 aarch64` y la receta/build para establecer si los scripts internos se embeben en el ejecutable. No cambia ningún gate: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — RECIBO LOCAL DPKG DEL PAQUETE NODE TERMUX (2026-11-30)
 
 El propietario autorizó una consulta estrictamente de solo lectura. En Termux:
