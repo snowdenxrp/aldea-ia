@@ -4862,3 +4862,14 @@ Alcance: solo lectura; reutilizar capturas existentes; no repetir inventarios; n
 La autorización no demuestra ejecución ni cambia gates. B2/P07-C UNKNOWN/BLOCKING; B3/P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
 
 Registro: [NCS_M0_OWNER_AUTHORIZATION_R1_READ_ONLY_OBSERVABILITY_2026-11-30.md](DECISIONS/NCS_M0_OWNER_AUTHORIZATION_R1_READ_ONLY_OBSERVABILITY_2026-11-30.md), commit `8108e6cc0816409c26ff589e0aed676863df76fb`.
+
+
+---
+
+## DELTA — PREFLIGHT R1 DE OBSERVABILIDAD DE SYSCALLS PREPARADO (2026-11-30)
+
+Se preparó una captura mínima de solo lectura para identificar herramientas de observación ya presentes en Termux y restricciones visibles de kernel/Android (identidad/capacidades de sesión, seccomp, SELinux, ptrace/perf policy). No ejecuta Node/Nexo, no invoca strace/perf ni adjunta procesos, no instala herramientas y no modifica configuración.
+
+Documento y bloque exacto de comandos: [NCS_M0_B2_R1_SYSCALL_OBSERVABILITY_PREFLIGHT_2026-11-30.md](BUILD/NCS_M0_B2_R1_SYSCALL_OBSERVABILITY_PREFLIGHT_2026-11-30.md), commit `3ccd9736ba617994882b17b9907ffa6c0c735b7d`.
+
+**Estado:** preparado; la captura del dispositivo está pendiente del propietario. La disponibilidad nominal de herramientas no demostraría observación de la syscall real ni R-OBJ/R-NAME. No hay promoción de gate: B2/P07-C UNKNOWN/BLOCKING; B3/P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
