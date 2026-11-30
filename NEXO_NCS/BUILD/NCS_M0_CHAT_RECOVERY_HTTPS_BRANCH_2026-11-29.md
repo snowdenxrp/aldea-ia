@@ -173,3 +173,60 @@ No continuar con tests, runtime, CI, launcher, bootstrap, cleanup, readmission n
 - El tramo marcado por el sistema de recuperación como `[… gap within same conversation …]`.
 
 **Acción para lograr literalidad real:** exportar o adjuntar el chat anterior completo. Se podrá anexar la transcripción sin paráfrasis, preservar orden y marcas temporales, y reconciliarla contra este registro sin repetir trabajo técnico.
+
+
+---
+
+## 9. Recovery follow-up — repository-side reconciliation completed (2026-11-29)
+
+This addendum extends the earlier recovery record using direct reads from the recovered branch and prior-conversation retrieval. It does not rewrite the original partial-transcript limitations.
+
+### 9.1 Exact branch ancestry and checkpoint
+
+- The recovered branch HEAD at the time of the user's worktree report was `2b12ee42e9abc2779f672385c89a786242f157a4`.
+- GitHub comparison confirms `480911fc19eb9a355f0c91e89aef05982531b444` is an ancestor of `2b12ee42e9abc2779f672385c89a786242f157a4`, with the latter 9 commits ahead and 0 behind. They are not interchangeable SHAs.
+- Commit `2b12ee42e9abc2779f672385c89a786242f157a4` is `docs(ncs): record R1 preflight guard stop`; its only changed file is `NEXO_NCS/BUILD/NCS_M0_R1_ENVIRONMENT_CAPTURE_AUTHORIZATION_CHECKPOINT_2026-11-29.md`, +35/-1.
+- The R1 authorization checkpoint was fetched from the branch; blob `6f78dd88169958c55a7cc572ca609d6c31e89ce7`. It contains sections 9–14, including the metadata comparison, environment capture, normative criteria reconciliation, Node 22.16.0 isolated preload fixture, and owner-authorized preflight guard STOP.
+
+### 9.2 Repository files directly read during this follow-up
+
+| File | Blob |
+|---|---|
+| `NEXO_NCS/STATUS.md` | `c8b0bb2549038b25c2408d6f2b72addeb8c72afc` |
+| `NEXO_NCS/README.md` | `f44cdfa7b7cd35664e5226cbd438237f9b7d1d39` |
+| `NEXO_NCS/MASTER/README.md` | `a369465f43e7a6f12cefe277b17b3b995d0d6f4f` |
+| `NEXO_NCS/CORE/README.md` | `82db0ac21edcb9a9bdcbb2760da8f48c7ad3ca36` |
+| `NEXO_NCS/OPERATIONS/NON_REPETITION_PROTOCOL.md` | `0b96b8402b9db092b31841d6000723dac047e450` |
+| `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-11-07_M0_CONTINUITY_CORRECTED.md` | `7dd38817ebace0f591150ad60cfcbe520b39ff03` |
+| `NEXO_NCS/BUILD/NCS_M0_R1_RAW1_ENVIRONMENT_CAPTURE_CRITERIA_RECONCILIATION_2026-11-29.md` | `3bf8f06577f4f601bc9bb0cc0666dcef83f0d3b5` |
+
+The NCS README sequence was followed: STATUS → MASTER → CORE → non-repetition protocol → handoff → BUILD evidence. The 2026-11-07 handoff is historical in parts; its own §9 says newer STATUS/commits prevail. Its older B1/O8 next-action text must not override the later STATUS delta.
+
+### 9.3 STATUS reconciliation — latest recoverable M0 tracks
+
+The latest STATUS entries were read directly. They establish separate workstreams:
+
+1. **P01-G:** focused guard/test correction on code/tests SHA `860062859b95b59265e6f1f8d0c9a3bec736a791`; GitHub Actions 9/9 SUCCESS on that exact SHA; independent Claude review remains pending.
+2. **Chronicle lock-release race:** exact-SHA CI run `46324636724`, job `141540486384`, PASS on `74452d987bda950c5e442d8014458571e6bc37c8`. This is not R1/Termux evidence and does not close B2.
+3. **B2/B3 composition:** commit `bc0ca23690233aa14f669de099cd75a6be46d976`; result INSUFFICIENT / UNKNOWN-BLOCKING; no architecture selected.
+4. **Lock-owner error contract:** owner-ratified for both Continuity and Chronicle: confirmed ENOENT → `not_owned`; all other read/I/O/parse errors → `UNKNOWN`; UNKNOWN preserves the lock and blocks readmission. Implementation/test evidence is separate and does not itself close B2.
+5. **Gate state:** B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 pre-read OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mechanism NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+### 9.4 Recovered conversational sequence and latest point
+
+Conversation retrieval exposes these two distinct checkpoints:
+
+- In the earlier R1 continuation, the owner supplied STATUS lines 1–180; the assistant summarized the P01-G, B2, lock-owner, P05/B3/P09 tracks and requested lines 181–360. The exact literal terminal bytes for lines 181–360 were not present in the retrieved conversation.
+- In the later continuation, the owner reconfirmed clean `~/aldea-ia-r1`, branch and HEAD `2b12ee42e9abc2779f672385c89a786242f157a4`, HTTPS recovery, no push, and untouched dirty `~/aldea-ia` / `main`. The assistant requested STATUS lines 1–180 and then the second half/handoffs; the immediately subsequent assistant message stated that output had not yet been received.
+
+The STATUS and handoff have now been read directly from the exact recovered GitHub branch, so the owner does not need to repeat those commands or paste those outputs.
+
+### 9.5 Exact next work boundary
+
+The immediate chat-reconciliation task is complete at the repository-source level. Do not run the pre-entrypoint preflight: checkpoint §14 records branch/worktree guard STOP, and no device preflight was executed. Do not touch the dirty original `~/aldea-ia` worktree.
+
+For subsequent M0 work, use the newest STATUS delta, not historical handoff text. The STATUS's explicit independent next task is the bounded adversarial review of P01-G guard/tests and the declared-universe claim, using the cited P01-G checkpoint/review request. Keep that work separate from R1 and B2/B3; do not repeat prior audits. No gate state is promoted by this recovery.
+
+### 9.6 Preservation receipt for this addendum
+
+This addendum is a documentary continuity update only. It does not change product code, tests, workflows, runtime, device state, authorization, or gate status. The commit and blob for this addendum must be verified remotely before it is treated as saved.
