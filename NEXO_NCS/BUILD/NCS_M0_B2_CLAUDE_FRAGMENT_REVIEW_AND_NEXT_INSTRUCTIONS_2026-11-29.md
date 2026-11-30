@@ -209,3 +209,59 @@ Do not treat monkey-patching the global `fs` module, relying on undocumented Nod
 **Next safe action:** document a bounded observability feasibility matrix for the accepted R1 environment, separating (a) upstream/source-known internal Node behavior, (b) what an unprivileged Termux process can observe without root, and (c) what requires unavailable/unauthorized kernel tracing or a product-level redesign. This remains design/research only. Do not execute Termux/POCO commands, R1 experiments, syscall tracing, tests, CI, or filesystem mutation; do not weaken the V2.3 oracle if the target cannot expose the required observables.
 
 No product source, tests, workflows, runtime, device, Termux, stores, lock state, cleanup, readmission, commissioning or protected effects were changed or exercised by this design review.
+
+
+## 9. Design-only observability matrix for accepted R1 / unprivileged Termux — 2026-11-30
+
+**Scope:** map evidence sources and observability limits only. No Termux command, device probe, ptrace/strace, syscall trace, R1 experiment, test, CI, store access, or filesystem mutation was performed.
+
+### 9.1 Evidence layers
+
+| Layer | What it can establish | What it cannot establish by itself | Current classification |
+|---|---|---|---|
+| Product `fsModule.rm` wrapper | Product call path, pathname/options, invocation order, wrapper entry/exit, returned result; controlled pre-call fixture interposition | Internal `lstat/readdir/unlink/rmdir` sequence; identity/name at each destructive operation; uninterrupted R-NAME through recursion | **API CHARACTERIZATION ONLY** |
+| Upstream Node v26.4.0 source | The tagged source delegates recursive removal to `internal/fs/rimraf.js`, whose module-scoped `fs` operations are not injected through the product's custom `fsModule` | Whether the installed Termux binary has identical patches/build flags or how the actual device filesystem behaves | **SOURCE FACT; TARGET UNKNOWN** |
+| In-process `stat/lstat/fstat`, retained descriptors, `readdir`, hashes and nlink | Contextual object identity and namespace snapshots at the times of observation; can preserve an fd reference while names change | Atomic coupling of a prior observation to a later pathname syscall; transient rename/unlink events between snapshots | **SNAPSHOT EVIDENCE; NOT ATOMIC ORACLE** |
+| Wrapping individual product-owned `unlink/rmdir` calls | If a product-owned cleanup algorithm explicitly invokes each operation through injected methods, a fixture can interpose immediately before each API call and forward once to the real operation | No automatic protection from TOCTOU between wrapper observation and kernel resolution; does not apply to Node's existing opaque recursive `fs.rm` implementation | **POSSIBLE DESIGN CANDIDATE; NOT IMPLEMENTED/SELECTED** |
+| `strace`/ptrace of the app process | In principle, syscall names/arguments/results for a traced process, subject to kernel, SELinux, seccomp, UID and process-relationship permissions | Not assumed available merely because Termux can run a shell or trace its own child on ordinary Linux | **TARGET FEASIBILITY UNKNOWN** |
+| Kernel tracing (ftrace/eBPF/perf/debugfs) | Potential lower-level event observation if kernel features and permissions exist | Cannot be assumed available to an unprivileged Android app; may require privileged access or debug configuration outside R1 | **NOT ESTABLISHED; DO NOT RELY ON IT** |
+| Post-operation filesystem inspection only | Whether sentinel names remain, fd identity remains, nlink/content changed, and final directory inventory | Which transient name/object was resolved at each internal operation; absence of transient displacement | **INSUFFICIENT FOR FULL R-OBJ/R-NAME** |
+
+### 9.2 Android/Termux platform constraints — documentary evidence only
+
+AOSP describes Android's application sandbox as UID-based isolation reinforced by SELinux and, since Android 8, seccomp-BPF syscall filtering. The Android 16 compatibility/security material also requires syscall filtering for application sandboxes. These are platform controls, not evidence of the exact HyperOS/Termux policy applied to this particular process.
+
+AOSP's `untrusted_app` policy contains a self-domain ptrace allowance for the debuggable-app `gdbserver` use case. This prevents a blanket statement that all same-domain ptrace is impossible. It does **not** establish that a Termux `strace` binary can trace the target Node child, that the relevant seccomp filter permits the required operations, or that HyperOS vendor policy matches the generic AOSP rule.
+
+Separately, AOSP's strace guidance for tracing an Android app says setup requires root, disabling SELinux and removing the runtime seccomp filter. That is outside the accepted unprivileged R1 operating profile and cannot be used as a prerequisite for an M0 claim under that profile. The apparent distinction between same-domain child tracing and tracing/attaching to an Android app must remain unresolved until exact device evidence exists; no attempt was made.
+
+References:
+- Android Application Sandbox: `https://source.android.com/docs/security/app-sandbox`
+- Android 16 CDD syscall filtering: `https://source.android.com/docs/compatibility/16/android-16-cdd`
+- AOSP Android 16 strace guidance: `https://source.android.com/docs/core/tests/debug/strace`
+- AOSP `untrusted_app` policy ptrace allowance: `https://android.googlesource.com/platform/system/sepolicy/+/refs/heads/android16-release/public/untrusted_app.te`
+- Exact upstream Node v26.4.0 recursive-removal source: `https://github.com/nodejs/node/blob/v26.4.0/lib/internal/fs/rimraf.js`
+
+### 9.3 R1-specific conclusions
+
+1. The accepted R1 profile is an unprivileged Android app sandbox with private Termux HOME; root/compromised OS and malicious same-UID actors are excluded by the accepted boundary. The profile does not grant kernel tracing or a privileged observer.
+2. Android's generic policy and docs show that syscall tracing is privilege- and policy-sensitive. They do not establish the exact ptrace/seccomp/SELinux outcome for this POCO X7 Pro / HyperOS 3 / Termux installation.
+3. A child-process `strace` experiment might be technically distinct from attaching to an arbitrary app process, but no evidence proves that it works under the target app's seccomp and SELinux policy. It must remain UNKNOWN until separately authorized and observed.
+4. A privileged host/ADB-root trace, SELinux permissive mode, altered seccomp profile, rooted device, or modified kernel would change the accepted execution model and cannot be substituted for R1 evidence.
+5. Even a successful trace on a CI Linux host or a different Android device would not prove the POCO/Termux target. The target Node build, libuv, kernel, mount/filesystem and policy fingerprint would need to be bound to the exact experiment.
+
+### 9.4 Design disposition and next safe step
+
+- The existing `fsModule.rm` wrapper is not the destructive-syscall oracle.
+- Existing fd/stat/nlink snapshots are necessary observations but not an atomic R-OBJ/R-NAME binding.
+- The possibility of same-domain child tracing in Termux is **UNKNOWN**, not declared impossible or available.
+- Privileged Android tracing is outside the accepted R1 profile.
+- No tracing mechanism or product cleanup architecture is selected.
+
+**Next safe action:** obtain a source/build-level provenance comparison for the installed Termux Node binary and upstream v26.4.0, without executing Node, tracing syscalls or touching stores. If that cannot be done from existing package/build metadata, record the missing provenance and retain UNKNOWN-STOP; do not launch an R1 experiment to fill it without separate authorization.
+
+### 9.5 Gate state — unchanged
+
+B2/P07-C **UNKNOWN/BLOCKING**; B3/P05 **GAP/UNKNOWN/OPEN**; P09 **OPEN/NOT ENFORCED**; O7 **UNKNOWN/OPEN**; O8 **UNKNOWN**; O9 **PARTIAL**; E2/E3 **PARTIAL**; mechanism **NONE**; `authorization: NOT_EVALUATED`; commissioning/protected effects **STOP**; NCS M0 **INCOMPLETE**.
+
+No implementation, tests, CI, runtime, device, Termux, ptrace/strace, syscall tracing, store access, cleanup, readmission, commissioning or protected effect was performed.
