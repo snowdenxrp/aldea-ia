@@ -99,3 +99,38 @@ Si no existe una manera de satisfacer simultáneamente la vinculación requerida
 **R1/RAW-1 invocation-bound evidence: NOT ESTABLISHED.**  
 **No runtime writer/test/protected effect was executed.**  
 **No PASS, CI-VERIFIED, authorization, commissioning, or gate closure is inferred.**
+
+## 9. Candidate non-executing, process-bound preflight design — documentary assessment
+
+### 9.1 Candidate mechanism
+
+Node's CLI supports a preload module through --import; the official Node CLI documentation describes this as preloading a module at startup. Reference: https://nodejs.org/download/release/v26.3.1/docs/api/cli.html (section --import=module). This is compatible in principle with a pre-entrypoint observer:
+
+- Start a Node process in the exact intended working directory with the intended entrypoint supplied as the program argument and a minimal, inert preload supplied through --import.
+- The preload reads only the relevant environment variable, cwd, argv/entrypoint path, PID/PPID, and exact source revision/blob identifiers supplied from the read-only Git inspection.
+- It computes the candidate using the same lexical rule as the reviewed entrypoint: configured path uses pathToFileURL(resolve(process.env.NEXO_LUMINA_MEMORY_PATH)); unset uses new URL('../.lumina-assistant-memory.json', import.meta.url) relative to the intended entrypoint.
+- It performs only the separately authorized metadata checks against the candidate and known protected path.
+- It terminates the process from the preload before application entrypoint code is allowed to run. It must not import the entrypoint, its modules, the store, bootstrap, tests, or any writer.
+
+This is a design candidate, not an approved command or proven Node/Termux behavior. Official documentation establishes preload support, but the precise abort-before-entrypoint behavior and Android Node 26.4 behavior have not been independently demonstrated in this repository/device context.
+
+### 9.2 Mandatory safety gates before any device use
+
+1. First validate the ordering/termination behavior using a disposable fixture in a non-protected environment. The fixture's entrypoint must contain an unmistakable marker side effect; the preload must exit; the marker must remain absent. This test must not use the NCS repository, Continuity, Chronicle, or any protected namespace.
+2. Prove the exact Node CLI argument order and the preload's process.argv interpretation for Node 26.4.0. Do not assume argv[1] or import timing without the fixture result.
+3. Treat non-empty NODE_OPTIONS as BLOCKED unless every preload/option is independently accounted for. Preloads injected through NODE_OPTIONS may run before the command-line preload and could have side effects; do not dump its contents.
+4. No shell wrapper, npm lifecycle hook, dotenv file, shell profile, or alternate launcher may silently change the environment. The capture must record the actual intended launch form and cwd.
+5. The preloader must have no dynamic imports, no import of product modules, no writes, no temp files, no store access, and no calls into application code.
+6. If the preloader cannot prove it will terminate before entrypoint evaluation, do not use it. UNKNOWN-STOP.
+7. If the candidate is protected, ambiguous, inaccessible, symlink/mount-ambiguous, or not safely comparable, terminate before any application entrypoint is evaluated.
+8. Even a successful pre-entrypoint capture is classified only for that exact launch attempt and environment. It does not establish universal absence of RAW-1 aliases or O7 coverage.
+
+### 9.3 Important qualification
+
+The proposed command would contain the intended entrypoint as a program argument, but the application entrypoint must not be evaluated. The evidence should be named PRE-ENTRYPOINT PROCESS-BOUND PREFLIGHT, not an executed RAW-1 invocation. Whether this is admissible as the invocation-bounded unit required by RAW-1 §2 remains a criterion interpretation question; do not promote it without resolving that wording explicitly.
+
+### 9.4 Disposition
+
+The candidate is promising because it can observe environment, cwd, argv and process identity inside the Node process that is poised to load the target entrypoint, while stopping before application code. It is not yet proven safe or criterion-sufficient.
+
+**No device command is authorized by this design note.** The existing owner authorization is not silently expanded. Before any Termux use, the owner must explicitly approve this exact pre-entrypoint preflight scope after reviewing the safety gates above. No RAW-1 writer, launcher execution, tests in the repository, bootstrap, cleanup, readmission, or protected effect is authorized.
