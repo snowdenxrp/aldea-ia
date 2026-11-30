@@ -1,3 +1,15 @@
+## DELTA — MATRIZ DOCUMENTAL DE OBSERVABILIDAD R1 (2026-11-30)
+
+Se completó la matriz documental que separa: (1) wrapper de API `fsModule.rm`, (2) fuente upstream Node v26.4.0, (3) observaciones fd/stat/nlink, (4) tracing ptrace/strace y (5) tracing de kernel. Registro: [NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md](BUILD/NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md), §9; commit `fb5c09a92e6b5c3a9b59aed10ec2902fe7084489`.
+
+Conclusión conservadora: el wrapper no observa las operaciones destructivas internas; snapshots fd/stat/nlink no constituyen por sí solos una unión atómica R-OBJ/R-NAME. AOSP confirma sandbox UID/SELinux/seccomp y documentación de strace para apps requiere root/SELinux permissive/seccomp removal, fuera del R1 aceptado. Existe una regla AOSP de ptrace self para el caso gdbserver, por lo que no se declara imposible toda traza de hijo propio; disponibilidad real en Termux/HyperOS permanece UNKNOWN y no se probó.
+
+**Siguiente acción documental:** cotejar provenance/build metadata del Node Termux instalado frente a upstream v26.4.0 sin ejecutar Node ni tracing. Si no existe evidencia disponible, conservar UNKNOWN-STOP. No abrir ventana R1 ni ejecutar comandos.
+
+Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — FEASIBILITY DEL SEAM fsModule.rm CONTRA NODE v26.4.0 (2026-11-30)
 
 Se completó la revisión documental del siguiente paso B2 sin repetir inventarios. La fuente upstream exacta de Node.js v26.4.0 muestra que `fs.promises.rm()` delega a `internal/fs/rimraf.js`, que importa su propio `fs` y usa `lstat/readdir/unlink/rmdir` internos; el archivo declara que no admite un módulo fs personalizado. Por ello, el wrapper inyectado `fsModule.rm` intercepta la API exterior, pero no los syscalls/operaciones destructivas internas ni cada resolución de nombre durante el recorrido recursivo.
