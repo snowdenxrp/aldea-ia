@@ -276,7 +276,7 @@ The next operation remains a read-only inspection from `~/aldea-ia-r1`:
 sed -n '1,180p' NEXO_NCS/STATUS.md
 ```
 
-The user has provided the instruction to run this command and repeated the checkpoint, but has NOT yet supplied the resulting STATUS.md lines 1–180. Do not claim that this content has been read or reconciled. Once supplied, continue with the remaining STATUS.md portion and only the relevant governing handoffs, in small read-only fragments.
+Correction from the user's clarification (2026-11-30): the `STATUS.md` first fragment, lines 1–180, WAS already executed and delivered. Its findings were summarized in the conversation: M0 remains INCOMPLETE; P01-G, B2/P07-C, lock-owner contract, P05/B3, and P09 were distinguished; historical entries must be reconciled by authority and recency. Do not request or repeat lines 1–180. The ONLY pending Termux command from that two-command sequence is the second read-only fragment, lines 181–360, to inspect the contents under `PROTOCOLO OBLIGATORIO DE CONTINUIDAD — NO REPETICIÓN`. The user has not yet supplied that second fragment's output. Continue from there.
 
 ### Non-repetition and safety constraints
 
