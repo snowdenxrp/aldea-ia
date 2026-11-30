@@ -1,3 +1,20 @@
+## DELTA — P08 MAPPING RATIFICADO VS. CURRENT HEAD (2026-11-30)
+
+Se reconcilió la decisión propietaria P08 del 2026-11-09 contra los entrypoints, APIs y tests actuales, sin repetir el inventario P09. La decisión es RATIFICADA: una root única deriva `.nexo-continuity.json` y `.nexo-chronicle.json`; no se aceptan paths independientes/fallback ambiental; Chronicle init es separado y append nunca inicializa Chronicle.
+
+La implementación sigue abierta:
+- `scripts/nexo.mjs` y las APIs de query continúan aceptando `--continuity`/path independiente.
+- `scripts/nexo-chronicle-session.mjs` acepta `--continuity`, `--chronicle` y `--initialize-chronicle`.
+- `runNexoChronicleAppend()` recibe ambos paths y, cuando Chronicle falta y el flag está activo, ejecuta `chronicleStore.initialize()` dentro del flujo append. La inicialización de Continuity sí está separada, pero no la de Chronicle.
+- Los tests actuales incluyen el caso CLI positivo que crea Chronicle dentro de append; deberán migrarse a rechazo/no-creación y a un initializer separado, preservando los oráculos restantes.
+- El pre-read antes de Continuity owner permanece como dependencia P09 ya documentada; no se repitió el caller census.
+
+Informe: [NCS_M0_P08_RATIFIED_MAPPING_CURRENT_HEAD_GAP_2026-11-30.md](BUILD/NCS_M0_P08_RATIFIED_MAPPING_CURRENT_HEAD_GAP_2026-11-30.md), commit `5895968999baddb49cced01ade13603ba3449ff8`.
+
+No se modificó runtime/tests/workflows ni se ejecutó tests/CI/Termux/POCO. P08 mapping RATIFIED; resolver NOT IMPLEMENTED; Chronicle init/append separation NOT ENFORCED. P05/B3 OPEN/GAP/UNKNOWN; P07-C/B2 UNKNOWN/BLOCKING; P09 OPEN/NOT ENFORCED; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — O4 CURRENT-HEAD: IDENTIDAD DEL OBJETO REMOVIDO (2026-11-30)
 
 Reconciliación delta-only del código/tests en HEAD `a5ca635dfa41efc0b623177707a74a3aaf1d56c5`. Los blobs Continuity/Chronicle y tests coinciden con los ya registrados; no se repitió el inventario R1–R5 ni el crash-cut analysis.
