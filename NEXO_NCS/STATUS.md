@@ -1,3 +1,20 @@
+## DELTA — VERIFICACIÓN INDEPENDIENTE DE METADATA CI EXACT-SHA P01-G (2026-11-30)
+
+Se verificó directamente en GitHub la metadata de CI para el SHA exacto de código/tests `860062859b95b59265e6f1f8d0c9a3bec736a791`:
+
+- Check-runs: **9/9 completed SUCCESS**, todos con `head_sha` idéntico.
+- Workflow-runs: **9/9 completed SUCCESS**, todos con el mismo `head_sha`.
+- Run determinista `46328077992`, job `141551445439`: SUCCESS; metadata de pasos confirma `Run tests`, `Run P01-G architecture guard independently` y `Bounded temporary cleanup regression` en SUCCESS.
+- Run integrado `46328078124`: SUCCESS en el mismo SHA.
+
+La verificación recuperó metadata de check-runs, workflow-runs y pasos del job; no descargó ni releyó logs brutos. No ejecutó tests locales ni runtime. No traslada CI a commits documentales posteriores ni a otros gates.
+
+Informe canónico actualizado: [NCS_M0_P01G_RTEST09_INDEPENDENT_REVIEW_2026-11-30.md](BUILD/NCS_M0_P01G_RTEST09_INDEPENDENT_REVIEW_2026-11-30.md), commit `c30173394d1277971c2261577f8c6b9e75513d69`, blob `8b450e1eafc00d824c1e812eb1a18aae5aaec562`.
+
+Disposición sin promoción adicional: R-TEST-09 RESOLVED en el SHA indicado; P01-G CI-VERIFIED dentro del universo declarado y sintaxis cubierta, con revisión PASS WITH CONDITIONS. P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — REVISIÓN SUPLEMENTARIA INDEPENDIENTE R-TEST-09 (2026-11-30)
 
 Se realizó una revisión fuente independiente adicional del límite de opciones de la facade pública Continuity en el SHA exacto de código/tests `860062859b95b59265e6f1f8d0c9a3bec736a791`.
