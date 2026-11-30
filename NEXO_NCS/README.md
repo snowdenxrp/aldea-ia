@@ -10,7 +10,7 @@ The exact user command **NCS** means:
 2. Read [MASTER](MASTER/README.md) and its governing [strategic vision directive](MASTER/NEXO_STRATEGIC_VISION_AND_AUTONOMY_DIRECTIVE.md).
 3. Read [CORE](CORE/README.md) for the protected foundation's conceptual contract.
 4. Read the [permanent continuity and non-repetition protocol](OPERATIONS/NON_REPETITION_PROTOCOL.md).
-5. Read the current [handoff](HANDOFF/NCS_NEXT_CHAT_2026-11-07_M0_CONTINUITY_CORRECTED.md).
+5. Read the current [handoff](HANDOFF/NCS_NEXT_CHAT_2026-11-30_M0_CONTINUITY.md).
 6. Continue from the exact current BUILD task and its cited snapshot/evidence.
 7. Consult RESEARCH/PROOF only when a concrete unresolved claim requires it.
 
