@@ -312,3 +312,28 @@ The next work item is a read-only reconciliation of this environment inventory a
 Do not run write probes, RAW-1, launcher, tests, bootstrap, cleanup, readmission, crash injection, or protected effects under the present capture authorization. Do not modify product code or device configuration. No M1 / STEP 7 implementation, YubiKey implementation, or broad redesign.
 
 Mission status remains unchanged: P07-C **UNKNOWN / BLOCKING**; P05 **OPEN**; P09 **OPEN**; O7 **UNKNOWN / OPEN**; O8 **UNKNOWN**; O9 **PARTIAL**; E2/E3 **PARTIAL**; authorization: NOT_EVALUATED; commissioning/protected effects **STOP**; NCS M0 **INCOMPLETE**. Existing C3/G2 resolution is not reopened by this R1 capture.
+
+
+## 12. Normative reconciliation of R1/RAW-1 evidence criteria — 2026-11-29
+
+The focused reconciliation is preserved in:
+\`NEXO_NCS/BUILD/NCS_M0_R1_RAW1_ENVIRONMENT_CAPTURE_CRITERIA_RECONCILIATION_2026-11-29.md\`,
+commit \`ec4f25c6779c4c510016f3965be445427d7dd19c\`.
+
+It crosswalks the three-part environment capture and §9 preflight metadata comparison against the exact RAW-1 evidence criteria (blob \`39e72919864f273f9ba60fd2e088ea4588675a2f\`) and the owner-ratified protected perimeter (blob \`ddb026275b64027f9fc95aab3861ed0614143c34\`).
+
+### Reconciliation result
+
+- The three-part capture establishes environmental facts and API/constant presence in the observed Termux session.
+- The §9 candidate-vs-known-Continuity metadata comparison establishes that those two observed objects were distinct at that observation time.
+- Neither is bound to a concrete RAW-1 invocation. The preflight PID/PPID are not the RAW-1 process; the launcher was not executed; no child-process environment or invocation-specific source SHA/blob binding was captured.
+- The exact criterion therefore remains **NOT ESTABLISHED**. Do not promote the §9 result to invocation-bounded no-alias.
+- API presence, mount options, F2FS metadata and fsync_mode=nobarrier do not prove operation semantics, atomicity, durability, crash consistency, TOCTOU resistance, coordination, or isolation.
+- P07 V2.2 + V2.3 ratification is confirmed by primary decision blob \`3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94\`; this ratifies the documentary contract only, not a mechanism or gate closure. Earlier statements that V2.3 remained unratified are superseded on that point only.
+- The §9 authorization remains bounded to the non-mutating candidate/path metadata observation and stop-before-writer. This reconciliation does not expand it to launcher execution, tests, writer execution, or protected effects.
+
+### Next exact action
+
+Read-only design review of a non-executing launch preflight against RAW-1 §§2–3. It must be shown not to import/execute the entrypoint or reach any writer/store/bootstrap/cleanup/readmission/test path; it must capture only the child-bound environment and matching launch context; and it must stop before execution if the destination is protected, ambiguous or unverified. If that cannot be proven, retain UNKNOWN-STOP. Do not repeat environmental captures or generic launcher inventories.
+
+No status changes: RAW-1 static conditional writer CONFIRMED; invocation-bound effective path UNKNOWN/NOT ESTABLISHED; runtime write NOT OBSERVED; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; E2/E3 PARTIAL; authorization NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
