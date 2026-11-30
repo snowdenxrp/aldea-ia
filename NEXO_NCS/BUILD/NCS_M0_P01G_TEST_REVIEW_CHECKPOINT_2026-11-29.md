@@ -220,3 +220,26 @@ The previous note that CI was pending is superseded by the subsequent GitHub Act
 The deterministic job log explicitly reports the P01-G architecture guard passed, the public facade runtime contract passed, fixture conflict mismatch rejected while preserving competing state, and positive/expired/mismatched foreground CLI protocol tests completed. The guard was run both as part of `npm test` and as an independent CI step. The exact commit diff confirms this SHA corrected the previously over-escaped computed-loader regexes and added literal edge extraction plus fail-closed checks for `module.require` and `process.mainModule.require`.
 
 **Disposition:** P01-G no-bypass enforcement is **CI-VERIFIED for the declared repository roots/universe exercised by this guard**. This does not prove absence of arbitrary computed loaders beyond the guard's recognized syntax, installed/external consumers, external processes, or a real R1 invocation. Those limitations remain P09/O7/E2-E3 gates and are not promoted by this CI. P01-G is not a declaration of M0 closure.
+
+
+## Independent review finding R-TEST-09 — public store facade forwards internal fsModule injection (2026-11-29)
+
+**Review target:** exact P01-G code/test SHA `68bb9469cac6f186c637f84a0d4a5417655d1446`; source blob `src/nexo/core/continuity-store.mjs` = `b573d1dc73292dcc07e4742c8ad1a95a64e80d41`; internal store blob = `129ece5a2cd3d7cbe05e6cdac1dc7be653eb46d7`; runtime facade test blob = `90f24108958b480de23603efb1d4016a8935d045`.
+
+### Finding
+
+The production facade currently calls `createNexoContinuityStoreInternal(options)` without validating or projecting the options object. The internal constructor explicitly accepts `fsModule` and uses it for lock acquisition, owner reads, store reads/writes, rename and recursive cleanup. Therefore a caller of the production-exported `createNexoContinuityStore()` can pass a custom `fsModule` and replace the filesystem implementation used by the store. The service-level `openNexoContinuityOwner()` has its own allowlist and does not expose this option, but the lower-level production facade does.
+
+The existing runtime facade test proves the returned object's method shape and frozen status; it does not prove the input option boundary. The P01-G guard checks facade exports/source shape but likewise does not reject `fsModule` as an input option.
+
+### Classification and impact
+
+- **Confirmed API behavior from exact source:** the public facade forwards the complete options object; internal accepts `fsModule`.
+- **Not established:** no evidence in this review proves an in-repository production caller currently supplies a custom `fsModule`, nor does this finding establish a first-creation method bypass. The exposed injection can nevertheless replace the filesystem operations underlying the public store's locking/persistence contract and is inconsistent with treating the injection as test-only.
+- The test support already imports `createNexoContinuityStoreInternal` directly for scratch fixtures, so the production facade does not need to expose this injection for tests.
+
+### Bounded correction recommended
+
+Add a descriptor-safe allowlist at the production facade boundary: accept only `filePath`, `lockDeadline`, and `lockWaitMs`; reject `fsModule`, unknown keys, symbol keys, non-plain prototypes and accessor properties before calling the internal constructor. Preserve the existing `NEXO_CONTINUITY_STORE_PATH_REQUIRED` behavior for a missing/invalid `filePath`, and use `NEXO_STORE_OPTIONS_INVALID` for other invalid options. Add runtime tests proving that an `fsModule` data property and getter are rejected and the getter is never evaluated. Keep test-only injection available through `tests/nexo/support/continuity-test-support.mjs` importing the internal module directly.
+
+This is a bounded P01-G/public API boundary correction; it does not change the ratified first-publication mechanism, P07 mechanism selection, P05/P07/P09 gates, authorization state, or protected-effect limits. It should be implemented and tested on the isolated P01-G branch, then receive exact-SHA CI and a second review pass. No code/test changes were made during this finding capture.
