@@ -253,3 +253,39 @@ The owner-ratified lock-owner read-error contract is confirmed in the existing c
 Current gate state unchanged: P05 OPEN; P07-C/B2 UNKNOWN/BLOCKING; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mechanism NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
 
 No source, test, workflow, runtime, Termux, POCO, filesystem, lock, or device operation was performed in this continuation. This is a documentation-only checkpoint.
+
+
+## §9.9 — Termux R1 continuation preservation — 2026-11-30
+
+This checkpoint preserves the exact user-provided continuation state and prevents the pending Termux work from being displaced by the separate B2/P07-C reconciliation.
+
+### Confirmed local recovery state (as reported in the user's complete capture)
+
+- Isolated worktree: `~/aldea-ia-r1`.
+- Branch: `ncs-m0-raw1-r1-environment-capture-2026-11-29`.
+- Reported local HEAD: `2b12ee42e9abc2779f672385c89a786242f157a4`.
+- Reported worktree state: clean at that HEAD.
+- Main worktree `~/aldea-ia`: contains pre-existing modifications and untracked files; do not modify, clean, reset, stash, or switch it as part of this continuation.
+- HTTPS fetch verified the referenced remote commit; this is not evidence that the local branch was pushed or that a new publication occurred.
+
+### Exact pending action
+
+The next operation remains a read-only inspection from `~/aldea-ia-r1`:
+
+```bash
+sed -n '1,180p' NEXO_NCS/STATUS.md
+```
+
+The user has provided the instruction to run this command and repeated the checkpoint, but has NOT yet supplied the resulting STATUS.md lines 1–180. Do not claim that this content has been read or reconciled. Once supplied, continue with the remaining STATUS.md portion and only the relevant governing handoffs, in small read-only fragments.
+
+### Non-repetition and safety constraints
+
+- Do not repeat the already completed file inventory or Android/Node environment capture.
+- Do not recreate the worktree or repeat HTTPS recovery.
+- Do not run a preflight, preload, entrypoint, writer, test, bootstrap, cleanup, readmission, or device operation until the exact isolated-worktree preconditions and ratified scope are re-established.
+- Do not touch `~/aldea-ia` / `main`.
+- Do not infer RAW-1 effective path, invocation binding, or R1 PASS from the earlier filesystem candidate observations.
+- Keep R1/Termux continuation as an explicit active workstream. B2/P07-C reconciliation is separate and must not replace or silently defer this pending R1 step.
+- No M0 gate or authorization state changes from this checkpoint. NCS M0 remains INCOMPLETE; UNKNOWN-STOP and protected-effects STOP remain in force.
+
+This is a documentation-only continuity update. No code, tests, CI, Termux command, filesystem, lock, or device operation was executed.
