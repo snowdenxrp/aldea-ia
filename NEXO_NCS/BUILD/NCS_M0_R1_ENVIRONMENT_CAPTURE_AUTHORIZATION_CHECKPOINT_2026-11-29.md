@@ -140,3 +140,58 @@ The current R1 shell capture did **not** record `NEXO_STATE_PATH`; no value is i
 The prior static review hash string `9883d4f61597618e23f1f96bb9b40f7b961eca3c90529340bcf5bb0de82dafe2` was recorded in the preceding checkpoint, but the complete canonical static-review artifact bytes were not independently reproduced and hashed during this review. Treat that hash as **UNVERIFIED**, not as a verified integrity assertion. The source blob SHAs and commit snapshot remain the reproducible source anchors.
 
 No runtime, device, or protected-object conclusion changes as a result of this correction. RAW-1 effective path remains UNKNOWN / NOT ESTABLISHED; O7 remains UNKNOWN / OPEN.
+
+
+## 9. Owner-authorized RAW-1 candidate and protected-object metadata comparison — 2026-11-29
+
+### Specific authorization
+
+After reviewing the scope and limits of the proposed operation, the owner explicitly authorized a strictly read-only observation to: (a) identify the effective environment value for the current manual foreground R1 context; (b) compute the RAW-1 candidate path without invoking the writer; (c) inspect only filesystem metadata needed to compare that candidate with the known protected Continuity path; and (d) stop before any writer execution if the candidate resolves to the protected object.
+
+This specific authorization supersedes the earlier narrower prohibition in §2 only for the metadata comparison recorded in this section. It does not authorize reading file contents, executing the entrypoint, tests, changing files, or any protected effect.
+
+### Preflight context returned by owner
+
+- Repository: `/data/data/com.termux/files/home/aldea-ia`
+- Branch: `main`
+- HEAD: `1834182a2eaf4b1bfe59f9802ce3e49fc89b2ca7`
+- Product snapshot previously reviewed: `d8b5ca8720908d926acc18130614cce132a43b5d`
+- Worktree: **DIRTY**; multiple modified tracked files and untracked artifacts were reported. They were not modified, staged, committed, or cleaned by this investigation.
+- Intended manual entrypoint displayed: `node scripts/assistants.mjs`; it was **NOT EXECUTED**.
+- `NEXO_LUMINA_MEMORY_PATH`: **UNSET** in the separate Node preflight process.
+- Entry point path computed: `/data/data/com.termux/files/home/aldea-ia/scripts/assistants.mjs`
+- RAW-1 candidate path computed using the reviewed default rule: `/data/data/com.termux/files/home/aldea-ia/.lumina-assistant-memory.json`
+- Probe PID/PPID: `569 / 24834` (preflight process only; not the RAW-1 process).
+
+### Read-only filesystem metadata returned by owner
+
+No file contents were read. No file was opened for content access, written, created, renamed, moved, or deleted.
+
+| Attribute | RAW-1 candidate | Known Continuity path |
+|---|---|---|
+| Path | `/data/data/com.termux/files/home/aldea-ia/.lumina-assistant-memory.json` | `/data/data/com.termux/files/home/.nexo-continuity.json` |
+| lstat type | regular file | regular file |
+| `st_dev` | `65109` | `65109` |
+| `st_ino` | `546133` | `626506` |
+| `st_nlink` | `1` | `1` |
+| UID/GID | `10378/10378` | `10378/10378` |
+| Mode | `0600` | `0600` |
+| Final path component symlink | no | no |
+| realpath | same as candidate path | same as Continuity path |
+
+All reported parent path components were directories; no symlink was reported in either inspected path chain. Both final objects resolved successfully with lstat, realpath, and stat.
+
+### Bounded conclusion
+
+- At the time of this metadata observation, the RAW-1 candidate and the known Continuity path were **different filesystem objects**: same device, different inode, and each reported `nlink=1`.
+- No direct path alias, symlink alias, or hard-link identity between these two observed objects was found.
+- The candidate is a regular file owned by the Termux UID with mode `0600`.
+- This is a **candidate-path / metadata preflight result**, not proof from the actual RAW-1 process. The Node process that printed the environment and computed the path was a separate probe; `node scripts/assistants.mjs` was not launched. Therefore this evidence is **NOT INVOCATION-BOUND**.
+- The comparison covers only the candidate and the known Continuity path. It does not prove absence of aliases to every other protected object, alternate runtime configuration, mount namespace, or other process context.
+- No RAW-1 writer execution or runtime write was observed.
+
+**Classification:** `PRE-FLIGHT: DISTINCT FROM THE KNOWN CONTINUITY OBJECT — INVOCATION-BOUNDED STATUS NOT ESTABLISHED`. Do **not** promote this to `NO ALIAS OBSERVED — INVOCATION-BOUNDED`. For the formal invocation-bounded RAW-1 criterion, retain **UNKNOWN / NOT ESTABLISHED** pending evidence that can be obtained without executing the writer or crossing the protected boundary.
+
+### Gate and mission status
+
+No status changes: O7 **UNKNOWN / OPEN**; P07-C **UNKNOWN / BLOCKING**; P05 **OPEN**; E2/E3 **PARTIAL**; `authorization: NOT_EVALUATED`; commissioning and protected effects **STOP**; NCS M0 **INCOMPLETE**. No PASS, CI-VERIFIED, or gate closure is inferred.
