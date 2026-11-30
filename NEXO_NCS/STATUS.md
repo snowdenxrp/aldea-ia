@@ -1,3 +1,15 @@
+## DELTA — REVISIÓN DE EMPAQUETADO DEL JS INTERNO NODE TERMUX (2026-11-30)
+
+Se inspeccionó la receta exacta `termux/termux-packages/packages/nodejs/build.sh` en commit `200adbe31e986ec1fac2448512a07c308b42f0f3`: Node `26.4.0`, fuente upstream v26.4.0 con SHA-256 declarado `9eceb3621024069d91035b5471d2ebe86aa04d22dbeba72a782eaf36ff9183ac`, target Android, mapeo aarch64→arm64 e instalación mediante `python tools/install.py install`.
+
+La documentación oficial de Node v26.4.0 declara que varios módulos built-in se compilan dentro del binario y que los módulos built-in residen en el árbol fuente `lib/`. Por ello, que el listado filtrado dpkg no muestre `rimraf.js` separado es compatible con un build normal; no demuestra ausencia del módulo. No se inspeccionó el binario instalado ni se probó la identidad exacta del .deb frente a la receta.
+
+Registro: [NCS_M0_B2_TERMUX_NODE_INTERNAL_JS_PACKAGING_REVIEW_2026-11-30.md](BUILD/NCS_M0_B2_TERMUX_NODE_INTERNAL_JS_PACKAGING_REVIEW_2026-11-30.md), commit `117c83c728b523177d12ca26ea53d836edaddba5`.
+
+Conclusión: procedencia por paquete/versión/arquitectura y receta coincidente, corroborada; identidad byte-a-byte del .deb/binario y contenido embebido exacto de `rimraf.js`, aún no demostrados. No se ejecutó Node, no se descargó el .deb, no hubo hashes de dispositivo, modificaciones, tracing, tests, CI ni R1 experimental. Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — LISTADO FILTRADO DE ARCHIVOS DEL PAQUETE NODE TERMUX (2026-11-30)
 
 El propietario ejecutó `dpkg-query -L nodejs` con filtro para el ejecutable, libnode y `rimraf.js`. La salida incluyó:
