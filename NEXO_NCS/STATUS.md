@@ -1,3 +1,21 @@
+## DELTA — PROVENANCE DE NODE TERMUX v26.4.0 (2026-11-30)
+
+Se cotejó la huella R1 existente (Node v26.4.0, libuv 1.52.1, Android/arm64) con el historial público del paquete Termux:
+
+- Existe receta Termux Node 26.4.0 en commit `200adbe31e986ec1fac2448512a07c308b42f0f3` (2026-07-11), con fuente upstream v26.4.0 y configuración/patches específicos para Android.
+- La receta Termux ya había avanzado a Node 26.13.1 en commit `46e2b5bc38f828ece8c4564e99ef37696c9e8bea` (2026-11-11), anterior a la captura R1 del 29-11.
+- La captura del dispositivo no incluye la versión/revisión/arquitectura del paquete dpkg que instaló el binario Node ni checksum/build manifest.
+
+Conclusión: la versión observada es compatible con una receta Termux 26.4.0 existente, pero no se puede atribuir el binario instalado a esa receta. Provenance del binario y contenido efectivo de `rimraf.js` en el target permanecen UNKNOWN.
+
+Registro: [NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md](BUILD/NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md), §10; commit `cc426f893af197b7abbf96d29cdb423e8909c2d0`.
+
+Siguiente acción posible: solicitar autorización separada para una consulta estrictamente de solo lectura al recibo dpkg del paquete propietario del binario Node (nombre, versión/revisión, arquitectura). No ejecutar Node, actualizar/instalar paquetes, descargar, hashear archivos ni hacer tracing.
+
+Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — MATRIZ DOCUMENTAL DE OBSERVABILIDAD R1 (2026-11-30)
 
 Se completó la matriz documental que separa: (1) wrapper de API `fsModule.rm`, (2) fuente upstream Node v26.4.0, (3) observaciones fd/stat/nlink, (4) tracing ptrace/strace y (5) tracing de kernel. Registro: [NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md](BUILD/NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md), §9; commit `fb5c09a92e6b5c3a9b59aed10ec2902fe7084489`.
