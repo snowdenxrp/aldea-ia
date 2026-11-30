@@ -2,8 +2,9 @@
 
 **Repositorio:** `snowdenxrp/aldea-ia`  
 **Rama documental activa:** `ncs-m0-b2-chronicle-lock-release-race-2026-11-29`  
-**HEAD base de esta captura:** `1a1182f29105ef0e786ad8ddb52e907559f7fd0e`  
-**STATUS blob base:** `b45ae755e2c76ed49b3f01f924179fd84d5b833b`  
+**HEAD base previo:** `1a1182f29105ef0e786ad8ddb52e907559f7fd0e`  
+**Último commit documental verificado:** `ffb7d6ed0e9ea627b47a94ca876933a258ddb7c1` (adjudicación P01-G)  
+**STATUS blob base previo:** `b45ae755e2c76ed49b3f01f924179fd84d5b833b`  
 **Misión única:** cerrar NCS M0 con evidencia verificable.
 
 Este handoff supersede el puntero anterior de 2026-11-07 y los handoffs B2/B3 del 2026-11-29 solo respecto al punto operativo actual. No reemplaza decisiones ratificadas ni mezcla ramas.
@@ -39,7 +40,22 @@ Este handoff supersede el puntero anterior de 2026-11-07 y los handoffs B2/B3 de
 
 ## 3. Trabajo completado en esta continuidad
 
-### P01-G — R-TEST-10/R-TEST-11
+### P01-G — adjudicación de revisión independiente (2026-11-30)
+
+Claude entregó la revisión adversarial del código/tests SHA `412a062b74f03b2662b34d5011887fcccaf8ba2c`. La verificación independiente en GitHub confirmó el archivo `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` y el blob `ccb3cdc4db5b3af51d43edf25b8dd36c2101b340`.
+
+Dictamen: **INSUFFICIENT**. R-TEST-10 **OPEN** y R-TEST-11 **OPEN**. Se confirmaron F1 (concatenación tras literal evade `hasComputedLoader`), F2 (escapes JS no decodificados y aristas relativas descartadas silenciosamente) y F3 (imports estáticos con comentarios/misma línea no capturados). F4–F7 conservan los límites/UNKNOWN descritos en el informe; no se demostró bypass productivo activo ni se adoptó la afirmación de regresión contra el parent.
+
+Adjudicación documental preservada en:
+- `BUILD/NCS_M0_P01G_INDEPENDENT_REVIEW_ADJUDICATION_2026-11-30.md`
+- commit `ffb7d6ed0e9ea627b47a94ca876933a258ddb7c1`
+- blob `efe17eee84ccd522bf97b1bc7c85bd0218b4f66f`
+
+El HEAD documental de la rama P01-G `fd179a68f9507f0150f84ce394ae75bf091eb078` fue inspeccionado: su guard conserva el mismo blob `ccb3cdc4db5b3af51d43edf25b8dd36c2101b340`; por tanto, no contiene corrección posterior de F1–F3. Su STATUS conserva la afirmación anterior de RESOLVED, ahora supersedida por esta adjudicación. No se trasladó ni se fusionó esa rama.
+
+La CI 9/9 sigue siendo válida únicamente para el SHA exacto `412a062b...`; no demuestra suficiencia semántica ni cierre. No se modificó código/tests/workflows. Cualquier corrección de F1–F3 requiere autorización M0 específica y acotada, tests de regresión, CI del nuevo SHA y revisión adversarial nueva.
+
+### P01-G — R-TEST-10/R-TEST-11 (historial; afirmación supersedida)
 
 Se revisó el guard en SHA previo `68bb9469cac6f186c637f84a0d4a5417655d1446` y se detectaron dos huecos:
 - comentarios de bloque/línea entre loaders y paréntesis podían ocultar imports literales;
@@ -57,13 +73,13 @@ CI exact-SHA:
 - Log confirma el mensaje de éxito del guard P01-G.
 - Workflow integrado run `46521183437`: SUCCESS en el mismo SHA.
 
-**Estado:** R-TEST-10/11 RESOLVED en ese SHA; P01-G CI-VERIFIED solo para raíces declaradas y sintaxis reconocida. No cubre loaders reflectivos/aliasados arbitrarios, eval/código generado, procesos externos ni consumidores fuera del universo P09.
+**Estado histórico supersedido:** el informe anterior declaraba R-TEST-10/11 RESOLVED en ese SHA. La revisión adversarial posterior revocó ese cierre: ambos permanecen OPEN. La etiqueta CI-VERIFIED se conserva solo como hecho de ejecución para ese SHA, no como cierre semántico.
 
 Artefactos en la rama P01-G:
 - `BUILD/NCS_M0_P01G_RTEST10_RTEST11_LITERAL_IMPORT_SCANNER_GAPS_2026-11-30.md`, commit `94b39806016116e742298bd2a4d1a98a147600db`.
 - `BUILD/NCS_M0_P01G_RTEST10_RTEST11_INDEPENDENT_REVIEW_REQUEST_2026-11-30.md`, commit `773a5a4309da31e11978ad18b86925d2e99dd749`.
 
-**Pendiente:** revisión adversarial externa de Claude sobre el SHA `412a062b...`. La solicitud ya está preparada. No declarar revisión externa completa hasta recibir y contrastar su informe.
+**Pendiente:** corrección acotada F1–F3 solo tras autorización M0 específica; después CI exact-SHA y nueva revisión independiente. F4–F7 siguen limitados/UNKNOWN según adjudicación.
 
 ### P07-C / B2 — O4 current HEAD
 
@@ -127,7 +143,7 @@ Usar los informes citados en `STATUS.md`; no rehacer esos análisis.
 
 | Gate | Estado vigente |
 |---|---|
-| P01-G | CI-VERIFIED en SHA `412a062b...`, alcance declarado; review externa posterior pendiente |
+| P01-G | R-TEST-10 OPEN; R-TEST-11 OPEN; CI 9/9 solo evidencia de ejecución del SHA `412a062b...`; cierre semántico NO ESTABLECIDO |
 | P05/B3 | OPEN / GAP / UNKNOWN |
 | P07-C/B2 | UNKNOWN / BLOCKING; mecanismo NONE |
 | O1 | GAP / UNKNOWN |
@@ -156,16 +172,16 @@ Usar los informes citados en `STATUS.md`; no rehacer esos análisis.
 
 ## 7. Siguiente acción única
 
-**Obtener el informe adversarial de Claude sobre P01-G R-TEST-10/R-TEST-11, usando la solicitud exacta ya preservada; después reconciliarlo contra el SHA `412a062b...` y el log CI exacto.**
+**No repetir la revisión P01-G:** ya fue recibida, contrastada contra el blob exacto y adjudicada. Próximo paso de implementación P01-G: obtener ratificación específica para corregir F1–F3; no tocar código/tests/workflows antes de esa autorización. En paralelo, mantener P05/B3, P07-C/B2 y P09 como bloqueos M0; no implementar P08/D1–D6 ni seleccionar mecanismo.
 
 Si el informe no está disponible, continuar solo con una obligación M0 independiente que tenga evidencia nueva y no requiera cruzar los bloqueos P05/P07/P09. No implementar P08/D1–D6 ni inventar mecanismo B2/B3.
 
-Cuando llegue el informe:
-1. tratarlo como evidencia no confiable hasta verificar cada claim;
-2. inspeccionar solo los blobs/SHA referenciados;
-3. registrar hallazgos nuevos, no repetir auditorías;
-4. si requiere cambio, confirmar que sigue dentro de autorización ratificada;
-5. CI solo para el nuevo SHA exacto y verificación remota después de commit.
+Adjudicación ya completada:
+1. informe contrastado contra SHA/blob exactos;
+2. F1–F3 confirmados; F4–F7 conservados como UNKNOWN/riesgos acotados;
+3. documento de adjudicación y este handoff preservados en GitHub;
+4. no hubo cambios de código/tests/workflows;
+5. no transferir CI entre SHAs ni declarar P01-G cerrado.
 
 ## 8. Continuidad y Git
 
