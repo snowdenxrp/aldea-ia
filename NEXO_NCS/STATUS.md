@@ -4765,3 +4765,16 @@ El claim P01-G puede mantenerse solo dentro de los roots declarados y la sintaxi
 La revisión fue documental/read-only: no se modificaron código/tests/workflows, no se ejecutaron tests locales ni runtime/Termux/POCO/R1, bootstrap, cleanup, readmission o efectos protegidos. La evidencia CI 9/9 exact-SHA permanece la registrada en los checkpoints previos; esta revisión no la presenta como ejecución nueva.
 
 Estado global sin cambio: P05 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — R1 SYSCALL OBSERVABILITY PREFLIGHT (2026-11-30)
+
+Se preservó la captura read-only suministrada por el propietario:
+- `BUILD/NCS_M0_R1_SYSCALL_OBSERVABILITY_PREFLIGHT_2026-11-30.md`
+- Commit de registro: 86b5dbffb396f3798f1b2db97f6a19f72fbbf54c.
+
+La sesión reporta Android 16/API 36, kernel 6.6.118, Termux UID 10378 y contexto SELinux `untrusted_app_27`. No se encontraron en PATH strace, perf, bpftrace, simpleperf, gdb ni ltrace. Seccomp=2 y Seccomp_filters=1 aparecen en la lectura de `/proc/self/status`; importante: esa lectura fue abierta por `grep`, por lo que el nombre observado es grep y no debe atribuirse sin matiz al shell interactivo. CapEff/Prm/Bnd aparecen en cero para ese proceso. `perf_event_paranoid=-1` no demuestra disponibilidad/uso efectivo de perf. Interfaces Yama y SELinux consultadas no disponibles; no inferir que estén deshabilitados. Las propiedades `ro.debuggable` y `ro.secure` devolvieron salida vacía, no booleanos.
+
+Conclusión: PARTIAL ENVIRONMENT EVIDENCE ONLY. No se ha demostrado ningún mecanismo de observación de syscalls disponible/usable, pero tampoco se demuestra imposibilidad total. No se intentó ptrace/perf/eBPF, no se adjuntaron procesos y no se ejecutó Node. Sin PASS ni promoción de gates: B2/P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETE.
+
+Siguiente paso acotado: captura adicional estrictamente read-only de `/proc/self/status` mediante shell built-ins para vincular correctamente los atributos al shell, más inspección de interfaces procfs ya expuestas; sin attach, ejecución de Node, instalación ni cambios de configuración.
