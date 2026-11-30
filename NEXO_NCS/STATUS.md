@@ -4942,3 +4942,16 @@ Se separan tres dominios que no deben confundirse:
 Se preservó el análisis delta-only [NCS_M0_P05_B3_DURABILITY_SCOPE_PRECISION_2026-11-30.md](BUILD/NCS_M0_P05_B3_DURABILITY_SCOPE_PRECISION_2026-11-30.md), commit `33502e57e44d55e3cc3900d40bfe6a0ce8ddaa99`. No repite el análisis de composición/crash-cut ni selecciona mecanismo. La obligación mínima proceso-crash/interproceso sigue ratificada; reinicio y power-loss quedan como niveles de aceptación sin precisión independiente. B3/P05 permanece OPEN/GAP/UNKNOWN hasta demostrar enforcement y resolver el alcance de aceptación sin inferencias.
 
 Sin cambios de código/tests/workflows/CI/R1/Termux/POCO/stores/cleanup/readmission/commissioning ni efectos protegidos. B2/P07-C UNKNOWN/BLOCKING; P09 OPEN/NOT ENFORCED; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — ORÁCULO O5 DE ANTI-REINICIALIZACIÓN P05/B3 (2026-11-30)
+
+Se formalizó un criterio de aceptación delta-only para O5, reutilizando P05-C, P07-A, el crosswalk y la suficiencia B2/B3 ya existentes. El punto nuevo explicitado es la indistinguibilidad observacional entre Genesis legítimo y Loss/Replacement/Corruption: ENOENT o un estado ausente, por sí solos, no prueban que una instancia nunca haya sido inicializada. Si la ausencia permite crear AVAILABLE, una instancia previamente bloqueada podría reingresar como si fuera nueva.
+
+Regla del oráculo: tras la primera admisión, ausencia, corrupción, ilegibilidad, sustitución o pérdida de continuidad del estado no puede convertirse por sí sola en AVAILABLE; si no se demuestra continuidad/identidad, resultado UNKNOWN/BLOCKED/STOP. La primera publicación P01-G dentro de su universo declarado no demuestra por sí misma una fuente durable de continuidad para invocaciones posteriores; P09 sigue OPEN/UNKNOWN y la raíz constitucional P01/P02 no se presume resuelta.
+
+Informe: [NCS_M0_P05_B3_O5_ANTI_REINITIALIZATION_ORACLE_2026-11-30.md](BUILD/NCS_M0_P05_B3_O5_ANTI_REINITIALIZATION_ORACLE_2026-11-30.md), commit `2d62a630498004ed3cac203eae14932cd21047eb`.
+
+Dictamen: O5 criterio formalizado, pero enforcement/evidencia de producto NO DEMOSTRADOS; fuente aprobada de continuidad/identidad no seleccionada ni demostrada. P05/B3 OPEN/GAP/UNKNOWN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+Sin cambios de runtime/tests/workflows/CI/R1/Termux/POCO/stores/bootstrap/cleanup/readmission/commissioning ni efectos protegidos.
