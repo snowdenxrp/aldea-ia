@@ -292,22 +292,21 @@ Source references:
 
 The observed device runtime string `v26.4.0` is consistent with a Node version for which Termux published a 26.4.0 package recipe. However, the Termux package recipe had moved to 26.13.1 by 2026-11-11, well before the 2026-11-29 device capture.
 
-The current evidence does **not** identify whether the installed 26.4.0 binary is:
-- an installed Termux `nodejs` package retained from the July 26.4.0 recipe;
-- a package from a different repository/revision;
-- a locally/custom-built binary; or
-- another distribution artifact that reports the same upstream Node version.
+The later owner-supplied read-only package evidence supersedes the missing-receipt portion of the earlier assessment:
 
-The R1 capture records Node and libuv versions but not the installed dpkg package name/version/revision, architecture field from the package receipt, repository origin, package checksum, or build commit. Consequently the exact binary-to-source provenance remains **UNKNOWN**. Do not infer it from `process.version` or libuv version alone.
+- `dpkg-query -s nodejs` reports `Status: install ok installed`, package `nodejs`, version/revision `26.4.0-1`, architecture `aarch64`, and declared maintainer `Yaksh Bariya <thunder-coding@termux.dev>`.
+- `dpkg -V nodejs` produced no output, which means no discrepancies were reported by dpkg for files covered by its local verification metadata. It is not a cryptographic provenance or archive-identity check.
+- `apt-cache policy nodejs` reports the installed `26.4.0-1` from the local dpkg status database and a current candidate `26.13.1` from `https://mirror.nevacloud.com/applications/termux/termux-main` (`stable/main`, `aarch64`). This identifies the currently configured source for the candidate, **not the historical repository that supplied the installed 26.4.0-1 package**.
+- The Termux 26.4.0 recipe at commit `200adbe31e986ec1fac2448512a07c308b42f0f3` matches the installed version and architecture, but no exact .deb archive identity, historical download origin, build commit linkage, or installed executable hash has been established.
 
-The source-level comparison does establish that upstream Node v26.4.0's `rimraf.js` is the relevant upstream implementation baseline. It does not prove the installed Termux binary contains that exact file unmodified. Until provenance is linked, the Node internal-removal conclusion is **UPSTREAM SOURCE FACT + TARGET BUILD UNKNOWN**, not target-runtime proof.
+Accordingly, the package receipt and local dpkg consistency evidence are now **PRESENT**; historical artifact provenance and exact binary-to-source identity remain **UNKNOWN**. Do not infer them from the package maintainer string, current APT candidate, `process.version`, or libuv version.
+
+The source-level comparison establishes upstream Node v26.4.0's `rimraf.js` as the relevant source baseline. It does not prove that the installed Termux binary contains that exact embedded source unmodified. The Node internal-removal conclusion remains **UPSTREAM SOURCE FACT + TARGET BUILD IDENTITY UNKNOWN**, not target-runtime proof.
 
 ### 10.4 Next safe action
 
-The missing evidence is the installed package receipt and source origin, not another runtime fingerprint. If the owner separately authorizes a strictly read-only package-metadata query, the minimal useful fields are the installed package name, version/revision and architecture for `nodejs` (or the package that owns the resolved Node binary). No `node` execution, package update, install, download, file hashing, filesystem tracing, or repository/worktree operation is required.
+No further generic package receipt, `dpkg -V`, or current APT-policy query is warranted; those observations already exist and must not be repeated. An exact artifact comparison would be useful only if an already-cached or otherwise separately authorized exact `nodejs 26.4.0-1 aarch64` .deb and trustworthy checksum/build provenance can be identified. Do not download/install/upgrade packages, execute Node, hash target files, or alter the device merely to force a provenance match.
 
-If the installed binary is not owned by a verifiable package receipt, retain UNKNOWN unless an existing build manifest/checksum can be tied to that exact binary. Do not change Node versions or upgrade packages to make the evidence fit.
-
-**Classification:** target runtime fingerprint CAPTURED; Termux 26.4.0 source recipe FOUND; installed binary package provenance UNKNOWN; target `rimraf.js` identity UNKNOWN; R1–R5 destructive-operation oracle NOT ESTABLISHED.
+**Classification:** target runtime fingerprint CAPTURED; installed dpkg receipt and local consistency check CAPTURED; Termux 26.4.0 source recipe FOUND; current APT candidate source CAPTURED but historical installed-package origin UNKNOWN; exact installed binary / embedded `rimraf.js` identity UNKNOWN; R1–R5 destructive-operation oracle NOT ESTABLISHED.
 
 No device commands, package queries, Node execution, tests, CI, tracing, filesystem access, cleanup, readmission or protected effects were performed by this review.
