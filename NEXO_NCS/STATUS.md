@@ -1,3 +1,19 @@
+## DELTA — FEASIBILITY DEL SEAM fsModule.rm CONTRA NODE v26.4.0 (2026-11-30)
+
+Se completó la revisión documental del siguiente paso B2 sin repetir inventarios. La fuente upstream exacta de Node.js v26.4.0 muestra que `fs.promises.rm()` delega a `internal/fs/rimraf.js`, que importa su propio `fs` y usa `lstat/readdir/unlink/rmdir` internos; el archivo declara que no admite un módulo fs personalizado. Por ello, el wrapper inyectado `fsModule.rm` intercepta la API exterior, pero no los syscalls/operaciones destructivas internas ni cada resolución de nombre durante el recorrido recursivo.
+
+**Dictamen:** `fsModule.rm` es válido solo como seam de caracterización/API-level o para un contraejemplo controlado; **NO es suficiente** como oráculo destructivo V2.3 R-OBJ/R-NAME ni puede producir PASS_GATE. La fuente upstream no demuestra que el binario Termux instalado sea idéntico ni sustituye evidencia target.
+
+Registro: [NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md](BUILD/NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md), §8; commit `9edb2938ef491ce913aab7e0b594dd04094b330f`.
+
+La revisión suplementaria P01-G quedó preservada en su rama aislada `ncs-m0-p01g-no-bypass-implementation-2026-11-28`, STATUS commit `bc017da88cbd36c7c82b7b2926b6413691f467c4`. R-TEST-09 PASS WITH CONDITIONS en el SHA de código/tests `860062859b95b59265e6f1f8d0c9a3bec736a791`; no se presenta como informe de Claude y su aceptación como revisor designado queda a decisión del propietario.
+
+**Siguiente trabajo seguro:** matriz documental de observabilidad para R1, separando fuente upstream, observabilidad disponible a Termux sin root y dependencias de tracing/kernel o rediseño. No ejecutar Termux/POCO, tracing, R1, tests, CI, ni mutaciones.
+
+Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — P01-G REVISIÓN FOCALIZADA Y CI TRAS R-TEST-09 (2026-11-29)
 
 La revisión focalizada de P01-G encontró y corrigió la exposición de `fsModule` en la facade pública. La corrección quedó en la rama aislada `ncs-m0-p01g-no-bypass-implementation-2026-11-28`, código/tests SHA `860062859b95b59265e6f1f8d0c9a3bec736a791`; GitHub Actions **9/9 SUCCESS**, todos con ese `head_sha`. Registro: [NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md](https://github.com/snowdenxrp/aldea-ia/blob/ncs-m0-p01g-no-bypass-implementation-2026-11-28/NEXO_NCS/BUILD/NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md).
