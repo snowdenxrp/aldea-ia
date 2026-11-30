@@ -1,3 +1,17 @@
+## DELTA — VERIFICACIÓN LOCAL DPKG DEL PAQUETE NODEJS (2026-11-30)
+
+El propietario ejecutó `dpkg -V nodejs` en Termux; la orden terminó sin salida. Esto indica que dpkg no detectó discrepancias en los archivos para los que dispone de metadatos locales de verificación. Es consistente con el recibo previamente registrado: paquete `nodejs 26.4.0-1 aarch64`, propietario del ejecutable `/data/data/com.termux/files/usr/bin/node`.
+
+**Límite:** no autentica el origen del paquete, no demuestra identidad byte-a-byte frente a un .deb oficial concreto ni el contenido embebido exacto de `internal/fs/rimraf.js`. Tampoco aporta evidencia R-OBJ/R-NAME ni observabilidad de operaciones destructivas.
+
+La comprobación fue de solo lectura. No se ejecutó Node, no se descargó/instaló/actualizó/modificó ningún paquete, no hubo hashes, tracing, experimentos de filesystem, tests, CI ni efectos protegidos.
+
+Registro: [NCS_M0_B2_TERMUX_DPKG_VERIFY_NODEJS_2026-11-30.md](BUILD/NCS_M0_B2_TERMUX_DPKG_VERIFY_NODEJS_2026-11-30.md), commit `49044970b64e4a369d5935eee592cff82f1b0f2e`.
+
+Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — REVISIÓN DE EMPAQUETADO DEL JS INTERNO NODE TERMUX (2026-11-30)
 
 Se inspeccionó la receta exacta `termux/termux-packages/packages/nodejs/build.sh` en commit `200adbe31e986ec1fac2448512a07c308b42f0f3`: Node `26.4.0`, fuente upstream v26.4.0 con SHA-256 declarado `9eceb3621024069d91035b5471d2ebe86aa04d22dbeba72a782eaf36ff9183ac`, target Android, mapeo aarch64→arm64 e instalación mediante `python tools/install.py install`.
