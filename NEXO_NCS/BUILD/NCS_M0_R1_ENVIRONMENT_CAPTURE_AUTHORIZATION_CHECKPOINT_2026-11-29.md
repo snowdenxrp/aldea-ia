@@ -337,3 +337,13 @@ It crosswalks the three-part environment capture and §9 preflight metadata comp
 Read-only design review of a non-executing launch preflight against RAW-1 §§2–3. It must be shown not to import/execute the entrypoint or reach any writer/store/bootstrap/cleanup/readmission/test path; it must capture only the child-bound environment and matching launch context; and it must stop before execution if the destination is protected, ambiguous or unverified. If that cannot be proven, retain UNKNOWN-STOP. Do not repeat environmental captures or generic launcher inventories.
 
 No status changes: RAW-1 static conditional writer CONFIRMED; invocation-bound effective path UNKNOWN/NOT ESTABLISHED; runtime write NOT OBSERVED; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; E2/E3 PARTIAL; authorization NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+## 13. Non-executing process-bound preflight design and isolated fixture — 2026-11-29
+
+Design assessment and safety gates: [NCS_M0_R1_RAW1_ENVIRONMENT_CAPTURE_CRITERIA_RECONCILIATION_2026-11-29.md](NCS_M0_R1_RAW1_ENVIRONMENT_CAPTURE_CRITERIA_RECONCILIATION_2026-11-29.md), section 9; latest design update commit 0aef75a9f39038e7f65d3eca50fc17a64944b8d8.
+
+A disposable non-protected fixture in the assistant's temporary container tested Node --import ordering on Node v22.16.0: preload observed process.argv containing the intended entrypoint, called process.exit(0), and the entrypoint's marker file remained absent. Result is PASS for that isolated Node 22.16.0 fixture only. It does not validate Android/Termux Node 26.4.0, the owner's NODE_OPTIONS, NCS source, or RAW-1 criterion sufficiency.
+
+The candidate preflight must remain separate from the actual RAW-1 invocation and must not import/evaluate the application entrypoint. Treat non-empty NODE_OPTIONS as BLOCKED unless all earlier preloads/options are independently accounted for. No device command has been run under this design.
+
+**Next gate:** before Termux use, obtain explicit owner approval for this exact read-only PRE-ENTRYPOINT PROCESS-BOUND PREFLIGHT, after showing the short command and proving its scope. If target Node 26.4.0 ordering/termination cannot be established safely, retain UNKNOWN-STOP. No writer, tests, bootstrap, cleanup, readmission, or protected effects.
