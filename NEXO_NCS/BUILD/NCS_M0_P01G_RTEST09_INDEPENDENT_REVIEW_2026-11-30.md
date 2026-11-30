@@ -98,7 +98,15 @@ These limitations are consistent with the existing bounded claim and the explici
 
 The existing P01-G checkpoint records nine GitHub Actions workflow runs as SUCCESS with exact `head_sha` equal to `860062859b95b59265e6f1f8d0c9a3bec736a791`. It records the deterministic job as having run `npm test`, the independent P01-G guard, the public facade runtime contract, the foreground CLI protocol tests, and bounded cleanup regression.
 
-This review inspected the checkpoint's recorded evidence and the workflow definition. It did not independently retrieve each historical run log in this pass, and it did not execute tests locally. The CI claim is therefore retained as the repository's recorded exact-SHA evidence, not represented as a new execution by this reviewer.
+This review inspected the checkpoint's recorded evidence and the workflow definition. A subsequent read-only GitHub API verification independently retrieved the check-run and workflow-run metadata for the exact code/test SHA:
+
+- Commit: `860062859b95b59265e6f1f8d0c9a3bec736a791`.
+- Check runs: **9/9 completed SUCCESS**, each with `head_sha` exactly equal to the commit above.
+- Workflow runs: **9/9 completed SUCCESS**, each with the same exact `head_sha`.
+- Deterministic run `46328077992`, job `141551445439`: completed SUCCESS. Job metadata confirms successful steps `Run tests`, `Run P01-G architecture guard independently`, and `Bounded temporary cleanup regression`.
+- Integrated run `46328078124`: completed SUCCESS with the same exact `head_sha`.
+
+This additional verification is metadata-level: the job step conclusions were retrieved, but the raw step logs were not independently downloaded or re-read in this pass. No local tests or runtime were executed. The CI claim is now independently confirmed as exact-SHA GitHub check/workflow metadata, not as a new execution by this reviewer and not as evidence for any other SHA or gate.
 
 ## 6. Required output
 
