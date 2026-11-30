@@ -4986,3 +4986,17 @@ O6 exige predicados explícitos, autoridad, evidencia y registro verificable par
 Informe: [NCS_M0_P05_O6_RECLASSIFICATION_GATE_CROSSWALK_2026-11-30.md](BUILD/NCS_M0_P05_O6_RECLASSIFICATION_GATE_CROSSWALK_2026-11-30.md), commit `f590b5ee6930dbeff58d86b25a070009905bde9a`.
 
 Sin cambios de runtime/tests/workflows/CI/configuración/dispositivo/stores/locks; sin recovery, cleanup, bootstrap, readmission, commissioning ni efectos protegidos.
+
+
+## DELTA — RECONCILIACIÓN O1/O2 P05 CONTRA HEAD ACTUAL (2026-11-30)
+
+Se completó una revisión documental delta-only de los blobs actuales de Continuity/Chronicle y sus pruebas en esta rama. No se repitieron inventario de callers, crash-cut general, preflight R1, dpkg/APT ni capturas del dispositivo.
+
+Informe: [NCS_M0_P05_O1_O2_CURRENT_HEAD_EVIDENCE_RECONCILIATION_2026-11-30.md](BUILD/NCS_M0_P05_O1_O2_CURRENT_HEAD_EVIDENCE_RECONCILIATION_2026-11-30.md), commit inicial `2086b736c306c06fa7ff64b74eaa78ed6e94577a`.
+
+Hallazgos:
+- **O1:** `lockReleaseFailures` de Continuity es process-local. Las pruebas de fallo persistente verifican el fail-closed del mismo proceso; el test multiproceso existente comprueba un contender esperando mientras el lock permanece y continuando después de su eliminación explícita. No existe en la evidencia inspeccionada la secuencia owner en release incierto → SIGKILL → invocación independiente que observe BLOCKED durable. O1 permanece GAP/UNKNOWN.
+- **O2:** Continuity y Chronicle siguen usando edad (>60 s) + PID muerto para clasificar stale y devolver recuperación explícita. Es fail-closed parcial, pero no satisface el oráculo de descubrir estado sin inferirlo por PID/edad. ENOENT/ausencia tampoco prueba continuidad. O2 permanece POLICY RATIFIED / ENFORCEMENT OPEN, con contradicción del predicado PID+edad y gap de escenario.
+- **Alcance:** P05-C ya exige crash del proceso propietario y nueva invocación independiente en el mismo sistema operativo. Reinicio de sistema y power-loss no se elevan a claims ratificados separados por inferencia.
+
+No se selecciona mecanismo ni se autoriza implementación/pruebas. Gates sin promoción: P05/B3 OPEN/GAP/UNKNOWN; P07-C/B2 UNKNOWN/BLOCKING; P09 OPEN/NOT ENFORCED; O7 UNKNOWN; O8 UNKNOWN; O9 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE. Sin runtime/tests/workflows/CI/R1/Termux/POCO/stores/cleanup/readmission/commissioning/efectos protegidos.
