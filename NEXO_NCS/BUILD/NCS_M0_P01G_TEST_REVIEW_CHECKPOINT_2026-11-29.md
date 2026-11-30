@@ -243,3 +243,37 @@ The existing runtime facade test proves the returned object's method shape and f
 Add a descriptor-safe allowlist at the production facade boundary: accept only `filePath`, `lockDeadline`, and `lockWaitMs`; reject `fsModule`, unknown keys, symbol keys, non-plain prototypes and accessor properties before calling the internal constructor. Preserve the existing `NEXO_CONTINUITY_STORE_PATH_REQUIRED` behavior for a missing/invalid `filePath`, and use `NEXO_STORE_OPTIONS_INVALID` for other invalid options. Add runtime tests proving that an `fsModule` data property and getter are rejected and the getter is never evaluated. Keep test-only injection available through `tests/nexo/support/continuity-test-support.mjs` importing the internal module directly.
 
 This is a bounded P01-G/public API boundary correction; it does not change the ratified first-publication mechanism, P07 mechanism selection, P05/P07/P09 gates, authorization state, or protected-effect limits. It should be implemented and tested on the isolated P01-G branch, then receive exact-SHA CI and a second review pass. No code/test changes were made during this finding capture.
+
+
+## R-TEST-09 correction and exact-SHA CI verification — 2026-11-29
+
+The public facade now validates/project options before invoking the internal store:
+- Allowed public keys: `filePath`, `lockDeadline`, `lockWaitMs`.
+- `fsModule`, unknown keys, symbol keys, non-plain prototypes and accessor properties are rejected; accessors are not evaluated.
+- Test-only filesystem injection remains available through `tests/nexo/support/continuity-test-support.mjs`, which imports the internal implementation directly.
+
+Changes:
+- Source commit: `adff0478fab1b627802c701e3e2884baaacd30fb`; final source blob `4a32531175ca42ea2bc34513d7be0fce640abd8c`.
+- Runtime test commit / exact code-test SHA: `860062859b95b59265e6f1f8d0c9a3bec736a791`; test blob `15d54560f82da85910d7c56ecb7b5530f6d993cb`.
+
+### Exact-SHA verification
+
+GitHub Actions returned **9/9 workflow runs SUCCESS**, every `head_sha` exactly `860062859b95b59265e6f1f8d0c9a3bec736a791`:
+
+- deterministic persistence tests: [46328077992](https://github.com/snowdenxrp/aldea-ia/actions/runs/46328077992), job `141551445439`;
+- integrated M0 acceptance: [46328078124](https://github.com/snowdenxrp/aldea-ia/actions/runs/46328078124), job `141551438607`;
+- bounded mission admission/restart: [46328078000](https://github.com/snowdenxrp/aldea-ia/actions/runs/46328078000);
+- canonical mission status: [46328078016](https://github.com/snowdenxrp/aldea-ia/actions/runs/46328078016);
+- STEP 4 semantic validation: [46328078030](https://github.com/snowdenxrp/aldea-ia/actions/runs/46328078030);
+- STEP 5 outcome classification: [46328078062](https://github.com/snowdenxrp/aldea-ia/actions/runs/46328078062);
+- Chronicle native vertical: [46328078059](https://github.com/snowdenxrp/aldea-ia/actions/runs/46328078059);
+- repair settlement crash cuts: [46328078066](https://github.com/snowdenxrp/aldea-ia/actions/runs/46328078066);
+- effect/settlement regressions: [46328078077](https://github.com/snowdenxrp/aldea-ia/actions/runs/46328078077).
+
+The deterministic job log confirms `npm test`, the independent P01-G guard, the public facade runtime contract, positive/expired/mismatched foreground CLI protocol tests, and bounded cleanup regression all passed. The integrated job log confirms all steps 5–9 completed successfully. Runner: Ubuntu 26.04.1; Node `v22.23.5`.
+
+### Review disposition
+
+R-TEST-09 is **RESOLVED at the tested code SHA**. Targeted source-callsite checks found current service, query/preview and Chronicle-append callers pass only the allowed `filePath` / lock timing options; no custom `fsModule` production caller was found in those inspected call sites. The facade now rejects that injection regardless.
+
+P01-G first-publication/no-bypass enforcement is **CI-VERIFIED within the declared repository roots and supported import syntax**. This does not close P09 external/dynamic consumers, arbitrary reflective loaders outside the guard's recognized syntax, deployed launchers/processes, R1/Termux/POCO, or P05/P07-C. The docs-only descendants after SHA `8600628...` are not claimed as tested code changes. NCS M0 remains INCOMPLETE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
