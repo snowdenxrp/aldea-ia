@@ -230,3 +230,11 @@ For subsequent M0 work, use the newest STATUS delta, not historical handoff text
 ### 9.6 Preservation receipt for this addendum
 
 This addendum is a documentary continuity update only. It does not change product code, tests, workflows, runtime, device state, authorization, or gate status. The commit and blob for this addendum must be verified remotely before it is treated as saved.
+
+
+### 9.7 Verified remote persistence receipt
+
+- Addendum commit: `2677a38ee03cbd2ccd491c2d138ef2fe91c1fde2`.
+- File blob after remote re-fetch: `e8a054e4ef04f88e77e4def996040bb72d8de7dd`.
+- The commit was fetched by exact SHA and the updated file was fetched again from the R1 branch; the recovery follow-up section and the P01-G next-action statement were present.
+- GitHub comparison from the recovered worktree HEAD `2b12ee42e9abc2779f672385c89a786242f157a4` to this addendum commit returned ahead by 5, behind by 0. These are documentation-only commits; no product code, tests, workflows, runtime or device files were changed.
