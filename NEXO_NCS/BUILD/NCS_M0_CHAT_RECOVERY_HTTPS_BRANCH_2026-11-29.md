@@ -289,3 +289,34 @@ Correction from the user's clarification (2026-11-30): the `STATUS.md` first fra
 - No M0 gate or authorization state changes from this checkpoint. NCS M0 remains INCOMPLETE; UNKNOWN-STOP and protected-effects STOP remain in force.
 
 This is a documentation-only continuity update. No code, tests, CI, Termux command, filesystem, lock, or device operation was executed.
+
+
+## §9.10 — STATUS.md second fragment received — 2026-11-30
+
+The owner supplied the output of the previously pending read-only command:
+
+```sh
+sed -n '181,360p' NEXO_NCS/STATUS.md
+```
+
+This completes the two-part STATUS capture in the conversation. Do not request or repeat either fragment. The supplied second fragment begins with the mandatory non-repetition instruction and includes historical policy/decision deltas. Its operative continuity rules are:
+
+1. Before any investigation, audit, edit, or proposal, follow `NEXO_NCS/OPERATIONS/NON_REPETITION_PROTOCOL.md`.
+2. Follow the navigation/recovery sequence in `NEXO_NCS/README.md` and the current handoff. The repository navigation stated in the supplied fragment is STATUS → MASTER/README + directive → CORE/README → current handoff → BUILD/task.
+3. A known issue is reopened only with new verifiable evidence; changing chat or AI is not evidence.
+4. Do not create another report for a cause already recorded. Update the canonical artifact and continue from the next open gap.
+5. Do not repeat completed P08/P09, D4/D5, Lumina-separation guard, prior static inventory, or local Termux inventory absent new evidence or a material contradiction.
+6. Preserve conservative cleanup attribution: cleanup only when operation attribution and protected object identity/name are demonstrated; uncertainty means preserve residue and remain UNKNOWN/BLOCKED. Name, token, PID, or age alone are insufficient.
+7. Preserve the P07-C reversible-affectation interpretation: temporary displacement of the protected name or any nlink modification counts as affecting the protected object even if later restored. This resolves only that reserved interpretation; it does not ratify P07 V2.3, select a mechanism, close P07-C, or authorize execution.
+8. Historical strategy documentation describes future capabilities (including Nexo Labs) but does not expand M0 or authorize implementing future engines before M0 closure.
+
+The supplied fragment also contains older historical deltas from 2026-11-02 through 2026-11-07. Those entries are not to override newer STATUS deltas, exact-SHA evidence, ratified decisions, or the current handoff. In particular, historical P07 V2.1 proposal language, older P05 ratification status, older P01-G/RE-01/RE-02 statuses, and the 2026-11-02 bootstrap/publication chronology must not be mistaken for the latest M0 state. Use current canonical sources and their authority/recency hierarchy before drawing any present-tense conclusion.
+
+### Continuity consequence
+
+- The pending second STATUS fragment is now RECEIVED; the two-part STATUS read is complete.
+- No new technical evidence, runtime observation, test, CI result, device operation, or gate transition was introduced by pasting this documentation.
+- NCS M0 remains INCOMPLETE. P07-C/B2 remains UNKNOWN/BLOCKING; P05 remains OPEN; P09 remains OPEN/UNKNOWN; O7 remains UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mechanism NONE; `authorization: NOT_EVALUATED`; commissioning and protected effects STOP.
+- The next action is not another STATUS read or repeated inventory. It is to apply the mandatory non-repetition protocol and current README/handoff sequence using the already identified canonical artifacts, then select only the next open gap supported by the newest authoritative STATUS. Do not execute Termux preflight or any writer/cleanup/readmission operation from this documentation update.
+
+This section records the user's supplied output in summarized form; it is not a claim that the local worktree has been synchronized with this remote commit. Documentation-only update; no code, tests, workflows, runtime, Termux, POCO, filesystem, lock, or device operation was performed.
