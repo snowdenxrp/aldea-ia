@@ -1,3 +1,18 @@
+## DELTA — P01-G R-TEST-10/R-TEST-11: HUECOS DEL SCANNER DE IMPORTS LITERALES (2026-11-30)
+
+La revisión estática independiente del guard en el SHA de código/tests `860062859b95b59265e6f1f8d0c9a3bec736a791` (blob `6cfd21fc9d1f1b8bbd5c30aa85d60b8eaff48bd8`) encontró dos huecos adicionales:
+
+- **R-TEST-10 OPEN:** imports/require literales válidos con comentarios entre el loader y los paréntesis no son extraídos; tampoco activan de forma consistente el detector de loaders calculados.
+- **R-TEST-11 OPEN:** imports ESM con query/fragment (y rutas URL percent-encoded) pueden resolver al archivo privado en Node, pero el resolver basado en `path.resolve`/ `stat` los trata como path literal y omite la arista al devolver `null`.
+
+No se demostró un importer productivo actual con esas formas. Son huecos del guard, no bypasses activos probados. La CI 9/9 del SHA previo sigue siendo válida solo para ese SHA y las formas reconocidas; no resuelve estos huecos ni permite PASS incondicional de la cobertura estática. Se recomienda una corrección acotada del guard, self-tests de trivia/URL y fallo cerrado ante specifiers locales no resueltos, seguida de CI exact-SHA.
+
+Informe: [NCS_M0_P01G_RTEST10_RTEST11_LITERAL_IMPORT_SCANNER_GAPS_2026-11-30.md](BUILD/NCS_M0_P01G_RTEST10_RTEST11_LITERAL_IMPORT_SCANNER_GAPS_2026-11-30.md), commit `4896bd59b1655d5cffd03d4d70a94f841527edd2`.
+
+Sin cambios de código/tests/workflows ni ejecución local/CI en esta revisión. Gates: P01-G CI-VERIFIED solo para sintaxis reconocida, review condicionada por R-TEST-10/11; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — VERIFICACIÓN INDEPENDIENTE DE METADATA CI EXACT-SHA P01-G (2026-11-30)
 
 Se verificó directamente en GitHub la metadata de CI para el SHA exacto de código/tests `860062859b95b59265e6f1f8d0c9a3bec736a791`:
