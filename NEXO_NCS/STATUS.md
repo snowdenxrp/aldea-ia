@@ -4955,3 +4955,16 @@ Informe: [NCS_M0_P05_B3_O5_ANTI_REINITIALIZATION_ORACLE_2026-11-30.md](BUILD/NCS
 Dictamen: O5 criterio formalizado, pero enforcement/evidencia de producto NO DEMOSTRADOS; fuente aprobada de continuidad/identidad no seleccionada ni demostrada. P05/B3 OPEN/GAP/UNKNOWN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
 
 Sin cambios de runtime/tests/workflows/CI/R1/Termux/POCO/stores/bootstrap/cleanup/readmission/commissioning ni efectos protegidos.
+
+
+## DELTA — CRUCE P01/P02: AUTORIZACIÓN GENESIS VS. IDENTIDAD DE CONTINUIDAD O5 (2026-11-30)
+
+La revisión delta-only confirmó que no debe reabrirse la regla normativa P01-G: el propietario ya ratificó la primera creación de Continuity L como autorización operacional humana explícita, única y acotada, separada de la autoridad constitucional; P01-A=L también está aceptado. La implementación P01-G conocida hace load-only la apertura ordinaria y devuelve UNKNOWN ante store ausente, mientras el no-bypass permanece limitado al universo declarado y P09 sigue OPEN/UNKNOWN.
+
+La precisión nueva es que esa autorización de primera creación **no constituye una prueba durable de continuidad post-Genesis**. No se encontró en las decisiones/artefactos consultados una fuente aprobada y demostrada que distinga una instancia realmente virgen de una instancia previamente inicializada cuyo estado fue perdido, sustituido, corrompido o vuelto ilegible. La raíz filesystem única tampoco prueba la historia de identidad del objeto ni la legitimidad constitucional de una raíz.
+
+Resultado: P01-A=L ACCEPTED; P01-G RULE RATIFIED; P09 OPEN/UNKNOWN; raíz constitucional/Genesis Trust Foundation PENDING/UNKNOWN; identidad/continuidad post-Genesis O5 NO DEMOSTRADA; P05/B3 O5 criterio formalizado pero enforcement/fuente durable no demostrados. Se conserva UNKNOWN/BLOCKED/STOP ante ausencia o identidad ambigua. No se selecciona marcador, epoch, journal, DB, lock, credencial ni mecanismo de recuperación.
+
+Informe: [NCS_M0_P01_P02_GENESIS_VS_CONTINUITY_IDENTITY_CROSSWALK_2026-11-30.md](BUILD/NCS_M0_P01_P02_GENESIS_VS_CONTINUITY_IDENTITY_CROSSWALK_2026-11-30.md), commit `de7c053fb269eb166f30443f2a2809575ac6a8b6`.
+
+Sin cambios de runtime/tests/workflows/CI/Termux/POCO/stores/bootstrap/cleanup/readmission/commissioning/efectos protegidos. `authorization: NOT_EVALUATED`; NCS M0 INCOMPLETE.
