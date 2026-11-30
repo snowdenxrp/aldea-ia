@@ -4849,3 +4849,16 @@ Esto identifica la fuente actualmente configurada para el candidato 26.13.1, **n
 Registro: [NCS_M0_B2_TERMUX_DPKG_VERIFY_NODEJS_2026-11-30.md](BUILD/NCS_M0_B2_TERMUX_DPKG_VERIFY_NODEJS_2026-11-30.md), actualización commit `d245acba884c2d35de112f0b720569e63d2505f5`.
 
 Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETE. Sin PASS ni promoción.
+
+
+---
+
+## DELTA — AUTORIZACIÓN R1 ACOTADA DE SOLO LECTURA (2026-11-30)
+
+El propietario respondió a la solicitud específica de comprobación R1: **«Autorizo la misión es cerrar M0»**. Se registra como autorización para inspección no mutante del POCO/Android/Termux destinada a determinar la disponibilidad y límites reales de mecanismos de observación de syscalls.
+
+Alcance: solo lectura; reutilizar capturas existentes; no repetir inventarios; no ejecutar Node/Nexo; no instalar/actualizar paquetes; no modificar configuración, permisos, archivos ni repositorios; no root/depuración privilegiada; no tracing sobre stores/objetos protegidos; no cleanup, bootstrap, readmission, operación de stores, commissioning ni efectos protegidos. Si una comprobación exige cualquiera de esas acciones, detenerse y pedir autorización específica.
+
+La autorización no demuestra ejecución ni cambia gates. B2/P07-C UNKNOWN/BLOCKING; B3/P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+Registro: [NCS_M0_OWNER_AUTHORIZATION_R1_READ_ONLY_OBSERVABILITY_2026-11-30.md](DECISIONS/NCS_M0_OWNER_AUTHORIZATION_R1_READ_ONLY_OBSERVABILITY_2026-11-30.md), commit `8108e6cc0816409c26ff589e0aed676863df76fb`.
