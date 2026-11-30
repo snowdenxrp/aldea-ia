@@ -1,3 +1,19 @@
+## DELTA — P01-G FACADE OPTIONS HARDENING + EXACT-SHA CI (2026-11-29)
+
+R-TEST-09 quedó corregido: la facade productiva `createNexoContinuityStore()` ahora acepta solo `filePath`, `lockDeadline`, `lockWaitMs`; rechaza `fsModule`, claves desconocidas, símbolos y accessors sin evaluarlos. La inyección permanece en el import interno de test support.
+
+- Source commit `adff0478fab1b627802c701e3e2884baaacd30fb`, blob `4a32531175ca42ea2bc34513d7be0fce640abd8c`.
+- Test / exact code-test SHA `860062859b95b59265e6f1f8d0c9a3bec736a791`, blob `15d54560f82da85910d7c56ecb7b5530f6d993cb`.
+- GitHub Actions: **9/9 SUCCESS**, todos con `head_sha` exacto `860062859b95b59265e6f1f8d0c9a3bec736a791`.
+- Deterministic run [46328077992](https://github.com/snowdenxrp/aldea-ia/actions/runs/46328077992): `npm test`, guard P01-G independiente, facade runtime test y cleanup acotado PASS.
+- Integrated M0 run [46328078124](https://github.com/snowdenxrp/aldea-ia/actions/runs/46328078124): job completo y pasos 5–9 PASS.
+
+Informe de revisión: [NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md](BUILD/NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md), commit `62648ecbca225ee376fc0e66ce9d6abc2080f30a`.
+
+**Disposición:** R-TEST-09 RESOLVED en el SHA probado. P01-G first-publication/no-bypass **CI-VERIFIED dentro del universo declarado y sintaxis cubierta**. P09 externo/dinámico sigue UNKNOWN/OPEN; no universalizar el claim. P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; NCS M0 INCOMPLETE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP. Los commits documentales posteriores no se presentan como probados por CI.
+
+---
+
 ## DELTA — REVISIÓN INDEPENDIENTE P01-G: OPCIÓN fsModule EN FACADE PÚBLICA (2026-11-29)
 
 Revisión focalizada del SHA de código/tests `68bb9469cac6f186c637f84a0d4a5417655d1446` (CI 9/9 PASS) identificó R-TEST-09, preservado en [NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md](BUILD/NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md), commit `b7e6b3542d0b358a6036609ca7c080b8597fb741`.
