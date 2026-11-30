@@ -5013,3 +5013,21 @@ Resultado: `runNexoChronicleAppend` sigue leyendo ambos stores antes de abrir Co
 P09 pre-read permanece OPEN/NOT ENFORCED; externos/dinámicos/indirectos UNKNOWN/OPEN. No se autoriza modificar runtime: D1–D6 no eligen primitiva y las dependencias P05 durable BLOCKED, P07-C/B2 replacement-safe identity/cleanup y P08 resolver/CLI siguen abiertas. Mecanismo P07 = NONE SELECTED. No se repite este chequeo mientras no cambien los blobs fuente.
 
 Sin cambios de código/tests/workflows/CI/R1/Termux/POCO/stores/bootstrap/cleanup/readmission/commissioning ni efectos protegidos. P05/B3 OPEN/GAP/UNKNOWN; P07-C/B2 UNKNOWN/BLOCKING; P09 OPEN/NOT ENFORCED; O7 UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — RECONCILIACIÓN E2/E3/O8 CONTRA EVIDENCIA R1 EXISTENTE (2026-11-30)
+
+Se reconciliaron, sin repetir capturas, el preflight Termux/launcher del 2026-11-27 y el preflight de observabilidad de syscalls del 2026-11-30. Informe: [NCS_M0_E2_E3_O8_R1_EVIDENCE_DELTA_2026-11-30.md](BUILD/NCS_M0_E2_E3_O8_R1_EVIDENCE_DELTA_2026-11-30.md), commit `c5d7a501a6b0453e3a8992f0d38ba189ed567a95`.
+
+Resultado:
+- E1: IDENTIFICADO (POCO X7 Pro / Android 16 / Termux).
+- E2: UNKNOWN / NOT CLOSED. No hay exclusión sostenida ni prueba de no reanudación de todos los escritores/launchers relevantes.
+- E3: UNKNOWN / NOT CLOSED. `NEXO_STATE_PATH` y `NEXO_LUMINA_MEMORY_PATH` estaban UNSET en una captura de shell, no en una invocación real; no se seleccionó/verificó launcher efectivo ni entorno hijo.
+- E4: NOT READY; falta path efectivo y fingerprint de filesystem/mount ligado a invocación.
+- O8: UNKNOWN; identidad de sesión/sandbox observada no equivale a fingerprint del target protegido.
+
+El preflight de syscalls confirma límites visibles (UID 10378, capabilities cero, seccomp filter, herramientas de tracing no disponibles en PATH), pero no prueba observabilidad real ni imposibilidad absoluta de tracing. No se ejecutó Node/Nexo ni se intentó attach/ptrace.
+
+No repetir el preflight de variables ni el de syscalls sin un delta de objetivo. La autorización R1 actual prohíbe ejecutar Node/Nexo, instalar herramientas, cambiar configuración/permisos, tracing/attach, operaciones sobre stores y efectos protegidos. No se infiere autorización adicional.
+
+Gates sin promoción: E2/E3 PARTIAL/NOT CLOSED; E4 NOT READY; O8 UNKNOWN; O7 UNKNOWN/OPEN; P05/B3 OPEN/GAP/UNKNOWN; P07-C/B2 UNKNOWN/BLOCKING; P09 OPEN/NOT ENFORCED; O9 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
