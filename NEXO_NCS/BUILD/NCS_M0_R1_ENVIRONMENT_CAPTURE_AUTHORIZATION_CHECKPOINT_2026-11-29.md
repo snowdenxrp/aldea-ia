@@ -91,3 +91,37 @@ O7: UNKNOWN / OPEN. No PASS or gate closure is inferred.
 - `authorization: NOT_EVALUATED`; commissioning/protected effects remain **STOP**; NCS M0 remains **INCOMPLETE**.
 
 The criteria document is an evidence specification, not an execution authorization. Its §7 requires specific authorization for later device observation beyond this environment fingerprint. This checkpoint's §2 prohibits reading, opening, hashing, statting, or otherwise inspecting protected Continuity/Chronicle objects. No launcher execution, protected-target resolution, tests, or protected effects are authorized or performed by this record.
+
+
+## 7. Read-only RAW-1 source-path trace — product snapshot
+
+**Reviewed snapshot:** `d8b5ca8720908d926acc18130614cce132a43b5d`  
+**Method:** read-only Git object inspection. No device access, process execution, tests, launcher, or filesystem target access.
+
+### Exact source blobs
+
+| Source | Blob SHA |
+|---|---|
+| `scripts/assistants.mjs` | `5d773332acf1f762ea9e2eb48dfcf5a5267470d6` |
+| `package.json` | `a42af401a51fde4d38488d136420506b3ed80b38` |
+| `src/nexo/core/continuity-service.mjs` | `53fd7043266635b30a1e01b69bb00d28feda300c` |
+| `src/nexo/core/continuity-store.mjs` | `c1eb81bf74d2df576079b3269ac4db22d87fe7b6` |
+
+### Static findings
+
+1. `package.json` defines `assistants` as `node scripts/assistants.mjs`.
+2. `scripts/assistants.mjs` sets `MEMORY_PATH` to `pathToFileURL(resolve(process.env.NEXO_LUMINA_MEMORY_PATH))` when that process variable is truthy; otherwise it defaults to `new URL("../.lumina-assistant-memory.json", import.meta.url)`.
+3. The entrypoint reads `MEMORY_PATH` and later calls `fs.writeFile(MEMORY_PATH, ...)`. The static conditional-writer finding remains **CONFIRMED**.
+4. `resolve()` produces an absolute lexical path; relative configured values are resolved against the process working directory. This code does not call `realpath`/`lstat` on `MEMORY_PATH` and does not establish the final filesystem object through symlinks or mounts.
+5. `continuity-service.mjs` constructs the Nexo Continuity store from an explicit caller-supplied `filePath`; `continuity-store.mjs` accepts that path as trusted configuration. The reviewed source does not establish the concrete Continuity path configured for the R1 device/session.
+6. The shell capture's `NEXO_LUMINA_MEMORY_PATH=UNSET` describes only the captured interactive shell. It is not process-bound evidence for a specific RAW-1 invocation.
+
+### Permitted conclusion
+
+RAW-1 static conditional writer: **CONFIRMED**. The path-selection algorithm is identified for this product snapshot. The effective path and filesystem object for a concrete R1 invocation remain **UNKNOWN / NOT ESTABLISHED**. No alias/non-alias to protected Continuity is established. Runtime write: **NOT OBSERVED**. O7 remains **UNKNOWN / OPEN**.
+
+**SHA-256 (static review artifact):** `9883d4f61597618e23f1f96bb9b40f7b961eca3c90529340bcf5bb0de82dafe2`
+
+### Safety boundary and next authorization
+
+No invocation was made. No protected Continuity/Chronicle object, lock, temporary, publication file, or protected namespace was read, opened, hashed, statted, or changed. The criteria document is not itself execution or device-observation authorization. A further invocation-bound device capture requires specific authorization; if its target resolves into the protected perimeter, stop before invoking the writer. No launcher execution, tests, protected effects, PASS, or gate closure is authorized or inferred by this static review.
