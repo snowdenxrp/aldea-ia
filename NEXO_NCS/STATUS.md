@@ -4825,3 +4825,16 @@ Disposiciones:
 Corrección de precedencia: la decisión del propietario del 2026-11-29 sobre errores de lectura de lock-owner ya resuelve la cuestión semántica para ambos módulos. Cualquier mención anterior en esta rama a “decisión pendiente del propietario” queda SUPERSEDIDA. La implementación aún no demuestra enforcement del contrato ratificado.
 
 Estado sin promoción: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; authorization: NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE. Próximo paso seguro: resolver si el diseño se mantiene únicamente como prueba P07-18a/18b y completar el oráculo/observabilidad antes de cualquier autorización de implementación o ejecución.
+
+
+## DELTA — RECIBO COMPLETO DE METADATOS DPKG NODEJS (2026-11-30)
+
+El propietario ejecutó `dpkg-query -s nodejs`. La base de datos local registra: `Status: install ok installed`, `Version: 26.4.0-1`, `Architecture: aarch64`, `Installed-Size: 50488`, Maintainer declarado `Yaksh Bariya <thunder-coding@termux.dev>`, dependencias `libc++, openssl, c-ares, libicu, libsqlite, zlib, libffi`, Recommends `npm`, Suggests `clang, make, pkg-config, python`, Replaces `nodejs-current, nodejs-dev`, Breaks `nodejs-dev`, Conflicts `nodejs-lts, nodejs-current`, descripción y Homepage `https://nodejs.org/`.
+
+La consulta complementa las capturas previas `dpkg-query -S/-W/-L` y `dpkg -V`; no las repite. Los metadatos de Maintainer/dominio son declarativos y no autentican al publicador ni establecen el repositorio histórico de descarga. Tampoco prueban identidad byte-a-byte con un .deb concreto.
+
+Solo lectura: sin ejecutar Node, descargar/instalar/actualizar/modificar paquetes, hashes, tests, tracing ni experimentos de filesystem.
+
+Registro: [NCS_M0_B2_TERMUX_DPKG_VERIFY_NODEJS_2026-11-30.md](BUILD/NCS_M0_B2_TERMUX_DPKG_VERIFY_NODEJS_2026-11-30.md), actualización del informe commit `764d0611aa46a8fa3dc810da0b9e8f13e16608d1`.
+
+Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETE. No PASS ni promoción de gates.
