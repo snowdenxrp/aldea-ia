@@ -265,3 +265,49 @@ References:
 B2/P07-C **UNKNOWN/BLOCKING**; B3/P05 **GAP/UNKNOWN/OPEN**; P09 **OPEN/NOT ENFORCED**; O7 **UNKNOWN/OPEN**; O8 **UNKNOWN**; O9 **PARTIAL**; E2/E3 **PARTIAL**; mechanism **NONE**; `authorization: NOT_EVALUATED`; commissioning/protected effects **STOP**; NCS M0 **INCOMPLETE**.
 
 No implementation, tests, CI, runtime, device, Termux, ptrace/strace, syscall tracing, store access, cleanup, readmission, commissioning or protected effect was performed.
+
+
+## 10. Node 26.4.0 Termux build provenance — source-level comparison, 2026-11-30
+
+### 10.1 Existing target capture reused
+
+The R1 environment artifact already records the observed Termux runtime as Node `v26.4.0`, modules ABI 147, libuv `1.52.1`, V8 `14.6.202.34-node.21`, Android/arm64, UID 10378, SELinux `untrusted_app_27`, and mount namespace `mnt:[4026536101]`. This is the existing captured fingerprint; no new device query or Node execution was performed.
+
+Source: `NCS_M0_R1_ENVIRONMENT_CAPTURE_AUTHORIZATION_CHECKPOINT_2026-11-29.md`, branch `ncs-m0-raw1-r1-environment-capture-2026-11-29`, blob `6f78dd88169958c55a7cc572ca609d6c31e89ce7`, §10.
+
+### 10.2 Termux package recipe history
+
+The public Termux package repository provides these source-level anchors:
+
+- Node.js 26.4.0 package recipe commit: `200adbe31e986ec1fac2448512a07c308b42f0f3`, dated 2026-07-11. Its `packages/nodejs/build.sh` declares `TERMUX_PKG_VERSION=26.4.0`, upstream source URL `https://nodejs.org/dist/v26.4.0/node-v26.4.0.tar.xz`, source archive SHA-256 `9eceb3621024069d91035b5471d2ebe86aa04d22dbeba72a782eaf36ff9183ac`, `--dest-os=android`, `--dest-cpu=arm64` for aarch64, and Termux-specific build configuration/dependencies.
+- That package source tree contains multiple Termux patch files, including `deps-uv-*`, V8, build, process, and test patches. Therefore a Termux package build is not proven byte-identical to the upstream Node tarball solely by matching `process.version`.
+- Termux's `packages/nodejs/build.sh` had advanced to version `26.13.1` by commit `46e2b5bc38f828ece8c4564e99ef37696c9e8bea`, dated 2026-11-11. The repository history query through 2026-11-29 returned this as the latest package recipe change in the inspected history.
+
+Source references:
+- `https://github.com/termux/termux-packages/blob/200adbe31e986ec1fac2448512a07c308b42f0f3/packages/nodejs/build.sh`
+- `https://github.com/termux/termux-packages/tree/200adbe31e986ec1fac2448512a07c308b42f0f3/packages/nodejs`
+- `https://github.com/termux/termux-packages/blob/46e2b5bc38f828ece8c4564e99ef37696c9e8bea/packages/nodejs/build.sh`
+
+### 10.3 Provenance conclusion
+
+The observed device runtime string `v26.4.0` is consistent with a Node version for which Termux published a 26.4.0 package recipe. However, the Termux package recipe had moved to 26.13.1 by 2026-11-11, well before the 2026-11-29 device capture.
+
+The current evidence does **not** identify whether the installed 26.4.0 binary is:
+- an installed Termux `nodejs` package retained from the July 26.4.0 recipe;
+- a package from a different repository/revision;
+- a locally/custom-built binary; or
+- another distribution artifact that reports the same upstream Node version.
+
+The R1 capture records Node and libuv versions but not the installed dpkg package name/version/revision, architecture field from the package receipt, repository origin, package checksum, or build commit. Consequently the exact binary-to-source provenance remains **UNKNOWN**. Do not infer it from `process.version` or libuv version alone.
+
+The source-level comparison does establish that upstream Node v26.4.0's `rimraf.js` is the relevant upstream implementation baseline. It does not prove the installed Termux binary contains that exact file unmodified. Until provenance is linked, the Node internal-removal conclusion is **UPSTREAM SOURCE FACT + TARGET BUILD UNKNOWN**, not target-runtime proof.
+
+### 10.4 Next safe action
+
+The missing evidence is the installed package receipt and source origin, not another runtime fingerprint. If the owner separately authorizes a strictly read-only package-metadata query, the minimal useful fields are the installed package name, version/revision and architecture for `nodejs` (or the package that owns the resolved Node binary). No `node` execution, package update, install, download, file hashing, filesystem tracing, or repository/worktree operation is required.
+
+If the installed binary is not owned by a verifiable package receipt, retain UNKNOWN unless an existing build manifest/checksum can be tied to that exact binary. Do not change Node versions or upgrade packages to make the evidence fit.
+
+**Classification:** target runtime fingerprint CAPTURED; Termux 26.4.0 source recipe FOUND; installed binary package provenance UNKNOWN; target `rimraf.js` identity UNKNOWN; R1–R5 destructive-operation oracle NOT ESTABLISHED.
+
+No device commands, package queries, Node execution, tests, CI, tracing, filesystem access, cleanup, readmission or protected effects were performed by this review.
