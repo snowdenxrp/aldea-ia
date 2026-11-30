@@ -4975,3 +4975,14 @@ Sin cambios de runtime/tests/workflows/CI/Termux/POCO/stores/bootstrap/cleanup/r
 La reconciliación inicial titulada P01/P02 se corrigió tras consultar el registro canónico `NCS_M0_D0_D1_D2_D3_DECISION_REGISTER_2026-10-24.md`, §8.2, blob `53691bce19edc20c6a3acb6dd99aca4d6d58e33a`: **P-02 corresponde a las fronteras Nexo/Lúmina**, no a raíz/identidad. Se eliminó el archivo con título incorrecto y se conservó la reconciliación bajo el alcance correcto: P01 + contratos de autoridad constitucional/Genesis + O5. P-02 queda explícitamente fuera de ese análisis y no se reclasifica.
 
 Informe corregido: [NCS_M0_P01_GENESIS_VS_CONTINUITY_IDENTITY_CROSSWALK_2026-11-30.md](BUILD/NCS_M0_P01_GENESIS_VS_CONTINUITY_IDENTITY_CROSSWALK_2026-11-30.md), commit `267fb25fcd74df74aa294eb00b8294d063c6f73e`. El archivo mal rotulado fue retirado en commit `f007cf71734ef64420f092d8af13d91477289885`.
+
+
+## DELTA — P05/O6: RECLASIFICACIÓN BLOCKED Y RESERVA DE DECISIÓN FUTURA (2026-11-30)
+
+El cruce de O6 con la ratificación P05-C del 2026-11-07 confirma que no debe pedirse de nuevo una decisión general sobre recovery: la política vigente prohíbe recuperación/readmisión automática y establece que, si no se demuestra enforcement durable/interproceso, la instancia permanece STOP. Cualquier desbloqueo futuro requiere una decisión expresa posterior del propietario y un procedimiento concreto aprobado; la ratificación P05-C no aprobó hoy tal procedimiento.
+
+O6 exige predicados explícitos, autoridad, evidencia y registro verificable para cualquier reclasificación. Por ello O6 sigue GAP/BLOCKED para transiciones futuras, sin permiso para intervención manual ad hoc. Esto no compensa O1–O4 ni O5: P05/B3 continúa abierto y sin enforcement durable demostrado; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL.
+
+Informe: [NCS_M0_P05_O6_RECLASSIFICATION_GATE_CROSSWALK_2026-11-30.md](BUILD/NCS_M0_P05_O6_RECLASSIFICATION_GATE_CROSSWALK_2026-11-30.md), commit `f590b5ee6930dbeff58d86b25a070009905bde9a`.
+
+Sin cambios de runtime/tests/workflows/CI/configuración/dispositivo/stores/locks; sin recovery, cleanup, bootstrap, readmission, commissioning ni efectos protegidos.
