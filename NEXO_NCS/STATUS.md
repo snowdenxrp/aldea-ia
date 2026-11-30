@@ -4391,3 +4391,18 @@ P01-G OPEN hasta CI exacto y aceptación del límite de claim; P09 OPEN/UNKNOWN;
 La nota anterior que dejaba CI del SHA `68bb9469cac6f186c637f84a0d4a5417655d1446` como pendiente queda SUPERADA. Se recuperaron los check-runs y workflow-runs de GitHub: **9/9 SUCCESS**, todos con `head_sha` idéntico al SHA de código/tests. El workflow determinista ejecutó `npm test`, guard P01-G independiente y cleanup bounds; su log confirma además facade runtime, fixture conflict oracle y CLI positivo/expirado/digest incorrecto. Runs: 46229820067, 46229820049, 46229820097, 46229820066, 46229820094, 46229820085, 46229820077, 46229820140, 46229820084.
 
 Disposición: P01-G no-bypass enforcement CI-VERIFIED dentro de los roots/universo de repositorio declarados. No prueba ausencia universal de loaders calculados no reconocidos, consumidores externos/procesos fuera del repositorio ni evidencia de ventana R1. P09 general permanece OPEN/UNKNOWN. La última rama remota continúa aislada; no se modifica `main`, PR #110 ni PR #111. P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; O7 UNKNOWN/OPEN; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
+
+
+## DELTA — REVISIÓN INDEPENDIENTE ACOTADA P01-G R-TEST-09 (2026-11-30)
+
+Se completó revisión independiente de fuentes en el SHA exacto de código/tests `860062859b95b59265e6f1f8d0c9a3bec736a791`; no se revisaron commits documentales posteriores como código probado.
+
+Informe canónico: [NCS_M0_P01G_RTEST09_INDEPENDENT_REVIEW_2026-11-30.md](BUILD/NCS_M0_P01G_RTEST09_INDEPENDENT_REVIEW_2026-11-30.md), commit `b94ac6dd0fbc491a59ec027f151234274c83d02d`, blob `5172d51beb923cb78228d2352ad79c5a40ac7e32`.
+
+**Veredicto: PASS WITH CONDITIONS.** R-TEST-09 RESOLVED en el SHA evaluado. La facade acepta únicamente `filePath`, `lockDeadline`, `lockWaitMs`, rechaza `fsModule`/claves no permitidas/símbolos/accessors sin evaluar getters y conserva el objeto público load/commit-only. Se inspeccionaron los callers productivos solicitados en `continuity-service.mjs`, `continuity-queries.mjs` y `chronicle-append.mjs`; todos usan opciones permitidas. No se encontró caller productivo con `fsModule`.
+
+El claim P01-G puede mantenerse solo dentro de los roots declarados y la sintaxis de imports/loaders reconocida por el guard. El guard no es parser JavaScript completo ni prueba ausencia de loaders reflectivos arbitrarios, launchers/consumidores externos o actores fuera del universo. P09 permanece OPEN/UNKNOWN; no declarar universal no-bypass ni P09 cerrado.
+
+La revisión fue documental/read-only: no se modificaron código/tests/workflows, no se ejecutaron tests locales ni runtime/Termux/POCO/R1, bootstrap, cleanup, readmission o efectos protegidos. La evidencia CI 9/9 exact-SHA permanece la registrada en los checkpoints previos; esta revisión no la presenta como ejecución nueva.
+
+Estado global sin cambio: P05 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
