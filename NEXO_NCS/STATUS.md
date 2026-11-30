@@ -4722,3 +4722,19 @@ Disposiciones:
 Corrección de precedencia: la decisión del propietario del 2026-11-29 sobre errores de lectura de lock-owner ya resuelve la cuestión semántica para ambos módulos. Cualquier mención anterior en esta rama a “decisión pendiente del propietario” queda SUPERSEDIDA. La implementación aún no demuestra enforcement del contrato ratificado.
 
 Estado sin promoción: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; authorization: NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE. Próximo paso seguro: resolver si el diseño se mantiene únicamente como prueba P07-18a/18b y completar el oráculo/observabilidad antes de cualquier autorización de implementación o ejecución.
+
+---
+
+## DELTA — R1/RAW-1 CRITERIA RECONCILIATION AFTER ENVIRONMENT CAPTURES (2026-11-29)
+
+Se completó una reconciliación documental/read-only de las capturas R1 1/3–3/3 y del preflight de metadatos §9 contra el criterio normativo RAW-1 (blob 39e72919864f273f9ba60fd2e088ea4588675a2f) y el perímetro protegido ratificado (blob ddb026275b64027f9fc95aab3861ed0614143c34).
+
+Registro: [NCS_M0_R1_RAW1_ENVIRONMENT_CAPTURE_CRITERIA_RECONCILIATION_2026-11-29.md](BUILD/NCS_M0_R1_RAW1_ENVIRONMENT_CAPTURE_CRITERIA_RECONCILIATION_2026-11-29.md), commit ec4f25c6779c4c510016f3965be445427d7dd19c.
+
+Conclusión: las tres capturas acreditan atributos ambientales y presencia de APIs/flags en la sesión Termux. La comparación §9 acredita que el candidato calculado y el Continuity conocido eran objetos distintos en el instante observado. Ninguna evidencia está ligada al proceso/launcher de una invocación RAW-1 concreta: PID/PPID eran del preflight, el entrypoint no se ejecutó y el entorno child-bound no se observó. RAW-1 invocation-bound permanece UNKNOWN / NOT ESTABLISHED; no promover §9 a NO ALIAS OBSERVED — INVOCATION-BOUNDED.
+
+La reconciliación confirma que P07 V2.2 + V2.3 sí fue ratificado como contrato documental limitado (acta primaria blob 3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94). Esa ratificación no selecciona mecanismo, no cierra gates ni levanta STOP. Los textos históricos que digan V2.3 no ratificado quedan supersedidos solo en ese punto.
+
+**Siguiente acción exacta:** revisión documental de un diseño de preflight de lanzamiento no-ejecutor contra RAW-1 §§2–3. Debe demostrarse que no importa/ejecuta scripts/assistants.mjs ni alcanza writer/store/bootstrap/cleanup/readmission/tests; captura únicamente el entorno que se entregaría al hijo y el contexto exacto de lanzamiento; y se detiene antes de ejecutar si el destino es protegido, ambiguo o no verificable. Si no puede demostrarse esa separación, UNKNOWN-STOP. No repetir capturas ambientales ni inventarios genéricos.
+
+Sin cambios de estado: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; authorization: NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
