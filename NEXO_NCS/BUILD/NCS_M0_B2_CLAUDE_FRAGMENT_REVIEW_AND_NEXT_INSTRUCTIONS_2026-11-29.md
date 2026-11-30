@@ -145,3 +145,67 @@ The next safe unit is **design-only feasibility of an oracle at the actual destr
 B2/P07-C **UNKNOWN/BLOCKING**; B3/P05 **GAP/UNKNOWN/OPEN**; P09 **OPEN/NOT ENFORCED**; O7 **UNKNOWN/OPEN**; O8 **UNKNOWN**; O9 **PARTIAL**; E2/E3 **PARTIAL**; mechanism **NONE**; `authorization: NOT_EVALUATED`; commissioning/protected effects **STOP**; NCS M0 **INCOMPLETE**.
 
 No source, test, workflow, runtime, device or filesystem behavior was changed by this review.
+
+
+## 8. Design-only feasibility: injected `fsModule.rm` versus Node's destructive operations — 2026-11-30
+
+**Question:** Can the existing injected `fsModule.rm(path, {recursive:true, force:true})` boundary itself provide the P07 V2.3 R-OBJ/R-NAME/APP-OWNER oracle for R1–R5?
+
+### 8.1 Exact upstream implementation inspected
+
+The user-relevant Node major/minor was checked against the tagged upstream Node.js **v26.4.0** source, not inferred from generic documentation:
+
+- `lib/internal/fs/promises.js`, lines 151 and 1537–1545: `fs.promises.rm()` validates the path/options and delegates to `lazyRimRaf()(path, options)`.
+- `lib/internal/fs/rimraf.js`, line 5: source comment explicitly says “Bring your own custom fs module is not currently supported.”
+- The same file, lines 15–22, imports its own `fs` module and destructures `lstat`, `readdir`, `rmdir`, `unlink` (plus related helpers).
+- `_rimraf` (line 58), `_rmdir` (line 108), and `_rmchildren` (line 122) perform the recursive traversal and destructive work through those module-scoped functions.
+
+Source refs:
+- `https://github.com/nodejs/node/blob/v26.4.0/lib/internal/fs/promises.js`
+- `https://github.com/nodejs/node/blob/v26.4.0/lib/internal/fs/rimraf.js`
+
+The public API documentation confirms that `fsPromises.rm(path, {recursive:true})` is the recursive removal interface, but the implementation-level conclusion above comes from the exact v26.4.0 tagged source, not from the API description alone.
+
+### 8.2 Feasibility verdict
+
+**The injected `fsModule.rm` wrapper is NOT SUFFICIENT as the V2.3 destructive-syscall seam for R-OBJ/R-NAME.**
+
+Reason: the product's injected wrapper can intercept the outer `fs.promises.rm(path, options)` invocation and can coordinate a fixture actor before forwarding. It cannot, through that injected object, interpose on the individual `lstat/readdir/unlink/rmdir` operations performed internally by Node's recursive remover. The internal implementation uses its own module-scoped `fs` functions; the source explicitly disclaims custom-fs injection for this algorithm.
+
+This creates a strict evidence boundary:
+
+- The wrapper can record the exact product API call, its path/options, and the result returned by the real `fs.rm`.
+- A controlled API-level fixture may characterize a concrete case (for example, a B sentinel occupies the path before the real `fs.rm` call and is then removed). Such a result can be a bounded counterexample/characterization if object identity is independently retained and the fixture excludes other writers.
+- The wrapper cannot claim that it observed or controlled each internal destructive operation, cannot bind every internal name resolution to the T3 observation, and cannot prove uninterrupted R-NAME continuity throughout recursive traversal.
+- A post-operation `fstat/stat` or final namespace inventory alone cannot reconstruct transient per-operation name resolution or prove which exact internal unlink/rmdir acted on which object under an uncontrolled interleaving.
+
+Therefore the injected `fsModule.rm` boundary may be retained as an **API-level characterization/counterexample seam only**. It must not be promoted to the required R-OBJ/R-NAME destructive-operation oracle or to `PASS_GATE`.
+
+### 8.3 What would be required for a stronger oracle
+
+A stronger claim needs evidence at the actual destructive-operation layer, or a different product cleanup design whose individual destructive operations are themselves explicit, attributable and instrumentable. The available choices are not selected here.
+
+Any candidate must demonstrate, not assume:
+
+1. the exact destructive operation(s) and the object/name each one affects;
+2. a retained fd/dirfd identity for the relevant object and an independent observation of the approved name/namespace;
+3. the temporal link from the final product check to the actual operation (not merely to the outer `rm` API call);
+4. A-temp, B-sentinel, cleanup-owner and operation/lifecycle attribution separately;
+5. actor_B_class fixed before the subcase, with COVERED admission demonstrated before first protected read or RAW characterized separately;
+6. T0–T7 evidence and the V2.3 three-field result taxonomy;
+7. exact Node build, libuv, filesystem/mount and target evidence. Upstream v26.4.0 source is not proof that the installed Termux binary has identical patches/build configuration or runtime behavior.
+
+Do not treat monkey-patching the global `fs` module, relying on undocumented Node internals, an external barrier, or a final-state-only check as an approved internal seam without a separate design and authority review. Do not implement a replacement recursive remover or choose a native/syscall mechanism in this document.
+
+### 8.4 Disposition and next safe action
+
+- `fsModule.rm` outer wrapper: **VALID ONLY FOR API-LEVEL CHARACTERIZATION**, not a complete R-OBJ/R-NAME oracle.
+- Actual recursive destructive operations: **NOT OBSERVABLE THROUGH THE INJECTED fsModule BOUNDARY** in the inspected upstream Node v26.4.0 implementation.
+- R1–R5: still pathname-based; no identity-safe replacement mechanism is demonstrated.
+- B2/P07-C: **UNKNOWN / BLOCKING**. No PASS, PASS_GATE, exploitability, or impossibility claim.
+- B3/P05: **GAP / UNKNOWN / OPEN**; no durable BLOCKED/anti-reinitialization/power-loss proof.
+- Mechanism selected: **NONE**.
+
+**Next safe action:** document a bounded observability feasibility matrix for the accepted R1 environment, separating (a) upstream/source-known internal Node behavior, (b) what an unprivileged Termux process can observe without root, and (c) what requires unavailable/unauthorized kernel tracing or a product-level redesign. This remains design/research only. Do not execute Termux/POCO commands, R1 experiments, syscall tracing, tests, CI, or filesystem mutation; do not weaken the V2.3 oracle if the target cannot expose the required observables.
+
+No product source, tests, workflows, runtime, device, Termux, stores, lock state, cleanup, readmission, commissioning or protected effects were changed or exercised by this design review.
