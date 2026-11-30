@@ -1,3 +1,13 @@
+## DELTA — SOLICITUD DE REVISIÓN ADVERSARIAL P01-G R-TEST-10/R-TEST-11 (2026-11-30)
+
+Se preparó un encargo read-only para Claude sobre la corrección del scanner en código/tests SHA `412a062b74f03b2662b34d5011887fcccaf8ba2c`. Alcance: trivia/comentarios de loaders literales, canonicalización URL, self-tests, límites de parser y claim P09. No autoriza cambios ni operaciones de dispositivo.
+
+Solicitud: [NCS_M0_P01G_RTEST10_RTEST11_INDEPENDENT_REVIEW_REQUEST_2026-11-30.md](BUILD/NCS_M0_P01G_RTEST10_RTEST11_INDEPENDENT_REVIEW_REQUEST_2026-11-30.md), commit `773a5a4309da31e11978ad18b86925d2e99dd749`.
+
+CI exact-SHA 9/9 SUCCESS ya está verificada para el SHA objetivo. R-TEST-10/11 corregidos técnicamente; revisión adversarial externa posterior al cambio PENDIENTE. No se afirma PASS independiente de Claude. P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — P01-G R-TEST-10/R-TEST-11 CORREGIDOS + CI EXACT-SHA (2026-11-30)
 
 Se corrigió el scanner P01-G para reconocer comentarios de bloque/línea entre loaders y paréntesis, y canonicalizar URL imports con query, fragment y segmentos percent-encoded. Se añadieron self-tests para formas literales y calculadas. No hubo cambios de runtime/producto.
