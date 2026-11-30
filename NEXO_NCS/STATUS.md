@@ -4965,6 +4965,13 @@ La precisión nueva es que esa autorización de primera creación **no constituy
 
 Resultado: P01-A=L ACCEPTED; P01-G RULE RATIFIED; P09 OPEN/UNKNOWN; raíz constitucional/Genesis Trust Foundation PENDING/UNKNOWN; identidad/continuidad post-Genesis O5 NO DEMOSTRADA; P05/B3 O5 criterio formalizado pero enforcement/fuente durable no demostrados. Se conserva UNKNOWN/BLOCKED/STOP ante ausencia o identidad ambigua. No se selecciona marcador, epoch, journal, DB, lock, credencial ni mecanismo de recuperación.
 
-Informe: [NCS_M0_P01_P02_GENESIS_VS_CONTINUITY_IDENTITY_CROSSWALK_2026-11-30.md](BUILD/NCS_M0_P01_P02_GENESIS_VS_CONTINUITY_IDENTITY_CROSSWALK_2026-11-30.md), commit `de7c053fb269eb166f30443f2a2809575ac6a8b6`.
+Informe: [NCS_M0_P01_GENESIS_VS_CONTINUITY_IDENTITY_CROSSWALK_2026-11-30.md](BUILD/NCS_M0_P01_GENESIS_VS_CONTINUITY_IDENTITY_CROSSWALK_2026-11-30.md), commit `de7c053fb269eb166f30443f2a2809575ac6a8b6`.
 
 Sin cambios de runtime/tests/workflows/CI/Termux/POCO/stores/bootstrap/cleanup/readmission/commissioning/efectos protegidos. `authorization: NOT_EVALUATED`; NCS M0 INCOMPLETE.
+
+
+## CORRECCIÓN DE TAXONOMÍA — P-02 NO ES EL GATE DE RAÍZ/IDENTIDAD (2026-11-30)
+
+La reconciliación inicial titulada P01/P02 se corrigió tras consultar el registro canónico `NCS_M0_D0_D1_D2_D3_DECISION_REGISTER_2026-10-24.md`, §8.2, blob `53691bce19edc20c6a3acb6dd99aca4d6d58e33a`: **P-02 corresponde a las fronteras Nexo/Lúmina**, no a raíz/identidad. Se eliminó el archivo con título incorrecto y se conservó la reconciliación bajo el alcance correcto: P01 + contratos de autoridad constitucional/Genesis + O5. P-02 queda explícitamente fuera de ese análisis y no se reclasifica.
+
+Informe corregido: [NCS_M0_P01_GENESIS_VS_CONTINUITY_IDENTITY_CROSSWALK_2026-11-30.md](BUILD/NCS_M0_P01_GENESIS_VS_CONTINUITY_IDENTITY_CROSSWALK_2026-11-30.md), commit `267fb25fcd74df74aa294eb00b8294d063c6f73e`. El archivo mal rotulado fue retirado en commit `f007cf71734ef64420f092d8af13d91477289885`.
