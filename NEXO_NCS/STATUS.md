@@ -1,3 +1,13 @@
+## DELTA — RECONCILIACIÓN CROSS-BRANCH P01-G COMPLETADA (2026-11-30)
+
+Se completó el siguiente paso independiente que este STATUS había dejado pendiente para P01-G SHA `68bb9469cac6f186c637f84a0d4a5417655d1446`. La revisión encontró R-TEST-10/R-TEST-11; ambos se corrigieron en la rama aislada `ncs-m0-p01g-no-bypass-implementation-2026-11-28` y pasaron CI exact-SHA 9/9 en código/tests SHA `412a062b74f03b2662b34d5011887fcccaf8ba2c` (guard blob `ccb3cdc4db5b3af51d43edf25b8dd36c2101b340`).
+
+Informe cross-branch: [NCS_M0_P01G_CROSS_BRANCH_REVIEW_RECONCILIATION_2026-11-30.md](BUILD/NCS_M0_P01G_CROSS_BRANCH_REVIEW_RECONCILIATION_2026-11-30.md), commit `ba31900d5dd4047a292c75e8a14d98d42f0349e1`.
+
+P01-G queda CI-VERIFIED dentro del universo declarado y formas reconocidas. La revisión adversarial externa de Claude para R-TEST-10/11 está solicitada y PENDIENTE. No se fusionaron ramas ni se transfirió CI al HEAD documental posterior. Esta actividad no cierra P09, P05/B3, P07-C/B2, E2/E3 ni M0. `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — P08 MAPPING RATIFICADO VS. CURRENT HEAD (2026-11-30)
 
 Se reconcilió la decisión propietaria P08 del 2026-11-09 contra los entrypoints, APIs y tests actuales, sin repetir el inventario P09. La decisión es RATIFICADA: una root única deriva `.nexo-continuity.json` y `.nexo-chronicle.json`; no se aceptan paths independientes/fallback ambiental; Chronicle init es separado y append nunca inicializa Chronicle.
