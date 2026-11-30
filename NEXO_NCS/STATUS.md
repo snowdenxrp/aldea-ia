@@ -4873,3 +4873,16 @@ Se preparó una captura mínima de solo lectura para identificar herramientas de
 Documento y bloque exacto de comandos: [NCS_M0_B2_R1_SYSCALL_OBSERVABILITY_PREFLIGHT_2026-11-30.md](BUILD/NCS_M0_B2_R1_SYSCALL_OBSERVABILITY_PREFLIGHT_2026-11-30.md), commit `3ccd9736ba617994882b17b9907ffa6c0c735b7d`.
 
 **Estado:** preparado; la captura del dispositivo está pendiente del propietario. La disponibilidad nominal de herramientas no demostraría observación de la syscall real ni R-OBJ/R-NAME. No hay promoción de gate: B2/P07-C UNKNOWN/BLOCKING; B3/P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+
+---
+
+## DELTA — RESULTADO PREFLIGHT R1 DE OBSERVABILIDAD DE SYSCALLS (2026-11-30)
+
+El propietario ejecutó el preflight de solo lectura a las 13:07:35 -06:00. Sesión Android 16/API 36, kernel 6.6.118 Android, UID/GID 10378, contexto `untrusted_app_27`, capacidades Linux efectivas/permisibles/heredadas/boundary en cero y seccomp modo filtro (2), un filtro activo. `strace`, `perf`, `bpftrace`, `simpleperf`, `gdb` y `ltrace` no están en PATH. `ptrace_scope` y SELinux enforce no disponibles por las rutas consultadas; `perf_event_paranoid=-1` fue legible, pero no demuestra que perf sea utilizable desde el sandbox. `getenforce` no está instalado. Los valores vacíos de `ro.debuggable`/`ro.secure` no se interpretan como valores efectivos.
+
+**Dictamen:** observabilidad de syscalls reales de Node/libuv y verificación R-OBJ/R-NAME **NO DEMOSTRADAS / UNKNOWN**. No se probó ptrace/perf/attach, no se ejecutaron trazadores, Node/Nexo ni operaciones destructivas, y no se cambió configuración. No concluir imposibilidad absoluta de todo tracing. Instalar herramientas, cambiar políticas, elevar privilegios o intervenir stores/objetos protegidos queda fuera de esta autorización y requiere autorización específica.
+
+Registro: [NCS_M0_B2_R1_SYSCALL_OBSERVABILITY_PREFLIGHT_RESULT_2026-11-30.md](BUILD/NCS_M0_B2_R1_SYSCALL_OBSERVABILITY_PREFLIGHT_RESULT_2026-11-30.md), commit 97bc0a4d8aa81013b349a9b4fc8d18329f98a5b6.
+
+Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
