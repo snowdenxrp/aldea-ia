@@ -277,3 +277,47 @@ The deterministic job log confirms `npm test`, the independent P01-G guard, the 
 R-TEST-09 is **RESOLVED at the tested code SHA**. Targeted source-callsite checks found current service, query/preview and Chronicle-append callers pass only the allowed `filePath` / lock timing options; no custom `fsModule` production caller was found in those inspected call sites. The facade now rejects that injection regardless.
 
 P01-G first-publication/no-bypass enforcement is **CI-VERIFIED within the declared repository roots and supported import syntax**. This does not close P09 external/dynamic consumers, arbitrary reflective loaders outside the guard's recognized syntax, deployed launchers/processes, R1/Termux/POCO, or P05/P07-C. The docs-only descendants after SHA `8600628...` are not claimed as tested code changes. NCS M0 remains INCOMPLETE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
+
+
+## Supplementary independent review — R-TEST-09 facade options boundary (2026-11-30)
+
+**Reviewer:** ChatGPT source review, independent of the implementation commit author. This is not represented as a Claude response.  
+**Exact target:** code/test SHA `860062859b95b59265e6f1f8d0c9a3bec736a791`; no later documentation descendant was treated as tested code.
+
+### Exact artifacts inspected
+
+- `src/nexo/core/continuity-store.mjs` — blob `4a32531175ca42ea2bc34513d7be0fce640abd8c`.
+- `tests/nexo/continuity-store-public-facade-runtime.test.mjs` — blob `15d54560f82da85910d7c56ecb7b5530f6d993cb`.
+- `src/nexo/core/continuity-store-internal.mjs` — blob `129ece5a2cd3d7cbe05e6cdac1dc7be653eb46d7`.
+- `src/nexo/core/continuity-service.mjs` — blob `8dbb81a21139bff03b8887ae9686d19b690deb04`.
+- `src/nexo/application/continuity-queries.mjs` — blob `e1915e94e53e71d37a37952fead37ba62bdae79a`.
+- `src/nexo/application/chronicle-append.mjs` — blob `898c5af1e93734666e2924a675503739ed17e9bf`.
+- `src/nexo/core/lock-deadline.mjs` — blob `60f80eeb5f213fff539f5e4224a387898899d668`.
+
+### Findings
+
+**Verdict: PASS WITH CONDITIONS — R-TEST-09 is resolved at the exact code/test SHA.**
+
+1. The production facade accepts only own keys `filePath`, `lockDeadline`, and `lockWaitMs` (source lines 10–43). It rejects symbol/unknown keys before descriptor projection, rejects non-plain prototypes, and accepts only enumerable data descriptors. It creates a fresh null-prototype `safeOptions` record and passes only that record to the internal constructor. Consequently inherited properties, including an inherited `fsModule`, cannot flow to the internal constructor.
+2. A Proxy can execute its own `getPrototypeOf`, `ownKeys`, or `getOwnPropertyDescriptor` traps during validation; the code cannot generically identify every Proxy. However, a Proxy cannot smuggle an `fsModule` through this projection: if `fsModule` is reported as an own key it is rejected; if omitted, it is not copied; only the three allowlisted string keys are copied into the fresh record. Trap side effects/throws are not claimed to be prevented; validation failures are caught and rejected.
+3. The internal constructor receives only the projected record. Its `fsModule` option remains available to the explicitly internal/test-support path, not through the production facade.
+4. The inspected production call sites use only allowed options: service passes `filePath`/lock timing (service lines 16–53); continuity queries pass `filePath` (application lines 10 and other repeated calls); Chronicle append passes `filePath`/deadline (application line 313). No omitted legitimate option or production `fsModule` caller was found in these requested call sites.
+5. Runtime tests reject data-valued `fsModule`, unknown keys, getter-valued `fsModule` without evaluating the getter, and symbol-keyed options; they also assert frozen method shape and no creation on construction (test lines 10–59). The test would fail against the pre-correction facade because the old facade forwarded `fsModule` without throwing.
+6. The option values `filePath`, `lockDeadline`, and `lockWaitMs` are subsequently type-checked by the internal store/deadline functions; the deadline helper accepts only finite numbers (or null/undefined), so an object-valued deadline cannot act as an alternate injection channel.
+
+### Conditions and residuals
+
+- The runtime test does not directly exercise a Proxy or an inherited `fsModule` property. The source-level projection is sufficient to show those cases cannot pass an extra key to the internal constructor; dedicated tests could strengthen regression coverage but are not required to resolve this specific injection finding.
+- A malicious Proxy may run arbitrary code in its own traps during validation. This is caller-supplied behavior, not an `fsModule` injection or a demonstrated bypass of the filesystem facade. No claim of side-effect-free inspection of arbitrary Proxy objects is made.
+- This review is limited to R-TEST-09 and the named call sites. It does not close P09 beyond the ratified declared universe, external/dynamic consumers, deployed launcher evidence, R1/Termux/POCO, P05 or P07-C.
+- The task request names Claude as the designated adversarial reviewer. This supplementary ChatGPT review must not be represented as a Claude report; whether it satisfies the project's designated independent-review requirement remains for the owner to accept or require the requested Claude review.
+
+### Exact-SHA CI cross-check
+
+GitHub returned 9/9 completed successful check runs for exact code/test SHA `860062859b95b59265e6f1f8d0c9a3bec736a791`, all with matching `head_sha`. Independently fetched run metadata also confirms:
+- deterministic persistence run `46328077992`: completed/success, exact head SHA;
+- integrated M0 run `46328078124`: completed/success, exact head SHA.
+
+No local tests, code changes, workflow dispatches, runtime, device, Termux, R1, store, bootstrap, cleanup, readmission, commissioning or protected effects were performed.
+
+**Gate disposition:** R-TEST-09 RESOLVED at SHA `8600628...`; bounded facade behavior CI-VERIFIED at that exact SHA. P01-G's designated independent-review acceptance remains subject to the owner's decision regarding this supplementary review versus the requested Claude review. P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; NCS M0 INCOMPLETE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
