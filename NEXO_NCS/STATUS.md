@@ -1,3 +1,17 @@
+## DELTA — O4 CURRENT-HEAD: IDENTIDAD DEL OBJETO REMOVIDO (2026-11-30)
+
+Reconciliación delta-only del código/tests en HEAD `a5ca635dfa41efc0b623177707a74a3aaf1d56c5`. Los blobs Continuity/Chronicle y tests coinciden con los ya registrados; no se repitió el inventario R1–R5 ni el crash-cut analysis.
+
+Resultado: **O4 CONTRADICTED-CODE / GAP** en los seams inspeccionados. Continuity y Chronicle leen owner/token por pathname y después ejecutan `fsModule.rm(lockPath)`; Continuity también limpia temporales enumerados por prefijo con `rm(path)`, elimina temporales de error por pathname y usa `unlink(tempPath)` tras cerrar el fd. No se demuestra que el objeto validado sea el objeto realmente eliminado (R-OBJ), ni continuidad del nombre hasta la operación efectiva (R-NAME), ni APP-OWNER/FS-OWNER del objeto afectado.
+
+La revisión adversarial del seam `fsModule.rename` ya lo declaró VALID WITH CONDITIONS solo para publicación P07-18a/18b; explícitamente no intercepta los removedores R1–R5 y no sirve para O4/P07-19. Los tests actuales prueban errores/handoff e interleavings API-level, pero no reemplazo adversarial del directorio entre validación y la eliminación real.
+
+Informe: [NCS_M0_P05_O4_CURRENT_HEAD_OBJECT_IDENTITY_DELTA_2026-11-30.md](BUILD/NCS_M0_P05_O4_CURRENT_HEAD_OBJECT_IDENTITY_DELTA_2026-11-30.md), commit `f4d8492757130322ce17a6b76e8540e21bea442d`.
+
+Sin cambios de código/tests/workflows ni ejecución. O4 CONTRADICTED-CODE/GAP; B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — SUFICIENCIA ACTUAL DE LA RUTA SERIALIZATION D1–D6 (2026-11-30)
 
 Se completó el cruce delta-only de la alternativa `gate_basis=SERIALIZATION` contra los callers ya inventariados en P09; no se repitió el censo. La normativa P07 V2.3 permite esa base para participantes COVERED, pero el checkpoint P09 existente demuestra que las rutas públicas actuales no tienen admisión común antes de la primera lectura persistente: queries/preview llaman `loadCurrent()` desde APIs path-based; Chronicle append realiza preflight/read dentro de su API pública; el CLI no cubre importadores directos; el child Chronicle es entrypoint independiente; `application/index.mjs` reexporta esas APIs. P01-G bootstrap no equivale a D1–D6 pre-read admission.
