@@ -5000,3 +5000,16 @@ Hallazgos:
 - **Alcance:** P05-C ya exige crash del proceso propietario y nueva invocación independiente en el mismo sistema operativo. Reinicio de sistema y power-loss no se elevan a claims ratificados separados por inferencia.
 
 No se selecciona mecanismo ni se autoriza implementación/pruebas. Gates sin promoción: P05/B3 OPEN/GAP/UNKNOWN; P07-C/B2 UNKNOWN/BLOCKING; P09 OPEN/NOT ENFORCED; O7 UNKNOWN; O8 UNKNOWN; O9 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE. Sin runtime/tests/workflows/CI/R1/Termux/POCO/stores/cleanup/readmission/commissioning/efectos protegidos.
+
+
+## DELTA — RECONFIRMACIÓN P09 PRE-READ CONTRA HEAD ACTUAL (2026-11-30)
+
+Se compararon los blobs exactos de `chronicle-append.mjs`, `continuity-queries.mjs`, `application/index.mjs` y `m0-import-graph-guard.test.mjs` en el HEAD de esta rama con el checkpoint P09 del 2026-11-29. Los cuatro blobs coinciden; no existe delta de código que justifique repetir el inventario histórico de callers.
+
+Informe: [NCS_M0_P09_CURRENT_HEAD_PRE_READ_DEPENDENCY_RECONFIRMATION_2026-11-30.md](BUILD/NCS_M0_P09_CURRENT_HEAD_PRE_READ_DEPENDENCY_RECONFIRMATION_2026-11-30.md), commit `337c24de20849f7d8ad3d8af5c99cc0dcfb9159b`.
+
+Resultado: `runNexoChronicleAppend` sigue leyendo ambos stores antes de abrir Continuity owner; las APIs públicas de query siguen leyendo directamente por `continuityPath` sin adquirir/retener admisión D1. El import-graph guard cubre restricciones de imports literales del repositorio, no demuestra admisión D1 ni cierre de consumidores externos/dinámicos.
+
+P09 pre-read permanece OPEN/NOT ENFORCED; externos/dinámicos/indirectos UNKNOWN/OPEN. No se autoriza modificar runtime: D1–D6 no eligen primitiva y las dependencias P05 durable BLOCKED, P07-C/B2 replacement-safe identity/cleanup y P08 resolver/CLI siguen abiertas. Mecanismo P07 = NONE SELECTED. No se repite este chequeo mientras no cambien los blobs fuente.
+
+Sin cambios de código/tests/workflows/CI/R1/Termux/POCO/stores/bootstrap/cleanup/readmission/commissioning ni efectos protegidos. P05/B3 OPEN/GAP/UNKNOWN; P07-C/B2 UNKNOWN/BLOCKING; P09 OPEN/NOT ENFORCED; O7 UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
