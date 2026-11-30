@@ -1,3 +1,15 @@
+## DELTA — REVISIÓN INDEPENDIENTE P01-G: OPCIÓN fsModule EN FACADE PÚBLICA (2026-11-29)
+
+Revisión focalizada del SHA de código/tests `68bb9469cac6f186c637f84a0d4a5417655d1446` (CI 9/9 PASS) identificó R-TEST-09, preservado en [NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md](BUILD/NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md), commit `b7e6b3542d0b358a6036609ca7c080b8597fb741`.
+
+Hallazgo confirmado en fuente: `createNexoContinuityStore(options)` reenvía el objeto completo a `createNexoContinuityStoreInternal`, cuyo parser acepta `fsModule`. Por tanto, la facade de producción acepta actualmente una inyección de filesystem capaz de sustituir operaciones de lock/I/O; el test runtime actual valida métodos de salida, no el allowlist de opciones. No se ha demostrado un caller productivo que use esta opción ni un bypass de primera creación, pero la superficie es incompatible con tratar la inyección como exclusiva de tests.
+
+Corrección acotada propuesta: allowlist descriptor-safe en la facade (`filePath`, `lockDeadline`, `lockWaitMs`); rechazar `fsModule`, claves desconocidas, símbolos y accessors sin evaluarlos; conservar la inyección interna únicamente mediante test support. Implementar en esta rama aislada y ligar tests/CI al nuevo SHA. No cambia la ratificación P01-G ni los límites P05/P07/P09.
+
+Estado: P01-G no-bypass CI-VERIFIED dentro del universo declarado, con R-TEST-09 abierto hasta corregir y revalidar la entrada de la facade; P09 global OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; M0 INCOMPLETE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
+
+---
+
 ## DELTA — EXPANSIÓN DE DEPENDENCIAS P01-G/P09 (2026-11-28)
 
 Durante la planificación de implementación se detectaron dependencias de pruebas no incluidas en el inventario inicial de ocho archivos. No se repitió la auditoría previa; se amplió el universo con los archivos nuevos, incluidos `continuity-store.test.mjs`, `continuity-migration.test.mjs`, `continuity-contract.test.mjs`, `continuity-bootstrap-launcher.test.mjs` y el guard de imports existente.
