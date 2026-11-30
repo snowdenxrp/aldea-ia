@@ -70,3 +70,33 @@ Alcance: consulta de solo lectura. No se ejecutó Node; no se descargó, instal�
 Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETE; no se declara PASS ni se promueve ningún gate.
 
 Siguiente paso documental propuesto, sujeto a checkpoint y revisión: consultar la política local de APT para conocer el origen/candidato declarado para `nodejs`. Esa consulta tampoco demostraría por sí sola la procedencia histórica del paquete ya instalado.
+
+
+## DELTA — POLÍTICA APT ACTUAL DE NODEJS (2026-11-30)
+
+El propietario ejecutó en Termux:
+
+```sh
+apt-cache policy nodejs
+```
+
+Salida íntegra:
+
+```
+nodejs:
+  Installed: 26.4.0-1
+  Candidate: 26.13.1
+  Version table:
+     26.13.1 500
+        500 https://mirror.nevacloud.com/applications/termux/termux-main stable/main aarch64 Packages
+ *** 26.4.0-1 100
+        100 /data/data/com.termux/files/usr/var/lib/dpkg/status
+```
+
+Interpretación: dpkg mantiene instalado `nodejs 26.4.0-1`; el índice APT actualmente configurado ofrece `26.13.1` como candidato desde `https://mirror.nevacloud.com/applications/termux/termux-main`, suite `stable/main`, arquitectura `aarch64`. La prioridad 100 corresponde al registro local instalado; la prioridad 500, al paquete disponible en el índice remoto configurado.
+
+Límite de procedencia: esta salida identifica la fuente actualmente configurada que ofrece el candidato 26.13.1. **No identifica el repositorio histórico desde el que se descargó/instaló 26.4.0-1**, ni demuestra identidad byte-a-byte del paquete/binario ni autenticidad histórica. La coincidencia entre el candidato actual 26.13.1 y la versión observada en la receta Termux posterior no atribuye retroactivamente el paquete instalado a ese mirror.
+
+La consulta es de solo lectura. No se ejecutó Node ni se descargó, instaló, actualizó o modificó ningún paquete; tampoco hubo hashes, tracing, pruebas ni experimentos de filesystem.
+
+Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETE; no PASS ni promoción.
