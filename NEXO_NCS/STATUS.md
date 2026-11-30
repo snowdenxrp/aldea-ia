@@ -1,3 +1,19 @@
+## DELTA — REVISIÓN SUPLEMENTARIA INDEPENDIENTE R-TEST-09 (2026-11-30)
+
+Se realizó una revisión fuente independiente adicional del límite de opciones de la facade pública Continuity en el SHA exacto de código/tests `860062859b95b59265e6f1f8d0c9a3bec736a791`.
+
+Dictamen acotado: **PASS WITH CONDITIONS; R-TEST-09 RESOLVED en ese SHA**. La facade copia únicamente `filePath`, `lockDeadline` y `lockWaitMs` desde descriptores propios de datos hacia un objeto nuevo de prototipo nulo; `fsModule`, símbolos y claves desconocidas se rechazan. La inspección también cubrió los callsites pedidos en `continuity-service.mjs`, `continuity-queries.mjs` y `chronicle-append.mjs`. Un Proxy puede ejecutar traps durante la validación, pero no puede introducir `fsModule` en el objeto proyectado; no se afirma que sus traps carezcan de efectos laterales.
+
+Registro completo: [NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md](BUILD/NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md), sección “Supplementary independent review — R-TEST-09 facade options boundary”, commit `22d7fa8aee8b48e10ff63d3f3000d32c863f84eb`.
+
+GitHub volvió a confirmar 9/9 check-runs SUCCESS con `head_sha` exacto `860062859b95b59265e6f1f8d0c9a3bec736a791`; se verificaron además los runs determinista `46328077992` e integrado `46328078124` por metadata de ejecución. No se transfirió CI a descendientes documentales.
+
+**Límite de independencia:** el encargo previo identifica a Claude como revisor adversarial designado. Este registro es una revisión suplementaria de ChatGPT, no una respuesta de Claude; queda a decisión del propietario si la acepta como revisión independiente suficiente o requiere además el informe de Claude. No se promueve P09 global ni se cierran P05/P07-C.
+
+Gates sin cambio: P01-G R-TEST-09 corregido y CI-VERIFIED en el SHA indicado; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; NCS M0 INCOMPLETE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
+
+---
+
 ## DELTA — SOLICITUD DE REVISIÓN ADVERSARIAL INDEPENDIENTE R-TEST-09 (2026-11-29)
 
 Se preparó el encargo acotado para Claude: [NCS_M0_P01G_RTEST09_INDEPENDENT_REVIEW_REQUEST_2026-11-29.md](BUILD/NCS_M0_P01G_RTEST09_INDEPENDENT_REVIEW_REQUEST_2026-11-29.md), commit `a7b08bb9fa35b7a49db18b7b585400c7c480e272`.
