@@ -4738,3 +4738,16 @@ La reconciliación confirma que P07 V2.2 + V2.3 sí fue ratificado como contrato
 **Siguiente acción exacta:** revisión documental de un diseño de preflight de lanzamiento no-ejecutor contra RAW-1 §§2–3. Debe demostrarse que no importa/ejecuta scripts/assistants.mjs ni alcanza writer/store/bootstrap/cleanup/readmission/tests; captura únicamente el entorno que se entregaría al hijo y el contexto exacto de lanzamiento; y se detiene antes de ejecutar si el destino es protegido, ambiguo o no verificable. Si no puede demostrarse esa separación, UNKNOWN-STOP. No repetir capturas ambientales ni inventarios genéricos.
 
 Sin cambios de estado: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; authorization: NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+---
+
+## DELTA — PRE-ENTRYPOINT PROCESS-BOUND RAW-1 PREFLIGHT DESIGN (2026-11-29)
+
+Se evaluó una vía candidata para observar argv/cwd/PID y NEXO_LUMINA_MEMORY_PATH dentro de un proceso Node lanzado con el entrypoint previsto, pero detenerse desde una precarga --import antes de evaluar el entrypoint.
+
+Prueba aislada no protegida: Node v22.16.0 en contenedor temporal. La precarga observó process.argv con la ruta del entrypoint y terminó con process.exit(0); el marcador que el entrypoint habría creado quedó ausente. PASS limitado a ese fixture/runtime. No valida Android/Termux Node 26.4.0 ni el entorno del propietario.
+
+Registro: [NCS_M0_R1_RAW1_ENVIRONMENT_CAPTURE_CRITERIA_RECONCILIATION_2026-11-29.md](BUILD/NCS_M0_R1_RAW1_ENVIRONMENT_CAPTURE_CRITERIA_RECONCILIATION_2026-11-29.md), sección 9 y actualización commit `0aef75a9f39038e7f65d3eca50fc17a64944b8d8`.
+
+**No se ejecutó en Termux.** No es todavía una observación RAW-1 ni cierra el criterio. El uso en dispositivo requiere autorización expresa y acotada para PRE-ENTRYPOINT PROCESS-BOUND PREFLIGHT. Debe tratar NODE_OPTIONS no vacío como BLOCKED salvo que todos los preloads/opciones anteriores se puedan explicar sin riesgo; no debe importar/evaluar el entrypoint ni tocar stores/namespace protegido; debe terminar antes de la aplicación. Si el orden/terminación no se puede demostrar en Node 26.4.0, UNKNOWN-STOP.
+
+**Siguiente acción exacta:** presentar al propietario el alcance y el comando mínimo del preflight no-ejecutor para aprobación explícita antes de cualquier ejecución en Termux. No se autoriza RAW-1, writer, tests, bootstrap, cleanup, readmission ni efectos protegidos.
