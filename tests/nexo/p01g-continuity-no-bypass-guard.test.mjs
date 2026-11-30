@@ -14,30 +14,36 @@ async function walk(dir) {
   }
   return out;
 }
+const trivia = String.raw\`(?:\s+|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*(?:\r?\n|$))*\`;
+const literal = String.raw\`["']([^"']+)["']\`;
 function specifiers(source) {
   const out = new Set();
   for (const re of [
     /(?:^|\n)\s*(?:import|export)\s+(?:[\s\S]*?\s+from\s*)?["']([^"']+)["']/g,
-    /\bimport\(\s*["']([^"']+)["']\s*\)/g,
-    /\brequire\(\s*["']([^"']+)["']\s*\)/g,
-    /\bmodule\s*\.\s*require\(\s*["']([^"']+)["']\s*\)/g,
-    /\bprocess\s*\.\s*mainModule\s*\.\s*require\(\s*["']([^"']+)["']\s*\)/g
+    new RegExp(String.raw\`\bimport\${trivia}\(\${trivia}\${literal}\${trivia}\)\`, "g"),
+    new RegExp(String.raw\`\brequire\${trivia}\(\${trivia}\${literal}\${trivia}\)\`, "g"),
+    new RegExp(String.raw\`\bmodule\${trivia}\.\${trivia}require\${trivia}\(\${trivia}\${literal}\${trivia}\)\`, "g"),
+    new RegExp(String.raw\`\bprocess\${trivia}\.\${trivia}mainModule\${trivia}\.\${trivia}require\${trivia}\(\${trivia}\${literal}\${trivia}\)\`, "g")
   ]) { let m; while ((m = re.exec(source))) out.add(m[1]); }
   return [...out];
 }
 function hasComputedLoader(source) {
-  return /\bimport\s*(?:\/\*[\s\S]*?\*\/\s*)?\(\s*(?!["'])/.test(source)
-    || /\brequire\s*(?:\/\*[\s\S]*?\*\/\s*)?\(\s*(?!["'])/.test(source)
-    || /\b(?:module\s*\.\s*require|process\s*\.\s*mainModule\s*\.\s*require)\s*\(\s*(?!["'])/.test(source)
-    || /\bcreateRequire\s*(?:\/\*[\s\S]*?\*\/\s*)?\(/.test(source);
+  return new RegExp(String.raw\`\bimport\${trivia}\(\${trivia}(?!["'])\`).test(source)
+    || new RegExp(String.raw\`\brequire\${trivia}\(\${trivia}(?!["'])\`).test(source)
+    || new RegExp(String.raw\`\bmodule\${trivia}\.\${trivia}require\${trivia}\(\${trivia}(?!["'])\`).test(source)
+    || new RegExp(String.raw\`\bprocess\${trivia}\.\${trivia}mainModule\${trivia}\.\${trivia}require\${trivia}\(\${trivia}(?!["'])\`).test(source)
+    || new RegExp(String.raw\`\bcreateRequire\${trivia}\(\`).test(source);
 }
 async function resolve(from, spec) {
   if (spec.startsWith("node:")) return null;
-  let base;
-  if (spec.startsWith("file:")) base = fileURLToPath(spec);
-  else if (path.isAbsolute(spec)) base = spec;
-  else if (spec.startsWith(".")) base = path.resolve(path.dirname(from), spec);
+  let moduleUrl;
+  if (spec.startsWith("file:")) moduleUrl = new URL(spec);
+  else if (spec.startsWith(".") || path.isAbsolute(spec)) moduleUrl = new URL(spec, pathToFileURL(from));
   else throw new Error("unsupported non-relative module specifier in product roots: " + spec + " from " + path.relative(root, from));
+  // Query/fragment identify an ESM module URL, not a different filesystem entry.
+  moduleUrl.search = "";
+  moduleUrl.hash = "";
+  const base = fileURLToPath(moduleUrl);
   for (const candidate of [base, base+".mjs", base+".js", path.join(base,"index.mjs")]) {
     try {
       if ((await fs.stat(candidate)).isFile()) return await fs.realpath(candidate);
@@ -82,6 +88,23 @@ assert.equal(hasComputedLoader('module.require(target)'), true,
   "computed module.require calls must fail closed");
 assert.equal(hasComputedLoader('process.mainModule.require(target)'), true,
   "computed process.mainModule.require calls must fail closed");
+const commentedLiteralLoaders = [
+  'import /* gap */ ("./a.mjs")',
+  'import // gap\n ("./b.mjs")',
+  'require /* gap */ ("./c.cjs")',
+  'module.require /* gap */ ("./d.cjs")',
+  'process.mainModule.require /* gap */ ("./e.cjs")'
+];
+for (const source of commentedLiteralLoaders) {
+  assert.equal(specifiers(source).length, 1,
+    "literal module loaders separated by comments must remain visible to the import graph");
+  assert.equal(hasComputedLoader(source), false,
+    "comment-separated literal module loaders must not be misclassified as computed");
+}
+assert.equal(hasComputedLoader('import /* gap */ (target)'), true,
+  "comment-separated computed import must fail closed");
+assert.equal(hasComputedLoader('require // gap\n (target)'), true,
+  "line-comment-separated computed require must fail closed");
 const sorted = s => [...s].sort();
 assert.deepEqual(sorted(imports.get(internalStore)??[]),["src/nexo/core/continuity-bootstrap-internal.mjs","src/nexo/core/continuity-store.mjs"],
   "private store implementation may be imported only by the bootstrap primitive and the restricted production facade");
@@ -96,6 +119,12 @@ assert.equal(await resolve(guardFixture, absoluteStore), await fs.realpath(absol
 assert.equal(await resolve(guardFixture, pathToFileURL(absoluteStore).href), await fs.realpath(absoluteStore));
 assert.equal(await resolve(guardFixture, "../../src/nexo/core/continuity-store-internal.mjs"),
   await fs.realpath(absoluteStore));
+assert.equal(await resolve(guardFixture, "../../src/nexo/core/continuity-store-internal.mjs?variant=1"),
+  await fs.realpath(absoluteStore), "ESM query strings must not hide the underlying filesystem import edge");
+assert.equal(await resolve(guardFixture, "../../src/nexo/core/continuity-store-internal.mjs#fragment"),
+  await fs.realpath(absoluteStore), "ESM fragments must not hide the underlying filesystem import edge");
+assert.equal(await resolve(guardFixture, "../../src/nexo/core/continuity-store-internal%2Emjs"),
+  await fs.realpath(absoluteStore), "URL-encoded path segments must canonicalize before graph lookup");
 await assert.rejects(
   resolve(guardFixture, "#nexo/continuity-store-internal"),
   /unsupported non-relative module specifier/,
