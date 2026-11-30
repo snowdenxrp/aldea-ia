@@ -14,25 +14,25 @@ async function walk(dir) {
   }
   return out;
 }
-const trivia = String.raw\`(?:\s+|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*(?:\r?\n|$))*\`;
-const literal = String.raw\`["']([^"']+)["']\`;
+const trivia = String.raw`(?:\s+|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*(?:\r?\n|$))*`;
+const literal = String.raw`["']([^"']+)["']`;
 function specifiers(source) {
   const out = new Set();
   for (const re of [
     /(?:^|\n)\s*(?:import|export)\s+(?:[\s\S]*?\s+from\s*)?["']([^"']+)["']/g,
-    new RegExp(String.raw\`\bimport\${trivia}\(\${trivia}\${literal}\${trivia}\)\`, "g"),
-    new RegExp(String.raw\`\brequire\${trivia}\(\${trivia}\${literal}\${trivia}\)\`, "g"),
-    new RegExp(String.raw\`\bmodule\${trivia}\.\${trivia}require\${trivia}\(\${trivia}\${literal}\${trivia}\)\`, "g"),
-    new RegExp(String.raw\`\bprocess\${trivia}\.\${trivia}mainModule\${trivia}\.\${trivia}require\${trivia}\(\${trivia}\${literal}\${trivia}\)\`, "g")
+    new RegExp(String.raw`\bimport\${trivia}\(\${trivia}\${literal}\${trivia}\)`, "g"),
+    new RegExp(String.raw`\brequire\${trivia}\(\${trivia}\${literal}\${trivia}\)`, "g"),
+    new RegExp(String.raw`\bmodule\${trivia}\.\${trivia}require\${trivia}\(\${trivia}\${literal}\${trivia}\)`, "g"),
+    new RegExp(String.raw`\bprocess\${trivia}\.\${trivia}mainModule\${trivia}\.\${trivia}require\${trivia}\(\${trivia}\${literal}\${trivia}\)`, "g")
   ]) { let m; while ((m = re.exec(source))) out.add(m[1]); }
   return [...out];
 }
 function hasComputedLoader(source) {
-  return new RegExp(String.raw\`\bimport\${trivia}\(\${trivia}(?!["'])\`).test(source)
-    || new RegExp(String.raw\`\brequire\${trivia}\(\${trivia}(?!["'])\`).test(source)
-    || new RegExp(String.raw\`\bmodule\${trivia}\.\${trivia}require\${trivia}\(\${trivia}(?!["'])\`).test(source)
-    || new RegExp(String.raw\`\bprocess\${trivia}\.\${trivia}mainModule\${trivia}\.\${trivia}require\${trivia}\(\${trivia}(?!["'])\`).test(source)
-    || new RegExp(String.raw\`\bcreateRequire\${trivia}\(\`).test(source);
+  return new RegExp(String.raw`\bimport\${trivia}\(\${trivia}(?!["'])`).test(source)
+    || new RegExp(String.raw`\brequire\${trivia}\(\${trivia}(?!["'])`).test(source)
+    || new RegExp(String.raw`\bmodule\${trivia}\.\${trivia}require\${trivia}\(\${trivia}(?!["'])`).test(source)
+    || new RegExp(String.raw`\bprocess\${trivia}\.\${trivia}mainModule\${trivia}\.\${trivia}require\${trivia}\(\${trivia}(?!["'])`).test(source)
+    || new RegExp(String.raw`\bcreateRequire\${trivia}\(`).test(source);
 }
 async function resolve(from, spec) {
   if (spec.startsWith("node:")) return null;
