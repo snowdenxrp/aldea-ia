@@ -4928,3 +4928,17 @@ El propietario ejecutó el preflight de solo lectura a las 13:07:35 -06:00. Sesi
 Registro: [NCS_M0_B2_R1_SYSCALL_OBSERVABILITY_PREFLIGHT_RESULT_2026-11-30.md](BUILD/NCS_M0_B2_R1_SYSCALL_OBSERVABILITY_PREFLIGHT_RESULT_2026-11-30.md), commit 97bc0a4d8aa81013b349a9b4fc8d18329f98a5b6.
 
 Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — PRECISIÓN DEL ALCANCE DE DURABILIDAD P05/B3 (2026-11-30)
+
+La revisión de las fuentes primarias confirma que P05-C está RATIFICADA: `UNKNOWN/BLOCKED` debe continuar bloqueando una invocación independiente después de que termine o falle el proceso propietario; no hay recuperación automática y cualquier reclasificación exige expediente por incidente y decisión expresa del propietario.
+
+Se separan tres dominios que no deben confundirse:
+- **Muerte/crash del proceso:** obligación interproceso ya incluida en la política; una nueva invocación no puede convertir la liberación de locks volátiles ni la desaparición del estado local en AVAILABLE. Enforcement de producto no demostrado.
+- **Reinicio del sistema/kernel:** compatible con el término durable, pero sin criterio de aceptación ratificado por separado ni evidencia.
+- **Pérdida abrupta de energía/recuperación del filesystem:** la ratificación no define por separado un claim power-loss con semántica concreta de fsync, directorio, sidecars, VFS y filesystem. No sobreafirmar ni excluirlo por inferencia.
+
+Se preservó el análisis delta-only [NCS_M0_P05_B3_DURABILITY_SCOPE_PRECISION_2026-11-30.md](BUILD/NCS_M0_P05_B3_DURABILITY_SCOPE_PRECISION_2026-11-30.md), commit `33502e57e44d55e3cc3900d40bfe6a0ce8ddaa99`. No repite el análisis de composición/crash-cut ni selecciona mecanismo. La obligación mínima proceso-crash/interproceso sigue ratificada; reinicio y power-loss quedan como niveles de aceptación sin precisión independiente. B3/P05 permanece OPEN/GAP/UNKNOWN hasta demostrar enforcement y resolver el alcance de aceptación sin inferencias.
+
+Sin cambios de código/tests/workflows/CI/R1/Termux/POCO/stores/cleanup/readmission/commissioning ni efectos protegidos. B2/P07-C UNKNOWN/BLOCKING; P09 OPEN/NOT ENFORCED; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
