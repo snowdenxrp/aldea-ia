@@ -1,3 +1,13 @@
+## DELTA — P01-G REVISIÓN FOCALIZADA Y CI TRAS R-TEST-09 (2026-11-29)
+
+La revisión focalizada de P01-G encontró y corrigió la exposición de `fsModule` en la facade pública. La corrección quedó en la rama aislada `ncs-m0-p01g-no-bypass-implementation-2026-11-28`, código/tests SHA `860062859b95b59265e6f1f8d0c9a3bec736a791`; GitHub Actions **9/9 SUCCESS**, todos con ese `head_sha`. Registro: [NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md](https://github.com/snowdenxrp/aldea-ia/blob/ncs-m0-p01g-no-bypass-implementation-2026-11-28/NEXO_NCS/BUILD/NCS_M0_P01G_TEST_REVIEW_CHECKPOINT_2026-11-29.md).
+
+Se preparó revisión adversarial independiente de Claude, todavía pendiente: [NCS_M0_P01G_RTEST09_INDEPENDENT_REVIEW_REQUEST_2026-11-29.md](https://github.com/snowdenxrp/aldea-ia/blob/ncs-m0-p01g-no-bypass-implementation-2026-11-28/NEXO_NCS/BUILD/NCS_M0_P01G_RTEST09_INDEPENDENT_REVIEW_REQUEST_2026-11-29.md). No presentar la revisión del autor ni CI como sustituto de esa revisión.
+
+Reconciliación restante: O9a continúa PARTIAL por dependencia P03/P04; O9b y O9c siguen GAP por release/readmission y O6/P05. P09 pre-read continúa OPEN/NOT ENFORCED; no implementar su cambio runtime hasta resolver dependencias P05/P07/P08. B2/B3 no cambian: B2 UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — VALIDACIÓN CI EXACT-SHA DE LA CORRECCIÓN CHRONICLE (2026-11-29)
 
 GitHub Actions run [46324636724](https://github.com/snowdenxrp/aldea-ia/actions/runs/46324636724), job `141540486384`, terminó `success` sobre el HEAD exacto `74452d987bda950c5e442d8014458571e6bc37c8` de la rama `ncs-m0-b2-chronicle-lock-release-race-2026-11-29`.
