@@ -1,0 +1,175 @@
+# NCS M0 — Recuperación y consolidación del chat anterior: “Recuperar Rama HTTPS”
+
+**Fecha de consolidación:** 2026-11-29  
+**Tipo:** registro documental de recuperación; no es evidencia de ejecución nueva, PASS, CI-VERIFIED ni cierre de gate.  
+**Repositorio:** `snowdenxrp/aldea-ia`  
+**Rama de trabajo recuperada:** `ncs-m0-raw1-r1-environment-capture-2026-11-29`
+
+## 0. Integridad y límite de esta consolidación
+
+El historial literal completo del chat anterior no está disponible en el contexto recuperable. La recuperación conversacional expone mensajes/factos seleccionados y señala explícitamente un tramo omitido (`[… gap within same conversation …]`). Por tanto:
+
+- Este documento consolida **todo lo que se pudo recuperar y verificar** desde el historial disponible y los artefactos remotos consultados.
+- No se reconstruyen comandos, salidas, mensajes ni decisiones que no estén disponibles literalmente.
+- Los hechos resumidos se identifican como tales; no se presentan como transcripción literal.
+- Para una transcripción palabra por palabra de todo el chat, se necesita el historial exportado o los mensajes faltantes. Este documento no afirma sustituirlo.
+- El registro no altera código, tests, workflows, runtime ni objetos protegidos.
+
+## 1. Identidad del punto remoto recuperado
+
+Datos recuperados de la conversación y verificados mediante comparación de refs en GitHub:
+
+- Repositorio: `snowdenxrp/aldea-ia`.
+- Rama: `ncs-m0-raw1-r1-environment-capture-2026-11-29`.
+- Commit al que apunta la rama en la verificación remota: `2b12ee42e9abc2779f672385c89a786242f157a4`.
+- La comparación entre ese SHA y la rama devolvió `identical`, `ahead_by=0`, `behind_by=0`.
+- Worktree local preparado: `~/aldea-ia-r1`.
+- El usuario reportó que el worktree quedó en la rama correcta, HEAD coincidente y limpio.
+- El usuario reportó que el checkout original `~/aldea-ia` / rama `main` ya contenía modificaciones y archivos no rastreados; no se alteró durante la recuperación.
+- Se recuperó el repositorio por HTTPS después de un fallo de autenticación SSH.
+
+**Nota de procedencia que debe mantenerse visible:** el artefacto `NEXO_NCS/BUILD/NCS_M0_R1_RAW1_ENVIRONMENT_CAPTURE_CRITERIA_RECONCILIATION_2026-11-29.md` declara como base `4bdf71a774f03db5dfc253634c7c323d4361a387`, mientras que la comparación de refs realizada para esta consolidación confirma que la rama apunta a `2b12ee42e9abc2779f672385c89a786242f157a4`. No asumir que ambos SHA son intercambiables: conservar la relación base→HEAD mediante inspección Git si se necesita reconstruir el historial exacto.
+
+## 2. Cronología recuperable del chat
+
+### 2.1 Antes de HTTPS
+
+**Hecho recuperado del usuario:**  
+- `git fetch origin` por SSH falló con `Permission denied (publickey)`.
+- El destino `~/aldea-ia-r1` estaba libre.
+- La referencia local de la rama no existía.
+
+**Respuesta recuperada del asistente:**  
+- Se indicó recuperar la rama por HTTPS, verificar el SHA esperado `2b12ee42e9abc2779f672385c89a786242f157a4` y crear un worktree separado con `git worktree add`.
+- La salida completa del comando y todos los mensajes intermedios no están disponibles literalmente.
+
+### 2.2 Recuperación HTTPS
+
+**Hechos recuperados del usuario:**
+- La recuperación HTTPS descargó 727 objetos.
+- La rama objetivo fue `ncs-m0-raw1-r1-environment-capture-2026-11-29`.
+- La salida literal conservada termina tras una llamada a `git rev-parse ...` sin mostrar el SHA en ese mensaje.
+- Un mensaje posterior confirmó que la rama recuperada y el worktree quedaron en el SHA esperado.
+
+**Resultado posterior reportado por el usuario:**
+- `~/aldea-ia-r1` creado.
+- Rama correcta activa.
+- HEAD coincidente con `2b12ee42e9abc2779f672385c89a786242f157a4`.
+- Worktree limpio.
+- `main` original conservó sus modificaciones/archivos no rastreados; no se alteró.
+
+### 2.3 Inspección posterior del commit y del repositorio
+
+**Hechos recuperados del usuario:**
+- `git show` identificó el commit con mensaje `docs(ncs): record R1 preflight guard stop`.
+- Autor reportado: `snowdenxrp`.
+- Fecha reportada: `2026-11-29 21:19:40 -0600`.
+- El commit modificó un checkpoint documental.
+- El usuario indicó que el inventario de `NEXO_NCS` era muy extenso.
+- El estado final mostrado fue limpio y en el mismo HEAD.
+
+**Límite:** no se conserva literalmente la salida íntegra de `git show`, del inventario ni de los comandos de estado. No inventar sus nombres, conteos ni resultados detallados.
+
+### 2.4 Lectura de STATUS
+
+En el último fragmento visible del chat anterior, el usuario comenzó una lectura dividida de `NEXO_NCS/STATUS.md`:
+
+```sh
+echo "===== NCS STATUS — 1/2 ====="
+sed -n '1,180p' NEXO_NCS/STATUS.md
+```
+
+El encabezado visible del resultado era:
+
+```text
+## DELTA — P01-G REVISIÓN FOCALIZADA Y CI TRAS R-TEST-09 (2026-11-29)
+```
+
+La salida completa de ese mensaje quedó truncada en el contexto recuperado. El archivo remoto `NEXO_NCS/STATUS.md` fue consultado separadamente durante esta consolidación; debe leerse como fuente documental del estado del proyecto, no como transcripción literal del chat.
+
+## 3. Datos de entorno recuperados de mensajes relacionados
+
+En mensajes de continuidad inmediatamente anteriores, el usuario había reportado:
+
+- Termux en `/data/data/com.termux/files/home/aldea-ia`.
+- Node `v26.4.0`.
+- Rama `main`.
+- HEAD `1834182a2eaf4b1bfe59f9802ce3e49fc89b2ca7`.
+- Worktree `NOT_CLEAN`.
+- `NODE_OPTIONS` vacío.
+
+Estos datos corresponden al checkout original `~/aldea-ia`, no deben atribuirse automáticamente al worktree recuperado `~/aldea-ia-r1`.
+
+## 4. Preflight R1/RAW-1: estado exacto recuperable
+
+- El preflight con `node --import` fue propuesto como siguiente mecanismo de observación no ejecutora.
+- En el dispositivo Termux/POCO no se ejecutó en el punto documentado.
+- El experimento aislado que figura en el documento técnico remoto se realizó en un contenedor temporal con Node `v22.16.0`, no en el dispositivo del usuario.
+- En ese fixture aislado, la precarga observó argv/cwd y terminó antes de evaluar el entrypoint; el marcador del entrypoint quedó ausente. PASS limitado a ese fixture/runtime.
+- Esto no valida Android/Termux Node `v26.4.0`, no constituye evidencia RAW-1 invocation-bound y no cierra ningún gate.
+- La reconciliación normativa clasifica R1 environmental inventory como CAPTURED y R1/RAW-1 invocation-bound evidence como NOT ESTABLISHED.
+- No hubo autorización implícita para ejecutar el launcher, writer, bootstrap, tests, cleanup, readmission ni efectos protegidos.
+
+Artefacto canónico remoto:
+`NEXO_NCS/BUILD/NCS_M0_R1_RAW1_ENVIRONMENT_CAPTURE_CRITERIA_RECONCILIATION_2026-11-29.md`
+
+SHA del blob observado al recuperar el archivo: `3bf8f06577f4f601bc9bb0cc0666dcef83f0d3b5`.
+
+## 5. Estado NCS M0 que debe conservarse
+
+El STATUS remoto consultado en esta consolidación mantiene, entre otros, estos estados:
+
+- NCS M0: **INCOMPLETE**.
+- B2 / P07-C: **UNKNOWN / BLOCKING**.
+- B3 / P05: **GAP / UNKNOWN / OPEN**.
+- P09 pre-read: **OPEN / NOT ENFORCED**.
+- O7: **UNKNOWN / OPEN**.
+- O8: **UNKNOWN**.
+- O9: **PARTIAL**.
+- E2/E3: **PARTIAL**.
+- Mecanismo P07: **NONE**.
+- `authorization: NOT_EVALUATED`.
+- Commissioning y protected effects: **STOP**.
+
+El STATUS también registra P01-G y su revisión focalizada: la corrección de exposición de `fsModule` se preservó en una rama separada y CI 9/9 SUCCESS sobre el SHA exacto indicado allí; la revisión adversarial independiente seguía pendiente en el delta consultado. No trasladar ese PASS a R1, B2, P07-C ni al cierre global M0.
+
+## 6. Restricciones operativas que permanecen vigentes
+
+1. La misión sigue siendo cerrar NCS M0 con evidencia verificable; no iniciar M1, STEP 7, YubiKey ni rediseño amplio.
+2. No inferir PASS, TESTED ni CI-VERIFIED sin evidencia ligada al SHA exacto y al criterio correspondiente.
+3. `authorization: NOT_EVALUATED` permanece sin promoción automática.
+4. Commissioning y protected effects permanecen STOP.
+5. No ejecutar el preflight en Termux ni ampliar el alcance de la autorización por inferencia.
+6. No modificar código/tests/workflows ni tocar stores/objetos protegidos como parte de esta recuperación documental.
+7. No repetir inventarios/auditorías ya preservados; usar los documentos canónicos y continuar desde el punto exacto.
+8. Mantener separados el checkout original `~/aldea-ia` (main, dirty en el reporte) y el worktree `~/aldea-ia-r1` (rama recuperada, limpio en el reporte).
+
+## 7. Punto de continuidad recuperado
+
+La recuperación HTTPS y el worktree aislado se completaron según el reporte del usuario. La inspección posterior identificó el commit documental de guard-stop y el usuario comenzó a revisar `NEXO_NCS/STATUS.md`.
+
+**No ejecutar todavía el preflight.** El siguiente paso documental/read-only es completar la inspección del checkpoint específico de guard-stop y del árbol `NEXO_NCS` en `~/aldea-ia-r1`, registrar el SHA exacto y comprobar que el estado local coincide con la referencia remota. Si esa inspección ya se completó en el tramo omitido, recuperar su salida literal del historial exportado antes de repetirla.
+
+No continuar con tests, runtime, CI, launcher, bootstrap, cleanup, readmission ni efectos protegidos como consecuencia de este documento.
+
+## 8. Transcripción literal disponible vs. no disponible
+
+**Fragmentos literales conservados:**
+- Fallo SSH: `Permission denied (publickey)`.
+- Cantidad de objetos descargados por HTTPS: `727`.
+- Comandos de lectura de STATUS mostrados en §2.4.
+- Encabezado de STATUS mostrado en §2.4.
+- Mensaje de commit `docs(ncs): record R1 preflight guard stop`.
+- SHA esperado y nombre de rama consignados en §1.
+
+**No recuperable literalmente desde el contexto actual:**
+- Todos los mensajes completos del asistente y del usuario entre el fallo SSH y la inspección final.
+- El comando HTTPS exacto completo y todas sus salidas.
+- El comando exacto `git worktree add` y su salida.
+- La salida completa de `git show`.
+- La salida completa del inventario de `NEXO_NCS`.
+- Todas las líneas de `git status`/HEAD del worktree.
+- El resto de la lectura `STATUS.md` truncada.
+- El tramo marcado por el sistema de recuperación como `[… gap within same conversation …]`.
+
+**Acción para lograr literalidad real:** exportar o adjuntar el chat anterior completo. Se podrá anexar la transcripción sin paráfrasis, preservar orden y marcas temporales, y reconciliarla contra este registro sin repetir trabajo técnico.
