@@ -1,3 +1,17 @@
+## DELTA — SUFICIENCIA ACTUAL DE LA RUTA SERIALIZATION D1–D6 (2026-11-30)
+
+Se completó el cruce delta-only de la alternativa `gate_basis=SERIALIZATION` contra los callers ya inventariados en P09; no se repitió el censo. La normativa P07 V2.3 permite esa base para participantes COVERED, pero el checkpoint P09 existente demuestra que las rutas públicas actuales no tienen admisión común antes de la primera lectura persistente: queries/preview llaman `loadCurrent()` desde APIs path-based; Chronicle append realiza preflight/read dentro de su API pública; el CLI no cubre importadores directos; el child Chronicle es entrypoint independiente; `application/index.mjs` reexporta esas APIs. P01-G bootstrap no equivale a D1–D6 pre-read admission.
+
+**Resultado:** ningún route class de uso protegido actual está demostrado como COVERED bajo D1–D6 antes de su primera lectura persistente. Por ello la ruta SERIALIZATION es válida en abstracto, pero hoy no puede sustentar P07 `PASS_GATE`. No reclasificar automáticamente rutas como RAW; donde falta evidencia de ruta, mantener UNKNOWN/UNCLASSIFIABLE y STOP.
+
+El checkpoint P09 ya establece las dependencias: P05/B3 durable-interprocess y P07-C/B2 replacement-safe permanecen sin resolver; P08 mapping está ratificado, pero el resolver común y la gramática/compatibilidad CLI siguen pendientes. Secuencia: resolver esas dependencias, luego implementar D1–D6 como unidad atómica en las APIs públicas y verificar los callers conocidos; externos/dinámicos permanecen UNKNOWN hasta acotarlos.
+
+Informe: [NCS_M0_B2_SERIALIZATION_BASIS_AND_OBSERVABILITY_DEPENDENCY_DELTA_2026-11-30.md](BUILD/NCS_M0_B2_SERIALIZATION_BASIS_AND_OBSERVABILITY_DEPENDENCY_DELTA_2026-11-30.md), actualización commit `de89d89c05a862686af71d473e6e1f1933f45922`, blob `d3c3145ff49a0aba6a6cb5c0c9855953f4f02c68`.
+
+No se repiten R1, dpkg/APT, caller census ni crash-cut. Sin implementación, tests/CI/runtime/device/Termux/POCO/tracing/stores/cleanup/readmission/commissioning/efectos protegidos. Gates sin promoción: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/NOT ENFORCED; P08 mapping RATIFIED con resolver/CLI pendiente; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — P07 SERIALIZATION BASIS VS. OBSERVABILIDAD DE SYSCALLS (2026-11-30)
 
 La revisión cruzada de la normativa P07 V2.3 y su matriz de escenarios precisa la siguiente distinción: un observador de syscall no está definido como la única base posible para todo cierre P07-C. P07-05/06/16 permiten evaluar `SERIALIZATION` para participantes `COVERED`; `PASS_GATE` solo procede si el gate está completo, la cobertura P09 y el modelo están demostrados y todos los criterios —incluidos R-OBJ/R-NAME y APP-OWNER/FS-OWNER— se satisfacen. Un caso `RAW` solo produce caracterización; detección/STOP o retención aislada no cierran el gate.
