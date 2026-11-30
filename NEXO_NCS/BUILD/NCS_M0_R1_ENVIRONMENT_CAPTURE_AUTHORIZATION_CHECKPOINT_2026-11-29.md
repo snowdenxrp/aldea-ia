@@ -125,3 +125,18 @@ RAW-1 static conditional writer: **CONFIRMED**. The path-selection algorithm is 
 ### Safety boundary and next authorization
 
 No invocation was made. No protected Continuity/Chronicle object, lock, temporary, publication file, or protected namespace was read, opened, hashed, statted, or changed. The criteria document is not itself execution or device-observation authorization. A further invocation-bound device capture requires specific authorization; if its target resolves into the protected perimeter, stop before invoking the writer. No launcher execution, tests, protected effects, PASS, or gate closure is authorized or inferred by this static review.
+
+
+## 8. Static-trace precision correction — separate STATE_PATH writer
+
+A line-by-line reread of the exact `scripts/assistants.mjs` blob (`5d773332acf1f762ea9e2eb48dfcf5a5267470d6`) shows that the same entrypoint also defines a separate `STATE_PATH` from `NEXO_STATE_PATH` (or defaults to `../world-state.json`), reads that state, and calls `persistState(STATE_PATH, ...)` at line 108.
+
+This is a distinct state-persistence path from RAW-1's `MEMORY_PATH` / `NEXO_LUMINA_MEMORY_PATH` writer at line 106. It must not be conflated with the RAW-1 question. It is also not evidence that `NEXO_STATE_PATH` aliases Continuity: the M0 RAW-1 criteria explicitly preserve RAW-2's separate precondition and prohibit asserting an overwrite of existing Continuity without a counterexample.
+
+The current R1 shell capture did **not** record `NEXO_STATE_PATH`; no value is inferred. Neither path has been executed in this work.
+
+### Evidence-integrity note
+
+The prior static review hash string `9883d4f61597618e23f1f96bb9b40f7b961eca3c90529340bcf5bb0de82dafe2` was recorded in the preceding checkpoint, but the complete canonical static-review artifact bytes were not independently reproduced and hashed during this review. Treat that hash as **UNVERIFIED**, not as a verified integrity assertion. The source blob SHAs and commit snapshot remain the reproducible source anchors.
+
+No runtime, device, or protected-object conclusion changes as a result of this correction. RAW-1 effective path remains UNKNOWN / NOT ESTABLISHED; O7 remains UNKNOWN / OPEN.
