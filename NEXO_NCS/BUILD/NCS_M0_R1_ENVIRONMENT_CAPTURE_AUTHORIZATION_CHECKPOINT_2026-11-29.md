@@ -347,3 +347,37 @@ A disposable non-protected fixture in the assistant's temporary container tested
 The candidate preflight must remain separate from the actual RAW-1 invocation and must not import/evaluate the application entrypoint. Treat non-empty NODE_OPTIONS as BLOCKED unless all earlier preloads/options are independently accounted for. No device command has been run under this design.
 
 **Next gate:** before Termux use, obtain explicit owner approval for this exact read-only PRE-ENTRYPOINT PROCESS-BOUND PREFLIGHT, after showing the short command and proving its scope. If target Node 26.4.0 ordering/termination cannot be established safely, retain UNKNOWN-STOP. No writer, tests, bootstrap, cleanup, readmission, or protected effects.
+
+## 14. Owner-authorized pre-entrypoint preflight attempt — stopped by guard conditions, 2026-11-29
+
+The owner authorized the narrowly scoped PRE-ENTRYPOINT PROCESS-BOUND PREFLIGHT described in §13, with the explicit limits: use Node `--import`; inspect the process environment and compute the RAW-1 destination; compare only authorized metadata; terminate before evaluating `scripts/assistants.mjs`; do not execute the writer or modify protected files.
+
+Before any `--import` command was run, the owner returned the following precondition capture from Termux:
+
+```text
+BRANCH: main
+HEAD: 1834182a2eaf4b1bfe59f9802ce3e49fc89b2ca7
+WORKTREE: NOT_CLEAN
+NODE: v26.4.0
+NODE_OPTIONS: UNSET_OR_EMPTY
+REPO: /data/data/com.termux/files/home/aldea-ia
+```
+
+### Guard evaluation
+
+- Expected investigation branch: `ncs-m0-raw1-r1-environment-capture-2026-11-29`.
+- Observed branch: `main` — **BRANCH GUARD FAILED**.
+- Worktree: **NOT_CLEAN** — **WORKTREE GUARD FAILED**. The content and identity of local changes were not inspected, staged, committed, reset, cleaned, or otherwise touched by this investigation.
+- Node version: `v26.4.0` — observed, but not sufficient to override failed guards.
+- `NODE_OPTIONS`: unset or empty — observed, but not sufficient to override failed guards.
+- Repository path: observed as above.
+
+### Result and safety disposition
+
+**PREFLIGHT NOT RUN.** No `node --import` command, preload, entrypoint, writer, test, bootstrap, cleanup, readmission, or protected effect was executed. No branch switch, stash, reset, checkout, clean, staging, or local file mutation was attempted.
+
+The branch and dirty-worktree guard failures independently require STOP. The owner's local changes must be preserved and must not be inspected or altered as a workaround under this preflight authorization. This record is an audit of the failed precondition check only; it is not evidence about Node 26.4.0 `--import` ordering on the device and does not advance invocation-bound RAW-1 evidence.
+
+**Classification:** `PRECONDITION GUARD STOP — NO PREFLIGHT EXECUTION`.
+
+RAW-1 invocation-bound effective path remains **UNKNOWN / NOT ESTABLISHED**; writer runtime **NOT EXECUTED / NOT OBSERVED**; O7 **UNKNOWN / OPEN**; P07-C **UNKNOWN / BLOCKING**; P05 **OPEN**; E2/E3 **PARTIAL**; `authorization: NOT_EVALUATED`; commissioning/protected effects **STOP**; NCS M0 **INCOMPLETE**.
