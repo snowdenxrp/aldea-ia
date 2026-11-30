@@ -32,3 +32,41 @@ No gate changes. B2/P07-C remain UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 
 ## Next bounded step
 
 If exact artifact identity is still necessary, first define a separate, reversible plan to obtain and compare the exact Termux `nodejs 26.4.0-1 aarch64` package payload against the installed executable. Do not infer authenticity from this dpkg verification result and do not execute Node or alter packages as part of this checkpoint.
+
+
+## DELTA — RECIBO COMPLETO DE METADATOS DPKG NODEJS (2026-11-30)
+
+El propietario ejecutó en Termux:
+
+```sh
+dpkg-query -s nodejs
+```
+
+Salida recibida:
+
+```
+Package: nodejs
+Status: install ok installed
+Installed-Size: 50488
+Maintainer: Yaksh Bariya <thunder-coding@termux.dev>
+Architecture: aarch64
+Version: 26.4.0-1
+Replaces: nodejs-current, nodejs-dev
+Depends: libc++, openssl, c-ares, libicu, libsqlite, zlib, libffi
+Recommends: npm
+Suggests: clang, make, pkg-config, python
+Breaks: nodejs-dev
+Conflicts: nodejs-lts, nodejs-current
+Description: Open Source, cross-platform JavaScript runtime environment
+Homepage: https://nodejs.org/
+```
+
+Interpretación: la base de datos local de dpkg registra el paquete como instalado, versión/revisión `26.4.0-1`, arquitectura `aarch64`, con los metadatos, relaciones y mantenedor declarados arriba. El campo Maintainer y el dominio `termux.dev` son metadatos declarados por el paquete; esta consulta no autentica criptográficamente al publicador ni identifica el repositorio desde el que se obtuvo el artefacto. Tampoco demuestra identidad byte-a-byte entre el ejecutable instalado y un archivo `.deb` concreto.
+
+Esta captura complementa —no repite ni sustituye— las capturas previas `dpkg-query -S`, `dpkg-query -W`, `dpkg-query -L` y `dpkg -V`.
+
+Alcance: consulta de solo lectura. No se ejecutó Node; no se descargó, instaló, actualizó ni modificó ningún paquete; no se calcularon hashes ni se hicieron pruebas, tracing o experimentos de filesystem.
+
+Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETE; no se declara PASS ni se promueve ningún gate.
+
+Siguiente paso documental propuesto, sujeto a checkpoint y revisión: consultar la política local de APT para conocer el origen/candidato declarado para `nodejs`. Esa consulta tampoco demostraría por sí sola la procedencia histórica del paquete ya instalado.
