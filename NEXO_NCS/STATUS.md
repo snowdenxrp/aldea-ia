@@ -5031,3 +5031,17 @@ El preflight de syscalls confirma límites visibles (UID 10378, capabilities cer
 No repetir el preflight de variables ni el de syscalls sin un delta de objetivo. La autorización R1 actual prohíbe ejecutar Node/Nexo, instalar herramientas, cambiar configuración/permisos, tracing/attach, operaciones sobre stores y efectos protegidos. No se infiere autorización adicional.
 
 Gates sin promoción: E2/E3 PARTIAL/NOT CLOSED; E4 NOT READY; O8 UNKNOWN; O7 UNKNOWN/OPEN; P05/B3 OPEN/GAP/UNKNOWN; P07-C/B2 UNKNOWN/BLOCKING; P09 OPEN/NOT ENFORCED; O9 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — O9a/O9b/O9c CONTRA CÓDIGO Y TESTS ACTUALES (2026-11-30)
+
+Se reconcilió O9 contra los blobs actuales de Continuity/Chronicle y sus pruebas, sin ejecutar tests ni repetir el inventario O1/O2.
+
+Informe: [NCS_M0_P05_O9_CURRENT_HEAD_OUTCOME_RELEASE_READMISSION_RECONCILIATION_2026-11-30.md](BUILD/NCS_M0_P05_O9_CURRENT_HEAD_OUTCOME_RELEASE_READMISSION_RECONCILIATION_2026-11-30.md), commit `4437b6d64e8a5e963b109c4ef25351c3cfdf9cfc`.
+
+- **O9a PARTIAL:** Continuity y Chronicle separan persistencia de negocio (`persistenceStatus`/revisión) y release (`lockRelease`). Las pruebas verifican persistencia aun cuando el handoff queda bloqueado.
+- **O9b GAP:** Continuity reporta `released_after_retry` de forma diferenciada; Chronicle expone `released/failed/not_owned/unknown`. Esto no constituye autoridad de readmisión ni prueba de un sucesor gobernado por BLOCKED durable. No existe prueba de frontera de readmisión independiente.
+- **O9c GAP:** la política O6/G5 exige decisión expresa del propietario por incidente y expediente; no hay procedimiento operativo aprobado/implementado. La limpieza manual de fixtures de test no es recovery de producto.
+- O9 compuesto permanece PARTIAL. No se infiere readmisión de lock removal, retry ni resultado de release.
+
+Sin ejecución ni cambios de código/tests/workflows/CI/Termux/POCO/stores/cleanup/readmission/commissioning/efectos protegidos. Gates sin promoción: P05/B3 OPEN/GAP/UNKNOWN; P07-C/B2 UNKNOWN/BLOCKING; O9 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
