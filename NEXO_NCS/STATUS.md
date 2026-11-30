@@ -1,3 +1,13 @@
+## PUNTO DE RECUPERACIÓN VIGENTE — HANDOFF 2026-11-30
+
+Handoff operativo actual: [NCS_NEXT_CHAT_2026-11-30_M0_CONTINUITY.md](HANDOFF/NCS_NEXT_CHAT_2026-11-30_M0_CONTINUITY.md), commit `355d7d6232448b587a907bb8d05e5ca6d4a172fa`.
+
+El handoff separa las ramas B2/B3 y P01-G, conserva los SHAs exactos y CI, lista los gates abiertos y establece como siguiente acción única obtener/reconciliar la revisión adversarial Claude de P01-G R-TEST-10/11. No sustituye decisiones ratificadas ni autoriza cambios fuera de M0.
+
+El índice `NEXO_NCS/README.md` fue actualizado para apuntar a este handoff, commit `96de90e6769ab5a74458eedae5cfc5673dced6f6`. Verificar siempre el HEAD remoto antes de reanudar; los SHAs del handoff son checkpoints y no se deben tratar como HEAD futuro.
+
+---
+
 ## DELTA — RECONCILIACIÓN CROSS-BRANCH P01-G COMPLETADA (2026-11-30)
 
 Se completó el siguiente paso independiente que este STATUS había dejado pendiente para P01-G SHA `68bb9469cac6f186c637f84a0d4a5417655d1446`. La revisión encontró R-TEST-10/R-TEST-11; ambos se corrigieron en la rama aislada `ncs-m0-p01g-no-bypass-implementation-2026-11-28` y pasaron CI exact-SHA 9/9 en código/tests SHA `412a062b74f03b2662b34d5011887fcccaf8ba2c` (guard blob `ccb3cdc4db5b3af51d43edf25b8dd36c2101b340`).
