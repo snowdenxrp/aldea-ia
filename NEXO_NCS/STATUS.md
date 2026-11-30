@@ -4751,3 +4751,17 @@ Registro: [NCS_M0_R1_RAW1_ENVIRONMENT_CAPTURE_CRITERIA_RECONCILIATION_2026-11-29
 **No se ejecutó en Termux.** No es todavía una observación RAW-1 ni cierra el criterio. El uso en dispositivo requiere autorización expresa y acotada para PRE-ENTRYPOINT PROCESS-BOUND PREFLIGHT. Debe tratar NODE_OPTIONS no vacío como BLOCKED salvo que todos los preloads/opciones anteriores se puedan explicar sin riesgo; no debe importar/evaluar el entrypoint ni tocar stores/namespace protegido; debe terminar antes de la aplicación. Si el orden/terminación no se puede demostrar en Node 26.4.0, UNKNOWN-STOP.
 
 **Siguiente acción exacta:** presentar al propietario el alcance y el comando mínimo del preflight no-ejecutor para aprobación explícita antes de cualquier ejecución en Termux. No se autoriza RAW-1, writer, tests, bootstrap, cleanup, readmission ni efectos protegidos.
+
+## DELTA — REVISIÓN INDEPENDIENTE ACOTADA P01-G R-TEST-09 (2026-11-30)
+
+Se completó revisión independiente de fuentes en el SHA exacto de código/tests `860062859b95b59265e6f1f8d0c9a3bec736a791`; no se revisaron commits documentales posteriores como código probado.
+
+Informe canónico en la rama P01-G: [NCS_M0_P01G_RTEST09_INDEPENDENT_REVIEW_2026-11-30.md](https://github.com/snowdenxrp/aldea-ia/blob/ncs-m0-p01g-no-bypass-implementation-2026-11-28/NEXO_NCS/BUILD/NCS_M0_P01G_RTEST09_INDEPENDENT_REVIEW_2026-11-30.md), commit `b94ac6dd0fbc491a59ec027f151234274c83d02d`, blob `5172d51beb923cb78228d2352ad79c5a40ac7e32`.
+
+**Veredicto: PASS WITH CONDITIONS.** R-TEST-09 RESOLVED en el SHA evaluado. La facade acepta únicamente `filePath`, `lockDeadline`, `lockWaitMs`, rechaza `fsModule`/claves no permitidas/símbolos/accessors sin evaluar getters y conserva el objeto público load/commit-only. Se inspeccionaron los callers productivos solicitados en `continuity-service.mjs`, `continuity-queries.mjs` y `chronicle-append.mjs`; todos usan opciones permitidas. No se encontró caller productivo con `fsModule`.
+
+El claim P01-G puede mantenerse solo dentro de los roots declarados y la sintaxis de imports/loaders reconocida por el guard. El guard no es parser JavaScript completo ni prueba ausencia de loaders reflectivos arbitrarios, launchers/consumidores externos o actores fuera del universo. P09 permanece OPEN/UNKNOWN; no declarar universal no-bypass ni P09 cerrado.
+
+La revisión fue documental/read-only: no se modificaron código/tests/workflows, no se ejecutaron tests locales ni runtime/Termux/POCO/R1, bootstrap, cleanup, readmission o efectos protegidos. La evidencia CI 9/9 exact-SHA permanece la registrada en los checkpoints previos; esta revisión no la presenta como ejecución nueva.
+
+Estado global sin cambio: P05 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
