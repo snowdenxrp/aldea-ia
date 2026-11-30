@@ -4364,3 +4364,18 @@ Reutiliza D1–D6 ratificadas y los inventarios existentes. La inspección focal
 No se implementa todavía la admisión: P05 sigue OPEN (C ratificada, enforcement durable/interproceso y readmission sin resolver); P07-C sigue UNKNOWN/BLOCKING y P07 V2.3 no está ratificada; P08 conserva cuestiones de gramática/compatibilidad CLI; P09 externo/dinámico permanece UNKNOWN. Inventar un lock o cleanup path-based aquí violaría los gates. La rama queda como preparación controlada; sin cambios runtime/tests/workflows ni operación de dispositivo.
 
 P01-G bootstrap no-bypass: CI-VERIFIED dentro de roots/sintaxis declarados en SHA `68bb9469cac6f186c637f84a0d4a5417655d1446` (9/9 Actions exact-SHA). P09 pre-read: OPEN/NOT ENFORCED; P09 externo/dinámico: UNKNOWN/OPEN. P05 OPEN; P07-C UNKNOWN/BLOCKING; P08 OPEN; O7 UNKNOWN/OPEN; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETO**.
+
+
+## DELTA — B2/B3 COMPOSICIÓN CANDIDATA: SUFICIENCIA NO DEMOSTRADA (2026-11-29)
+
+Se creó la rama hija documental aislada `ncs-m0-b2-b3-composition-sufficiency-2026-11-29` desde el checkpoint P09 `c2e00f0a163ff14a205aebc4dfc7d9c43752b566`.
+
+Artefacto: [NCS_M0_B2_B3_COMPOSITION_SUFFICIENCY_NO_GO_2026-11-29.md](BUILD/NCS_M0_B2_B3_COMPOSITION_SUFFICIENCY_NO_GO_2026-11-29.md), commit `1c36ee7f5d938150445662abf21c52e12ea11716`, blob `9b05816bb22fd27725cf7656f9c42cef0ece6c00`.
+
+La evaluación aplica el crosswalk B2/B3 y los crash cuts ya existentes sin repetirlos. Resultado: la composición hipotética admisión viva + registro persistente + resolución anclada es **INSUFICIENTE / NO SELECCIONABLE** con la evidencia disponible. No demuestra exclusión entre todos los COVERED, estado BLOCKED durable e independiente, anti-reinitialization, namespace estable, APP-OWNER, R-OBJ/R-NAME en el seam destructivo real, exclusión de RAW, ni durabilidad del target R1. No se ha demostrado imposibilidad universal; se conserva UNKNOWN/STOP.
+
+No se selecciona DB, VFS, lock, syscall, marker, journal ni formato. No se implementa nada. La autorización R1 previa de RAW-1 no cubre disponibilidad de syscalls/bindings, mount/VFS, crash injection, pruebas de stores ni cleanup.
+
+**Siguiente dependencia para selección:** solo una nueva autorización específica podría abrir una captura R1 estrictamente de solo lectura para identificar filesystem/mount/namespace y disponibilidad efectiva de primitivas/bindings (sin ejecutar writers, stores, cleanup, bootstrap ni crash tests). Hasta entonces, cualquier claim de capacidad real de esas primitivas en el POCO/Termux sigue UNKNOWN.
+
+Estados sin promoción: B2/P07-C UNKNOWN/BLOCKING; B3/P05 OPEN/GAP; P09 pre-read OPEN/NOT ENFORCED; P09 externos/dinámicos UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
