@@ -238,3 +238,18 @@ This addendum is a documentary continuity update only. It does not change produc
 - File blob after remote re-fetch: `e8a054e4ef04f88e77e4def996040bb72d8de7dd`.
 - The commit was fetched by exact SHA and the updated file was fetched again from the R1 branch; the recovery follow-up section and the P01-G next-action statement were present.
 - GitHub comparison from the recovered worktree HEAD `2b12ee42e9abc2779f672385c89a786242f157a4` to this addendum commit returned ahead by 5, behind by 0. These are documentation-only commits; no product code, tests, workflows, runtime or device files were changed.
+
+
+### 9.8 Continuation checkpoint — 2026-11-30
+
+P01-G bounded independent review is now complete. Exact code/test SHA reviewed: `860062859b95b59265e6f1f8d0c9a3bec736a791`. Verdict: PASS WITH CONDITIONS; R-TEST-09 RESOLVED at that SHA. The bounded claim remains limited to declared repository roots and recognized import/loader syntax; P09 remains OPEN/UNKNOWN. Canonical report: `NEXO_NCS/BUILD/NCS_M0_P01G_RTEST09_INDEPENDENT_REVIEW_2026-11-30.md`, commit `b94ac6dd0fbc491a59ec027f151234274c83d02d`, blob `5172d51beb923cb78228d2352ad79c5a40ac7e32`. The review and updated STATUS were re-fetched from GitHub after commit.
+
+The current explicit next workstream from the newest STATUS is B2/P07-C evidence reconciliation, not a repeat of P01-G or R1 captures. Reconcile Claude's fragment-limited report against the already committed complete evidence and ratifications; do not repeat the full R1–R5 source inventory, Continuity acquire/release audit, actor definitions, or Node CI configuration review. The existing instruction record is `NEXO_NCS/BUILD/NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md` (blob `1583a991ff15182f271345cd315924dde7daf301`).
+
+Critical seam separation: the proposed `fsModule.rename` wrapper is a document-publication seam and does not interpose on the five lock-removal `rm` sites R1–R5. It cannot by itself validate B2 lock cleanup, R-OBJ/R-NAME at destructive removal, or runtime reachability. Its assessment remains a separate P07 publication question. Do not implement or execute that seam until the requested adversarial design verdict is available.
+
+The owner-ratified lock-owner read-error contract is confirmed in the existing cross-branch reconciliation: confirmed ENOENT at open => `not_owned`; all other read/I/O/parse errors => `UNKNOWN`; UNKNOWN preserves the lock and blocks readmission. The code/test changes were owner-approved, but their test execution/CI evidence is recorded as pending in the existing B2 implementation checkpoint. A successful contract-test CI run would validate that contract only; it would not close B2's R1–R5 identity/reachability requirements.
+
+Current gate state unchanged: P05 OPEN; P07-C/B2 UNKNOWN/BLOCKING; P09 OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mechanism NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+No source, test, workflow, runtime, Termux, POCO, filesystem, lock, or device operation was performed in this continuation. This is a documentation-only checkpoint.
