@@ -195,3 +195,120 @@ All reported parent path components were directories; no symlink was reported in
 ### Gate and mission status
 
 No status changes: O7 **UNKNOWN / OPEN**; P07-C **UNKNOWN / BLOCKING**; P05 **OPEN**; E2/E3 **PARTIAL**; `authorization: NOT_EVALUATED`; commissioning and protected effects **STOP**; NCS M0 **INCOMPLETE**. No PASS, CI-VERIFIED, or gate closure is inferred.
+
+
+
+## 10. R1 read-only environment capture — three-part continuation, 2026-11-29
+
+**Capture date/time:** 2026-11-29 local Android time. Part 1 reported 2026-11-29T20:38:43-06:00; parts 2 and 3 were returned in the same capture sequence.  
+**Source:** owner-provided raw Termux output in the continuation chat.  
+**Repository context:** ~/aldea-ia.  
+**Scope:** read-only host, mount, runtime, and API capability inventory. No launcher, RAW-1 writer, test, bootstrap, cleanup, readmission, crash injection, or protected effect was executed.
+
+### 10.1 Capture 1/3 — device, identity, namespaces and paths
+
+- Timestamp: 2026-11-29T20:38:43-06:00
+- Android SDK/API: 36
+- Kernel: Linux localhost 6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k; architecture aarch64; Android kernel.
+- Process identity: UID/GID 10378; SELinux context u:r:untrusted_app_27:s0:c122,c257,c512,c768.
+- Mount namespace: mnt:[4026536101].
+- User namespace: command produced no readable output; do not infer a namespace identifier or absence of a user namespace.
+- HOME: /data/data/com.termux/files/home.
+- Repository: /data/data/com.termux/files/home/aldea-ia.
+- Capture was executed from the repository context ~/aldea-ia.
+
+### 10.2 Capture 2/3 — mount and filesystem metadata
+
+The owner-provided mount inspection reported:
+
+| Target | Filesystem / source | Mount options / result |
+|---|---|---|
+| / | EROFS, /dev/block/dm-36 | ro,relatime,seclabel,user_xattr,acl,cache_strategy=readaround |
+| /data | F2FS, /dev/block/dm-85 | rw,nosuid,nodev,noatime,lazytime,seclabel,...,fsync_mode=nobarrier,...,errors=continue,lookup_mode=perf |
+| Termux HOME and repository | F2FS under /data | No independent mount was reported for /data/data/com.termux; HOME and repository reside on the /data filesystem. |
+
+Filesystem figures returned for HOME/repository:
+- F2FS fsid: fe5500000000.
+- Total blocks: 58979064.
+- Available blocks: 17903149.
+- Device: 65109.
+- HOME: inode 547186; link count 15; mode 0700; UID/GID 10378/10378.
+- Repository: inode 545946; link count 9; mode 0700; UID/GID 10378/10378.
+
+Interpretation limits:
+- The root filesystem is reported read-only; /data is reported read-write.
+- The fsync_mode=nobarrier mount option is an environmental fact requiring careful durability analysis; it is not by itself a complete characterization of device/controller/cache behavior.
+- Mount options and filesystem type do not prove atomic replacement, durable commit, correct fsync ordering, crash consistency, or race resistance.
+- The truncated "..." portions above are retained as truncated in the raw summary; they are not reconstructed or treated as complete mount-option evidence.
+
+### 10.3 Capture 3/3 — Node runtime and API surface
+
+Runtime versions:
+- Node: 26.4.0
+- Node modules ABI: 147
+- libuv: 1.52.1
+- V8: 14.6.202.34-node.21
+- Platform: android
+- Architecture: arm64
+
+Filesystem API presence checks returned function for each:
+open, openSync, lstat, lstatSync, stat, statSync, realpath, realpathSync, link, linkSync, unlink, unlinkSync, rename, renameSync, opendir, opendirSync.
+
+Node filesystem constants:
+
+| Constant | Returned value |
+|---|---:|
+| O_NOFOLLOW | 32768 |
+| O_DIRECTORY | 16384 |
+| O_EXCL | 128 |
+| O_SYNC | 1052672 |
+| O_DSYNC | 4096 |
+| O_CLOEXEC | UNAVAILABLE (not exposed as fs.constants property) |
+
+Child-process and coordination API presence checks:
+- child_process.spawn: function
+- child_process.execFile: function
+- fs.watch: function
+- fs.watchFile: function
+
+These are API-surface presence checks only. No calls were made to test semantics, flags, error behavior, ordering, durability, watcher delivery, child-process coordination, or race behavior.
+
+### 10.4 Combined R1 capture interpretation
+
+The three captures establish an environmental inventory for the observed Termux session:
+1. Android 16/API 36 class environment, ARM64 Android kernel, app UID 10378, untrusted-app SELinux domain, observed mount namespace, HOME and repository paths.
+2. / reported EROFS read-only; /data reported F2FS read-write; Termux HOME and repository are on that /data filesystem, with the reported fsid/device/inode/mode metadata.
+3. Node 26.4.0 on Android ARM64 exposes the listed filesystem and process APIs/constants, except O_CLOEXEC was not exposed by fs.constants.
+
+**What this does establish:** the listed environment attributes and API names/constant values were returned by read-only commands in the owner-operated Termux session.
+
+**What this does not establish:** that any API is safe or sufficient for NCS invariants; that O_NOFOLLOW closes all path races; that rename/link/unlink operations are atomic or durable under the relevant failure model; that fsync behavior is adequate; that watchers reliably observe all changes; that child processes provide mutual exclusion; that namespaces isolate protected state; or that any runtime operation has passed.
+
+The earlier §9 metadata comparison remains separately bounded: the computed RAW-1 candidate and the known Continuity path were distinct observed objects at that observation time, but the result was not bound to an actual RAW-1 invocation. Do not combine the environment inventory with §9 to upgrade invocation-bound status.
+
+### 10.5 Evidence status and prohibited promotion
+
+- R1 read-only environment capture 1/3–3/3: **CAPTURED**.
+- Environment/API inventory: **OBSERVED**.
+- RAW-1 invocation-bound effective path: **UNKNOWN / NOT ESTABLISHED**.
+- RAW-1 writer execution: **NOT EXECUTED / NOT OBSERVED**.
+- Persistence durability: **NOT DEMONSTRATED**.
+- Atomicity / crash consistency: **NOT DEMONSTRATED**.
+- Mutual exclusion / process coordination: **NOT DEMONSTRATED**.
+- Symlink/TOCTOU resistance: **NOT DEMONSTRATED**.
+- Protected namespace isolation: **NOT DEMONSTRATED**.
+- R1: investigation evidence captured; technical criterion closure **NOT ESTABLISHED**.
+- No PASS, CI-VERIFIED, authorization, commissioning, or gate closure is inferred.
+
+## 11. Current continuation checkpoint
+
+The next work item is a read-only reconciliation of this environment inventory against the normative R1 / RAW-1 evidence criteria and the already-reviewed source-path trace. It must explicitly distinguish:
+- API existence from operation semantics;
+- mount configuration from crash-durability guarantees;
+- a separate preflight process from the actual RAW-1 invocation;
+- candidate-path metadata from invocation-bound effective-path evidence;
+- observations from formal gate satisfaction.
+
+Do not run write probes, RAW-1, launcher, tests, bootstrap, cleanup, readmission, crash injection, or protected effects under the present capture authorization. Do not modify product code or device configuration. No M1 / STEP 7 implementation, YubiKey implementation, or broad redesign.
+
+Mission status remains unchanged: P07-C **UNKNOWN / BLOCKING**; P05 **OPEN**; P09 **OPEN**; O7 **UNKNOWN / OPEN**; O8 **UNKNOWN**; O9 **PARTIAL**; E2/E3 **PARTIAL**; authorization: NOT_EVALUATED; commissioning/protected effects **STOP**; NCS M0 **INCOMPLETE**. Existing C3/G2 resolution is not reopened by this R1 capture.
