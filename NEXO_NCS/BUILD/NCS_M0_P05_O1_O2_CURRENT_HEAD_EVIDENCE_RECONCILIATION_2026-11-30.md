@@ -96,6 +96,8 @@ No se encontró en el test inspeccionado un escenario que reúna: dueño en rele
 
 La mera presencia de `spawn` en el test no debe describirse como prueba de crash durability: el hijo caracterizado es un contendiente mientras el lock existente se elimina explícitamente por el padre.
 
+En Chronicle, el test también usa procesos hijos para dos append concurrentes y comprueba que ambos commits terminan correctamente. Ese escenario prueba serialización/coordinación de participantes cooperativos durante operación normal; no mata al dueño en release incierto ni exige que un sucesor descubra BLOCKED tras su terminación. Su fixture stale también fabrica PID muerto + mtime antiguo y comprueba STOP, no una transición real de crash.
+
 ## 6. Precisión del alcance de durabilidad
 
 La ratificación P05-C exige el nivel mínimo de **muerte/crash del proceso propietario y nueva invocación independiente en el mismo sistema operativo**. La precisión documental del 2026-11-30 separa ese nivel de:
