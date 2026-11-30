@@ -134,3 +134,19 @@ The proposed command would contain the intended entrypoint as a program argument
 The candidate is promising because it can observe environment, cwd, argv and process identity inside the Node process that is poised to load the target entrypoint, while stopping before application code. It is not yet proven safe or criterion-sufficient.
 
 **No device command is authorized by this design note.** The existing owner authorization is not silently expanded. Before any Termux use, the owner must explicitly approve this exact pre-entrypoint preflight scope after reviewing the safety gates above. No RAW-1 writer, launcher execution, tests in the repository, bootstrap, cleanup, readmission, or protected effect is authorized.
+### 9.5 Isolated preload-order experiment — non-target container (2026-11-29)
+
+A disposable fixture was executed in the assistant's isolated temporary container, outside the repository and outside the NCS/Continuity/Chronicle perimeter. Runtime: Node v22.16.0 (not the owner's Android Node v26.4.0).
+
+Fixture design: a preload module printed only phase/PID/argv/cwd and called process.exit(0); the separate entrypoint would create a marker file immediately upon evaluation.
+
+Observed output:
+```text
+{"phase":"preload","pid":333,"argv":["/opt/nvm/versions/node/v22.16.0/bin/node","/tmp/tmp.SiDm4qXSis/entry.mjs"],"cwd":"/tmp/tmp.SiDm4qXSis"}
+exit_code=0
+marker=ABSENT
+```
+
+Result: **PASS for the isolated Node 22.16.0 fixture only**. The preload ran first, saw the intended entrypoint path in argv, exited zero, and the entrypoint marker was not created. This supports the design candidate's control-flow premise in that runtime.
+
+Limits: this does not validate Node 26.4.0, Android/Termux, the owner's actual CLI/NODE_OPTIONS, the NCS source tree, or the RAW-1 evidence criterion. It is not device evidence, not a RAW-1 invocation, not CI-VERIFIED, and not a gate PASS. The temporary fixture was removed after the experiment. No NCS repository or protected object was touched.
