@@ -1,3 +1,17 @@
+## DELTA — RECONCILIACIÓN DE PROVENANCE NODE TERMUX CON RECIBO DPKG/APT (2026-11-30)
+
+Se corrigió una afirmación obsoleta en `BUILD/NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md`: ya no es correcto decir que falta el recibo local de dpkg. La evidencia posterior del propietario sí confirma `nodejs 26.4.0-1 aarch64`, `dpkg -V nodejs` sin discrepancias reportadas y la política APT actual (`26.13.1` candidato desde el mirror Termux configurado). Estos datos ya estaban registrados en la sección DPKG/APT de este STATUS; no se repitieron consultas.
+
+La distinción pendiente es precisa: el recibo identifica el paquete instalado y la política APT identifica el origen del candidato actual, pero no el repositorio histórico del que se obtuvo `26.4.0-1`, ni el .deb exacto, su checksum/build commit o la identidad del ejecutable/JavaScript interno embebido. La receta Termux Node 26.4.0 del commit `200adbe31e986ec1fac2448512a07c308b42f0f3` coincide en versión/arquitectura, pero no liga por sí sola el binario instalado a esa compilación.
+
+Informe reconciliado: [NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md](BUILD/NCS_M0_B2_CLAUDE_FRAGMENT_REVIEW_AND_NEXT_INSTRUCTIONS_2026-11-29.md), §10.3–10.4; commit `911b74f2f5b09c90c8984cfbbdc65bc0407c3ae7`, blob `2c12309027de050ca813efef0836284e706acba0`.
+
+No se repiten `dpkg-query`, `dpkg -V` ni `apt-cache policy`. No se descarga, instala, actualiza ni hashea nada; no se ejecuta Node ni tracing. Solo tendría valor adicional localizar un .deb exacto ya disponible y su checksum/build provenance confiable; de lo contrario, mantener UNKNOWN.
+
+Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — VERIFICACIÓN LOCAL DPKG DEL PAQUETE NODEJS (2026-11-30)
 
 El propietario ejecutó `dpkg -V nodejs` en Termux; la orden terminó sin salida. Esto indica que dpkg no detectó discrepancias en los archivos para los que dispone de metadatos locales de verificación. Es consistente con el recibo previamente registrado: paquete `nodejs 26.4.0-1 aarch64`, propietario del ejecutable `/data/data/com.termux/files/usr/bin/node`.
