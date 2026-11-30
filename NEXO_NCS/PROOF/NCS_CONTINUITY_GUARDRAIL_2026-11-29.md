@@ -42,3 +42,15 @@ This record does not authorize M1, STEP 7 implementation, YubiKey implementation
 ## Next continuity action
 
 Resume from the active repository branch and its latest verified handoff/checkpoint. Reconcile only the missing delta from the prior chat; do not repeat already-preserved audits or environmental captures. Before any further NCS work, make the persistence receipt for this record available to the owner.
+
+
+## Follow-up — owner reaffirmation and persistence receipt (2026-11-29)
+
+The owner reiterated that no NCS-related response is too trivial to preserve and explicitly demanded saving on every response. The assistant acknowledged the requirement and established the mandatory operating protocol above. This follow-up itself is preserved in the next commit.
+
+Persistence receipt for this record:
+- Branch: `ncs-m0-raw1-r1-environment-capture-2026-11-29`.
+- File: `NEXO_NCS/PROOF/NCS_CONTINUITY_GUARDRAIL_2026-11-29.md`.
+- Initial creation commit: `385cf04b0bb320b7c6a4295f4692292f37f8b0ab`.
+- Initial remote fetch verified the file content and blob `195a8e80a609fdab74d48b4e887538cf1f91bd8d`.
+- This follow-up records the reaffirmation and the persistence receipt; verify the new commit and file after update before claiming this follow-up is saved.
