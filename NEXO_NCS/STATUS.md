@@ -4838,3 +4838,14 @@ Solo lectura: sin ejecutar Node, descargar/instalar/actualizar/modificar paquete
 Registro: [NCS_M0_B2_TERMUX_DPKG_VERIFY_NODEJS_2026-11-30.md](BUILD/NCS_M0_B2_TERMUX_DPKG_VERIFY_NODEJS_2026-11-30.md), actualización del informe commit `764d0611aa46a8fa3dc810da0b9e8f13e16608d1`.
 
 Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETE. No PASS ni promoción de gates.
+
+
+## DELTA — POLÍTICA APT ACTUAL DE NODEJS (2026-11-30)
+
+La consulta local `apt-cache policy nodejs` registra `Installed: 26.4.0-1` y `Candidate: 26.13.1`. El índice configurado ofrece el candidato desde `https://mirror.nevacloud.com/applications/termux/termux-main`, suite `stable/main`, arquitectura `aarch64`; prioridad 500. La versión instalada aparece en la base local `/data/data/com.termux/files/usr/var/lib/dpkg/status`, prioridad 100.
+
+Esto identifica la fuente actualmente configurada para el candidato 26.13.1, **no el repositorio histórico de origen del paquete instalado 26.4.0-1** ni la identidad byte-a-byte/autenticidad del binario. Consulta de solo lectura; no se ejecutó Node ni se modificó/descargó/actualizó paquete alguno.
+
+Registro: [NCS_M0_B2_TERMUX_DPKG_VERIFY_NODEJS_2026-11-30.md](BUILD/NCS_M0_B2_TERMUX_DPKG_VERIFY_NODEJS_2026-11-30.md), actualización commit `d245acba884c2d35de112f0b720569e63d2505f5`.
+
+Gates sin cambio: B2/P07-C UNKNOWN/BLOCKING; NCS M0 INCOMPLETE. Sin PASS ni promoción.
