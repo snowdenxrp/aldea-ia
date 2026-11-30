@@ -1,8 +1,22 @@
+## DELTA — ADJUDICACIÓN ADVERSARIAL P01-G (2026-11-30)
+
+La revisión de Claude sobre código/tests SHA `412a062b74f03b2662b34d5011887fcccaf8ba2c` fue contrastada contra GitHub. El archivo exacto `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` tiene blob `ccb3cdc4db5b3af51d43edf25b8dd36c2101b340`, coincidente con el esperado.
+
+**Dictamen:** INSUFFICIENT; R-TEST-10 OPEN; R-TEST-11 OPEN; P01-G closure NOT ESTABLISHED. F1–F3 confirmados: (F1) loaders calculados quote-prefixed con concatenación evaden la detección; (F2) escapes JavaScript no se decodifican y las aristas relativas no resueltas se descartan silenciosamente; (F3) imports estáticos válidos con comentarios o tras otra sentencia en la misma línea no se extraen. F4–F7 permanecen como límites/riesgos UNKNOWN o acotados; no se demostró un bypass productivo activo ni una regresión contra el parent.
+
+El HEAD documental P01-G `fd179a68f9507f0150f84ce394ae75bf091eb078` fue inspeccionado y conserva el mismo blob del guard: no contiene correcciones F1–F3. Su STATUS anterior que declaraba RESOLVED queda supersedido por esta adjudicación. La CI 9/9 conserva valor solo como evidencia de ejecución para SHA `412a062b...`, no como cierre semántico.
+
+Adjudicación: [NCS_M0_P01G_INDEPENDENT_REVIEW_ADJUDICATION_2026-11-30.md](BUILD/NCS_M0_P01G_INDEPENDENT_REVIEW_ADJUDICATION_2026-11-30.md), commit `ffb7d6ed0e9ea627b47a94ca876933a258ddb7c1`. Handoff actualizado: [NCS_NEXT_CHAT_2026-11-30_M0_CONTINUITY.md](HANDOFF/NCS_NEXT_CHAT_2026-11-30_M0_CONTINUITY.md), commit `d1c8860c841a103f12deb665cbc68a3f8d8afe19`.
+
+No hubo cambios de código/tests/workflows ni transferencia/merge de ramas. Cualquier corrección F1–F3 requiere autorización M0 específica, pruebas de regresión, CI del nuevo SHA y nueva revisión adversarial. `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## PUNTO DE RECUPERACIÓN VIGENTE — HANDOFF 2026-11-30
 
-Handoff operativo actual: [NCS_NEXT_CHAT_2026-11-30_M0_CONTINUITY.md](HANDOFF/NCS_NEXT_CHAT_2026-11-30_M0_CONTINUITY.md), commit `355d7d6232448b587a907bb8d05e5ca6d4a172fa`.
+Handoff operativo actual: [NCS_NEXT_CHAT_2026-11-30_M0_CONTINUITY.md](HANDOFF/NCS_NEXT_CHAT_2026-11-30_M0_CONTINUITY.md), actualización commit `d1c8860c841a103f12deb665cbc68a3f8d8afe19`.
 
-El handoff separa las ramas B2/B3 y P01-G, conserva los SHAs exactos y CI, lista los gates abiertos y establece como siguiente acción única obtener/reconciliar la revisión adversarial Claude de P01-G R-TEST-10/11. No sustituye decisiones ratificadas ni autoriza cambios fuera de M0.
+El handoff separa las ramas B2/B3 y P01-G, conserva los SHAs exactos y CI, incorpora la adjudicación adversarial P01-G y lista los gates abiertos. La revisión de Claude ya fue recibida y contrastada; R-TEST-10/11 permanecen OPEN. No sustituye decisiones ratificadas ni autoriza cambios fuera de M0.
 
 El índice `NEXO_NCS/README.md` fue actualizado para apuntar a este handoff, commit `96de90e6769ab5a74458eedae5cfc5673dced6f6`. Verificar siempre el HEAD remoto antes de reanudar; los SHAs del handoff son checkpoints y no se deben tratar como HEAD futuro.
 
