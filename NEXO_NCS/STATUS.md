@@ -6,6 +6,21 @@ Los pasos 5–9 del workflow integrado completaron correctamente. Los logs confi
 
 Esto acredita **CI-VERIFIED PASS para el workflow integrado en ese SHA**, incluida la corrección Chronicle. No demuestra runtime Termux/POCO, ni satisface por sí solo R1–R5, R-OBJ/R-NAME, APP-OWNER/FS-OWNER, clasificación de actores o cierre B2/P07-C. No cambia `authorization: NOT_EVALUATED`, commissioning/protected effects STOP ni el estado **NCS M0 INCOMPLETE**. Registro detallado: [NCS_M0_B2_CHRONICLE_LOCK_RELEASE_RACE_CORRECTION_2026-11-29.md](BUILD/NCS_M0_B2_CHRONICLE_LOCK_RELEASE_RACE_CORRECTION_2026-11-29.md).
 
+
+## DELTA — EVALUACIÓN DE SUFICIENCIA DE COMPOSICIÓN B2/B3 (2026-11-29)
+
+Se completó el siguiente paso prescrito por el crosswalk ratificado: evaluación propiedad-por-propiedad de la composición candidata, con contraejemplos residuales, sin repetir inventario ni crash-cut analysis.
+
+Registro: [NCS_M0_B2_B3_COMPOSITION_SUFFICIENCY_DELTA_2026-11-29.md](BUILD/NCS_M0_B2_B3_COMPOSITION_SUFFICIENCY_DELTA_2026-11-29.md), commit `bc0ca23690233aa14f669de099cd75a6be46d976`.
+
+Conclusión: **INSUFFICIENT / UNKNOWN-BLOCKING**. Ningún candidato o composición actualmente documentado demuestra conjuntamente B2+B3 y dependencias. Esto no prueba que ningún mecanismo futuro pueda funcionar; no se selecciona arquitectura.
+
+Delta de código vigente: los cinco removedores R1–R5 siguen siendo `fsModule.rm(path, {recursive:true, force:true})` por nombre en Continuity/Chronicle. La corrección Chronicle y CI PASS del SHA `74452d987bda950c5e442d8014458571e6bc37c8` no modifican esa propiedad ni demuestran R-OBJ/R-NAME. Se identificó `fsModule.rm` como seam candidato de API para fixture, todavía no aceptado como seam de syscall V2.3. También se registró para revisión separada que la facade `createNexoContinuityStore` reenvía opciones sin filtrar `fsModule`; no se califica como bypass confirmado.
+
+Estado: B2/P07-C UNKNOWN/BLOCKING; B3/P05 GAP/UNKNOWN/OPEN; P09 pre-read OPEN/NOT ENFORCED; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; mecanismo NONE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETE**.
+
+**Siguiente trabajo independiente sin R1:** revisión independiente y acotada de los cambios de tests/guard P01-G y de su claim de universo declarado, reutilizando el checkpoint existente en la rama `ncs-m0-p01g-no-bypass-implementation-2026-11-28`, SHA de código/tests `68bb9469cac6f186c637f84a0d4a5417655d1446`. Los cambios de tests ya cuentan con aprobación del propietario y CI 9/9 en ese SHA; la revisión independiente del límite declarado sigue siendo la condición pendiente. P09 pre-read no se implementa mientras P05/P07/P08 sigan bloqueando sus dependencias.
+
 ---
 
 ## DELTA PRIORITARIA — CORRECCIÓN DE CARRERA EN LIBERACIÓN DEL LOCK CHRONICLE (2026-11-29)
@@ -20,7 +35,7 @@ Cambios:
 - Commits: implementación `79c86350f0b4ff72002b26841d89ecefb026b2c0`; prueba `86aff15c9097589488482739ba6c83564b34ef0e`; ajuste de bounded probe `6988fb9e99f8530a08701d0fc0544a7dac6eefd9`.
 - Blobs finales: fuente `a239e50a1d9420337864d84f22c31391858cb820`; test `de93c0e84cba9da1eb7ba6cfa8c5342ce1460c84`. Compare frente a base: 3 commits ahead, 0 behind; dos archivos modificados.
 
-**Validación:** NO EJECUTADA todavía. No se declara TESTED ni CI-VERIFIED. El entorno no pudo clonar por DNS y la conexión GitHub disponible no expone dispatch de workflows. El workflow [Nexo M0 integrated acceptance](https://github.com/snowdenxrp/aldea-ia/actions/workflows/nexo-m0-acceptance.yml) admite `workflow_dispatch`; debe ejecutarse seleccionando esta rama para validar el SHA resultante. Deben pasar también `chronicle-runtime.test.mjs` y `entrypoint.test.mjs`; el test de store aislado no basta.
+**Validación:** la nota histórica «NO EJECUTADA» queda **SUPERADA** por la delta CI exact-SHA que encabeza este STATUS: run [46324636724](https://github.com/snowdenxrp/aldea-ia/actions/runs/46324636724), job `141540486384`, PASS sobre SHA `74452d987bda950c5e442d8014458571e6bc37c8`; store, runtime y entrypoint pasaron. No trasladar ese PASS a otro SHA ni a R1/Termux/POCO.
 
 La corrección no cierra B2/P07-C ni demuestra R1–R5, R-OBJ/R-NAME, APP-OWNER/FS-OWNER, clasificación de actores, P05/B3 o P09. B2 permanece UNKNOWN/BLOCKING; B3/P05 OPEN; P09 OPEN/UNKNOWN; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETE**.
 
