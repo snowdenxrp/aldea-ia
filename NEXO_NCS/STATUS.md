@@ -5110,3 +5110,18 @@ Informe: [NCS_M0_P05_O9_CURRENT_HEAD_OUTCOME_RELEASE_READMISSION_RECONCILIATION_
 - O9 compuesto permanece PARTIAL. No se infiere readmisión de lock removal, retry ni resultado de release.
 
 Sin ejecución ni cambios de código/tests/workflows/CI/Termux/POCO/stores/cleanup/readmission/commissioning/efectos protegidos. Gates sin promoción: P05/B3 OPEN/GAP/UNKNOWN; P07-C/B2 UNKNOWN/BLOCKING; O9 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — RATIFICACIÓN EXPRESA F1–F3 P01-G Y NUEVO HANDOFF (2026-11-30)
+
+El propietario ratificó expresamente la corrección exclusiva de F1–F3 en la rama aislada P01-G, limitada al guard de import-graph y sus pruebas. La autorización supersede la espera de ratificación indicada en el handoff previo. Alcance: detectar loaders calculados quote-prefixed con concatenación; impedir que escapes JS en strings hagan desaparecer aristas relativas; reconocer imports estáticos con comentarios/trivia y sentencias en la misma línea; y fallar cerrado ante specifiers relativos del universo de producto no resolubles.
+
+Exclusiones: sin runtime/product code, workflows, otras áreas/gates ni merge de ramas. F4–F7 permanecen UNKNOWN/riesgos acotados. Esta ratificación no cambia `authorization: NOT_EVALUATED`, commissioning/protected effects STOP, UNKNOWN-STOP, ni la autorización R1 read-only sobre el dispositivo.
+
+**Estado:** autorización RECIBIDA; implementación F1–F3 PENDIENTE; R-TEST-10 OPEN; R-TEST-11 OPEN; P01-G closure NOT ESTABLISHED. La CI 9/9 del SHA `412a062b74f03b2662b34d5011887fcccaf8ba2c` es histórica y no se transfiere al nuevo SHA.
+
+Handoff de continuidad ampliado: `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-11-30_M0_CONTINUITY.md`, en la rama documental `ncs-m0-p01g-f1-f3-ratified-continuity-2026-11-30`. Contiene alcance exacto, exclusiones, secuencia obligatoria, comprobaciones SHA/CI, y lista de trabajos que no deben repetirse.
+
+La siguiente sesión debe leer STATUS + handoff, verificar HEAD remoto de las ramas B2/B3 y P01-G, y comenzar la implementación guard/test-only en P01-G sin repetir la revisión Claude ni las auditorías/capturas previas. Cada avance debe quedar en GitHub con commit y verificación remota.
+
+Gates globales sin cambio: P05/B3 OPEN/GAP/UNKNOWN; P07-C/B2 UNKNOWN/BLOCKING; P09 OPEN/NOT ENFORCED; E2/E3 PARTIAL/NOT CLOSED; E4 NOT READY; O8 UNKNOWN; O9 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
