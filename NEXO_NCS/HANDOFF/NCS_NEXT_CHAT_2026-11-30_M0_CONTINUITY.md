@@ -191,3 +191,45 @@ Adjudicación ya completada:
 - Cada avance material debe quedar en GitHub con commit y verificación remota antes de continuar.
 - Termux: comandos cortos, por partes, solo si existe una acción expresamente autorizada.
 - No declarar M0 cerrado mientras los gates bloqueantes sigan abiertos.
+
+
+## 9. ACTUALIZACIÓN DE CONTINUIDAD — RATIFICACIÓN F1–F3 (2026-11-30)
+
+**RATIFICACIÓN EXPRESA DEL PROPIETARIO RECIBIDA:** queda autorizada la corrección exclusiva de F1–F3 en la rama aislada P01-G, limitada al guard de import-graph y sus pruebas. Esta autorización supersede la instrucción anterior de “obtener ratificación” que aparece en §7.
+
+### Alcance autorizado
+- Rama de implementación objetivo: `ncs-m0-p01g-no-bypass-implementation-2026-11-28`.
+- Solo el guard `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` (o el archivo guard que se confirme como actual en el HEAD remoto) y sus pruebas asociadas estrictamente necesarias.
+- Corregir F1: detectar/fallar cerrado loaders calculados quote-prefixed con concatenación, por ejemplo `import("./x.mjs" + "")` y `require("./x".concat(".mjs"))`.
+- Corregir F2: escapes JavaScript en strings (`\\u002e`, `\\x2e`, y variantes pertinentes) no pueden causar que una arista relativa se descarte silenciosamente. Decodificar correctamente o fallar cerrado ante formas no soportadas.
+- Corregir F3: reconocer imports estáticos válidos con comentarios/trivia entre tokens y sentencias adicionales en la misma línea, por ejemplo `import /*c*/ "./x.mjs";`, `import a from /*c*/ "./x.mjs";`, `const a=1; import "./x.mjs";`.
+- Un specifier relativo dentro del universo de producto que no pueda resolverse debe fallar cerrado; no se permite omitirlo silenciosamente.
+- Añadir pruebas negativas/positivas específicas para cada forma y conservar los oráculos previos.
+
+### Exclusiones explícitas
+- No modificar runtime/product code, workflows CI, configuración global, otras políticas/gates ni ramas distintas.
+- No hacer merge entre P01-G y B2/B3.
+- No interpretar esta ratificación como P07 V3/V2.3, commissioning, readmission, protected effects, ni autorización R1 para ejecutar Node/Nexo, tocar stores, hacer tracing/attach o intervenir el dispositivo.
+- F4–F7 permanecen UNKNOWN/riesgos acotados; no ampliar el trabajo hacia parser AST, aliasing, Reflect.apply, Module._load, eval, resolución CJS general, symlinks o HTML comments.
+
+### Secuencia obligatoria para el siguiente chat
+1. Leer primero `NEXO_NCS/STATUS.md`, luego este handoff y la adjudicación `BUILD/NCS_M0_P01G_INDEPENDENT_REVIEW_ADJUDICATION_2026-11-30.md`.
+2. Verificar HEAD remoto actual de ambas ramas: B2/B3 documental y P01-G implementación. No asumir que los SHAs históricos siguen siendo HEAD.
+3. En P01-G, inspeccionar únicamente el HEAD actual, guard/test files y parent/diff necesarios. Confirmar si el blob sigue siendo `ccb3cdc4db5b3af51d43edf25b8dd36c2101b340`; no asumirlo.
+4. Implementar exclusivamente F1–F3 + pruebas, con cambios mínimos. No tocar archivos ajenos al alcance.
+5. Revisar diff y `git diff --check`; ejecutar las pruebas autorizadas localmente; crear commit en P01-G.
+6. Verificar el HEAD remoto y blobs exactos; ejecutar CI y confirmar que cada check-run reporta el SHA nuevo exacto. No heredar el 9/9 del SHA antiguo `412a062b74f03b2662b34d5011887fcccaf8ba2c`.
+7. Solicitar/repetir revisión adversarial independiente sobre el nuevo SHA. Hasta recibirla, F1–F3 no se declaran cerrados. F4–F7 siguen UNKNOWN.
+8. Actualizar STATUS y handoff en B2/B3 con referencias al nuevo commit/CI/revisión solo cuando existan. Mantener las ramas separadas.
+
+### Estado de partida no negociable
+- Adjudicación Claude: INSUFFICIENT; R-TEST-10 OPEN; R-TEST-11 OPEN; P01-G closure NOT ESTABLISHED.
+- CI 9/9 histórica: únicamente ejecución exact-SHA de `412a062b74f03b2662b34d5011887fcccaf8ba2c`; no prueba suficiencia semántica.
+- Corrección F1–F3: AUTORIZADA ahora, pero AÚN NO IMPLEMENTADA ni probada.
+- M0 global continúa INCOMPLETE; P05/B3 OPEN/GAP/UNKNOWN; P07-C/B2 UNKNOWN/BLOCKING; P09 OPEN/NOT ENFORCED; E2/E3 PARTIAL; E4 NOT READY; O8 UNKNOWN; O9 PARTIAL.
+- `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP.
+
+### No repetir trabajo ya realizado
+No repetir Claude review ya recibida ni su contraste contra blob; no repetir R1 syscall preflight, variables de entorno, dpkg-query/dpkg -V/APT/provenance Node, inventario R1–R5, caller census P09, crash-cut, O1/O2, O4, P08 mapping, E2/E3/O8, O9, O5/O6 ni análisis de serialización. Reabrir solo ante delta verificable de fuente, blob, objetivo o evidencia nueva.
+
+**Regla de preservación:** cada avance material de implementación, prueba, CI o revisión debe quedar registrado en GitHub con commit y verificación remota antes de continuar. No dejar decisiones ni resultados únicamente en el chat.
