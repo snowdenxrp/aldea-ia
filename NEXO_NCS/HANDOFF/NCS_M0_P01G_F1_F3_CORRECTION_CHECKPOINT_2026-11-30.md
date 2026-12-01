@@ -40,3 +40,28 @@ The previous recovery checkpoint is:
 on branch `ncs-m0-p01g-recovery-checkpoint-2026-11-30`, commit `3d5d1dccae543731ce25f2da3f64429727ee61b7`.
 
 This file records branch setup only; no code or tests have yet been changed or run.
+
+
+## Implementation delta — 2026-11-30
+
+The guard/test file has been changed on this isolated branch only:
+- File: `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`
+- Previous blob: `ccb3cdc4db5b3af51d43edf25b8dd36c2101b340`
+- Current blob: `838667c7f943e3c64acc6b3b85942fad2b9563ba`
+- Latest code/test commit: `aed8387ae5d1df38341372aed903766e007726ac`
+
+Changes made:
+- Replaced regex-only loader matching with a bounded lexical scanner that skips whitespace/comments and decodes JavaScript string escapes.
+- Computed `import()` / `require()` forms are classified as computed unless the complete argument is exactly one string literal followed by the closing parenthesis. This covers quote-prefixed concatenation (F1).
+- Product-graph relative/file imports now use `resolveRequired`; unresolved relative imports fail closed instead of being silently skipped (F2).
+- Static import/export declarations are tokenized across comments/trivia and same-line statement boundaries (F3).
+- Added focused self-tests for F1, escaped existing and missing relative specifiers for F2, and comment/same-line static import/export forms for F3.
+- No runtime/product source, package script, workflow, or unrelated file was changed by these implementation commits.
+
+Commit sequence on this branch:
+- `1d16139328fc10416220d7f84d36ebfe4b020b28` — isolated-branch checkpoint.
+- `634ace880b6b0d4807521398b27f8790a7d76df1` — scanner implementation.
+- `8dc43822a64abf042ee27dec07aa8984184bc462` — F1–F3 regression tests and fail-closed resolution.
+- `aed8387ae5d1df38341372aed903766e007726ac` — fixture declaration ordering correction.
+
+Verification performed so far is remote source/blob inspection only. The guard has NOT yet been executed locally, CI has NOT been run on the new SHA, and no independent review has been performed. R-TEST-10/11 remain OPEN; P01-G closure NOT ESTABLISHED.
