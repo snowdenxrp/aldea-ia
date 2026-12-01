@@ -252,6 +252,9 @@ assert.equal(hasComputedLoader('import /* gap */ (target)'), true,
   "comment-separated computed import must fail closed");
 assert.equal(hasComputedLoader('require // gap\n (target)'), true,
   "line-comment-separated computed require must fail closed");
+const guardFixture = path.join(root, "tests/nexo/guard-resolver-fixture.mjs");
+const absoluteStore = path.join(root, internalStore);
+
 // F1 — a quoted prefix does not make a concatenated loader literal.
 assert.equal(hasComputedLoader('import("./x.mjs" + "")'), true,
   "quote-prefixed concatenated dynamic imports must fail closed");
@@ -288,8 +291,6 @@ assert.deepEqual(sorted(imports.get(internalBootstrap)??[]),["scripts/nexo-conti
 
 // Resolver self-checks: alternate literal forms must canonicalize to the same
 // importer edge, not disappear from the graph.
-const guardFixture = path.join(root, "tests/nexo/guard-resolver-fixture.mjs");
-const absoluteStore = path.join(root, internalStore);
 assert.equal(await resolve(guardFixture, absoluteStore), await fs.realpath(absoluteStore));
 assert.equal(await resolve(guardFixture, pathToFileURL(absoluteStore).href), await fs.realpath(absoluteStore));
 assert.equal(await resolve(guardFixture, "../../src/nexo/core/continuity-store-internal.mjs"),
