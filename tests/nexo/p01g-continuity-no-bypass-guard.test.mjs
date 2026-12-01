@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL, fileURLToPath as urlToPath } from "node:url";
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const internalStore = "src/nexo/core/continuity-store-internal.mjs";
 const internalBootstrap = "src/nexo/core/continuity-bootstrap-internal.mjs";
+
 async function walk(dir) {
   const out = [];
   for (const item of await fs.readdir(dir, { withFileTypes: true })) {
@@ -14,43 +16,188 @@ async function walk(dir) {
   }
   return out;
 }
-const trivia = String.raw`(?:\s+|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*(?:\r?\n|$))*`;
-const literal = String.raw`["']([^"']+)["']`;
+
+// Small lexical scanner for the module-loader forms this guard supports.
+// Comments and whitespace are discarded as trivia; string token values are
+// decoded according to JavaScript string-literal escape rules before resolve.
+function tokenize(source) {
+  const tokens = [];
+  let i = 0;
+  let lineBreakBefore = false;
+  const push = (type, value, start, end) => {
+    tokens.push({ type, value, start, end, lineBreakBefore });
+    lineBreakBefore = false;
+  };
+  while (i < source.length) {
+    const c = source[i];
+    if (c === " " || c === "\t" || c === "\v" || c === "\f" || c === "\r" || c === "\n") {
+      if (c === "\r" || c === "\n") {
+        lineBreakBefore = true;
+        if (c === "\r" && source[i + 1] === "\n") i++;
+      }
+      i++;
+      continue;
+    }
+    if (c === "/" && source[i + 1] === "/") {
+      i += 2;
+      while (i < source.length && source[i] !== "\r" && source[i] !== "\n") i++;
+      lineBreakBefore = true;
+      continue;
+    }
+    if (c === "/" && source[i + 1] === "*") {
+      const end = source.indexOf("*/", i + 2);
+      if (end < 0) throw new Error("unterminated block comment in product source");
+      if (/[\r\n]/.test(source.slice(i + 2, end))) lineBreakBefore = true;
+      i = end + 2;
+      continue;
+    }
+    if (c === "'" || c === '"') {
+      const start = i++;
+      let value = "";
+      let closed = false;
+      while (i < source.length) {
+        const ch = source[i++];
+        if (ch === c) { closed = true; break; }
+        if (ch === "\r" || ch === "\n") throw new Error("unescaped line terminator in JavaScript string literal");
+        if (ch !== "\\") { value += ch; continue; }
+        if (i >= source.length) throw new Error("trailing escape in JavaScript string literal");
+        let escaped = source[i++];
+        if (escaped === "\r" || escaped === "\n") {
+          if (escaped === "\r" && source[i] === "\n") i++;
+          lineBreakBefore = lineBreakBefore || false;
+          continue;
+        }
+        if (escaped === "x") {
+          const hex = source.slice(i, i + 2);
+          if (!/^[\da-fA-F]{2}$/.test(hex)) throw new Error("invalid hexadecimal escape in JavaScript string literal");
+          value += String.fromCharCode(parseInt(hex, 16));
+          i += 2;
+          continue;
+        }
+        if (escaped === "u") {
+          if (source[i] === "{") {
+            const end = source.indexOf("}", i + 1);
+            if (end < 0) throw new Error("unterminated Unicode code-point escape");
+            const hex = source.slice(i + 1, end);
+            if (!/^[\da-fA-F]{1,6}$/.test(hex) || parseInt(hex, 16) > 0x10ffff) throw new Error("invalid Unicode code-point escape");
+            value += String.fromCodePoint(parseInt(hex, 16));
+            i = end + 1;
+          } else {
+            const hex = source.slice(i, i + 4);
+            if (!/^[\da-fA-F]{4}$/.test(hex)) throw new Error("invalid Unicode escape in JavaScript string literal");
+            value += String.fromCharCode(parseInt(hex, 16));
+            i += 4;
+          }
+          continue;
+        }
+        const simple = { b: "\b", f: "\f", n: "\n", r: "\r", t: "\t", v: "\v", "0": "\0" };
+        value += Object.prototype.hasOwnProperty.call(simple, escaped) ? simple[escaped] : escaped;
+      }
+      if (!closed) throw new Error("unterminated JavaScript string literal");
+      push("string", value, start, i);
+      continue;
+    }
+    if (c === "\u0060") {
+      const start = i++;
+      let escaped = false;
+      while (i < source.length) {
+        const ch = source[i++];
+        if (!escaped && ch === "\u0060") break;
+        if (!escaped && ch === "\\") escaped = true;
+        else escaped = false;
+      }
+      push("template", source.slice(start, i), start, i);
+      continue;
+    }
+    if (/[A-Za-z_$]/.test(c)) {
+      const start = i++;
+      while (i < source.length && /[A-Za-z0-9_$]/.test(source[i])) i++;
+      push("id", source.slice(start, i), start, i);
+      continue;
+    }
+    push("punct", c, i, ++i);
+  }
+  return tokens;
+}
+
 function specifiers(source) {
+  const tokens = tokenize(source);
   const out = new Set();
-  for (const re of [
-    /(?:^|\n)\s*(?:import|export)\s+(?:[\s\S]*?\s+from\s*)?["']([^"']+)["']/g,
-    new RegExp(String.raw`\bimport${trivia}\(${trivia}${literal}${trivia}\)`, "g"),
-    new RegExp(String.raw`\brequire${trivia}\(${trivia}${literal}${trivia}\)`, "g"),
-    new RegExp(String.raw`\bmodule${trivia}\.${trivia}require${trivia}\(${trivia}${literal}${trivia}\)`, "g"),
-    new RegExp(String.raw`\bprocess${trivia}\.${trivia}mainModule${trivia}\.${trivia}require${trivia}\(${trivia}${literal}${trivia}\)`, "g")
-  ]) { let m; while ((m = re.exec(source))) out.add(m[1]); }
+  const addStaticFrom = start => {
+    for (let j = start; j < tokens.length; j++) {
+      const t = tokens[j];
+      if (t.value === ";") break;
+      if (j > start && t.type === "id" && (t.value === "import" || t.value === "export") && t.lineBreakBefore) break;
+      if (t.type === "id" && t.value === "from" && tokens[j + 1]?.type === "string") {
+        out.add(tokens[j + 1].value);
+        return;
+      }
+    }
+  };
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (t.type !== "id") continue;
+    if (t.value === "import") {
+      const next = tokens[i + 1];
+      if (next?.value === ".") continue; // import.meta
+      if (next?.value === "(") {
+        if (tokens[i + 2]?.type === "string" && tokens[i + 3]?.value === ")") out.add(tokens[i + 2].value);
+      } else if (next?.type === "string") {
+        out.add(next.value);
+      } else {
+        addStaticFrom(i + 1);
+      }
+    } else if (t.value === "export") {
+      addStaticFrom(i + 1);
+    } else if (t.value === "require" && tokens[i + 1]?.value === "(") {
+      if (tokens[i + 2]?.type === "string" && tokens[i + 3]?.value === ")") out.add(tokens[i + 2].value);
+    }
+  }
   return [...out];
 }
+
 function hasComputedLoader(source) {
-  return new RegExp(String.raw`\bimport${trivia}\(${trivia}(?!["'])`).test(source)
-    || new RegExp(String.raw`\brequire${trivia}\(${trivia}(?!["'])`).test(source)
-    || new RegExp(String.raw`\bmodule${trivia}\.${trivia}require${trivia}\(${trivia}(?!["'])`).test(source)
-    || new RegExp(String.raw`\bprocess${trivia}\.${trivia}mainModule${trivia}\.${trivia}require${trivia}\(${trivia}(?!["'])`).test(source)
-    || new RegExp(String.raw`\bcreateRequire${trivia}\(`).test(source);
+  const tokens = tokenize(source);
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (t.type !== "id") continue;
+    if (t.value === "createRequire" && tokens[i + 1]?.value === "(") return true;
+    if ((t.value === "import" || t.value === "require") && tokens[i + 1]?.value === "(") {
+      if (!(tokens[i + 2]?.type === "string" && tokens[i + 3]?.value === ")")) return true;
+    }
+  }
+  return false;
 }
+
 async function resolve(from, spec) {
   if (spec.startsWith("node:")) return null;
   let moduleUrl;
   if (spec.startsWith("file:")) moduleUrl = new URL(spec);
-  else if (spec.startsWith(".") || path.isAbsolute(spec)) moduleUrl = new URL(spec, pathToFileURL(from));
-  else throw new Error("unsupported non-relative module specifier in product roots: " + spec + " from " + path.relative(root, from));
-  // Query/fragment identify an ESM module URL, not a different filesystem entry.
+  else if (spec.startsWith(".") || path.isAbsolute(spec)) {
+    moduleUrl = path.isAbsolute(spec) ? pathToFileURL(spec) : new URL(spec, pathToFileURL(from));
+  } else {
+    throw new Error("unsupported non-relative module specifier in product roots: " + spec + " from " + path.relative(root, from));
+  }
   moduleUrl.search = "";
   moduleUrl.hash = "";
-  const base = fileURLToPath(moduleUrl);
-  for (const candidate of [base, base+".mjs", base+".js", path.join(base,"index.mjs")]) {
+  const base = urlToPath(moduleUrl);
+  for (const candidate of [base, base + ".mjs", base + ".js", path.join(base, "index.mjs")]) {
     try {
       if ((await fs.stat(candidate)).isFile()) return await fs.realpath(candidate);
     } catch {}
   }
   return null;
 }
+
+async function resolveRequired(from, spec) {
+  const target = await resolve(from, spec);
+  if (target) return target;
+  if (spec.startsWith(".") || path.isAbsolute(spec) || spec.startsWith("file:")) {
+    throw new Error("unresolved relative product import must fail closed: " + spec + " from " + path.relative(root, from));
+  }
+  return null;
+}
+
 const packageConfig = JSON.parse(await fs.readFile(path.join(root,"package.json"),"utf8"));
 const packageEntryFiles = Object.entries(packageConfig.scripts)
   .filter(([name]) => name !== "test")
