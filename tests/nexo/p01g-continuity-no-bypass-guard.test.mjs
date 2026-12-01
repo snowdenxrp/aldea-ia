@@ -216,7 +216,7 @@ for (const file of productFiles) {
   const rel = path.relative(root,file).split(path.sep).join("/");
   if (hasComputedLoader(source)) computed.push(rel);
   for (const spec of specifiers(source)) {
-    const target = await resolve(file,spec);
+    const target = await resolveRequired(file,spec);
     if (!target) continue;
     const relativeTarget = path.relative(root,target);
     if (relativeTarget === ".." || relativeTarget.startsWith(".."+path.sep) || path.isAbsolute(relativeTarget)) {
@@ -252,6 +252,34 @@ assert.equal(hasComputedLoader('import /* gap */ (target)'), true,
   "comment-separated computed import must fail closed");
 assert.equal(hasComputedLoader('require // gap\n (target)'), true,
   "line-comment-separated computed require must fail closed");
+// F1 — a quoted prefix does not make a concatenated loader literal.
+assert.equal(hasComputedLoader('import("./x.mjs" + "")'), true,
+  "quote-prefixed concatenated dynamic imports must fail closed");
+assert.equal(hasComputedLoader('require("./x.cjs" + suffix)'), true,
+  "quote-prefixed concatenated CommonJS loaders must fail closed");
+assert.deepEqual(specifiers('import("./x.mjs" + "")'), [],
+  "a computed loader expression must not be mistaken for a literal graph edge");
+
+// F2 — decode JavaScript escapes before resolving a module path, and never
+// silently discard an unresolved relative edge from the declared product graph.
+const escapedExistingSpecifier = specifiers('import("../../src/nexo/core/continuity-store-internal\\\\u002emjs")')[0];
+assert.equal(escapedExistingSpecifier, "../../src/nexo/core/continuity-store-internal.mjs");
+assert.equal(await resolveRequired(guardFixture, escapedExistingSpecifier), await fs.realpath(absoluteStore),
+  "escaped JavaScript module specifiers must resolve using their decoded runtime value");
+const escapedMissingSpecifier = specifiers('import("./missing\\\\u002emjs")')[0];
+await assert.rejects(
+  resolveRequired(guardFixture, escapedMissingSpecifier),
+  /unresolved relative product import must fail closed/,
+  "an unresolved escaped relative import must not silently disappear from the graph"
+);
+
+// F3 — static import/export declarations are tokenized across comments and
+// same-line statement boundaries.
+assert.deepEqual(specifiers('import /*c*/ "./a.mjs";'), ["./a.mjs"]);
+assert.deepEqual(specifiers('import a from /*c*/ "./b.mjs";'), ["./b.mjs"]);
+assert.deepEqual(specifiers('export { a } from /*c*/ "./c.mjs";'), ["./c.mjs"]);
+assert.deepEqual(specifiers('; import "./same-line.mjs";'), ["./same-line.mjs"]);
+assert.deepEqual(specifiers('; export * from "./same-line-export.mjs";'), ["./same-line-export.mjs"]);
 const sorted = s => [...s].sort();
 assert.deepEqual(sorted(imports.get(internalStore)??[]),["src/nexo/core/continuity-bootstrap-internal.mjs","src/nexo/core/continuity-store.mjs"],
   "private store implementation may be imported only by the bootstrap primitive and the restricted production facade");
