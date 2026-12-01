@@ -265,11 +265,11 @@ assert.deepEqual(specifiers('import("./x.mjs" + "")'), [],
 
 // F2 — decode JavaScript escapes before resolving a module path, and never
 // silently discard an unresolved relative edge from the declared product graph.
-const escapedExistingSpecifier = specifiers('import("../../src/nexo/core/continuity-store-internal\\\\u002emjs")')[0];
+const escapedExistingSpecifier = specifiers('import("../../src/nexo/core/continuity-store-internal\\u002emjs")')[0];
 assert.equal(escapedExistingSpecifier, "../../src/nexo/core/continuity-store-internal.mjs");
 assert.equal(await resolveRequired(guardFixture, escapedExistingSpecifier), await fs.realpath(absoluteStore),
   "escaped JavaScript module specifiers must resolve using their decoded runtime value");
-const escapedMissingSpecifier = specifiers('import("./missing\\\\u002emjs")')[0];
+const escapedMissingSpecifier = specifiers('import("./missing\\u002emjs")')[0];
 await assert.rejects(
   resolveRequired(guardFixture, escapedMissingSpecifier),
   /unresolved relative product import must fail closed/,
