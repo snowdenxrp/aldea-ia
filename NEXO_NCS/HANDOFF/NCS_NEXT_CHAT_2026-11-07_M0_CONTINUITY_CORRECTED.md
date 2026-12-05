@@ -369,3 +369,12 @@ Revisión canónica §14: commit `75f7db7f8d2f18625ec457f6420ef91db485131f`; blo
 La captura f2fs registró `fsync_mode=nobarrier` y `barrier`. La documentación upstream distingue `barrier` (permite cache_flush) de `fsync_mode=nobarrier` (omite flush para archivos no atómicos); la opción nobarrier presupone garantía del almacenamiento subyacente. SQLite FULL/EXTRA invoca sincronización VFS, pero no prueba semántica vendor ni durabilidad física. Fuentes citadas en el BUILD: kernel F2FS docs y SQLite PRAGMA synchronous.
 
 **Conclusión:** B3 process-crash y B5 power-loss son claims distintos. B3 podría evaluarse con estado BLOCKED persistido, SIGKILL/reaping y lectura independiente, sin afirmar power-loss. B5 necesita verificar kernel/storage vendor y prueba del nivel reclamado. No se selecciona SQLite ni otro mecanismo; no hay nuevas pruebas ni operaciones Termux/POCO. Gates sin cambio: B3 GAP/UNKNOWN; B5/O8 GAP/UNKNOWN; M0 INCOMPLETE.
+
+
+### 9.19 B3: preprovisión y autoridad del registro BLOCKED — 2026-12-05
+
+Revisión canónica §15: commit `507d0dc68afa706835ee57dbc54bd3f73e3a7c47`; blob `b0205bfd29d3ccd612f4c8660fd64e40b99fcb46`.
+
+Cualquier registro B3 (DB/marker/WAL/journal/sidecars/temporales/directorio) pasa a formar parte del perímetro de coordinación O7/P07 y necesita identidad/owner/namespace/writer control propios. O2/O5 prohíben auto-crear estado limpio ante ausencia/ENOENT/corrupción. Por tanto, un candidato necesita preprovisión autorizada y separada; operación normal solo lee/verifica y bloquea ante ausencia/cambio. IN_PROGRESS/BLOCKED debe confirmarse antes de efectos; crash deja estado inconcluso para lector independiente; O6 manual decide cualquier reclasificación.
+
+P01-G autoriza primera creación de Continuity, no bootstrap de un registro B3 nuevo. P03/P04 tampoco concede esa autoridad. No se selecciona objeto/mecanismo ni se autoriza bootstrap B3. B3 GAP/UNKNOWN; M0 INCOMPLETE; STOP conservado.
