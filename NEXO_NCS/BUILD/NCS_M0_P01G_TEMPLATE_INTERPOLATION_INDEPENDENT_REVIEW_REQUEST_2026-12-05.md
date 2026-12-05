@@ -63,9 +63,15 @@ Do not approve based only on the new fixtures. Look for adversarial JavaScript l
 
 ## Verification boundary
 
-At the time this request was written, the new code/test commit has **not** been executed locally and no CI run has been started for it. Do not infer PASS from static inspection or from historical CI. The previous run `47481071757` belongs to a different SHA and is not evidence for this patch.
+The exact code/test commit `1322a8e8a4a0ff4964c11f242c0f8a9b4f75d94c` has three GitHub Actions workflow runs associated with its push SHA, all completed successfully:
 
-After review approval, the owner/maintainer must run the focused guard test and the relevant broader suite, then obtain CI evidence for the exact resulting code/test SHA. Any review-driven code/test changes require a new exact-SHA review.
+- Run `47578659939`: STEP 4 semantic validation; `tests/nexo/final-semantic-validator.test.mjs`.
+- Run `47578659914`: STEP 5 outcome classification; outcome-classifier, restart-reconstruction, and protected-transition tests.
+- Run `47578659877`: bounded mission admission and restart continuity; includes orchestrator/runtime/effect-adapter/restart, continuity-contract/store/migration, and chronicle tests.
+
+These are useful adjacent regression signals, but **none executes `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` or the full `npm test` suite**. The focused guard and full suite have not yet been executed on this patch. Do not infer PASS from these three successful runs or from historical CI. The previous run `47481071757` belongs to a different SHA and is not evidence for this patch.
+
+After independent review approval, the owner/maintainer must run the focused guard test and the relevant broader suite, then obtain CI evidence for the exact resulting code/test SHA. Any review-driven code/test changes require a new exact-SHA review.
 
 ## NCS boundaries
 
