@@ -381,7 +381,7 @@ P01-G autoriza primera creación de Continuity, no bootstrap de un registro B3 n
 
 ### 9.20 B3: decisiones existentes no autorizan preprovisión — 2026-12-05
 
-Revisión canónica BUILD §16; commit de este checkpoint pendiente de verificación remota.
+Revisión canónica BUILD §16; checkpoint preservado y verificado en GitHub mediante commit 29bd01fb7c5bdd6b46b1946e0d61d89795921e05.
 
 Se contrastaron P07-A/P05-O6 (6cc5b214...), P07 V2.2+V2.3 (3bcdcc4e...), perímetro O7/P07 (ddb02627...), P01-G (bafd45b1...) y límites de autoridad de reconciliación (60323341...). No hay autorización específica para crear un registro B3 nuevo. O6 gobierna reclasificación manual por incidente, no bootstrap. P01-G autoriza su alcance de primera creación de Continuity/P09, no un registro de coordinación adicional y excluye bootstrap contra el destino real. Los objetos de coordinación están dentro del perímetro O7/P07.
 
