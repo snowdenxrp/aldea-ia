@@ -279,6 +279,36 @@ assert.deepEqual(specifiers(interpolationCommentBrace), ["./comment-brace.mjs"],
 const interpolationRegexBrace = "const value = `" + "${/}/.test(input) ? import('./regex-brace.mjs') : null}" + "`;";
 assert.deepEqual(specifiers(interpolationRegexBrace), ["./regex-brace.mjs"], "braces in regex literals must not terminate interpolation scanning");
 
+// Malformed template and interpolation fixtures must fail closed.
+const bt = String.fromCharCode(96);
+const interp = "$" + "{";
+const malformedTemplateFixtures = [
+  ["E1", "const value = " + bt + "unterminated"],
+  ["E2", "const value = " + bt + interp + "import('./u.mjs')" + bt],
+  ["E3", "const value = " + bt + interp + "'unterminated}"],
+  ["E4", "const value = " + bt + interp + "/* unterminated"],
+  ["E5", "const value = " + bt + interp + "/unterminated"],
+  ["E6", "const value = " + bt + interp + bt + "nested"],
+  ["E7", "const value = " + bt + "trailing" + String.fromCharCode(92)],
+  ["E8", "const value = " + bt + interp + bt + "nested " + interp + "import('./nested.mjs')}"]
+];
+for (const [name, source] of malformedTemplateFixtures) {
+  assert.throws(() => tokenize(source), undefined, name + " malformed input must fail closed");
+}
+assert.throws(() => tokenize(malformedTemplateFixtures[1][1]),
+  /unterminated JavaScript template interpolation/,
+  "E2 must identify an unterminated interpolation");
+
+// Escape parity fixtures R-U from the independent review.
+const escapedRawInterpolation = "const value = " + bt + String.fromCharCode(92) + interp + "import('./escaped-raw.mjs')}" + bt + ";";
+assert.deepEqual(specifiers(escapedRawInterpolation), [], "R: escaped ${ must remain raw template text");
+const escapedBacktickThenInterpolation = "const value = " + bt + "escaped " + String.fromCharCode(92) + bt + " text " + interp + "import('./after-escaped-backtick.mjs')}" + bt + ";";
+assert.deepEqual(specifiers(escapedBacktickThenInterpolation), ["./after-escaped-backtick.mjs"], "S: a later interpolation remains visible after an escaped backtick");
+const evenBackslashesThenInterpolation = "const value = " + bt + String.fromCharCode(92, 92) + interp + "import('./even-backslashes-active.mjs')}" + bt + ";";
+assert.deepEqual(specifiers(evenBackslashesThenInterpolation), ["./even-backslashes-active.mjs"], "T: even backslash parity leaves interpolation active");
+const escapedBackslashThenClosedTemplate = "const value = " + bt + "escaped " + String.fromCharCode(92, 92) + bt + "; import('./after-template-close.mjs');";
+assert.deepEqual(specifiers(escapedBackslashThenClosedTemplate), ["./after-template-close.mjs"], "U: escaped backslash preserves the closing backtick and later import");
+
 async function resolve(from, spec) {
   if (spec.startsWith("node:")) return null;
   let moduleUrl;
