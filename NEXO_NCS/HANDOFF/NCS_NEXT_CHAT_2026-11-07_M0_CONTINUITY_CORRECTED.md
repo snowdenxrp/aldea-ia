@@ -360,3 +360,12 @@ Predicados no satisfechos: launcher/entrypoint NCS ligado a una operación; root
 **Frontera:** la autorización read-only anterior no permite iniciar Nexo/assistants, abrir ventana R1, alterar launchers, detener procesos o probar relanzamiento. Cualquier evidencia invocation-bound futura requiere autorización específica del propietario. Mientras tanto E2/E3 PARTIAL/NOT CLOSED, RAW-1 exclusion NOT DEMONSTRATED, O7 UNKNOWN/OPEN, B2 UNKNOWN/BLOCKING, M0 INCOMPLETE.
 
 **Siguiente acción:** ninguna acción operacional autorizada bajo el permiso actual. Se puede continuar con análisis documental independiente de B3; no promover gates ni ejecutar efectos protegidos.
+
+
+### 9.18 F2FS fsync / separación B3 process-crash y B5 power-loss — 2026-12-05
+
+Revisión canónica §14: commit `75f7db7f8d2f18625ec457f6420ef91db485131f`; blob `14127e872780e042449861d532d1234fd8ae16f3`.
+
+La captura f2fs registró `fsync_mode=nobarrier` y `barrier`. La documentación upstream distingue `barrier` (permite cache_flush) de `fsync_mode=nobarrier` (omite flush para archivos no atómicos); la opción nobarrier presupone garantía del almacenamiento subyacente. SQLite FULL/EXTRA invoca sincronización VFS, pero no prueba semántica vendor ni durabilidad física. Fuentes citadas en el BUILD: kernel F2FS docs y SQLite PRAGMA synchronous.
+
+**Conclusión:** B3 process-crash y B5 power-loss son claims distintos. B3 podría evaluarse con estado BLOCKED persistido, SIGKILL/reaping y lectura independiente, sin afirmar power-loss. B5 necesita verificar kernel/storage vendor y prueba del nivel reclamado. No se selecciona SQLite ni otro mecanismo; no hay nuevas pruebas ni operaciones Termux/POCO. Gates sin cambio: B3 GAP/UNKNOWN; B5/O8 GAP/UNKNOWN; M0 INCOMPLETE.
