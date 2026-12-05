@@ -4300,3 +4300,8 @@ Commit matriz: 9973117c9a7a11f19d0bad8b3cbc647e2bc6935e; blob verificado c05b44c
 ## DELTA — VIABILIDAD CONDICIONAL DE SERIALIZACIÓN B2 (2026-12-05)
 
 La revisión B2/B3 §10 aclara que B2 no es imposible solo por falta de compare-and-unlink: una operación name-bound podría contribuir al gate si existe SERIALIZATION completa demostrada sobre todos los mutadores durante el seam real, con APP-OWNER y oráculos P07-05/06/12/13/19. Hoy RAW-1/RAW-2 siguen como capacidades sin admisión común demostrada; por tanto esa condición no se cumple. dirfd/openat2 y lock no prueban por sí solos cobertura ni R-NAME. B3 permanece independiente y requiere estado durable/crash evidence. Sin selección ni implementación. Revisión commit 146b10f712ecd31518230bae3613ea18388becef; blob cdb69a93ae310422a29e1ba520be7896eb613766. Gates sin cambio.
+
+
+## DELTA — COBERTURA O7/P09 BLOQUEA SERIALIZACIÓN B2 (2026-12-05)
+
+La revisión B2/B3 §11 reconcilia sin repetir el inventario O7 ya existente (blob `b9e31dbf128992818ca829214a1404d3879dec30`): RAW-1/RAW-2 tienen capacidad estática de escritura configurable sin admisión común demostrada; callers/queries y seams Chronicle tampoco están todos demostrados como convergentes; loaders/consumidores externos siguen UNKNOWN. Por ello no puede afirmarse SERIALIZATION completa ni que un lock cubra el perímetro. Esto no prueba uso runtime ni imposibilidad de corregirlo. Revisión commit `74fe2457c3a1a3b65aaa0e635c9bbac7f93d2384`, blob `c297139e50c9047bad1943278ccd82e5870ae095`. Siguiente dependencia: demostrar convergencia obligatoria de rutas RAW relevantes o barrera efectiva de permisos/aislamiento, reutilizando el mapa existente. No repetir censo. B2/O4 UNKNOWN/BLOCKING; O7/P09 UNKNOWN/OPEN; M0 INCOMPLETE.
