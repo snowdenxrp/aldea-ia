@@ -4245,3 +4245,12 @@ Se preservó `BUILD/NCS_M0_P01_G_P09_NO_BYPASS_IMPLEMENTATION_READINESS_2026-11-
 La revisión read-only confirmó que los blobs actuales de servicio, store, wrappers, launcher, package y tests coinciden con los citados por la evidencia previa. Se incorporó explícitamente `runNexoContinuityBootstrapCli(argv, io)` como superficie programática exportada adicional: el I/O inyectable no acredita identidad de operador. Se documentó la matriz de tratamiento de bootstrap directo, initialize/initializeExclusive, allowEmptyInitialization, legacyMemory, reexports y test support.
 
 **Resultado:** no-bypass P01-G sigue GAP/UNKNOWN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL. El candidato de encapsulación + launcher único + guard sigue siendo propuesta, no mecanismo ratificado. Próximo paso: decisión propietaria acotada antes de implementación en rama hija; PR #110/#111 intactos. Sin cambios de código/tests/workflows, sin ejecución de tests/CI, sin Termux/POCO/objeto protegido, sin bootstrap ni efectos. P05 OPEN; P07-C UNKNOWN/BLOCKING; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO.
+
+
+## DELTA — AUTORIZACIÓN ACOTADA DE CAPTURA READ-ONLY B1/O8 (2026-12-04)
+
+El propietario autorizó expresamente una captura nueva, estrictamente de metadatos del target R1 y del entorno Android/Termux, sin leer bytes ni contenido de `$HOME/.nexo-continuity.json`. Alcance autorizado: comprobaciones `lstat/stat` del nombre y objeto (tipo, `st_dev/st_ino`, UID/GID, modo, tamaño); metadatos de mount ID/mountpoint/filesystem/opciones y namespace; kernel, Android/API, UID/GID, SELinux y runtime Node. Se permite leer únicamente las interfaces de metadatos correspondientes (p. ej. `/proc`, `getprop`); no abrir el objeto para lectura.
+
+Prohibido por esta autorización: leer/hash/parsear el contenido del objeto; escribir, crear, borrar, renombrar, cambiar permisos, publicar, inicializar, bootstrap, cleanup, readmisión, tests o crash/power-loss injection; modificar configuración o instalar componentes. No se inicia una ventana de publicación R1 ni se ejecuta Nexo.
+
+La captura será una observación suplementaria nueva y no se presentará como simultánea ni históricamente ligada al SHA/ventana de publicación del 2026-11-02. No demuestra continuidad histórica R-OBJ/R-NAME, fsync(file)/fsync(directory), ni power-loss. Los gates B1/O8 permanecen UNKNOWN hasta evaluar evidencia y sus límites; B5 GAP/UNKNOWN; M0 INCOMPLETO; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
