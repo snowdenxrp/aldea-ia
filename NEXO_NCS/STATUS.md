@@ -1,3 +1,20 @@
+## DELTA — FAST-FORWARD DOCUMENTAL LOCAL CONFIRMADO (2026-12-04)
+
+El propietario confirmó en Termux la sincronización local segura de la rama `ncs-m0-p01g-f1-f3-correction-2026-11-30`:
+- Antes de sincronizar: local HEAD `c0482758c0819137be9a371a13ba8f8e5ec8253a`; FETCH_HEAD remoto `c5a46430a5c889f42b672b685921b76ad35f12cf`.
+- Rama correcta; worktree `CLEAN`; `git merge-base --is-ancestor HEAD FETCH_HEAD` confirmó `FAST_FORWARD_ONLY=YES`.
+- `git merge --ff-only FETCH_HEAD` terminó correctamente; HEAD local resultante `c5a46430a5c889f42b672b685921b76ad35f12cf`.
+- El fast-forward incorporó únicamente dos archivos documentales: `NEXO_NCS/BUILD/NCS_M0_CONTINUITY_HANDOFF_2026-12-04.md` y `NEXO_NCS/STATUS.md` (36 inserciones, 2 archivos). Worktree final `CLEAN`.
+- `git log -2`: `c5a46430` (`docs(ncs): update STATUS with verified P01-G checkpoint`) y `79c2e08d` (`docs(ncs): record verified P01-G fast-forward checkpoint`).
+
+La consulta directa de GitHub confirmó que la rama remota estaba en `c5a46430a5c889f42b672b685921b76ad35f12cf`; la comparación contra el anterior `c0482758...` fue idéntica (sin commits divergentes). La lectura remota de STATUS y del handoff confirmó los blobs de esos documentos en ese HEAD.
+
+**Alcance y límites:** esto confirma sincronización documental local/remota, no una nueva prueba de código ni CI. Se reutiliza la evidencia focalizada P01-G previamente reportada para el checkout `c0482758...`; no se ejecutó de nuevo. La batería completa, tests circundantes y CI determinista exact-SHA de la corrección siguen pendientes. No promover P01-G a CLOSED ni transferir CI de otros SHAs. NCS M0 permanece **INCOMPLETE**; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP.
+
+**Siguiente acción técnica:** continuar desde el gap M0 ya registrado, sin repetir F1–F3, el diagnóstico/reparación del fixture ni esta sincronización. Antes de cualquier cambio, volver a verificar rama/HEAD/worktree y mantener el alcance M0.
+
+---
+
 ## DELTA — FAST-FORWARD LOCAL Y PRUEBA FOCALIZADA P01-G (2026-12-04)
 
 La rama `ncs-m0-p01g-f1-f3-correction-2026-11-30` fue verificada directamente en GitHub contra `c0482758c0819137be9a371a13ba8f8e5ec8253a`: comparación `identical`, ahead 0 / behind 0.
