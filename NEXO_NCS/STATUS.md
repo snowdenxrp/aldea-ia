@@ -1,3 +1,30 @@
+## DELTA — P01-G TEMPLATE INTERPOLATION FIX PREPARED; INDEPENDENT REVIEW PENDING (2026-12-05)
+
+### Isolated branch and exact code checkpoint
+- Nueva rama aislada: `ncs-m0-p01g-template-interpolation-fix-2026-12-05`, creada desde `b7f6dba6cb3272c4ae4a9151e731653728901fd8`; no se tocó `main` ni la rama de trabajo anterior.
+- Commit exacto de código/tests: `1322a8e8a4a0ff4964c11f242c0f8a9b4f75d94c`.
+- Archivo único modificado: `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`.
+- Blob del archivo en el commit de código: `39eb72bf60ce042d77bc420fe5a1918a7a449aac`.
+- El commit de código reemplaza el tratamiento opaco del template literal por un escaneo recursivo de expresiones `${...}`; el texto raw permanece opaco; cada interpolación lleva profundidad de llaves y contexto léxico propios.
+- Se agregaron regresiones para import literal, import/require calculados, template anidado, texto raw no ejecutable, llaves en objeto/string, comentario y regex.
+- El compare GitHub desde la base confirma únicamente el archivo guard/test como cambio de código en este checkpoint. No se tocaron runtime, workflows ni dependencias.
+
+### Revisión y verificación pendientes
+- El propietario designó expresamente a Claude como revisor/aprobador independiente bajo V2.1.
+- Solicitud exact-SHA guardada en `NEXO_NCS/BUILD/NCS_M0_P01G_TEMPLATE_INTERPOLATION_INDEPENDENT_REVIEW_REQUEST_2026-12-05.md`, commit documental `f040276f03d6f3c6f5a751379c2f1c75a3d8ad11`.
+- Claude aún no ha revisado este nuevo diff; no hay aprobación independiente registrada.
+- No se ejecutó el test local ni la suite, y no se inició CI para el nuevo SHA. El entorno local disponible no pudo resolver `github.com`; no atribuirle una prueba ejecutada.
+- El CI histórico `47481071757` sigue ligado a `d59e2b14f5870470da7dc72d9b5a42a75ad7f263` y no es evidencia para esta corrección.
+- No declarar PASS, cierre de P01-G ni cierre de M0. Tras aprobación independiente: ejecutar test enfocado y pruebas circundantes; luego CI exact-SHA del árbol corregido.
+
+### No repetición y límites
+- No repetir la adjudicación del defecto original, F1–F3, regex fixtures, R-TEST-10/11, grep de callers ni inventarios previos.
+- No mezclar este fix con la brecha de bootstrap API/P09; no seleccionar ni implementar diseños para esa brecha por inferencia.
+- M0 únicamente; no M1, STEP 7, dispositivo/Termux/POCO, YubiKey, commissioning ni protected effects.
+- Mantener `authorization: NOT_EVALUATED`, UNKNOWN-STOP y gates globales: P01-G OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — CONTINUIDAD POST-ADJUDICACIÓN Y PREPARACIÓN DE CORRECCIÓN P01-G (2026-12-05)
 
 ### Estado remoto y no repetición
