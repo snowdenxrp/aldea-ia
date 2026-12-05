@@ -1,3 +1,22 @@
+## DELTA — P01-G DETERMINISTIC CI VERIFIED ON CURRENT BRANCH HEAD (2026-12-05)
+
+GitHub Actions run [47481071757](https://github.com/snowdenxrp/aldea-ia/actions/runs/47481071757):
+- Workflow: `Nexo — deterministic persistence tests`; event: `workflow_dispatch`; run #4635.
+- Branch: `ncs-m0-p01g-f1-f3-correction-2026-11-30`.
+- Exact `head_sha` reported by GitHub: `d59e2b14f5870470da7dc72d9b5a42a75ad7f263`.
+- Current remote branch HEAD was independently read from GitHub and equals that same SHA.
+- Run status/conclusion: `completed / success`.
+- Job `tests`: `completed / success`.
+- Steps all completed successfully: Checkout, Node.js setup, Install, `npm test`, independent P01-G architecture guard, bounded temporary cleanup regression, and post-job cleanup.
+
+**SHA boundary:** the prior local checkpoint `1207d091637bc781879a6c15154f0f8fdfbb4652` is an ancestor of `d59e2b14...`. GitHub compare reports four commits ahead and zero behind; the four-commit diff touches only `NEXO_NCS/STATUS.md` and `NEXO_NCS/BUILD/NCS_M0_CONTINUITY_HANDOFF_2026-12-04.md` (no code/test/workflow paths). Therefore the deterministic suite is verified on the current branch HEAD `d59e2b14...`; do **not** describe run #47481071757 as an exact-`1207d091` run. The current HEAD includes the same code/test tree as `1207d091...`, plus documentary updates.
+
+**Disposition:** the three required deterministic CI stages are PASS on exact branch HEAD `d59e2b14...`. This resolves the previously pending CI evidence for the current P01-G branch snapshot. Do not infer universal loader coverage or close P09: P01-G's claim remains limited to declared product roots and recognized syntax; external/reflective/calculated consumers remain outside demonstrated coverage. Keep P01-G OPEN pending any remaining independent-review/acceptance criteria recorded in its canonical BUILD evidence. Global M0 remains INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP.
+
+**No-repeat:** do not rerun tokenizer diagnosis, F1–F3, regex fixture repair, R-TEST-10/11, local/remote blob comparison, or the three deterministic CI steps absent a new SHA or contradictory evidence. Next work must move to the next recorded M0 blocker after resolving P01-G's remaining acceptance item(s), not reopen completed work.
+
+---
+
 # NCS M0 continuity handoff — 2026-12-04
 
 ## Mission and authority boundary
