@@ -62,7 +62,7 @@ function tokenize(source) {
     while (i < source.length) {
       const ch = source[i];
       if (escaped) { escaped = false; i++; continue; }
-      if (ch === "\\\\") { escaped = true; i++; continue; }
+      if (ch === "\\") { escaped = true; i++; continue; }
       if (ch === "`") {
         i++;
         push("template", source.slice(rawStart, i), rawStart, i);
@@ -87,24 +87,24 @@ function tokenize(source) {
     let braceDepth = 0;
     while (i < source.length) {
       const c = source[i];
-      if (c === " " || c === "\\t" || c === "\\v" || c === "\\f" || c === "\\r" || c === "\\n") {
-        if (c === "\\r" || c === "\\n") {
+      if (c === " " || c === "\t" || c === "\v" || c === "\f" || c === "\r" || c === "\n") {
+        if (c === "\r" || c === "\n") {
           lineBreakBefore = true;
-          if (c === "\\r" && source[i + 1] === "\\n") i++;
+          if (c === "\r" && source[i + 1] === "\n") i++;
         }
         i++;
         continue;
       }
       if (c === "/" && source[i + 1] === "/") {
         i += 2;
-        while (i < source.length && source[i] !== "\\r" && source[i] !== "\\n") i++;
+        while (i < source.length && source[i] !== "\r" && source[i] !== "\n") i++;
         lineBreakBefore = true;
         continue;
       }
       if (c === "/" && source[i + 1] === "*") {
         const end = source.indexOf("*/", i + 2);
         if (end < 0) throw new Error("unterminated block comment in product source");
-        if (/[\\r\\n]/.test(source.slice(i + 2, end))) lineBreakBefore = true;
+        if (/[\r\n]/.test(source.slice(i + 2, end))) lineBreakBefore = true;
         i = end + 2;
         continue;
       }
@@ -115,9 +115,9 @@ function tokenize(source) {
         let closed = false;
         while (i < source.length) {
           const ch = source[i++];
-          if (ch === "\\r" || ch === "\\n") throw new Error("line terminator in JavaScript regular expression literal");
+          if (ch === "\r" || ch === "\n") throw new Error("line terminator in JavaScript regular expression literal");
           if (escaped) { escaped = false; continue; }
-          if (ch === "\\\\") { escaped = true; continue; }
+          if (ch === "\\") { escaped = true; continue; }
           if (ch === "[" && !inClass) { inClass = true; continue; }
           if (ch === "]" && inClass) { inClass = false; continue; }
           if (ch === "/" && !inClass) { closed = true; break; }
@@ -134,17 +134,17 @@ function tokenize(source) {
         while (i < source.length) {
           const ch = source[i++];
           if (ch === c) { closed = true; break; }
-          if (ch === "\\r" || ch === "\\n") throw new Error("unescaped line terminator in JavaScript string literal");
-          if (ch !== "\\\\") { value += ch; continue; }
+          if (ch === "\r" || ch === "\n") throw new Error("unescaped line terminator in JavaScript string literal");
+          if (ch !== "\\") { value += ch; continue; }
           if (i >= source.length) throw new Error("trailing escape in JavaScript string literal");
           let escaped = source[i++];
-          if (escaped === "\\r" || escaped === "\\n") {
-            if (escaped === "\\r" && source[i] === "\\n") i++;
+          if (escaped === "\r" || escaped === "\n") {
+            if (escaped === "\r" && source[i] === "\n") i++;
             continue;
           }
           if (escaped === "x") {
             const hex = source.slice(i, i + 2);
-            if (!/^[\\da-fA-F]{2}$/.test(hex)) throw new Error("invalid hexadecimal escape in JavaScript string literal");
+            if (!/^[\da-fA-F]{2}$/.test(hex)) throw new Error("invalid hexadecimal escape in JavaScript string literal");
             value += String.fromCharCode(parseInt(hex, 16)); i += 2; continue;
           }
           if (escaped === "u") {
@@ -152,16 +152,16 @@ function tokenize(source) {
               const end = source.indexOf("}", i + 1);
               if (end < 0) throw new Error("unterminated Unicode code-point escape");
               const hex = source.slice(i + 1, end);
-              if (!/^[\\da-fA-F]{1,6}$/.test(hex) || parseInt(hex, 16) > 0x10ffff) throw new Error("invalid Unicode code-point escape");
+              if (!/^[\da-fA-F]{1,6}$/.test(hex) || parseInt(hex, 16) > 0x10ffff) throw new Error("invalid Unicode code-point escape");
               value += String.fromCodePoint(parseInt(hex, 16)); i = end + 1;
             } else {
               const hex = source.slice(i, i + 4);
-              if (!/^[\\da-fA-F]{4}$/.test(hex)) throw new Error("invalid Unicode escape in JavaScript string literal");
+              if (!/^[\da-fA-F]{4}$/.test(hex)) throw new Error("invalid Unicode escape in JavaScript string literal");
               value += String.fromCharCode(parseInt(hex, 16)); i += 4;
             }
             continue;
           }
-          const simple = { b: "\\b", f: "\\f", n: "\\n", r: "\\r", t: "\\t", v: "\\v", "0": "\\0" };
+          const simple = { b: "\b", f: "\f", n: "\n", r: "\r", t: "\t", v: "\v", "0": "\0" };
           value += Object.prototype.hasOwnProperty.call(simple, escaped) ? simple[escaped] : escaped;
         }
         if (!closed) throw new Error("unterminated JavaScript string literal");
