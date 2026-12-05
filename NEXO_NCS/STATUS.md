@@ -1,3 +1,15 @@
+## DELTA PRIORITARIA — P01-G: BRECHA DE TEMPLATE INTERPOLATION Y REVISIÓN INDEPENDIENTE PENDIENTE (2026-12-05)
+
+La rama `ncs-m0-p01g-f1-f3-correction-2026-11-30` está en HEAD remoto `53c41988e256edcf4ed7fb921629ed0675f21c17`. El guard de código/tests sigue en el blob `a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265` del commit `890195980ceac813b4ae7cccd07136589f842250`; los commits hasta el HEAD actual son documentales. CI run `47481071757` SUCCESS corresponde exactamente a `d59e2b14...`, con el mismo árbol de código/tests, no al SHA `89019598...`.
+
+Revisión estática preliminar: `tokenize()` trata template literals completos como tokens opacos (líneas 163–173) y no inspecciona `${...}`. Así, `import("./module.mjs")` dentro de una sustitución puede omitirse del grafo y `import(target)` no entrar en `computed`. Es brecha potencial del guard, no caller productivo ni bypass activo demostrado. Se registró §7 en el documento existente de gaps R-TEST-10/11 y se preparó una solicitud de revisión adversarial exact-SHA en `BUILD/NCS_M0_P01G_EXACT_SHA_ADVERSARIAL_REVIEW_REQUEST_2026-12-05.md`.
+
+**No repetir:** F1–F3, regex-tokenizer, fixture repair, R-TEST-10/11, reconciliación de blobs y CI exact-SHA ya completados. La solicitud previa dirigida a SHA `412a062...` no satisface la revisión del código corregido. La revisión independiente del SHA actual sigue PENDIENTE. El checkpoint de la rama limita la corrección a F1–F3; no se amplía el código sin delimitación expresa del propietario.
+
+Estado: P01-G OPEN; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE. No se ejecutaron código/tests/CI/runtime/dispositivo ni efectos.
+
+---
+
 ## DELTA — P01-G DETERMINISTIC CI VERIFIED ON CURRENT BRANCH HEAD (2026-12-05)
 
 GitHub Actions run [47481071757](https://github.com/snowdenxrp/aldea-ia/actions/runs/47481071757):

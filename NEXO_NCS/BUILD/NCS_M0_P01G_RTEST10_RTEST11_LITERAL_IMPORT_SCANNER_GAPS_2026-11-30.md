@@ -110,3 +110,45 @@ El log determinista contiene el mensaje de éxito del guard P01-G y el cierre de
 **Disposición:** R-TEST-10 RESOLVED y R-TEST-11 RESOLVED en el SHA indicado. P01-G conserva CI-VERIFIED para las raíces declaradas y las formas estáticas/literales que ahora reconoce el guard. No se amplía el claim a loaders reflectivos/aliasados arbitrarios, eval/código generado, procesos externos ni consumidores fuera del universo P09. P09 permanece OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
 
 No se ejecutó Node localmente, Termux/POCO, R1, stores, bootstrap, cleanup, readmission, tracing, commissioning ni efectos protegidos.
+
+
+## 7. Hallazgo suplementario de revisión estática — template literal interpolation (2026-12-05)
+
+**Clasificación:** posible brecha de cobertura del guard; revisión preliminar de fuente, NO revisión adversarial independiente designada. No es un bypass productivo demostrado.
+
+**Snapshot exacto:** rama `ncs-m0-p01g-f1-f3-correction-2026-11-30`; commit de código/tests `890195980ceac813b4ae7cccd07136589f842250`; guard blob `a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265`. La rama actual `53c41988...` conserva ese árbol de código/tests: los commits posteriores comparados solo modifican STATUS y handoff. CI run `47481071757` es SUCCESS sobre `d59e2b14...`, cuyo árbol de código/tests coincide; no atribuir ese run al SHA `89019598...`.
+
+### 7.1 Evidencia de fuente
+
+En `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, `tokenize()` líneas 163–173 consume el contenido completo entre backticks y emite un solo token `template`. No separa ni tokeniza las expresiones `${...}`. Las funciones `specifiers()` y `hasComputedLoader()` recorren tokens; por tanto, no ven identificadores `import`/`require` que queden dentro de una sustitución.
+
+Contraejemplos mínimos para adjudicación:
+
+```js
+const value = `${import("./module.mjs")}`;
+const computed = `${import(target)}`;
+```
+
+En ambos ejemplos, el loader queda dentro del token opaco: el primer caso no añade la arista al grafo y el segundo no entra en la lista `computed` que debe hacer fallar cerrado al guard. No se ha demostrado que un archivo productivo declarado use esta forma; no afirmar un bypass activo.
+
+### 7.2 Impacto y límite
+
+La brecha afecta la exhaustividad del guard para expresiones JavaScript válidas dentro de template literals. Si la sintaxis no está soportada, el guard actualmente no la rechaza de forma explícita: la omite. Esto debe ser adjudicado antes de ampliar el claim P01-G. El límite general sobre loaders reflectivos/aliasados/eval no sustituye documentar esta forma sintáctica concreta.
+
+### 7.3 Criterio de aceptación pendiente
+
+La revisión independiente debe decidir entre:
+1. tokenizar las expresiones de template de forma segura, respetando anidamiento y sintaxis; o
+2. rechazar/fallar cerrado de forma conservadora ante sustituciones `${...}` en las raíces productivas declaradas hasta que estén soportadas.
+
+Como mínimo, exigir fixtures separados para import literal y loader calculado dentro de sustituciones, y verificar que el primero no desaparece del grafo y el segundo no se acepta silenciosamente. No editar el guard ni ampliar F1–F3 en esta rama: el checkpoint de corrección vigente limitó expresamente el alcance a F1–F3. Cualquier extensión requiere delimitación explícita del propietario y revisión del diseño.
+
+### 7.4 Estado de no repetición
+
+- F1–F3, regex-tokenizer y fixture ya corregidos: NO REPETIR.
+- R-TEST-10/11: corregidos en el código actual; no volver al SHA antiguo `412a062...`.
+- CI exact-SHA del árbol actual: ya registrado; no repetir los tres stages sin cambio de código/test o evidencia contradictoria.
+- Revisión adversarial independiente del SHA corregido: PENDIENTE; la solicitud antigua dirigida a `412a062...` no satisface la revisión del SHA actual.
+- Template interpolation: NUEVO HALLAZGO DE FUENTE; requiere adjudicación. No se observó caller productivo.
+
+No se modificó código/test ni se ejecutaron tests, CI, runtime, Termux/POCO, stores, bootstrap, cleanup, readmission o efectos protegidos.

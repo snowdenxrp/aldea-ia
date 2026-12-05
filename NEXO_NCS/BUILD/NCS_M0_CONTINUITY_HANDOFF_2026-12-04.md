@@ -312,3 +312,14 @@ El propietario confirmó en Termux:
 **CI:** HEAD `1207d091...` es documental y no tiene runs/status asociados. Workflow `.github/workflows/nexo-deterministic-tests.yml`, blob `16c855ad89850a37a1131156f8bddddb86bbedb8`, admite `workflow_dispatch`; el push filter no incluye esta rama. Próxima acción: disparar manualmente el workflow en esta rama y exigir `head_sha=1207d091...`, con éxito de `npm test`, guard P01-G independiente y bounded temporary cleanup. Aún no se ejecutó en este checkpoint.
 
 No se repiten tokenizer, fixtures, F1–F3, R-TEST-10/11 ni reconciliación de refs. No se cambia código ni se altera el worktree. P01-G permanece OPEN hasta CI exact-SHA y cumplimiento de los demás criterios; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; NCS M0 INCOMPLETE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP.
+
+
+## DELTA — P01-G TEMPLATE INTERPOLATION: HALLAZGO Y REVISIÓN PENDIENTE (2026-12-05)
+
+Se añadió §7 al documento existente `BUILD/NCS_M0_P01G_RTEST10_RTEST11_LITERAL_IMPORT_SCANNER_GAPS_2026-11-30.md`: la rama tokenizer `tokenize()` (guard blob `a5e5d2e6...`, código/tests SHA `890195980ceac813b4ae7cccd07136589f842250`, líneas 163–173) trata todo template literal como token opaco y no inspecciona `${...}`. Por ello, loaders dentro de sustituciones pueden quedar invisibles para `specifiers()` y `hasComputedLoader()`. Ejemplos: `import("./module.mjs")` y `import(target)` dentro de `${...}`. Es una brecha potencial del guard, no evidencia de caller productivo.
+
+CI run `47481071757` está verificado en SHA exacto `d59e2b14...`; compare confirma que los commits desde el código/tests SHA `89019598...` hasta `d59e2b14...` y el HEAD actual `53c41988...` son solo cambios documentales. No volver a ejecutar F1–F3, regex fixture, R-TEST-10/11 ni CI sin nueva modificación de código/tests o contradicción.
+
+Se preparó `BUILD/NCS_M0_P01G_EXACT_SHA_ADVERSARIAL_REVIEW_REQUEST_2026-12-05.md` para revisión independiente exact-SHA. La solicitud antigua R-TEST-10/11 apuntaba a `412a062...` y no satisface la revisión del código actual. El análisis presente es preliminar y no sustituye la revisión externa designada. El checkpoint de corrección limita esta rama a F1–F3: no ampliar implementación hasta delimitar expresamente el nuevo alcance.
+
+**Siguiente acción única:** obtener y adjudicar la revisión independiente del SHA/guard exactos indicados en la nueva solicitud; mantener P01-G OPEN hasta resolver sus criterios restantes. Sin cambios de código, tests, CI, dispositivo ni efectos protegidos. Gates globales sin cambio; NCS M0 INCOMPLETE.
