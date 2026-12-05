@@ -318,3 +318,10 @@ La revisión BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md §9 m
 - La matriz define evidencia futura, no evidencia ya ejecutada. DETECTION_ONLY, RETENTION_VERIFIED, SERIALIZATION parcial y PASS_CARAC no cierran por sí solos P07-C.
 
 **Siguiente acción:** evaluar si existe una vía de prevención/serialización para cada seam dentro del perímetro de actores ya documentado; no repetir censo ni fingerprint. Si no se demuestra, retener residuo y mantener UNKNOWN/BLOCKED. Sin implementación, tests, CI, dispositivo ni efectos protegidos. M0 INCOMPLETE; authorization NOT_EVALUATED; STOP conservado.
+
+
+### 9.14 Frontera de viabilidad B2 — 2026-12-05
+
+La revisión canónica §10 (commit `146b10f712ecd31518230bae3613ea18388becef`, blob `cdb69a93ae310422a29e1ba520be7896eb613766`) aclara: B2 no es imposible por la sola ausencia de compare-and-unlink. Una operación name-bound podría ser admisible si SERIALIZATION completa cubre todos los mutadores durante el seam real y se prueban APP-OWNER, lock estable (P07-12/13), y el seam (P07-05/06/19). Hoy RAW-1/RAW-2 no tienen admisión común demostrada; esa condición no se cumple. dirfd/openat2 no demuestra R-NAME ni cobertura. B3 sigue independiente.
+
+No se selecciona mecanismo ni se implementa. Próxima acción: decidir documentalmente si la cobertura completa de actores es demostrable dentro del perímetro ratificado usando evidencia ya existente; si no, registrar el límite y conservar STOP, sin repetir inventarios. Gates sin cambio.
