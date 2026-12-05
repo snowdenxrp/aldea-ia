@@ -1,3 +1,28 @@
+## DELTA — CONTINUIDAD POST-ADJUDICACIÓN Y PREPARACIÓN DE CORRECCIÓN P01-G (2026-12-05)
+
+### Estado remoto y no repetición
+- Rama inspeccionada: `ncs-m0-p01g-f1-f3-correction-2026-11-30`.
+- HEAD remoto verificado directamente: `134c701b0c20dad6e03684347172111fc7e5490b`.
+- El guard permanece sin cambios: `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, blob `a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265`, código/tests SHA `890195980ceac813b4ae7cccd07136589f842250`.
+- GitHub compare de `89019598...` a `134c701...`: 26 commits ahead, cero behind; los cambios enumerados son exclusivamente documentos BUILD/STATUS, sin cambios del guard, runtime, tests adicionales ni workflows. Por tanto, la adjudicación de template interpolation sigue referida al mismo blob exacto.
+- PR #111 fue consultado de nuevo: OPEN, DRAFT, NOT MERGED. El protocolo se aplica como disciplina, no se afirma integración canónica.
+- Se releyeron STATUS, NCS README, MASTER README, directiva estratégica, CORE README, protocolo, handoff y solicitud adversarial. La autorización V2.1 ratificada en el registro `7d89f37f14f81c9eb25e051515a91d3e931cd13d` permite trabajo técnico M0 acotado (código/tests/workflows/CI) y exige revisión/aprobación independiente de modificaciones de tests; no autoriza M1, STEP 7, dispositivo, commissioning ni efectos protegidos.
+
+### Trabajo conocido — NO REPETIR
+- F1–F3, regex-tokenizer y reparación de fixtures: no repetir.
+- R-TEST-10/R-TEST-11 y su revisión: no repetir.
+- Template interpolation: hallazgo y revisión de Claude ya adjudicados CONFIRMADO sobre SHA `89019598...`, blob `a5e5d2e6...`; no repetir tokenizer diagnosis, A–K, grep de callers ni análisis del mismo blob.
+- CI run `47481071757` permanece ligado a `d59e2b14...`; no transferirlo al SHA `89019598...` ni a un futuro SHA de corrección.
+- No hay modificación de código/tests en este checkpoint ni se ejecutaron tests/CI.
+
+### Siguiente acción técnica única
+Preparar una corrección delimitada en una rama aislada, sin tocar el worktree local desconocido ni mover la rama existente: tokenizar el código ejecutable dentro de `${...}`, preservar el texto literal del template, cubrir templates/llaves/strings/comentarios/regex anidados y mantener fail-closed para loaders calculados. Después ejecutar pruebas enfocadas y circundantes en un entorno de trabajo reproducible; solicitar revisión independiente expresa del diff de tests conforme a V2.1; solo entonces considerar CI exact-SHA y aceptación. No modificar la rama principal/local del propietario ni afirmar PASS antes de esa evidencia.
+
+### Gates conservadores
+P01-G OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## DELTA — ADJUDICACIÓN DE REVISIÓN ADVERSARIAL P01-G: TEMPLATE INTERPOLATION (2026-12-05)
 
 La revisión externa read-only de Claude fue recibida y contrastada contra el archivo exacto de código/tests:
