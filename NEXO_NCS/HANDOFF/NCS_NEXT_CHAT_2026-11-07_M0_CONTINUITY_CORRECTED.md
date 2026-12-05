@@ -293,3 +293,17 @@ La captura read-only del §9.10 aporta por primera vez `st_dev/st_ino`, mount ID
 La CI P01-G run `47481071757` aprobó `npm test`, guard independiente y cleanup en exact branch HEAD `d59e2b14...` de la rama aislada P01-G. No se transfiere a este branch ni a otros gates.
 
 **Siguiente acción:** continuar evaluación documental de la composición candidata B2/B3 usando la captura actual como dato de plataforma; no repetir inventarios ni fingerprint, no seleccionar mecanismo por inferencia y no implementar B2/B3 mientras B1/B5 y dependencias sigan UNKNOWN/GAP. Sin operaciones protegidas ni nuevas acciones Termux/POCO.
+
+
+### 9.12 Evaluación compuesta B2/B3 — 2026-12-05
+
+Documento canónico actualizado: NEXO_NCS/BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md, §8 (commit 0d12e245be9368aa0332cc6ab55edea67798bcc0, blob df86585365c4b1f8b9f5072b64140a7f2dcefa21).
+
+Conclusión incremental:
+- Separar dirfd/openat2 (resolución), lock por descriptor (exclusión viva) y registro transaccional (estado posterior a crash). Ninguno transfiere garantías a los otros.
+- dirfd no convierte una operación destructiva por basename en compare-and-unlink ligada al fd; APP-OWNER + seam real + ausencia demostrada de mutadores fuera de admisión siguen siendo requisitos B2.
+- El lock solo serializa participantes convergentes; RAW-1/RAW-2 y el estado O7/P09 ya documentado impiden afirmar cobertura universal.
+- B3 exige estado persistido antes de efectos, lectura independiente tras crash, fail-closed ante estado ausente/ilegible/sustituido y separación O9; DB/SQLite no se presume durable.
+- Se definieron condiciones de refutación. Si no existe prevención/serialización demostrable, retener residuo y mantener UNKNOWN/BLOCKED; no fallback débil.
+
+**Siguiente acción única:** construir la matriz seam→oráculo→evidencia para B2/B3 a partir de los oráculos ratificados existentes; no rehacer inventarios ni fingerprint. Sin código, tests, CI, Termux/POCO, stores, cleanup, readmisión ni efectos protegidos. Gates sin cambio; NCS M0 INCOMPLETE; authorization: NOT_EVALUATED; commissioning/protected effects STOP.
