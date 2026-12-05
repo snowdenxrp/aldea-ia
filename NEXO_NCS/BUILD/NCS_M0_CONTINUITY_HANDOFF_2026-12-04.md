@@ -41,24 +41,30 @@ Required focused regression cases:
 - arithmetic division remains an operator
 - existing F1, F2, F3, static imports, literal dynamic/CommonJS loaders, and computed-loader fail-closed behavior remain intact
 
-### Last confirmed local state (do not overstate)
+### Last verified local and remote state — 2026-12-04
 
-The user reported a successful HTTPS fetch and `git merge --ff-only` with local HEAD `2213084ed284a03318f7418e4ff165ba9ce89aa3`; the checkpoint included the regex coverage inspection document. A prior local preflight reported the expected branch, that HEAD, and a clean worktree before the tokenizer patch was applied.
+Local Termux worktree: `~/aldea-ia-p01g-fix`.
+Branch: `ncs-m0-p01g-f1-f3-correction-2026-11-30`.
+Local HEAD reported by the owner: `2213084ed284a03318f7418e4ff165ba9ce89aa3`.
+At the time of the local inspection, only `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` was modified; `git diff --stat` reported 86 insertions. The local `origin` tracking ref showed `224bf10e...`, but this was stale relative to the actual GitHub branch.
 
-The patch was then applied locally to the target test file. It added a lexical-context helper (`canStartRegex`), a regex-token branch in `tokenize()`, and focused regression assertions. The first validation exposed malformed escaped template delimiters in the regression fixture. The user subsequently confirmed that Termux had returned to a normal Bash prompt and `git status --short` showed only:
-` M tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`.
+GitHub API comparison established that local commit `2213084e...` is an ancestor of the actual remote branch; the remote had advanced through the documentation commits and was at `4cff9448bccb76a0dd927d4b4c61795007817412` before the code checkpoint. The code/test update was committed on that current remote branch as:
+- Commit: `890195980ceac813b4ae7cccd07136589f842250`.
+- File: `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`.
+- Blob: `a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265`.
+- The branch was compared against this commit and returned `identical` (ahead 0 / behind 0).
 
-The last displayed fixture excerpt (lines 187–210) still showed escaped template delimiters (`String.raw\\``) and a doubled backslash in the escaped-slash fixture. A repair-only script was then supplied to replace those delimiters and correct the escaped slash. **The user has not supplied the output confirming whether that repair script completed.** Therefore:
-- Do not assume the repair succeeded.
-- Do not assume the file's current bytes or current worktree status.
-- Do not run tests or commit until the user inspects the current file and confirms the terminal is at a normal prompt.
-- First obtain `git status --short`, `node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, and the relevant fixture excerpt.
-- If the repair did not complete, repair only the fixture delimiters/escaping; do not reinsert the helper or tokenizer branch.
-- Then run the focused P01-G test, the relevant surrounding tests, review the full diff, run `git diff --check`, and finally the complete P01-G test path as defined by the repository.
-- No new commit for the tokenizer patch has been confirmed. Do not claim it is on GitHub.
-- Do not overwrite the user's local patch with a remote file copy.
+The remote code update preserves the reviewed 86-line patch: `canStartRegex(tokens)`, the regex-literal token branch in `tokenize()`, and the regex regression fixture. The local Termux worktree has not yet been synchronized or byte-for-byte compared with the new remote blob. Do not reset, restore, pull, or overwrite the local file until its content hash is compared with the remote blob and the user-visible local state is rechecked.
 
-A remote branch checkpoint commit may be added for this handoff independently of the user's uncommitted local code. If so, the user's local branch will need a careful fast-forward synchronization after inspecting status and remote HEAD; do not discard or reset the local target-file modification.
+### Local validation actually reported by the owner
+
+- `node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`: PASS, `NODE_CHECK_EXIT=0`.
+- `git diff --check`: PASS, `DIFF_CHECK_EXIT=0`.
+- Focused test `node tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`: PASS, `P01G_TEST_EXIT=0`; output: `P01-G no-bypass architecture guard passed for canonicalized static, literal-dynamic, and literal CommonJS imports across all declared product roots.`
+- The full test suite and surrounding tests were NOT run in this checkpoint.
+- No CI status/check-run was reported for code SHA `890195980ceac813b4ae7cccd07136589f842250`; the combined commit status was empty. Three workflow runs returned for the push event, but they were not the P01-G deterministic test workflow and must not be treated as validation of this guard.
+
+Do not transfer earlier CI results for other SHAs to `89019598...`. P01-G is locally focused-test validated on the user's Termux worktree, but exact-SHA CI and broader validation remain pending.
 
 ## Global M0 gate snapshot — conservative
 
@@ -80,10 +86,40 @@ Preserve the recorded rule that any nlink modification affecting the protected i
 
 Previously recorded R1 environment: POCO X7 Pro 2412DPC0AG / rodin; Android 16 API 36; HyperOS fingerprint previously captured as OS3.0.304.0.WOJMIXM; Dimensity 8400-Ultra; Termux F-Droid 0.119.0-beta.3 (code 1022); Node 26.4.0; Git 2.55. Recorded syscall context: UID 10378, SELinux `untrusted_app_27`, capabilities zero, seccomp mode 2/filter 1. Tool availability limitations were recorded; do not assume the environment remains unchanged without recapture.
 
-## Instruction the owner says was omitted
+## Instruction the owner said was omitted — now supplied and resolved
 
-The owner explicitly requested that the instruction they forgot to provide be preserved with this handoff. **Its actual wording/content was not supplied in the conversation available for this checkpoint.** Do not invent it or infer it from unrelated preferences. Ask the owner to provide the missing instruction in the next chat, then record it verbatim in a follow-up checkpoint and the appropriate canonical location. Until supplied, this is an explicit pending item, not an authorization or a new scope grant.
+The owner supplied the previously missing instruction. Its scope was strictly limited to repairing the regression fixture in `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`; the tokenizer was to remain untouched. The two intended repairs were:
+1. Remove the surplus backslash before template-literal delimiters in the regex fixture.
+2. Reduce the duplicated backslash in the escaped-slash fixture from `\\//` to `\//` in the JavaScript source representation.
 
+The supplied repair script was to isolate the text between `// Regex literals are opaque tokens:` and `function specifiers(source) {`, verify expected escape counts, perform only those two replacements, then run `node --check` and inspect lines 187–208. The owner explicitly instructed: do not run the full test battery and do not commit until the fixture had first been inspected.
+
+**Correction discovered while following the instruction:** the supplied script expected four escaped backticks, but the actual block contained six. A read-only diagnostic reported `ESCAPED_BACKTICKS: 6` and `DUPLICATED_ESCAPED_SLASHES: 2`. The original script therefore stopped before writing. The repair was safely repeated with the precondition corrected from six? No: the original expected count was four; the actual and accepted count was six. The corrected script verified six escaped backticks and two duplicated escaped-slash sequences, then replaced only those sequences inside the regression block. It printed `REPAIR COMPLETE: regression fixture only` and `TOKENIZER: untouched`.
+
+**Verified resulting fixture excerpt:**
+
+```js
+const regexFixture = String.raw`const apostrophe = /'/g;
+const escapedSlash = /\//;
+const classSlashQuote = /[/'"]+/giu;
+const ratio = left / right;`;
+const regexFixtureTokens = tokenize(regexFixture);
+assert.deepEqual(
+  regexFixtureTokens.filter(token => token.type === "regex").map(token => token.value),
+  ["/'/g", String.raw`/\//`, `/[/'"]+/giu`],
+  "regex literals must preserve apostrophes, escaped slashes, character classes, and flags"
+);
+```
+
+The focused syntax check and fixture excerpt were returned by the owner before the focused P01-G guard test was run. The owner then ran the focused test and it passed. This completes the omitted instruction's requested fixture repair and focused verification; it does not close P01-G or NCS M0.
+
+### Continuity constraints / next action
+
+1. Do not repeat the completed F1–F3 source inspection or fixture diagnosis.
+2. First inspect the current local branch, HEAD, worktree status, and actual remote ref. The local `origin` tracking ref was stale; GitHub API verification is authoritative for the remote branch state recorded above.
+3. Compare the local target file's Git blob hash (`git hash-object tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`) with remote blob `a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265` before any local synchronization. Do not discard the local patch.
+4. After safe synchronization and review, run the relevant surrounding tests and repository-required broader test path; then obtain exact-SHA CI for the code/test commit. Keep P09 and other global gates unchanged.
+5. Preserve `authorization: NOT_EVALUATED`, protected effects STOP, UNKNOWN-STOP, P07-C UNKNOWN/BLOCKING, P05 OPEN, P09 OPEN/UNKNOWN, E2/E3 PARTIAL, and NCS M0 INCOMPLETE.
 ## Next-chat opening procedure
 
 1. State that the objective is still M0 closure with verifiable evidence.
