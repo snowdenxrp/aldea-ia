@@ -302,3 +302,54 @@ Antes de reconsiderar un lock como base de gate, debe existir evidencia de una d
 La solución deberá cubrir además los callers/queries y seams de Chronicle ya enumerados en la trazabilidad, sin reabrir su inventario. Si no puede demostrarse ninguna condición, el claim permanece UNKNOWN/STOP y el residuo se conserva. Los loaders dinámicos/consumidores externos siguen UNKNOWN; no se hace claim universal fuera del universo P09.
 
 No se autoriza ni se ejecuta aquí modificación de código, tests, workflows, dispositivo, stores o PRs. La evidencia de esta sección es una reconciliación documental del registro O7 ya existente.
+
+
+## DELTA — RECONCILIACIÓN DE RAW-1/RAW-2, P01-G Y R1/E2-E3 (2026-12-05)
+
+**Propósito:** corregir la granularidad del claim de escritores y determinar si las decisiones P01-G/P03-P04 ya preservadas satisfacen la precondición de cobertura para SERIALIZATION B2. Reutiliza documentos existentes; no repite inventario ni inspección de código.
+
+### 12.1 Corrección obligatoria: RAW-1 y RAW-2 no tienen la misma fuerza probatoria
+
+La trazabilidad A1–A5 de la rama documental O7 (blob `65ab25ffcba51f17ddf94777eaa1ead9ded65129`) y su fuente O7/P07-C/P05 (blob `b9e31dbf128992818ca829214a1404d3879dec30`) afinan la evidencia:
+
+- **RAW-1 — `scripts/assistants.mjs`:** `NEXO_LUMINA_MEMORY_PATH` controla `MEMORY_PATH`; el código lee JSON y puede ejecutar `fs.writeFile()` directamente sobre el path configurado. Si el path resuelve al Continuity protegido y el contenido satisface la precondición de parseo, existe capacidad estática condicional confirmada de overwrite sin admisión Nexo. No hay evidencia de que el alias estuviera activo o de que la escritura ocurriera en R1. La variable apareció UNSET en una captura puntual del shell; eso no demuestra el entorno efectivo de un hijo ni exclusión durante una ventana.
+- **RAW-2 — `NEXO_STATE_PATH` / `persistState()`:** existe capacidad de persistencia a path configurable y lock propio. El caller inspeccionado valida un schema de simulación incompatible/no demostrado para el envelope Continuity existente; por tanto, el overwrite del Continuity principal por esa ruta queda **NOT DEMONSTRATED**. No equiparar RAW-2 a RAW-1 ni afirmar que escribió Continuity. Mantener su path-capability en el análisis de namespace hasta delimitar su destino.
+
+La sección anterior §11 que agrupaba RAW-1/RAW-2 como capacidades estáticas equivalentes queda corregida por esta distinción. No se elimina ninguna capacidad confirmada ni se atribuye uso runtime no observado.
+
+### 12.2 Las decisiones ya ratificadas no cierran RAW-1
+
+**P01-G no-bypass** (readiness blob `392c14ff1b39651102d2c564155c9009bcbaa2ce`; ratificación del propietario blob `bafd45b15a6fedfd2d849d2706cda72d6fe7bc40`) cubre la frontera de **primera creación**: encapsular initialize/bootstrap, hacer load-only la apertura ordinaria y dejar un único camino de bootstrap humano. RAW-1 es una escritura condicional sobre un path existente mediante `fs.writeFile()`, no una primitiva de primera creación. Por alcance, P01-G no la bloquea ni la serializa.
+
+**P03/P04 D1–D6** (diseño blob `d9a55256bb9c3557a61ef14afe551f5934872ea3`) exigen admisión de aplicación antes del primer I/O persistente para queries/Chronicle y otras APIs públicas. Ese contrato tampoco intercepta un proceso Lúmina que escribe directamente con `fs.writeFile()` sin invocar las APIs Nexo. La admisión de aplicación no se puede presentar como fencing de ese escritor.
+
+La separación de dominios por import graph P09 no excluye RAW-1 de O7: el perímetro O7 ratificado incluye cualquier alias/path/proceso que pueda afectar Continuity y sus objetos de coordinación, aunque el actor sea Lúmina y no importe módulos Nexo.
+
+### 12.3 R1 aceptado: vía operacional existente, pero sin evidencia de ventana suficiente
+
+La reconciliación A1–A5 (§8; blob `65ab25ffcba51f17ddf94777eaa1ead9ded65129`) preserva la decisión R1 del propietario: durante una ventana R1 identificada, el único launcher autorizado es el propietario desde una sesión Termux interactiva iniciada manualmente; ningún otro escritor está autorizado; un actor relevante no controlado/no clasificable activa STOP. R1 acepta riesgos residuales UNKNOWN y no exige exclusión universal de Android. Esto es un límite de autorización/control operacional, no aislamiento técnico ni prueba de que RAW-1 esté deshabilitado.
+
+La misma fuente establece que E2/E3 sigue PARTIAL/NOT CLOSED: falta evidencia invocation-bound del launcher, proceso/árbol hijo, entorno efectivo, destino de RAW-1 y control de actores durante una ventana concreta. La captura UNSET del shell padre no satisface esos puntos. El protocolo E2/E3 existente (blob `d9067a752090219351e341fa569e923da1e25432`) declara insuficientes una sesión manual aislada, una búsqueda de procesos o un lock cooperativo sin control verificable de nuevos lanzamientos/reanudación.
+
+Por tanto, **la única ruta R1 ya ratificada que podría excluir operacionalmente RAW-1 sin modificar Lúmina** exige demostrar, dentro de una ventana R1 autorizada y delimitada, que solo se ejecutó el launcher NCS autorizado y que ningún writer relevante no controlado pudo actuar; la evidencia debe estar ligada al proceso/entorno hijo y al target exacto. No existe esa evidencia en el expediente actual. La autorización de captura read-only del 2026-12-04/05 no autoriza una nueva ventana, invocación Nexo, tests, cambios de entorno ni operaciones protegidas.
+
+### 12.4 Barreras posibles y límites de autoridad
+
+Con las fuentes actuales no hay barrera técnica demostrada que impida a RAW-1 escribir al target si se configura el alias. Las alternativas conceptuales no son intercambiables:
+
+1. **Confinar el path de Lúmina** a su propio espacio y rechazar alias al perímetro Nexo: requeriría modificar/revisar Lúmina, actualmente fuera de la prioridad/autorización de esta línea M0. No se ejecuta ni se propone como cambio implícitamente autorizado.
+2. **Exclusión operacional R1** conforme a la decisión del propietario: requiere evidencia E2/E3 de una ventana concreta y control verificable de launchers/reanudación; no está demostrada y no se inicia una ventana nueva sin autorización específica.
+3. **Aislamiento por principal/permisos**: no hay evidencia de un principal/UID separado aplicable al target y a esos procesos en el R1 observado. No inferir que `0600` separa procesos que comparten UID.
+
+Un lock Nexo solo cubre participantes que lo adquieren; dirfd/openat2 no impide que RAW-1 abra el path directamente; P01-G no es un guard de escrituras posteriores; y la separación por imports no intercepta acceso filesystem directo.
+
+### 12.5 Dictamen y siguiente acción
+
+- **RAW-1:** capacidad estática condicional CONFIRMADA; uso runtime NO OBSERVADO; exclusión NO DEMOSTRADA. Mantiene el claim O7 amplio en UNKNOWN/STOP si no se prueba control operacional dentro de R1 o una barrera efectiva.
+- **RAW-2:** path-capability CONFIRMADA; overwrite del Continuity existente NOT DEMONSTRATED. No utilizarlo como prueba positiva equivalente a RAW-1.
+- **P01-G:** mecanismo de no-bypass ratificado para primera creación; no cierra RAW-1 ni P09 general.
+- **P03/P04:** contrato de admisión de APIs Nexo; no cubre por sí solo escritores directos fuera de esas APIs.
+- **R1/E2/E3:** límite operacional aceptado; evidencia de ventana concreta PARTIAL/NOT CLOSED. No iniciar nueva ventana bajo la autorización read-only existente.
+- **B2/O4:** no se demuestra SERIALIZATION completa para el perímetro ratificado; permanece UNKNOWN/BLOCKING. B3/O1/O2/O5 continúa GAP/UNKNOWN de forma independiente.
+
+**Siguiente acción documental única:** reconciliar la condición E2/E3 de RAW-1 con el expediente de evidencia R1 existente y determinar exactamente qué evidencia ya satisface cada predicado, sin iniciar ventana, sin repetir búsqueda de procesos y sin tocar Lúmina. Si los predicados faltantes no pueden satisfacerse con evidencia ya preservada, registrar que el avance operacional requiere autorización específica del propietario; no convertir la ausencia de evidencia en exclusión.
