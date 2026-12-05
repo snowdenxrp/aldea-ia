@@ -4295,3 +4295,8 @@ Commit de la revisión: 0d12e245be9368aa0332cc6ab55edea67798bcc0; blob verificad
 La revisión canónica BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md recibió §9, matriz seam→oráculo→evidencia trazada a P07 V2.2/V2.3 ratificados. Se reutilizan P07-04/05/06/07/16/18b/19/21 para B2 y P07-09/13/20 + O1/O2/O5/O6/O9/D4 para B3. La matriz diferencia evidencia requerida de resultados intermedios (DETECTION_ONLY, RETENTION_VERIFIED, SERIALIZATION, PASS_CARAC) que no cierran P07-C. No hay evidencia de producto nueva ni promoción de gates.
 
 Commit matriz: 9973117c9a7a11f19d0bad8b3cbc647e2bc6935e; blob verificado c05b44c0a865de7eb178c02308b36688112b99cb. Sigue: construir solo desde los seams/oráculos existentes; no repetir inventarios/fingerprint. B2/O4 UNKNOWN/BLOCKING; B3 GAP/UNKNOWN; O7/P09 UNKNOWN/OPEN; B5/O8 GAP/UNKNOWN; P07-C UNKNOWN/BLOCKING; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.
+
+
+## DELTA — VIABILIDAD CONDICIONAL DE SERIALIZACIÓN B2 (2026-12-05)
+
+La revisión B2/B3 §10 aclara que B2 no es imposible solo por falta de compare-and-unlink: una operación name-bound podría contribuir al gate si existe SERIALIZATION completa demostrada sobre todos los mutadores durante el seam real, con APP-OWNER y oráculos P07-05/06/12/13/19. Hoy RAW-1/RAW-2 siguen como capacidades sin admisión común demostrada; por tanto esa condición no se cumple. dirfd/openat2 y lock no prueban por sí solos cobertura ni R-NAME. B3 permanece independiente y requiere estado durable/crash evidence. Sin selección ni implementación. Revisión commit 146b10f712ecd31518230bae3613ea18388becef; blob cdb69a93ae310422a29e1ba520be7896eb613766. Gates sin cambio.
