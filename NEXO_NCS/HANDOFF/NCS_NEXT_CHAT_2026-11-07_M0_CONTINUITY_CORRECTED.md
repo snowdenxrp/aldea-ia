@@ -269,3 +269,16 @@ El propietario autorizó una captura nueva y suplementaria de metadatos del targ
 No se autoriza escribir, crear, borrar, renombrar, chmod, publicar, inicializar, bootstrap, cleanup, readmisión, tests, crash/power-loss injection, configuración ni instalación. No se inicia ventana de publicación R1 ni se ejecuta Nexo.
 
 La observación nueva no se equipara ni se vincula retrospectivamente al SHA/ventana de publicación del 2026-11-02. No prueba continuidad histórica R-OBJ/R-NAME, fsync(file)/fsync(directory) ni power-loss. B1/O8 siguen UNKNOWN hasta evaluación; B5 GAP/UNKNOWN; M0 INCOMPLETO; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
+
+
+### 9.10 Captura suplementaria read-only B1/O8 (2026-12-05)
+
+El propietario ejecutó la captura autorizada en Termux a las `2026-12-05T04:25:09Z`. No se leyó/hash/parseó contenido del target ni se escribió, publicó, inicializó o modificó objeto alguno.
+
+- Target: `$HOME/.nexo-continuity.json`; `st_dev=65109`, `st_ino=626506`, archivo regular, no-symlink en comprobaciones anterior/posterior, modo `0600`, UID/GID `10378:10378`, tamaño `283`. La tupla dev/inode/tipo/modo/UID/GID/tamaño fue igual antes/después. No se compararon mtime/ctime ni se excluyen carreras fuera del intervalo.
+- Filesystem: `f2fs`, bloque 4096; mount ID `11996`, parent `10617`, device `254:85`, mountpoint `/data`, root `/`, opciones `rw,nosuid,nodev,noatime`; source `/dev/block/dm-85`. Super options incluyen `fsync_mode=nobarrier` y `barrier`. `st_dev=65109` es consistente con major/minor `254:85`. Mount namespace `mnt:[4026536145]`.
+- Entorno: Android 16/API 36; fingerprint `POCO/rodin_global/rodin:16/BP2A.250605.031.A3/OS3.0.304.0.WOJMIXM:user/release-keys`; kernel `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k`; UID/GID 10378; SELinux `u:r:untrusted_app_27:s0:c122,c257,c512,c768`; Node v26.4.0 / V8 14.6.202.34-node.21 / modules 147 / arm64; CapEff 0; seccomp 2, un filtro; NoNewPrivs 0.
+
+Esta observación nueva no está ligada retrospectivamente al SHA/ventana de publicación del 2026-11-02: no existe inode/dev histórico para comparar y no se leyó el contenido ni se recalculó hash. Por tanto no demuestra identidad histórica ni continuidad R-OBJ/R-NAME, ni exclusión de escritores. `fsync_mode=nobarrier` se registra como configuración observada, no como veredicto de durabilidad. No hubo fsync, crash ni power-loss test.
+
+**Sin promoción:** B1 UNKNOWN; O8 UNKNOWN; B5 GAP/UNKNOWN; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; E2/E3 PARTIAL; O9 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO. No seleccionar B2/B3 ni declarar cierre.
