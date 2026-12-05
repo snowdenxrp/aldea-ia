@@ -194,3 +194,47 @@ Si cualquiera aparece, no se busca un fallback más débil. Se retiene el residu
 - **Próxima acción única:** construir una matriz de obligaciones y evidencia por cada seam B2/B3 usando los oráculos ratificados ya existentes, y determinar si existe una vía verificable sin operación name-bound insegura. Si no existe, registrar imposibilidad dentro de R1 y mantener STOP, sin implementar.
 
 **No repetición:** no rehacer fingerprint, censo O7/P09, auditoría del snapshot `d8b5ca8`, comparación general de familias, ni pruebas Termux/POCO. No tocar código, tests, workflows, PR #110/#111, stores ni dispositivo. Esta delta no declara PASS, TESTED, CI-VERIFIED, ESTABLISHED ni cierre de gate.
+
+
+## DELTA — MATRIZ SEAM → ORÁCULO → EVIDENCIA B2/B3 (2026-12-05)
+
+**Fuentes normativas usadas:** P07 V2.2 matriz/oráculos blob `26404e70d39b3fd29ecfe56e0965917d973bac68`; P07 V2.3 delta de matriz/oráculos blob `39c59981a6036bb4f902560ffc9d756499174abe`; ratificación propietaria V2.2+V2.3 blob `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`; decisiones P07-A/P05-O6/APP-OWNER/residuos blob `6cc5b21448abc3d31e284aebda0d1b7be3e32514`. Las matrices V2.2/V2.3 fueron recuperadas de la rama documental `ncs-m0-o7-p07c-traceability-2026-11-27`; las ratificaciones, de `ncs-m0-p07-v22-v23-final-ratification-review-2026-11-27`. Son fuentes contractuales, no evidencia de ejecución.
+
+### 9.1 B2/O4 — seams de atribución y operación destructiva
+
+| Obligación / seam | Oráculo ratificado reutilizable | Evidencia necesaria para el seam real | Resultado que NO cierra B2 |
+|---|---|---|---|
+| FS-OWNER vs APP-OWNER | P07-04 | Fixtures separados para owner record ausente, parcial, ilegible, corrupto y ajeno; identidad del objeto, operación admitida, rol y lifecycle vinculados | UID/GID/mode, token, nombre o hash aislados; detección/STOP |
+| Última verificación → syscall destructiva | P07-05 | Seam interno del producto en el orden real; actor B clasificado antes (COVERED/RAW); fd, R-OBJ/R-NAME, namespace, syscall/flags/errno y centinela antes/después | Hook externo, stat→unlink, fstat→unlink(path), barrera sin prueba de orden interno |
+| Error/handler y pérdida de atribución | P07-06 | Matriz cutpoint × handler × fd original/no fd/fd ajeno × actor; demostrar qué objeto elimina el handler | Suponer que el handler borra el objeto creado porque conserva el token o nombre |
+| Temporal preexistente/huérfano | P07-07 | Procedencia del objeto y rol/lifecycle demostrados; si no, retención indefinida | Adoptar por PID, edad, timestamp, tamaño, hash o token |
+| Sustitución de raíz/ancestro | P07-16 | R-OBJ y R-NAME separados; RT-A/RT-B, centinela, inventario namespace y actor class; distinguir DETECTION_ONLY de SERIALIZATION/PREVENTION | Conservar dirfd mientras el nombre aprobado resuelve a otra raíz; detectar y parar sin prevenir |
+| Destino preexistente de publicación | P07-18b | Centinela B con fd/hash/identidad/nombre/nlink; source A atribuida; rename normal y RENAME_NOREPLACE en subcasos separados | Atomicidad/visibilidad de rename como sustituto de protección del destino |
+| Temporal de copia y cleanup | P07-19 | Fallo real → sustitución por B → cleanup de A, en ese orden dentro del producto; A-temp/Library-temp/B-sentinel y API/syscall exactas | Documentación general de Node/libuv, spy externo o seam no observable |
+| Hardlinks y autoridad sobre cada nombre | P07-21 | n1/n2/fd/dev/ino/nlink por separado; Caso B debe preservar el nombre ajeno y su baseline | Que n2 siga accesible o el hash permanezca igual después de borrar un nombre ajeno |
+
+**Criterio B2:** el producto debe demostrar prevención o serialización suficiente para el alcance completo, con APP-OWNER y syscall efectiva atribuidos. `SERIALIZATION`, `RETENTION_VERIFIED` o `DETECTION_ONLY` pueden ser resultados intermedios, pero no satisfacen automáticamente P07-C. Actor RAW se caracteriza por separado; no se reclama enforcement frente a RAW sin evidencia específica.
+
+### 9.2 B3/O1/O2/O5 — seams de crash, estado y readmisión
+
+| Obligación / seam | Oráculo ratificado reutilizable | Evidencia necesaria | Resultado que NO cierra B3 |
+|---|---|---|---|
+| Estado en curso y process crash | P07-09 + O1 | Estado persistente de operación en curso confirmado antes de efectos; cutpoint alcanzado; harness envía SIGKILL, confirma reaping y una invocación independiente lee el estado | Fixture parcial sembrado, proceso muerto sin reaping, lock ausente o estado solo en memoria |
+| Ciclo de vida de lock | P07-13 | Comparación separada flock/F_SETLK/F_OFD_SETLK, fd dup/heredado/independiente y proceso hijo vivo; identificar cuándo se libera la exclusión | Interpretar liberación de lock como autorización de readmisión o como BLOCKED durable |
+| Persistencia de archivo/directorio | P07-20 + P07-09 | Evidencia diferenciada de write, fsync(file), rename/publicación y fsync(directory), con errores/cutpoints observables | Llamar fsync sin demostrar syscall/resultado, usar process crash como power-loss, inferir durabilidad desde f2fs/mount flags |
+| Estado ausente/sustituido/ilegible/corrupto | O2/O5 | Pruebas independientes para cada condición; todas deben producir UNKNOWN/BLOCKED y no inicializar estado limpio | ENOENT como no_owned/clean, recreación automática, PID muerto, TTL, edad o lock ausente |
+| Autoridad para salir de BLOCKED | O6/G5 | Expediente por incidente y decisión manual explícita del propietario antes de readmisión/cleanup | Transacción, daemon, token, operador automático o éxito de recuperación ejerciendo autoridad |
+| Separación de resultados | O9a–O9c | Registro y decisión separados para commit de negocio, resultado de release y elegibilidad/autorización de readmisión | Un único booleano `released/clean` que fusione las tres preguntas |
+| Residuos ambiguos | D4 | Evidencia de retención indefinida; presión de espacio detiene y solicita revisión | TTL, cuota, purga automática o cleanup por conveniencia |
+
+**Criterio B3:** el estado persistente debe sobrevivir a la terminación del dueño, ser leído por proceso independiente y fallar cerrado ante ausencia, sustitución, corrupción o ilegibilidad. La durabilidad reclamada debe limitarse exactamente al nivel probado (process crash, restart, filesystem recovery o power-loss); no mezclar esos niveles.
+
+### 9.3 Interpretación conjunta y secuencia de prueba
+
+1. P07-04/05/06/07 fijan atribución y el seam B2; P07-16/18b/19/21 prueban sustitución, namespace, destino, temporal y nombres múltiples.
+2. P07-09/13/20 caracterizan crash, ciclo de vida de locks y persistencia; O1/O2/O5/O6/O9 fijan el comportamiento de estado, autoridad y readmisión.
+3. O7/P09 debe demostrar qué actores convergen obligatoriamente en la admisión antes de convertir SERIALIZATION en base de gate. Los RAW permanecen caracterización, no cobertura implícita.
+4. B1/O8/B5 debe fijar el target y el nivel de durabilidad aplicable. La captura del 2026-12-05 es solo fingerprint parcial y no se repite.
+5. Solo después de resolver esas dependencias puede evaluarse el resultado compuesto. Ningún PASS_CARAC, DETECTION_ONLY, RETENTION_VERIFIED o SERIALIZATION parcial se eleva por sí solo a PASS_GATE.
+
+**Dictamen de la matriz:** no existe todavía evidencia de producto para ninguno de estos seams en el target actual. La matriz hace explícita la evidencia futura requerida; no cambia los gates ni autoriza harness, tests, CI, syscalls, Termux/POCO, cleanup, readmisión o efectos protegidos. Mecanismo seleccionado: NINGUNO. NCS M0: INCOMPLETE.
