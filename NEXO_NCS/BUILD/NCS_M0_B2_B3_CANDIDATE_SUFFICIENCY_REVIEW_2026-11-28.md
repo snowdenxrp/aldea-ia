@@ -427,3 +427,40 @@ No se concluye que el POCO haya perdido datos ni que fsync no funcione. La captu
 La configuración observada no refuta por sí sola una solución B3 limitada a process-crash, pero impide presumir una garantía B5/power-loss desde SQLite o fsync genérico. El nivel de durabilidad reclamado debe ser explícito y no exceder el nivel realmente probado. No seleccionar SQLite ni otra base; no introducir marker/journal/tombstone; no ejecutar pruebas ni nuevas operaciones Termux/POCO.
 
 **Estado:** B3/O1/O2/O5 sigue GAP/UNKNOWN por falta de mecanismo y pruebas de crash/reaping/lectura independiente; B5/O8 sigue GAP/UNKNOWN, con una dependencia de verificación adicional sobre fsync/cache-flush en el kernel/storage vendor. M0 INCOMPLETE; `authorization: NOT_EVALUATED`; protected effects STOP.
+
+
+## DELTA — AUTORIDAD Y PREPROVISIÓN DEL REGISTRO BLOCKED (2026-12-05)
+
+Esta sección deriva una condición de diseño que cualquier candidato B3 debe satisfacer antes de poder considerarse suficiente. No introduce un marcador, archivo, journal, base de datos ni decisión de bootstrap.
+
+### 15.1 El registro B3 también es un objeto protegido
+
+Un registro persistente de admisión/BLOCKED, su base de datos, journal/WAL/sidecars, temporales y directorio padre tendrían que quedar dentro del perímetro de coordinación O7/P07 si pueden decidir o afectar readmisión. Por tanto, su propio path, identidad R-OBJ/R-NAME, owner, namespace, writers y operaciones de publicación/cleanup requieren las mismas garantías de atribución y control. No puede tratarse como una fuente de autoridad externa por el mero hecho de ser “la base de datos del lock”.
+
+Consecuencias:
+- SQLite no elimina el problema: DB, WAL/journal y sidecars son nuevos objetos con paths, lifecycle y operaciones de archivo/directorio que deben clasificarse.
+- Un archivo marker/tombstone tampoco es una fuente de verdad automática: su ausencia, sustitución, corrupción o ilegibilidad debe bloquear; su cleanup no puede basarse en nombre/PID/edad.
+- El lock vivo no puede ser el único custodio de su propio estado BLOCKED, porque puede liberarse con la terminación del proceso.
+
+### 15.2 La regla fail-closed impide auto-inicializar un registro ausente
+
+O2/O5 exigen que estado ausente/ENOENT, ilegible, sustituido o corrupto produzca UNKNOWN/BLOCKED, nunca READY ni adquisición automática. Por ello, una operación normal no puede “resolver” la falta del registro creando silenciosamente un estado limpio.
+
+El diseño debe distinguir:
+1. **Preprovisión autorizada:** existencia e identidad del registro de coordinación establecidas antes de admitir operaciones normales, mediante un procedimiento de bootstrap separado y expresamente autorizado.
+2. **Operación normal:** lee/verifica el registro ya provisionado; si falta, cambió, no puede leerse o su identidad es ambigua, se detiene sin crearlo ni repararlo.
+3. **Transición a IN_PROGRESS/BLOCKED:** la intención/estado debe quedar confirmada antes del primer efecto protegido. Si esa confirmación falla o es ambigua, el efecto no comienza.
+4. **Terminación/crash:** la siguiente invocación independiente encuentra el estado inconcluso y permanece BLOCKED; no lo convierte en limpio por desaparición del lock.
+5. **Reclasificación:** solo O6/G5, mediante expediente por incidente y decisión manual del propietario, puede autorizar salida de BLOCKED y cualquier cleanup/readmisión.
+
+### 15.3 Dependencia de autoridad y bootstrap
+
+La ratificación P07-A/O6/APP-OWNER y la política P05-C no seleccionan ni autorizan la creación de un nuevo objeto de coordinación. La ratificación P01-G se limita al mecanismo de primera creación de Continuity; no debe extrapolarse automáticamente al bootstrap de un nuevo registro B3. El diseño de admisión P03/P04 tampoco autoriza crear ese objeto cuando falta.
+
+Antes de que un candidato B3 sea implementable, debe existir una decisión explícita que determine quién puede preprovisionar el registro, bajo qué identidad/root, cómo se verifica su identidad inicial y cómo se preserva la autoridad manual de O6. Si esa decisión no existe, el candidato queda bloqueado en diseño; no se inventa una inicialización implícita.
+
+### 15.4 Dictamen incremental
+
+La composición B3 necesita resolver no solo persistencia y lectura tras crash, sino la identidad y el ciclo de vida del propio registro de estado. El fail-closed requerido hace que la inicialización sea una operación de autoridad separada, no un fallback de runtime. Ningún candidato actual demuestra esa preprovisión ni su protección.
+
+**Estado:** B3/O1/O2/O5 sigue GAP/UNKNOWN; mecanismo y objeto de estado seleccionados: NINGUNO; bootstrap del registro B3: NO AUTORIZADO/NO DEFINIDO; O6 manual sin cambios; M0 INCOMPLETE; protected effects STOP.
