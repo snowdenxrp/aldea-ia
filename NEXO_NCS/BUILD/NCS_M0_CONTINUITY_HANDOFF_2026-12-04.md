@@ -1,3 +1,17 @@
+## DELTA — P01-G EXACT-SHA ADJACENT CI SIGNALS RECORDED (2026-12-05)
+
+- Código/tests bajo revisión: commit `1322a8e8a4a0ff4964c11f242c0f8a9b4f75d94c`, blob `39eb72bf60ce042d77bc420fe5a1918a7a449aac`.
+- GitHub devolvió tres workflow runs asociados al push del SHA exacto, todos `completed / success`:
+  - `47578659939` STEP 4 semantic validation: `final-semantic-validator.test.mjs`.
+  - `47578659914` STEP 5 outcome classification: outcome-classifier, restart-reconstruction y protected-transition.
+  - `47578659877` bounded mission admission and restart continuity: orchestrator/runtime/effect-adapter/restart, continuity-contract/store/migration y chronicle tests.
+- **Límite:** ninguno de esos tres workflows ejecuta `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` ni `npm test` completo. Son señales de regresión adyacentes, no aceptación del fix.
+- El test enfocado y la suite completa siguen pendientes. No hay PASS de P01-G.
+- El documento de revisión independiente fue actualizado para reflejar correctamente estos runs. Claude sigue pendiente de revisar y aprobar el diff exacto; el propietario ya autorizó expresamente su designación.
+- Próximo paso: completar revisión independiente exact-SHA; atender observaciones si existen; después ejecutar el guard enfocado y la suite correspondiente, y obtener CI exact-SHA. No repetir pruebas ya ejecutadas por los tres workflows anteriores.
+
+---
+
 ## DELTA — P01-G TEMPLATE INTERPOLATION FIX PREPARED; INDEPENDENT REVIEW PENDING (2026-12-05)
 
 ### Isolated branch and exact code checkpoint
