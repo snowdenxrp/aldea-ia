@@ -378,3 +378,15 @@ Revisión canónica §15: commit `507d0dc68afa706835ee57dbc54bd3f73e3a7c47`; blo
 Cualquier registro B3 (DB/marker/WAL/journal/sidecars/temporales/directorio) pasa a formar parte del perímetro de coordinación O7/P07 y necesita identidad/owner/namespace/writer control propios. O2/O5 prohíben auto-crear estado limpio ante ausencia/ENOENT/corrupción. Por tanto, un candidato necesita preprovisión autorizada y separada; operación normal solo lee/verifica y bloquea ante ausencia/cambio. IN_PROGRESS/BLOCKED debe confirmarse antes de efectos; crash deja estado inconcluso para lector independiente; O6 manual decide cualquier reclasificación.
 
 P01-G autoriza primera creación de Continuity, no bootstrap de un registro B3 nuevo. P03/P04 tampoco concede esa autoridad. No se selecciona objeto/mecanismo ni se autoriza bootstrap B3. B3 GAP/UNKNOWN; M0 INCOMPLETE; STOP conservado.
+
+### 9.20 B3: decisiones existentes no autorizan preprovisión — 2026-12-05
+
+Revisión canónica BUILD §16; commit de este checkpoint pendiente de verificación remota.
+
+Se contrastaron P07-A/P05-O6 (6cc5b214...), P07 V2.2+V2.3 (3bcdcc4e...), perímetro O7/P07 (ddb02627...), P01-G (bafd45b1...) y límites de autoridad de reconciliación (60323341...). No hay autorización específica para crear un registro B3 nuevo. O6 gobierna reclasificación manual por incidente, no bootstrap. P01-G autoriza su alcance de primera creación de Continuity/P09, no un registro de coordinación adicional y excluye bootstrap contra el destino real. Los objetos de coordinación están dentro del perímetro O7/P07.
+
+Dictamen: B3 bootstrap NO AUTORIZADO/NO DEFINIDO. No es imposibilidad técnica. Una decisión futura debe fijar finalidad/objeto, root/actor, target/SHA/ventana, operaciones exactas, verificación de identidad inicial, fail-closed y límites de no cleanup/no readmission/no protected effects. La ratificación documental no ejecutaría la escritura: el bootstrap real requeriría autorización operacional separada.
+
+Separación de evidencia: B3-PROC (BLOCKED confirmado, process kill/reaping, lector independiente) solo demuestra process-crash; B5-POWER necesita expediente y prueba de pérdida de energía separados. B3-PROC no puede iniciar mientras falten preprovisión autorizada, objeto/mecanismo y cobertura O7/P09. No crear fixtures que se presenten como evidencia de producto; harness-only futuro debe etiquetarse así.
+
+No repetir inventarios O7/R1/fingerprint. No tests/CI/syscalls/Termux/POCO/bootstrap/cleanup/readmission. Gates: B2/O4 UNKNOWN/BLOCKING; B3 GAP/UNKNOWN; B5/O8 GAP/UNKNOWN; O7/P09 UNKNOWN/OPEN; P05 OPEN; P07-C UNKNOWN/BLOCKING; authorization NOT_EVALUATED; protected effects STOP; M0 INCOMPLETE.

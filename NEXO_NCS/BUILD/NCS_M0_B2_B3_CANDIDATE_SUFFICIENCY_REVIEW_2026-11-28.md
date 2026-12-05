@@ -464,3 +464,62 @@ Antes de que un candidato B3 sea implementable, debe existir una decisión expl�
 La composición B3 necesita resolver no solo persistencia y lectura tras crash, sino la identidad y el ciclo de vida del propio registro de estado. El fail-closed requerido hace que la inicialización sea una operación de autoridad separada, no un fallback de runtime. Ningún candidato actual demuestra esa preprovisión ni su protección.
 
 **Estado:** B3/O1/O2/O5 sigue GAP/UNKNOWN; mecanismo y objeto de estado seleccionados: NINGUNO; bootstrap del registro B3: NO AUTORIZADO/NO DEFINIDO; O6 manual sin cambios; M0 INCOMPLETE; protected effects STOP.
+
+## DELTA — AUTORIDAD DE PREPROVISIÓN B3: RECONCILIACIÓN DE DECISIONES EXISTENTES (2026-12-05)
+
+### 16.1 Pregunta y fuentes exactas
+
+Pregunta: ¿alguna decisión ya ratificada concede autoridad suficiente para crear/preprovisionar el registro de coordinación B3, sin confundirlo con la primera creación de Continuity ni con la autoridad de recuperación O6?
+
+Fuentes contrastadas en sus refs exactos:
+- NEXO_NCS/DECISIONS/NCS_M0_P07_A_P05_O6_OWNER_DECISIONS_2026-11-27.md — blob 6cc5b21448abc3d31e284aebda0d1b7be3e32514.
+- NEXO_NCS/DECISIONS/NCS_M0_P07_V22_V23_OWNER_RATIFICATION_2026-11-27.md — blob 3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94.
+- NEXO_NCS/DECISIONS/NCS_M0_O7_P07_PROTECTED_ASSET_PERIMETER_OWNER_RATIFICATION_2026-11-27.md — blob ddb026275b64027f9fc95aab3861ed0614143c34.
+- NEXO_NCS/DECISIONS/NCS_M0_P01_G_NO_BYPASS_MECHANISM_OWNER_RATIFICATION_2026-11-28.md — blob bafd45b15a6fedfd2d849d2706cda72d6fe7bc40.
+- NEXO_NCS/DECISIONS/NCS_M0_8_RECONCILIATION_AUTHORITY_MARKER_LIMIT_2026-10-16.md — blob 60323341223db129bac1c61a26a00638345ee90a.
+
+### 16.2 Interpretación vinculante, sin extender autorizaciones
+
+1. P07-A/P05-O6 ratifica raíz única/aliases fail-closed y revisión manual por incidente para salir de BLOCKED. O6 regula reclasificación, cleanup y readmisión después de un incidente; no concede por sí mismo autoridad de bootstrap ni identifica al actor que puede crear el registro B3.
+2. P07 V2.2+V2.3 ratifica contrato, escenarios y oráculos. Declara que no selecciona mecanismos, no cierra gates y no autoriza implementación/pruebas/efectos fuera del permiso M0 existente.
+3. El perímetro O7/P07 incluye locks y objetos de coordinación asociados a Continuity, temporales y namespace pertinente. Un registro B3 nuevo no queda fuera del perímetro por llamarse auxiliar; su bootstrap también requiere identidad, root, owner, namespace y lifecycle de escritores demostrables.
+4. P01-G limita su autorización al mecanismo de primera creación de Continuity y callers P09 declarados. Excluye bootstrap contra el destino real y efectos protegidos. No se extiende al registro B3.
+5. O6 no es bootstrap: la decisión manual por incidente no sustituye la autorización inicial para crear el objeto ni permite auto-inicialización del runtime.
+6. Los marcadores/recibos tampoco crean una fuente legítima de autoridad por etiquetar un objeto como authoritative o prepared; la procedencia debe venir de una fuente verificable ya establecida.
+
+### 16.3 Dictamen
+
+No existe en las decisiones examinadas una autorización específica para preprovisionar un nuevo registro B3. La conclusión es NO AUTORIZADO/NO DEFINIDO en el alcance documental vigente; no es una afirmación de imposibilidad técnica ni revoca permisos concedidos para otros trabajos.
+
+Una futura decisión del propietario, si desea habilitar ese paso, debe identificar como mínimo:
+- Finalidad exclusiva: preprovisionar el registro B3, no crear ni modificar Continuity.
+- Objeto lógico y perímetro provisional, sin elegir DB/marker/SQLite por anticipado.
+- Identidad/root y actor humano autorizado, fuente de autoridad y evidencia vinculada al target.
+- Entorno, branch/SHA y ventana exactos.
+- Operaciones permitidas/prohibidas, incluidos auxiliares y namespace que pudieran crearse.
+- Verificación de identidad inicial, ownership, permisos y detección de sustitución.
+- Operación normal solo de lectura/verificación; ausencia, ENOENT, corrupción, ilegibilidad o sustitución ⇒ UNKNOWN/BLOCKED, nunca autocreación.
+- Regla de STOP y preservación de residuos; sin cleanup, readmisión, commissioning ni efectos de negocio.
+- Evidencia necesaria para cerrar el bootstrap como preprovisión, sin declarar por ello B3 probado.
+
+La ratificación documental de una política tampoco ejecutaría el bootstrap: cualquier escritura real requeriría autorización operacional separada, explícita y ligada a target/ventana/operación. La instrucción general de continuar no sustituye esos datos ni amplía decisiones ya ratificadas.
+
+### 16.4 Ruta de evidencia B3 sin seleccionar mecanismo
+
+Se separan dos expedientes:
+- B3-PROC (process crash): una vez que exista un objeto B3 autorizado y un mecanismo seleccionado/implementado, confirmar IN_PROGRESS/BLOCKED antes del efecto; cubrir cutpoints P07-09; matar y reapear al dueño; leer desde invocación independiente; probar que lock liberado nunca equivale a READY; ausencia/corrupción/sustitución siempre bloquea. El claim se limita a process crash.
+- B5-POWER (power-loss): expediente distinto para sincronización de archivo/directorio, rename/publicación, kernel/storage vendor y prueba de pérdida de energía en el target. No inferirlo de B3-PROC.
+
+B3-PROC no puede comenzar aún: faltan autorización de preprovisión, selección de mecanismo, identidad del objeto y cobertura O7/P09. No se crea un registro ficticio que se confunda con estado de producto. Cualquier prueba unitaria aislada futura deberá etiquetarse harness-only y no elevar el claim de producto.
+
+### 16.5 Estado y no repetición
+
+- B3/O1/O2/O5: GAP/UNKNOWN; registro/mecanismo: NINGUNO; bootstrap: NO AUTORIZADO/NO DEFINIDO.
+- B5/O8: GAP/UNKNOWN.
+- O6: política manual ratificada; no confundirla con bootstrap.
+- O7/P09: UNKNOWN/OPEN; perímetro incluye coordinación B3.
+- B2/O4: UNKNOWN/BLOCKING.
+- P05: OPEN; P07-C: UNKNOWN/BLOCKING.
+- authorization: NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+No se repitieron inventarios O7/R1/fingerprint, ni se ejecutaron tests, CI, syscalls, Termux/POCO, bootstrap, cleanup o readmisión. No se seleccionó objeto ni mecanismo.
