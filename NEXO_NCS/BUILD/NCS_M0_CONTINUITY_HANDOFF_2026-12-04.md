@@ -183,7 +183,7 @@ This handoff records continuity; it does not itself close a gate, authorize new 
 
 ---
 
-## DELTA — CIERRE DE SESIÓN / CONTINUIDAD P01-G LOCAL VS REMOTO (2026-12-05)
+## DELTA — CIERRE DE SESIÓN / CONTINUIDAD P01-G LOCAL VS REMOTO (2026-12-04)
 
 ### Evidencia recibida del propietario en Termux
 
