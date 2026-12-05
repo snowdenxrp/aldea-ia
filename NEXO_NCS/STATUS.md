@@ -1,3 +1,22 @@
+## DELTA — FAST-FORWARD LOCAL Y PRUEBA FOCALIZADA P01-G (2026-12-04)
+
+La rama `ncs-m0-p01g-f1-f3-correction-2026-11-30` fue verificada directamente en GitHub contra `c0482758c0819137be9a371a13ba8f8e5ec8253a`: comparación `identical`, ahead 0 / behind 0.
+
+El propietario confirmó en Termux:
+- Fast-forward desde `2213084ed284a03318f7418e4ff165ba9ce89aa3` a `c0482758c0819137be9a371a13ba8f8e5ec8253a`, incorporando 12 commits.
+- Worktree limpio y rama alineada con su tracking ref.
+- `node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`: PASS.
+- `node tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`: PASS para imports estáticos, dinámicos literales y CommonJS literales dentro de los product roots declarados.
+- Blob del test: `a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265`.
+
+El primer fast-forward se detuvo de forma segura porque el índice local contenía el blob anterior `c7320939...` aunque el archivo de trabajo coincidía con el blob remoto. Tras verificarlo, se actualizó únicamente el índice con `git add`; el fast-forward posterior fue exitoso.
+
+**Límites:** no se ejecutaron la batería completa ni tests circundantes; no se verificó CI exact-SHA para `c0482758...`. P01-G no se declara cerrado y NCS M0 permanece **INCOMPLETE**. Mantener P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP.
+
+Siguiente acción: retomar el siguiente gap documentado sin repetir el diagnóstico F1–F3, la reparación del fixture ni la sincronización ya completada.
+
+---
+
 ## DELTA — P01-G REGEX FIXTURE REPAIR, FOCUSED TEST PASS, AND REMOTE PRESERVATION (2026-12-04)
 
 Se actualizó el guard P01-G en la rama aislada `ncs-m0-p01g-f1-f3-correction-2026-11-30`:
