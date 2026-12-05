@@ -260,3 +260,12 @@ Commits:
 - P01-G review: `4917318efb21b607d06fb843a3d751d832e0b00d`.
 
 Chronicle append bloquea initializeContinuity=true antes de store I/O; no contarlo como caller que ejerce auto-init. En los archivos de producto revisados, el caller productivo visible de bootstrap directo es el CLI; los otros usos directos observados son tests sobre fixtures. No hay evidencia de uso alterno en el objeto real. La brecha es de superficie exportada y consumidores externos/dinámicos aún UNKNOWN, no un caller productivo alterno observado. Mantener P01-G/P09 abiertos.
+
+
+### 9.9 Autorización acotada de captura read-only B1/O8 (2026-12-04)
+
+El propietario autorizó una captura nueva y suplementaria de metadatos del target R1 y del entorno Android/Termux: `lstat/stat` del nombre/objeto (tipo, `st_dev/st_ino`, UID/GID, modo, tamaño), mount ID/mountpoint/filesystem/opciones/namespace, kernel, Android/API, UID/GID, SELinux y runtime Node. Se permite consultar interfaces de metadatos como `/proc` y `getprop`; no abrir el objeto para lectura ni leer sus bytes/contenido.
+
+No se autoriza escribir, crear, borrar, renombrar, chmod, publicar, inicializar, bootstrap, cleanup, readmisión, tests, crash/power-loss injection, configuración ni instalación. No se inicia ventana de publicación R1 ni se ejecuta Nexo.
+
+La observación nueva no se equipara ni se vincula retrospectivamente al SHA/ventana de publicación del 2026-11-02. No prueba continuidad histórica R-OBJ/R-NAME, fsync(file)/fsync(directory) ni power-loss. B1/O8 siguen UNKNOWN hasta evaluación; B5 GAP/UNKNOWN; M0 INCOMPLETO; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
