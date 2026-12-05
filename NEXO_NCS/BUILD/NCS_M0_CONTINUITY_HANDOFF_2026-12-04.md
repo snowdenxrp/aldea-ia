@@ -179,3 +179,70 @@ The focused syntax check and fixture excerpt were returned by the owner before t
 7. Do not promote any gate or declare M0 closed without its required evidence and exact-SHA verification.
 
 This handoff records continuity; it does not itself close a gate, authorize new protected actions, or claim that the pending local tokenizer patch is validated.
+
+
+---
+
+## DELTA — CIERRE DE SESIÓN / CONTINUIDAD P01-G LOCAL VS REMOTO (2026-12-05)
+
+### Evidencia recibida del propietario en Termux
+
+Worktree: `~/aldea-ia-p01g-fix`.
+Rama reportada: `ncs-m0-p01g-f1-f3-correction-2026-11-30`.
+
+Salida de `git status --short --branch`:
+
+```text
+## ncs-m0-p01g-f1-f3-correction-2026-11-30...origin/ncs-m0-p01g-f1-f3-correction-2026-11-30 [ahead 1]
+ M tests/nexo/p01g-continuity-no-bypass-guard.test.mjs
+```
+
+El propietario también proporcionó:
+- `git show --stat --oneline 89019598`: commit `890195980ceac813b4ae7cccd07136589f842250`, mensaje `test(nexo): cover regex literals in P01-G tokenizer`, un archivo, 84 inserciones.
+- `git show --format=fuller --no-ext-diff 89019598 -- tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`: confirma que el commit contiene la cobertura de regex descrita en el checkpoint anterior.
+- `git diff --no-ext-diff --unified=5 FETCH_HEAD -- tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`: el fragmento entregado muestra dos líneas en blanco adicionales locales, una después de `canStartRegex()` y otra después del bloque de pruebas `regexFixture`; el índice remoto mostrado por el diff comienza en blob `a5e5d2e6...`. No se informó otra diferencia en la salida compartida.
+- `git ls-tree -r --name-only FETCH_HEAD NEXO_NCS/BUILD`: confirma que el árbol consultado incluye `NCS_M0_CONTINUITY_HANDOFF_2026-12-04.md`, los informes P01-G de diagnóstico/cobertura regex, los checkpoints R-TEST-09/10/11 y el conjunto histórico de BUILD. La salida fue extensa; no constituye lectura del contenido de todos esos documentos.
+- No se entregó en esta sesión el HEAD local completo ni el SHA exacto de FETCH_HEAD. No inferirlos.
+
+### Verificación remota realizada durante esta sesión
+
+Se consultó GitHub para la rama `ncs-m0-p01g-f1-f3-correction-2026-11-30`:
+- El commit `890195980ceac813b4ae7cccd07136589f842250` sí está contenido en la rama remota.
+- Comparación GitHub: base `890195980ceac813b4ae7cccd07136589f842250`, head rama `ncs-m0-p01g-f1-f3-correction-2026-11-30`; resultado `ahead`, `ahead_by=5`, `behind_by=0`. Los cinco commits posteriores modifican únicamente `NEXO_NCS/BUILD/NCS_M0_CONTINUITY_HANDOFF_2026-12-04.md` y `NEXO_NCS/STATUS.md`.
+- Se leyeron en la rama remota los documentos de navegación `NEXO_NCS/MASTER/README.md`, `NEXO_NCS/CORE/README.md`, el protocolo `NEXO_NCS/OPERATIONS/NON_REPETITION_PROTOCOL.md`, `NEXO_NCS/BUILD/README.md`, el handoff vigente y los dos informes de inspección/diagnóstico regex.
+- El protocolo de no repetición se identifica dentro del propio documento como propuesta documental en PR #111, no integrada en la rama canónica. Se usa aquí como regla de continuidad operativa sin afirmar que PR #111 esté integrado.
+- La directiva de navegación confirmada es STATUS → MASTER/README + directiva estratégica → CORE/README → handoff → BUILD/tarea. No repetir la inspección del tokenizer ni las auditorías ya registradas.
+
+### Estado técnico al pausar
+
+**Confirmado por las salidas del propietario:**
+- El commit `89019598...` existe y contiene el test guard con el soporte de regex literal y su fixture.
+- El worktree local tiene una modificación pendiente en el mismo archivo.
+- El branch local aparece `ahead 1` respecto de su tracking ref local `origin/ncs-m0-p01g-f1-f3-correction-2026-11-30`; esto no demuestra que la tracking ref esté actualizada.
+- La comparación entregada contra `FETCH_HEAD` muestra las dos líneas en blanco indicadas; el contenido local no es byte-a-byte idéntico al blob remoto si esas diferencias están presentes.
+- En la sesión anterior el propietario informó PASS para `node --check`, `git diff --check` y el test focalizado P01-G. No se ejecutaron en esta entrega ni se debe transferir esos resultados a otro SHA.
+
+**No demostrado / pendiente:**
+- SHA exacto del HEAD local actual y SHA exacto de FETCH_HEAD.
+- Hash actual del archivo local mediante `git hash-object`.
+- Si las dos líneas en blanco son las únicas diferencias byte-a-byte.
+- Si el commit local `89019598...` es el único commit local no presente en la tracking ref; no confiar en `origin/ncs-m0-p01g-f1-f3-correction-2026-11-30` sin actualizar/verificar la referencia.
+- Sincronización local con el remoto actual.
+- Batería completa, tests circundantes y CI exact-SHA para el estado de código aplicable.
+- Revisión adversarial independiente posterior al último cambio, si la matriz de aceptación vigente la exige.
+
+### Instrucciones obligatorias para el próximo chat
+
+1. Objetivo invariable: cerrar NCS M0 solo con evidencia verificable; estado global **M0 INCOMPLETE**.
+2. Antes de actuar, navegar por las rutas físicas verificadas y consultar el handoff vigente. No repetir F1–F3, la inspección de las secciones 1–420, el diagnóstico de regex, ni el inventario de BUILD.
+3. En `~/aldea-ia-p01g-fix`, primero obtener y registrar sin modificar nada:
+   `git status --short --branch`, `git rev-parse HEAD`, `git rev-parse FETCH_HEAD`, `git rev-parse origin/ncs-m0-p01g-f1-f3-correction-2026-11-30`, `git log --oneline --decorate -5`, `git diff --no-ext-diff --unified=3 FETCH_HEAD -- tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` y `git hash-object tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`.
+4. Comparar el hash local con el blob remoto confirmado en el commit `89019598...` (`a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265`) y recuperar/confirmar el HEAD real de la rama remota. No confiar en tracking refs obsoletas.
+5. **No** ejecutar `reset`, `restore`, `checkout` sobre el archivo, `pull`, `stash`, ni sobrescribir el archivo hasta demostrar el delta exacto y decidir con el propietario cómo preservar la modificación local. Las dos líneas en blanco no justifican por sí solas una operación destructiva.
+6. No realizar todavía cambios de código ni nuevos commits en el worktree local. Primero reconciliar el estado local/remoto de forma no destructiva.
+7. Después de sincronización segura, continuar solo con validación focalizada y tests circundantes pertinentes; obtener CI ligado al SHA exacto antes de elevar cualquier claim. No transferir CI de otros SHAs.
+8. Preservar decisiones y evidencias en GitHub incrementalmente; verificar el commit remoto exacto después de cada actualización. Mantener claro qué cambios son documentales y cuáles son código/tests.
+9. No avanzar a M1, implementación STEP 7, YubiKey, commissioning, efectos protegidos, rediseño amplio ni Lúmina. Mantener `authorization: NOT_EVALUATED`, protected effects STOP y UNKNOWN-STOP.
+10. Gates conservadores sin promoción: P07-C UNKNOWN/BLOCKING; P05 OPEN (P05-C policy ratified no equivale a cierre); P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 decision recorded/implementation pending; C3/G2 closed bajo la regla nlink registrada; NCS M0 INCOMPLETE.
+
+**DO-NOT-REPEAT:** diagnóstico del literal regex, diseño/implementación de `canStartRegex(tokens)`, scanner de regex y fixture, corrección de delimitadores/slashes del fixture, F1–F3, inspección fuente ya documentada, lectura masiva del árbol BUILD. Reabrir solo ante delta verificable de SHA, nueva superficie concreta, test/CI contradictorio ligado a SHA o nueva decisión explícita del propietario.
