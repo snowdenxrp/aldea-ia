@@ -334,3 +334,16 @@ La revisión canónica §11 reconcilia la trazabilidad O7 existente (blob `b9e31
 Commit de revisión `74fe2457c3a1a3b65aaa0e635c9bbac7f93d2384`; blob `c297139e50c9047bad1943278ccd82e5870ae095`.
 
 **Siguiente acción única:** determinar, con el mapa ya existente y sin repetir censo, si las rutas RAW relevantes pueden converger obligatoriamente en admisión común o quedar efectivamente excluidas por permisos/aislamiento. Si no hay evidencia, conservar UNKNOWN/STOP. No tocar runtime, tests, workflows, dispositivo, stores ni PRs en esta evaluación. Gates sin cambio; M0 INCOMPLETE.
+
+
+### 9.16 RAW-1/RAW-2 frente a P01-G, P03/P04 y R1/E2-E3 — 2026-12-05
+
+Revisión canónica §12: commit `537fcfdf2a5499741afc6ee865c0e4f22615739b`; blob `e651991d10c6d36022695fe951f3bae511ed0641`.
+
+- RAW-1 (`scripts/assistants.mjs`): `NEXO_LUMINA_MEMORY_PATH` puede dirigir `fs.writeFile()` directamente al path de Continuity; capacidad estática condicional confirmada, sin uso runtime ni alias activo demostrados. No hay admisión Nexo en ese write.
+- RAW-2 (`NEXO_STATE_PATH`/`persistState`): path-capability confirmada, pero overwrite del Continuity existente NOT DEMONSTRATED por el schema del caller. No equiparar con RAW-1.
+- P01-G no-bypass ratificado es solo primera creación/bootstrap; no bloquea RAW-1 sobre un archivo existente. P03/P04 admission gobierna APIs Nexo; no captura el write directo Lúmina. Import graph separation tampoco excluye filesystem aliases de O7.
+- R1 exige una ventana identificada con el propietario como único launcher autorizado y STOP ante escritor relevante no controlado. E2/E3 sigue PARTIAL; falta evidencia invocation-bound del launcher, proceso/entorno hijo, destino efectivo RAW-1 y control de actores. La captura UNSET del shell padre no satisface esos predicados.
+- No se modifica Lúmina, no se inicia nueva ventana ni se ejecuta Termux/POCO. La autorización read-only previa no permite esos pasos.
+
+**Siguiente acción única:** reconciliar predicados E2/E3 con el expediente R1 ya preservado; determinar si los gaps pueden cerrarse documentalmente. Si no, dejar explícito que cualquier nueva ventana/evidencia requiere autorización específica del propietario. Gates sin cambio: O7 UNKNOWN/OPEN; E2/E3 PARTIAL; B2/O4 UNKNOWN/BLOCKING; B3 GAP/UNKNOWN; M0 INCOMPLETE.
