@@ -4305,3 +4305,12 @@ La revisión B2/B3 §10 aclara que B2 no es imposible solo por falta de compare-
 ## DELTA — COBERTURA O7/P09 BLOQUEA SERIALIZACIÓN B2 (2026-12-05)
 
 La revisión B2/B3 §11 reconcilia sin repetir el inventario O7 ya existente (blob `b9e31dbf128992818ca829214a1404d3879dec30`): RAW-1/RAW-2 tienen capacidad estática de escritura configurable sin admisión común demostrada; callers/queries y seams Chronicle tampoco están todos demostrados como convergentes; loaders/consumidores externos siguen UNKNOWN. Por ello no puede afirmarse SERIALIZATION completa ni que un lock cubra el perímetro. Esto no prueba uso runtime ni imposibilidad de corregirlo. Revisión commit `74fe2457c3a1a3b65aaa0e635c9bbac7f93d2384`, blob `c297139e50c9047bad1943278ccd82e5870ae095`. Siguiente dependencia: demostrar convergencia obligatoria de rutas RAW relevantes o barrera efectiva de permisos/aislamiento, reutilizando el mapa existente. No repetir censo. B2/O4 UNKNOWN/BLOCKING; O7/P09 UNKNOWN/OPEN; M0 INCOMPLETE.
+
+
+## DELTA — RAW-1/RAW-2 Y ALCANCE REAL DE P01-G (2026-12-05)
+
+La revisión B2/B3 §12 corrige la equivalencia previa entre RAW-1 y RAW-2 y evalúa P01-G/P03-P04 contra el perímetro O7. RAW-1 (`assistants.mjs`) conserva capacidad estática condicional de `fs.writeFile()` directo al path configurado, incluido Continuity si el alias se configura; runtime/exclusión no observados. RAW-2 (`NEXO_STATE_PATH`/`persistState`) es path-capable, pero overwrite del envelope Continuity existente NOT DEMONSTRATED por incompatibilidad/no demostración de schema. No equiparar ambos.
+
+P01-G ratificado cubre primera creación/bootstrap; no intercepta overwrite RAW-1 de objeto existente. P03/P04 cubre APIs de aplicación Nexo; no intercepta `fs.writeFile()` directo desde Lúmina. R1 owner acepta un único launcher manual en ventana identificada y STOP ante actor relevante no controlado; E2/E3 sigue PARTIAL/NOT CLOSED y no existe evidencia invocation-bound suficiente para excluir RAW-1. No se inicia nueva ventana ni se toca Lúmina bajo la autorización actual.
+
+Revisión canónica: commit `537fcfdf2a5499741afc6ee865c0e4f22615739b`; blob `e651991d10c6d36022695fe951f3bae511ed0641`. B2/O4 sigue UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; O7 UNKNOWN/OPEN; E2/E3 PARTIAL; M0 INCOMPLETE. Siguiente acción: reconciliar predicados E2/E3 con evidencia R1 ya preservada; si faltan, documentar que requiere autorización específica para nueva ventana, sin improvisar ni repetir capturas.
