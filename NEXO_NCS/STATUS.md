@@ -4481,3 +4481,17 @@ El claim P01-G puede mantenerse solo dentro de los roots declarados y la sintaxi
 La revisión fue documental/read-only: no se modificaron código/tests/workflows, no se ejecutaron tests locales ni runtime/Termux/POCO/R1, bootstrap, cleanup, readmission o efectos protegidos. La evidencia CI 9/9 exact-SHA permanece la registrada en los checkpoints previos; esta revisión no la presenta como ejecución nueva.
 
 Estado global sin cambio: P05 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+
+---
+
+## DELTA — CONTINUITY HANDOFF M0 / P01-G TOKENIZER (2026-12-04)
+
+Se preservó el handoff de continuidad para el siguiente chat:
+`BUILD/NCS_M0_CONTINUITY_HANDOFF_2026-12-04.md`, commit `90ec1e904e154b679cc8c707b794095224a7ebb7`.
+
+El handoff registra: misión exclusiva de cierre NCS M0; protocolo obligatorio de no repetición y navegación; gates conservadores vigentes; estado local conocido del tokenizer P01-G; corrección del fixture aún no confirmada por el usuario; secuencia exacta de validación pendiente; y límites de autorización/efectos protegidos.
+
+**Instrucción pendiente del propietario:** el usuario indicó que faltó entregar una instrucción, pero su contenido literal no aparece en la conversación disponible. Queda registrada como pendiente explícita; no se inventa ni se interpreta como autorización. Solicitarla en el próximo chat y preservarla literalmente cuando sea proporcionada.
+
+El commit del handoff es documental. No valida ni incorpora el parche local no confirmado del tokenizer, no declara P01-G cerrado y no modifica el estado global: P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETE**.
