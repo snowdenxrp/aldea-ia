@@ -152,3 +152,30 @@ Como mínimo, exigir fixtures separados para import literal y loader calculado d
 - Template interpolation: NUEVO HALLAZGO DE FUENTE; requiere adjudicación. No se observó caller productivo.
 
 No se modificó código/test ni se ejecutaron tests, CI, runtime, Termux/POCO, stores, bootstrap, cleanup, readmission o efectos protegidos.
+
+
+## DELTA — ADJUDICACIÓN DE REVISIÓN ADVERSARIAL P01-G: TEMPLATE INTERPOLATION (2026-12-05)
+
+La revisión externa read-only de Claude fue recibida y contrastada contra el archivo exacto de código/tests:
+- Target: `890195980ceac813b4ae7cccd07136589f842250`.
+- Archivo: `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`.
+- Blob: `a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265`.
+- HEAD remoto actual de la rama, leído directamente en GitHub: `7a9c26f9e0e4796e2c937e554bb95c4900335d64`; su padre es `53c41988e256edcf4ed7fb921629ed0675f21c17`. El checkpoint documental `7a9c26f9` es el tip actual y no debe confundirse con el SHA de código `89019598`.
+- CI run `47481071757` corresponde a `d59e2b14f5870470da7dc72d9b5a42a75ad7f263`; no es CI ejecutado sobre el SHA `89019598`. No se repitió CI.
+
+**Adjudicación:** CONFIRMADO. En el SHA exacto, `tokenize()` consume cada template literal completo como token opaco (`template`), sin tokenizar las sustituciones `${...}`; `specifiers()` y `hasComputedLoader()` recorren ese flujo y no ven los loaders interiores. Los ejemplos ``${import("./module.mjs")}``, ``${import(target)}`` y ``${require(target)}`` muestran omisión de aristas/detección. El archivo fue leído directamente desde GitHub en el SHA solicitado y confirma la rama opaca en líneas 163–173 y el consumo de tokens en 207–254.
+
+**Alcance probatorio:** defecto del scanner confirmado; falsos negativos de imports/loaders en interpolaciones reproducidos por Claude mediante funciones aisladas; bypass arquitectónico potencial; ningún caller productivo afectado fue encontrado en la búsqueda reportada. No se demuestra bypass productivo activo. El caso con backtick dentro de interpolación que lanza excepción debe tratarse como fallo conservador/falso positivo del prototipo aislado, no como bypass silencioso. La suite completa no fue ejecutada por Claude.
+
+**Disposición:** P01-G permanece OPEN. No repetir F1–F3, regex-tokenizer, R-TEST-10/11, fixture repair, análisis de interpolaciones, ni el grep de callers productivos salvo nuevo SHA o evidencia contradictoria. No tocar código ni ejecutar CI en esta adjudicación.
+
+**Criterios mínimos para una corrección delimitada futura (no implementada aquí):**
+1. Tokenizar expresiones `${...}` como código JavaScript, con profundidad de llaves y soporte de templates anidados, strings, comentarios, regex y escapes; no analizar el texto literal fuera de sustituciones.
+2. Extraer loaders literales dentro de interpolaciones y activar fail-closed para loaders calculados (`import(x)`, `require(x)`, y otras formas que el guard ya declare).
+3. Conservar comportamiento de texto literal de template: `import("./text-only.mjs")` dentro del texto no genera arista ni detección.
+4. Casos de llaves `}` dentro de strings/comentarios/objetos y backticks anidados no deben truncar la sustitución ni lanzar error para JavaScript válido.
+5. Añadir fixtures de regresión para A–K y los casos de aceptación enumerados en la revisión; probar falsos positivos/negativos y mantener F1–F3/regex.
+6. Ejecutar únicamente el test enfocado y pruebas circundantes pertinentes; después obtener CI exact-SHA para el nuevo commit de código/tests. No transferir el run `47481071757` a un SHA futuro.
+
+**Restricciones conservadas:** no M1, STEP 7, YubiKey, commissioning, protected effects ni operaciones de dispositivo. `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP. P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; NCS M0 INCOMPLETE.
+
