@@ -353,3 +353,44 @@ Un lock Nexo solo cubre participantes que lo adquieren; dirfd/openat2 no impide 
 - **B2/O4:** no se demuestra SERIALIZATION completa para el perímetro ratificado; permanece UNKNOWN/BLOCKING. B3/O1/O2/O5 continúa GAP/UNKNOWN de forma independiente.
 
 **Siguiente acción documental única:** reconciliar la condición E2/E3 de RAW-1 con el expediente de evidencia R1 existente y determinar exactamente qué evidencia ya satisface cada predicado, sin iniciar ventana, sin repetir búsqueda de procesos y sin tocar Lúmina. Si los predicados faltantes no pueden satisfacerse con evidencia ya preservada, registrar que el avance operacional requiere autorización específica del propietario; no convertir la ausencia de evidencia en exclusión.
+
+
+## DELTA — SUFICIENCIA DE LA EVIDENCIA R1/E2/E3 YA PRESERVADA (2026-12-05)
+
+Se contrasta la condición RAW-1/E2/E3 de §12 con los expedientes existentes, sin repetir comandos, capturas ni inventarios.
+
+**Fuentes existentes y alcance exacto:**
+- A1–A5/B1–B6, blob `65ab25ffcba51f17ddf94777eaa1ead9ded65129`: registra la aceptación R1, el claim operacional acotado y E2/E3 PARTIAL.
+- R1 Termux launcher preflight, blob `d75a049c647ae3e72ec5b5ad42d85997126613dd`: captura del 2026-11-27; shell padre en checkout local `main` @ `1834182a...`; ambas variables `NEXO_STATE_PATH` y `NEXO_LUMINA_MEMORY_PATH` UNSET; package script `assistants` confirmado. No se ejecutó el entrypoint.
+- Termux observation delta, blob `3aa0d182d4b63ff9d462dc96087bbbb7543def1a`: procesos/servicios/jobs/launchers con visibilidad parcial y errores documentados; no se probó prevención de relanzamiento.
+- E2/E3 closure assessment, blob `d9067a752090219351e341fa569e923da1e25432`: define los requisitos y concluye que sesión manual, búsqueda puntual de procesos o lock cooperativo no bastan.
+- D3 quiescence protocol, blob `a1804c3128692abb856f5169be5f8c21729508f3`: requiere control verificable de nuevos lanzamientos, inspección suficiente y evidencia vinculada a una misma ventana/instalación/fuentes; si no, UNKNOWN/BLOCKED.
+- Captura de metadata B1/O8 2026-12-05, handoff §9.10: describe target/filesystem/runtime, pero no observa launcher, árbol de procesos, entorno hijo ni control de relanzamiento.
+
+### 13.1 Matriz de predicados
+
+| Predicado necesario para claim R1/E2/E3 | Evidencia ya preservada | Evaluación actual |
+|---|---|---|
+| R1 normativo: único launcher autorizado es el propietario, manual e interactivo; actor relevante no controlado ⇒ STOP | A1–A5 §8.2 y decisión R1 citada | **SATISFECHO como decisión/alcance normativo**, no como ejecución observada |
+| Entry point/launcher efectivo de una operación NCS concreta | Preflight confirma package script `assistants`; no ejecuta Nexo ni bootstrap; mecanismo de lanzamiento NCS de la ventana no ligado | **NO SATISFECHO** |
+| Root/destino efectivo y objeto protegido ligados a esa misma invocación | Captura B1/O8 posterior identifica metadata actual de `$HOME/.nexo-continuity.json`, pero no la vincula a un launcher/operación ni al SHA/ventana histórica | **NO SATISFECHO** |
+| Entorno efectivo del proceso hijo RAW-1 | Solo `UNSET` en shell padre del checkout `main` @ `1834182a`; no se ejecutó `assistants` ni se capturó entorno hijo | **NO SATISFECHO** |
+| RAW-1 no se ejecutó durante toda la ventana, o su path efectivo no podía resolver al perímetro protegido | No hubo invocación; alias UNSET solo en una captura puntual; no hay evidencia de ventana ni path efectivo hijo | **NO SATISFECHO / UNKNOWN** |
+| Inventario suficiente de writers/launchers relevantes y sus estados | Observación puntual parcial; consulta `ps` con limitación; package scripts/Termux scheduler y servicios parcialmente observados; `pm list packages` falló | **PARTIAL; UNKNOWN residual** |
+| Detención de writers existentes y prevención verificable de nuevos lanzamientos/reanudación durante toda la ventana | No se detuvo/suspendió nada; no existe control de relanzamiento demostrado | **NO SATISFECHO** |
+| Revalidación de procesos/destino al cierre de la ventana | No existe ventana de operación ni pareja de capturas de inicio/fin | **NO SATISFECHO** |
+| Evidencia ligada a un único SHA, target y ventana | Preflight local `main` @ `1834182a` no coincide con snapshot estático `d8b5ca8`; metadata 2026-12-05 no se liga retrospectivamente al evento 2026-11-02 | **NO SATISFECHO** |
+
+### 13.2 Dictamen de suficiencia
+
+La evidencia actual prueba la **decisión de control R1** y algunas observaciones puntuales del entorno, pero no prueba el **control operacional durante una ventana**. En particular, no excluye RAW-1: el UNSET del shell padre no es evidencia del entorno del hijo ni de que el proceso no pudiera ser lanzado durante una ventana posterior. Tampoco prueba que existiera una barrera contra nuevos launchers o relanzamientos.
+
+No es correcto solicitar otra búsqueda de procesos aislada, repetir `ps`, repetir `UNSET`, reinstalar herramientas ni reabrir el inventario. El gap no es falta de otra instantánea; es falta de una ventana R1 concreta con mecanismo de exclusión/no-reanudación y evidencia invocation-bound.
+
+**Resultado:** E2/E3 permanecen PARTIAL / NOT CLOSED; RAW-1 exclusion NOT DEMONSTRATED; O7 UNKNOWN/OPEN; la precondición de SERIALIZATION completa para B2 no está satisfecha. La metadata B1/O8 del 2026-12-05 no cambia esta clasificación.
+
+### 13.3 Frontera de autorización y siguiente acción
+
+La autorización read-only de captura del 2026-12-04/05 no incluye iniciar Nexo, ejecutar `assistants`, modificar variables/launchers, detener procesos, suspender/reanudar servicios, abrir una ventana R1, probar relanzamiento, realizar bootstrap ni efectos protegidos. La decisión R1 define el modo permitido de una ventana, pero no equivale a una autorización específica para iniciar ahora esa ventana ni a evidencia de que se haya realizado.
+
+Con el expediente actual no queda otra acción documental que pueda convertir E2/E3 en PASS. Se conserva UNKNOWN/STOP. Cualquier obtención de evidencia invocation-bound requeriría autorización específica y acotada del propietario para una nueva ventana operacional y sus observaciones no mutantes; no se infiere de “continúa sin límites”. Hasta entonces no se puede reclamar exclusión operacional de RAW-1 ni B2 SERIALIZATION completa. B3 permanece GAP/UNKNOWN de forma independiente.
