@@ -325,3 +325,12 @@ La revisión BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md §9 m
 La revisión canónica §10 (commit `146b10f712ecd31518230bae3613ea18388becef`, blob `cdb69a93ae310422a29e1ba520be7896eb613766`) aclara: B2 no es imposible por la sola ausencia de compare-and-unlink. Una operación name-bound podría ser admisible si SERIALIZATION completa cubre todos los mutadores durante el seam real y se prueban APP-OWNER, lock estable (P07-12/13), y el seam (P07-05/06/19). Hoy RAW-1/RAW-2 no tienen admisión común demostrada; esa condición no se cumple. dirfd/openat2 no demuestra R-NAME ni cobertura. B3 sigue independiente.
 
 No se selecciona mecanismo ni se implementa. Próxima acción: decidir documentalmente si la cobertura completa de actores es demostrable dentro del perímetro ratificado usando evidencia ya existente; si no, registrar el límite y conservar STOP, sin repetir inventarios. Gates sin cambio.
+
+
+### 9.15 Cobertura O7/P09 como precondición de B2 — 2026-12-05
+
+La revisión canónica §11 reconcilia la trazabilidad O7 existente (blob `b9e31dbf128992818ca829214a1404d3879dec30`): RAW-1/RAW-2 conservan capacidades estáticas de escritura por path configurable sin admisión común demostrada; los callers/queries y seams Chronicle tampoco están todos demostrados como convergentes; loaders/consumidores externos siguen UNKNOWN. No se afirma uso runtime ni imposibilidad de corregirlo, pero no puede reclamarse SERIALIZATION completa ni suficiencia de un lock.
+
+Commit de revisión `74fe2457c3a1a3b65aaa0e635c9bbac7f93d2384`; blob `c297139e50c9047bad1943278ccd82e5870ae095`.
+
+**Siguiente acción única:** determinar, con el mapa ya existente y sin repetir censo, si las rutas RAW relevantes pueden converger obligatoriamente en admisión común o quedar efectivamente excluidas por permisos/aislamiento. Si no hay evidencia, conservar UNKNOWN/STOP. No tocar runtime, tests, workflows, dispositivo, stores ni PRs en esta evaluación. Gates sin cambio; M0 INCOMPLETE.
