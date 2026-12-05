@@ -160,7 +160,7 @@ La revisión externa read-only de Claude fue recibida y contrastada contra el ar
 - Target: `890195980ceac813b4ae7cccd07136589f842250`.
 - Archivo: `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`.
 - Blob: `a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265`.
-- HEAD remoto actual de la rama, leído directamente en GitHub: `7a9c26f9e0e4796e2c937e554bb95c4900335d64`; su padre es `53c41988e256edcf4ed7fb921629ed0675f21c17`. El checkpoint documental `7a9c26f9` es el tip actual y no debe confundirse con el SHA de código `89019598`.
+- HEAD remoto al iniciar la adjudicación, leído directamente en GitHub: `7a9c26f9e0e4796e2c937e554bb95c4900335d64`; su padre es `53c41988e256edcf4ed7fb921629ed0675f21c17`. Tras preservar esta adjudicación en tres documentos, el HEAD remoto final quedó verificado en `05cc17e77f518338c74b54725fb48b1eeaef5e3d`. Ambos son checkpoints documentales; ninguno debe confundirse con el SHA de código `89019598`.
 - CI run `47481071757` corresponde a `d59e2b14f5870470da7dc72d9b5a42a75ad7f263`; no es CI ejecutado sobre el SHA `89019598`. No se repitió CI.
 
 **Adjudicación:** CONFIRMADO. En el SHA exacto, `tokenize()` consume cada template literal completo como token opaco (`template`), sin tokenizar las sustituciones `${...}`; `specifiers()` y `hasComputedLoader()` recorren ese flujo y no ven los loaders interiores. Los ejemplos ``${import("./module.mjs")}``, ``${import(target)}`` y ``${require(target)}`` muestran omisión de aristas/detección. El archivo fue leído directamente desde GitHub en el SHA solicitado y confirma la rama opaca en líneas 163–173 y el consumo de tokens en 207–254.
