@@ -4515,7 +4515,7 @@ El handoff registra: misión exclusiva de cierre NCS M0; protocolo obligatorio d
 El commit del handoff es documental. No valida ni incorpora el parche local no confirmado del tokenizer, no declara P01-G cerrado y no modifica el estado global: P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETE**.
 
 
-## DELTA — P01-G SESIÓN DE CONTINUIDAD LOCAL/REMOTO (2026-12-05)
+## DELTA — P01-G SESIÓN DE CONTINUIDAD LOCAL/REMOTO (2026-12-04)
 
 Se añadió el checkpoint de continuidad al handoff vigente: [NCS_M0_CONTINUITY_HANDOFF_2026-12-04.md](BUILD/NCS_M0_CONTINUITY_HANDOFF_2026-12-04.md), commit documental creado en esta sesión. Registra la salida local de Termux (`ahead 1`, un archivo modificado), el commit de regex `890195980ceac813b4ae7cccd07136589f842250`, la diferencia local visible contra FETCH_HEAD (dos líneas en blanco), la comparación GitHub de la rama (cinco commits documentales por encima de 89019598, cero detrás), los límites de evidencia y las instrucciones no destructivas para el siguiente chat.
 
