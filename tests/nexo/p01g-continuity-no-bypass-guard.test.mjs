@@ -54,11 +54,10 @@ function tokenize(source) {
   // Template raw text is opaque. Each ${...} substitution is recursively
   // scanned as JavaScript, with its own lexical context and brace depth.
   // The closing interpolation brace is consumed but not emitted as code.
-  function scanTemplate() {
+  function scanTemplate(inInterpolation = false) {
     const start = i++;
     let rawStart = start;
     let escaped = false;
-    let hadInterpolation = false;
     while (i < source.length) {
       const ch = source[i];
       if (escaped) { escaped = false; i++; continue; }
@@ -70,7 +69,6 @@ function tokenize(source) {
       }
       if (ch === "$" && source[i + 1] === "{") {
         push("template", source.slice(rawStart, i), rawStart, i);
-        hadInterpolation = true;
         i += 2;
         scanCode(true);
         rawStart = i;
@@ -78,7 +76,7 @@ function tokenize(source) {
       }
       i++;
     }
-    if (hadInterpolation) throw new Error("unterminated JavaScript template literal");
+    if (inInterpolation) throw new Error("unterminated JavaScript template interpolation");
     throw new Error("unterminated JavaScript template literal");
   }
 
@@ -168,7 +166,7 @@ function tokenize(source) {
         push("string", value, start, i);
         continue;
       }
-      if (c === "`") { scanTemplate(); continue; }
+      if (c === "`") { scanTemplate(stopAtInterpolationEnd); continue; }
       if (c === "{") { push("punct", c, i, i + 1); i++; braceDepth++; continue; }
       if (c === "}") {
         if (stopAtInterpolationEnd && braceDepth === 0) { i++; return; }
