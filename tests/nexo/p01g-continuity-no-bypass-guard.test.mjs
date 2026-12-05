@@ -20,6 +20,28 @@ async function walk(dir) {
 // Small lexical scanner for the module-loader forms this guard supports.
 // Comments and whitespace are discarded as trivia; string token values are
 // decoded according to JavaScript string-literal escape rules before resolve.
+function canStartRegex(tokens) {
+  const previous = tokens[tokens.length - 1];
+  if (!previous) return true;
+
+  if (previous.type === "id") {
+    return new Set([
+      "return", "throw", "case", "delete", "void", "typeof",
+      "instanceof", "in", "of", "yield", "await", "else", "do"
+    ]).has(previous.value);
+  }
+
+  if (previous.type !== "punct") return false;
+  if (
+    (previous.value === "+" && tokens[tokens.length - 2]?.value === "+") ||
+    (previous.value === "-" && tokens[tokens.length - 2]?.value === "-")
+  ) return false;
+
+  return new Set([
+    "(", "{", "[", ",", ";", ":", "?", "=", "!", "~",
+    "+", "-", "*", "%", "&", "|", "^", "<", ">", "/"
+  ]).has(previous.value);
+}
 function tokenize(source) {
   const tokens = [];
   let i = 0;
@@ -49,6 +71,47 @@ function tokenize(source) {
       if (end < 0) throw new Error("unterminated block comment in product source");
       if (/[\r\n]/.test(source.slice(i + 2, end))) lineBreakBefore = true;
       i = end + 2;
+      continue;
+    }
+    if (c === "/" && source[i + 1] !== "=" && canStartRegex(tokens)) {
+      const start = i++;
+      let inClass = false;
+      let escaped = false;
+      let closed = false;
+
+      while (i < source.length) {
+        const ch = source[i++];
+
+        if (ch === "\r" || ch === "\n") {
+          throw new Error("line terminator in JavaScript regular expression literal");
+        }
+        if (escaped) {
+          escaped = false;
+          continue;
+        }
+        if (ch === "\\") {
+          escaped = true;
+          continue;
+        }
+        if (ch === "[" && !inClass) {
+          inClass = true;
+          continue;
+        }
+        if (ch === "]" && inClass) {
+          inClass = false;
+          continue;
+        }
+        if (ch === "/" && !inClass) {
+          closed = true;
+          break;
+        }
+      }
+
+      if (!closed || escaped || inClass) {
+        throw new Error("unterminated JavaScript regular expression literal");
+      }
+      while (i < source.length && /[A-Za-z]/.test(source[i])) i++;
+      push("regex", source.slice(start, i), start, i);
       continue;
     }
     if (c === "'" || c === '"') {
@@ -120,6 +183,27 @@ function tokenize(source) {
   return tokens;
 }
 
+// Regex literals are opaque tokens: their quotes and slashes must not
+// be reinterpreted as strings, comments, or module-loader syntax.
+const regexFixture = String.raw`const apostrophe = /'/g;
+const escapedSlash = /\//;
+const classSlashQuote = /[/'"]+/giu;
+const ratio = left / right;`;
+const regexFixtureTokens = tokenize(regexFixture);
+assert.deepEqual(
+  regexFixtureTokens.filter(token => token.type === "regex").map(token => token.value),
+  ["/'/g", String.raw`/\//`, `/[/'"]+/giu`],
+  "regex literals must preserve apostrophes, escaped slashes, character classes, and flags"
+);
+assert.equal(
+  regexFixtureTokens.some(token => token.type === "punct" && token.value === "/"),
+  true,
+  "ordinary arithmetic division must remain a punctuator"
+);
+assert.deepEqual(specifiers(regexFixture), [],
+  "regex literal contents must not create module specifiers");
+assert.equal(hasComputedLoader(regexFixture), false,
+  "regex literal contents must not create computed-loader detections");
 function specifiers(source) {
   const tokens = tokenize(source);
   const out = new Set();
