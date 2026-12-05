@@ -347,3 +347,16 @@ Revisión canónica §12: commit `537fcfdf2a5499741afc6ee865c0e4f22615739b`; blo
 - No se modifica Lúmina, no se inicia nueva ventana ni se ejecuta Termux/POCO. La autorización read-only previa no permite esos pasos.
 
 **Siguiente acción única:** reconciliar predicados E2/E3 con el expediente R1 ya preservado; determinar si los gaps pueden cerrarse documentalmente. Si no, dejar explícito que cualquier nueva ventana/evidencia requiere autorización específica del propietario. Gates sin cambio: O7 UNKNOWN/OPEN; E2/E3 PARTIAL; B2/O4 UNKNOWN/BLOCKING; B3 GAP/UNKNOWN; M0 INCOMPLETE.
+
+
+### 9.17 Suficiencia de evidencia R1/E2/E3 ya preservada — 2026-12-05
+
+Revisión canónica §13: commit `536ad05c333ec9184cfb9d0169f5be81f0c6ddca`, blob `439c93cdb851314ad2eb3a72083cdd35c28be9a9`.
+
+La decisión R1 (propietario único launcher manual en ventana identificada; STOP ante actor relevante no controlado) está aceptada como límite normativo. Pero los expedientes existentes no prueban una ventana concreta: preflight 2026-11-27 solo observó variables UNSET en shell padre y package script; no ejecutó entrypoint ni capturó entorno hijo. La observación Termux de 2026-11-01 es parcial, con limitaciones de visibilidad, y no demuestra prevención de nuevos lanzamientos/reanudación. La captura B1/O8 de 2026-12-05 solo aporta metadata del target, no E2/E3.
+
+Predicados no satisfechos: launcher/entrypoint NCS ligado a una operación; root/destino ligados a esa invocación; entorno hijo RAW-1; exclusión de RAW-1 durante toda la ventana; control de escritores relevantes; prevención de relanzamiento; revalidación de cierre; SHA/target/ventana comunes. No repetir `ps`, UNSET ni inventarios.
+
+**Frontera:** la autorización read-only anterior no permite iniciar Nexo/assistants, abrir ventana R1, alterar launchers, detener procesos o probar relanzamiento. Cualquier evidencia invocation-bound futura requiere autorización específica del propietario. Mientras tanto E2/E3 PARTIAL/NOT CLOSED, RAW-1 exclusion NOT DEMONSTRATED, O7 UNKNOWN/OPEN, B2 UNKNOWN/BLOCKING, M0 INCOMPLETE.
+
+**Siguiente acción:** ninguna acción operacional autorizada bajo el permiso actual. Se puede continuar con análisis documental independiente de B3; no promover gates ni ejecutar efectos protegidos.
