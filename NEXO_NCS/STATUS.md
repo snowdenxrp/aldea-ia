@@ -1,3 +1,15 @@
+## DELTA PRIORITARIA — P07 V2.2+V2.3 RATIFICADO Y CAPTURA B1/O8 EVALUADA (2026-12-05)
+
+La sección histórica de esta rama que decía que P07 V2.3 no estaba autorizado queda SUPERADA. El propietario ratificó P07 V2.2 + delta V2.3: blob `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`, rama `ncs-m0-p07-v22-v23-final-ratification-review-2026-11-27` @ `c8bc045f1eabd584090f99e9c8092f80df433b60`. También ratificó P07-A/O6/APP-OWNER/retención indefinida (blob `6cc5b21448abc3d31e284aebda0d1b7be3e32514`). Estas decisiones fijan contrato y política; no seleccionan mecanismo ni cierran P05/P07/P09/O7/O8/E2/E3.
+
+La captura read-only B1/O8 del 2026-12-05 ya está registrada en el handoff vigente §9.10 y evaluada en §9.11: fingerprint actual parcial del target confirmado; B1 UNKNOWN por falta de identidad del coordinador y continuidad R-OBJ/R-NAME; O8 UNKNOWN por falta de vínculo al SHA/ventana histórica y cobertura completa; B5 GAP/UNKNOWN por ausencia de fsync/crash/power-loss evidence. No repetir captura ni inferir durabilidad del montaje f2fs.
+
+P01-G CI en rama aislada: run [47481071757](https://github.com/snowdenxrp/aldea-ia/actions/runs/47481071757), exact branch HEAD `d59e2b14f5870470da7dc72d9b5a42a75ad7f263`, SUCCESS para `npm test`, guard independiente y cleanup. No atribuirlo a `1207d091...`, no transferirlo a esta rama ni cerrar P01-G sin criterios restantes.
+
+**Siguiente trabajo:** evaluación documental incremental de la composición candidata B2/B3 contra contrato ratificado y captura actual; sin repetir inventarios/fingerprint, sin selección por inferencia, sin implementación ni operaciones protegidas. Gates conservadores: P05 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; B1 UNKNOWN; B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; B5 GAP/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; NCS M0 INCOMPLETE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP.
+
+---
+
 ## DELTA PRIORITARIA — RATIFICACIÓN DEL MECANISMO P01-G NO-BYPASS (2026-11-28)
 
 El propietario ratificó expresamente el mecanismo de implementación P01-G/P09 documentado en `BUILD/NCS_M0_P01_G_P09_NO_BYPASS_IMPLEMENTATION_READINESS_2026-11-28.md`.
