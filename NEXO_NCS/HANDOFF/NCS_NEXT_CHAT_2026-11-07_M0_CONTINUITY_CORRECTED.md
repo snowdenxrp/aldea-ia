@@ -307,3 +307,14 @@ Conclusión incremental:
 - Se definieron condiciones de refutación. Si no existe prevención/serialización demostrable, retener residuo y mantener UNKNOWN/BLOCKED; no fallback débil.
 
 **Siguiente acción única:** construir la matriz seam→oráculo→evidencia para B2/B3 a partir de los oráculos ratificados existentes; no rehacer inventarios ni fingerprint. Sin código, tests, CI, Termux/POCO, stores, cleanup, readmisión ni efectos protegidos. Gates sin cambio; NCS M0 INCOMPLETE; authorization: NOT_EVALUATED; commissioning/protected effects STOP.
+
+
+### 9.13 Matriz seam→oráculo→evidencia B2/B3 — 2026-12-05
+
+La revisión BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md §9 mapea los seams a los oráculos ratificados. Commit `9973117c9a7a11f19d0bad8b3cbc647e2bc6935e`; blob `c05b44c0a865de7eb178c02308b36688112b99cb`.
+
+- B2: P07-04/05/06/07/16/18b/19/21 — owner layers, seam TOCTOU, handlers, huérfanos, R-OBJ/R-NAME, destino rename, cleanup temporal y hardlinks/nlink.
+- B3: P07-09/13/20 + O1/O2/O5/O6/O9/D4 — crash/reaping, lifecycle lock, fsync(file)/fsync(directory), fail-closed de estado ausente o corrupto, decisión manual, separación negocio/release/readmisión y retención.
+- La matriz define evidencia futura, no evidencia ya ejecutada. DETECTION_ONLY, RETENTION_VERIFIED, SERIALIZATION parcial y PASS_CARAC no cierran por sí solos P07-C.
+
+**Siguiente acción:** evaluar si existe una vía de prevención/serialización para cada seam dentro del perímetro de actores ya documentado; no repetir censo ni fingerprint. Si no se demuestra, retener residuo y mantener UNKNOWN/BLOCKED. Sin implementación, tests, CI, dispositivo ni efectos protegidos. M0 INCOMPLETE; authorization NOT_EVALUATED; STOP conservado.
