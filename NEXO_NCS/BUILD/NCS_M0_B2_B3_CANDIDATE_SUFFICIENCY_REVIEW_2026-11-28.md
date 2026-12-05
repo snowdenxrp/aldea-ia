@@ -394,3 +394,36 @@ No es correcto solicitar otra búsqueda de procesos aislada, repetir `ps`, repet
 La autorización read-only de captura del 2026-12-04/05 no incluye iniciar Nexo, ejecutar `assistants`, modificar variables/launchers, detener procesos, suspender/reanudar servicios, abrir una ventana R1, probar relanzamiento, realizar bootstrap ni efectos protegidos. La decisión R1 define el modo permitido de una ventana, pero no equivale a una autorización específica para iniciar ahora esa ventana ni a evidencia de que se haya realizado.
 
 Con el expediente actual no queda otra acción documental que pueda convertir E2/E3 en PASS. Se conserva UNKNOWN/STOP. Cualquier obtención de evidencia invocation-bound requeriría autorización específica y acotada del propietario para una nueva ventana operacional y sus observaciones no mutantes; no se infiere de “continúa sin límites”. Hasta entonces no se puede reclamar exclusión operacional de RAW-1 ni B2 SERIALIZATION completa. B3 permanece GAP/UNKNOWN de forma independiente.
+
+
+## DELTA — IMPLICACIÓN DE F2FS `fsync_mode=nobarrier` PARA B3/B5 (2026-12-05)
+
+**Base de observación:** handoff §9.10, captura read-only del 2026-12-05: filesystem f2fs; super options incluyen `fsync_mode=nobarrier` y `barrier`. Esta sección contrasta esa observación con la documentación upstream vigente; no afirma que la documentación genérica sea idéntica al kernel vendor del POCO.
+
+### 14.1 Semántica documentada relevante
+
+La documentación upstream de F2FS distingue dos opciones:
+- `barrier`: permite emitir comandos `cache_flush`.
+- `fsync_mode=nobarrier`: modo basado en `posix`, pero omite el comando flush para archivos no atómicos, de forma análoga a la opción `nobarrier`.
+
+La documentación de F2FS describe la opción `nobarrier` como apropiada cuando el almacenamiento subyacente garantiza que los datos en caché se escriban al área no volátil; sin esa garantía, no debe inferirse durabilidad física solo por el retorno de fsync. Referencia: Linux kernel F2FS documentation, Mount Options: https://origin.kernel.org/doc/html/latest/filesystems/f2fs.html (consultada 2026-12-05).
+
+SQLite documenta que `synchronous=FULL` utiliza el método `xSync` del VFS; en WAL añade una sincronización tras cada commit. En rollback-journal, `EXTRA` añade sincronización del directorio después de eliminar el journal. Estas garantías son solicitudes al VFS/OS y dependen de la semántica real de filesystem y almacenamiento; no sustituyen la verificación del target. Referencia: SQLite PRAGMA synchronous: https://www.sqlite.org/pragma.html (consultada 2026-12-05).
+
+### 14.2 Qué permite y qué no permite concluir la captura
+
+La coexistencia observada de `barrier` y `fsync_mode=nobarrier` no autoriza a resumir la configuración como “fsync con flush garantizado”. La documentación upstream asigna significados distintos a ambas opciones: que el mount permita cache_flush no demuestra que el camino fsync de archivos no atómicos lo emita bajo `fsync_mode=nobarrier`.
+
+No se concluye que el POCO haya perdido datos ni que fsync no funcione. La captura tampoco identifica el código vendor exacto que interpreta las opciones, la clase de archivo que usaría un registro B3, el VFS, el controlador de bloque ni la garantía de caché del dispositivo. Por tanto, la semántica exacta de power-loss para este target permanece UNKNOWN.
+
+### 14.3 Separación B3 process-crash vs B5 power-loss
+
+- **B3/O1 process-crash:** puede evaluarse como propiedad distinta: persistir BLOCKED, matar/reapear al proceso dueño y comprobar desde proceso independiente que el estado inconcluso sigue visible y bloquea. Esto no exige afirmar que el estado sobreviviría a una pérdida de energía; debe limitarse el claim a process-crash si ese es el único nivel probado.
+- **B5/O8 power-loss/filesystem durability:** no se puede elevar a PASS por elegir SQLite, establecer `synchronous=FULL`, invocar fsync ni observar la opción `barrier`. Se requiere confirmar semántica del kernel vendor y del almacenamiento para el path real, y prueba de crash/power-loss acorde al claim. La captura `fsync_mode=nobarrier` vuelve especialmente importante esa verificación, sin predeterminar el resultado.
+- **O6/O9:** incluso un registro duradero no puede ejercer autoridad de reclasificación; la decisión de propietario sigue manual y separada de negocio/release/readmisión.
+
+### 14.4 Dictamen incremental
+
+La configuración observada no refuta por sí sola una solución B3 limitada a process-crash, pero impide presumir una garantía B5/power-loss desde SQLite o fsync genérico. El nivel de durabilidad reclamado debe ser explícito y no exceder el nivel realmente probado. No seleccionar SQLite ni otra base; no introducir marker/journal/tombstone; no ejecutar pruebas ni nuevas operaciones Termux/POCO.
+
+**Estado:** B3/O1/O2/O5 sigue GAP/UNKNOWN por falta de mecanismo y pruebas de crash/reaping/lectura independiente; B5/O8 sigue GAP/UNKNOWN, con una dependencia de verificación adicional sobre fsync/cache-flush en el kernel/storage vendor. M0 INCOMPLETE; `authorization: NOT_EVALUATED`; protected effects STOP.
