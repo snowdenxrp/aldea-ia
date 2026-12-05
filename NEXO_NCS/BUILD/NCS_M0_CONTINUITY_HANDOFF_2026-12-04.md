@@ -263,3 +263,20 @@ Se consultó GitHub para la rama `ncs-m0-p01g-f1-f3-correction-2026-11-30`:
 **Límites:** la evidencia es de sintaxis y prueba focalizada local sobre el checkout verificado en `c0482758...`. No se ejecutaron la batería completa ni tests circundantes. No se verificó CI exact-SHA para `c0482758...` ni se debe inferir de otros SHAs. No declarar P01-G cerrado ni transferir CI de otro commit.
 
 **Siguiente acción:** continuar desde el siguiente gap registrado en el handoff y los documentos BUILD existentes; no repetir F1–F3, el diagnóstico del tokenizer, la reparación del fixture ni la sincronización local/remota ya completada. Antes de nuevas modificaciones, volver a comprobar rama/HEAD/worktree. Mantener NCS M0 INCOMPLETE y todos los gates conservadores sin promoción.
+
+## DELTA — FAST-FORWARD DOCUMENTAL LOCAL CONFIRMADO (2026-12-04)
+
+El propietario confirmó en Termux:
+- Rama: `ncs-m0-p01g-f1-f3-correction-2026-11-30`.
+- Estado previo: HEAD local `c0482758c0819137be9a371a13ba8f8e5ec8253a`; FETCH_HEAD `c5a46430a5c889f42b672b685921b76ad35f12cf`; worktree limpio; relación antecesor confirmada.
+- `git merge --ff-only FETCH_HEAD` completado correctamente.
+- HEAD local final: `c5a46430a5c889f42b672b685921b76ad35f12cf`; worktree final `CLEAN`.
+- Fast-forward: 2 archivos documentales, 36 inserciones; commits superiores `c5a46430` y `79c2e08d`.
+- GitHub confirmó HEAD remoto `c5a46430a5c889f42b672b685921b76ad35f12cf`, sin divergencia respecto de `c0482758...`. STATUS y este handoff fueron recuperados desde ese HEAD.
+
+**No repetir:** comprobación de rama/limpieza/ancestría previa, fast-forward documental ni lectura de los mismos dos commits. No hubo cambios de código ni re-ejecución del test P01-G en esta sincronización.
+
+**Límites vigentes:** el PASS focalizado P01-G es evidencia local previamente reportada sobre el checkout `c0482758...`; no equivale a batería completa, tests circundantes ni CI exact-SHA. No transferir CI de otros SHAs. P01-G no se declara CLOSED; NCS M0 sigue INCOMPLETE. Conservar P07-C UNKNOWN/BLOCKING, P05 OPEN, P09 OPEN/UNKNOWN, O7 active, O8 UNKNOWN, O9 PARTIAL, E2/E3 PARTIAL, P08 implementation pending, `authorization: NOT_EVALUATED`, commissioning/protected effects STOP y UNKNOWN-STOP.
+
+**Siguiente acción:** continuar desde el siguiente gap técnico M0 ya registrado, reutilizando los diagnósticos y decisiones existentes. No repetir F1–F3, la reparación del fixture ni la sincronización recién completada. Antes de editar, verificar nuevamente rama/HEAD/worktree y usar solo la autorización M0 vigente.
+
