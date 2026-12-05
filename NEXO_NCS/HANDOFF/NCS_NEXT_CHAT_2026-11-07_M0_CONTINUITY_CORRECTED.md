@@ -282,3 +282,14 @@ El propietario ejecutó la captura autorizada en Termux a las `2026-12-05T04:25:
 Esta observación nueva no está ligada retrospectivamente al SHA/ventana de publicación del 2026-11-02: no existe inode/dev histórico para comparar y no se leyó el contenido ni se recalculó hash. Por tanto no demuestra identidad histórica ni continuidad R-OBJ/R-NAME, ni exclusión de escritores. `fsync_mode=nobarrier` se registra como configuración observada, no como veredicto de durabilidad. No hubo fsync, crash ni power-loss test.
 
 **Sin promoción:** B1 UNKNOWN; O8 UNKNOWN; B5 GAP/UNKNOWN; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; E2/E3 PARTIAL; O9 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETO. No seleccionar B2/B3 ni declarar cierre.
+
+
+## 9.11 DELTA — EVALUACIÓN B1/O8, PRECEDENCIA P07 Y CI P01-G (2026-12-05)
+
+La captura read-only del §9.10 aporta por primera vez `st_dev/st_ino`, mount ID/filesystem, kernel y runtime ligados a una sola observación actual del target. Su efecto es parcial: B1 sigue UNKNOWN porque no se observó el objeto coordinador ni continuidad R-OBJ/R-NAME durante adquisición/uso/release/recuperación; O8 sigue UNKNOWN porque la captura no está ligada a la publicación del 2026-11-02 ni demuestra cobertura completa de actores/permisos. B5 continúa GAP/UNKNOWN: no se ejecutó fsync ni prueba crash/power-loss y `fsync_mode=nobarrier` es solo configuración observada. No repetir la captura ni inferir durabilidad.
+
+**Precedencia normativa:** cualquier frase histórica de este handoff que diga que P07 V2.3 no está ratificado queda supersedida por la ratificación expresa P07 V2.2+V2.3, blob `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`, rama `ncs-m0-p07-v22-v23-final-ratification-review-2026-11-27` @ `c8bc045f1eabd584090f99e9c8092f80df433b60`. P07-A/O6/APP-OWNER/retención indefinida están ratificados en blob `6cc5b21448abc3d31e284aebda0d1b7be3e32514`. Estas ratificaciones no seleccionan mecanismo ni cierran gates.
+
+La CI P01-G run `47481071757` aprobó `npm test`, guard independiente y cleanup en exact branch HEAD `d59e2b14...` de la rama aislada P01-G. No se transfiere a este branch ni a otros gates.
+
+**Siguiente acción:** continuar evaluación documental de la composición candidata B2/B3 usando la captura actual como dato de plataforma; no repetir inventarios ni fingerprint, no seleccionar mecanismo por inferencia y no implementar B2/B3 mientras B1/B5 y dependencias sigan UNKNOWN/GAP. Sin operaciones protegidas ni nuevas acciones Termux/POCO.
