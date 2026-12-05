@@ -107,3 +107,90 @@ En la rama separada `ncs-m0-p01g-f1-f3-correction-2026-11-30`, GitHub Actions ru
 
 ---
 
+
+
+## DELTA INCREMENTAL — PRUEBA DE COMPOSICIÓN B2/B3 Y CONDICIONES DE REFUTACIÓN (2026-12-05)
+
+**Base exacta:** rama `ncs-m0-active-closure-2026-11-28`; documento previo blob `1843fc48075738d42b65f285c8b85f43c29af706`; HEAD de rama comprobado antes de esta actualización: `657d3ddd3d08798389150216d497017680fb0793` (compare remoto: identical, 0 ahead / 0 behind).  
+**Tipo:** evaluación documental derivada de los contratos ratificados, la revisión de suficiencia y la trazabilidad O7/P07-C/P05 ya existentes. No reaudita código, no repite captura y no selecciona ni implementa mecanismo.
+
+### 8.1 Descomposición funcional obligatoria
+
+La composición solo puede evaluarse como tres planos distintos; ninguno hereda automáticamente las garantías de los otros:
+
+| Plano | Componente candidato | Garantía que podría aportar | Lo que NO demuestra |
+|---|---|---|---|
+| Resolución/identidad de ruta | dirfd + openat2 (si syscall, flags y binding se verifican en el target) | Anclar la resolución a un directorio y restringir escapes/symlinks durante la apertura | Identidad APP-OWNER, continuidad R-NAME hasta cleanup, ni eliminación condicionada al fd |
+| Exclusión viva | lock kernel por descriptor | Serializar procesos que abren el mismo objeto de lock y cumplen el protocolo | Fencing de escritores que no toman el lock, identidad del objeto protegido o BLOCKED durable |
+| Estado posterior a crash | almacén transaccional persistente, todavía sin seleccionar | Registrar estado fuera de la memoria del proceso y permitir lectura independiente | Durabilidad real sin orden de sincronización demostrado; autoridad O6; protección del namespace externo |
+
+La operación destructiva final continúa siendo el seam crítico: una operación del tipo `unlinkat(dirfd, basename)` sigue seleccionando el objeto por nombre dentro del directorio anclado. El dirfd reduce la ambigüedad del directorio, pero no transforma el basename en una referencia al inode previamente inspeccionado. En el diseño actualmente descrito no existe una primitiva compare-and-unlink ligada al descriptor cuya semántica y disponibilidad estén demostradas en Android/Termux.
+
+**Consecuencia B2:** no se puede aprobar cleanup solo por combinar dirfd y lock. Antes de cualquier cleanup destructivo tendría que demostrarse que (a) APP-OWNER atribuye el objeto exacto y su lifecycle; (b) el seam real del producto está inmediatamente ligado a la operación destructiva efectiva; y (c) ningún actor relevante puede sustituir o alterar el nombre entre la última comprobación y el syscall. Si esa exclusión no se demuestra, la única salida conforme es retener el residuo y permanecer UNKNOWN/BLOCKED. No se autoriza sustituir la brecha con stat/fstat seguido de unlink, token, hash, PID o inspección posterior.
+
+### 8.2 Cobertura O7/P09: condición previa de la exclusión
+
+El lock de kernel solo puede servir como exclusión para el conjunto de participantes que efectivamente convergen en él. La trazabilidad existente ya registra capacidades RAW-1/RAW-2 que pueden operar mediante rutas de archivo configurables sin que la admisión común esté demostrada; el uso sobre el objeto real no está observado y no debe inventarse.
+
+Por tanto:
+- No afirmar que el lock serializa a todos los escritores.
+- No convertir la clasificación RAW en enforcement.
+- No extrapolar la cobertura de callers P09 a todos los actores O7.
+- Mientras quede un actor relevante con capacidad de afectar el perímetro y sin clasificación/enforcement suficiente, el lock no puede ser presentado como fencing completo.
+- Una futura demostración de cobertura tendría que identificar cada ruta de escritura y mostrar su convergencia obligatoria en la admisión, o demostrar una barrera de permisos/aislamiento efectiva para el actor excluido. El mero hecho de que una ruta no apareciera activa en una captura no satisface esa condición.
+
+**Estado derivado:** O7/P09 sigue siendo una dependencia bloqueante de cualquier claim de exclusión universal dentro del perímetro ratificado. No se reabre el inventario: se reutiliza la trazabilidad ya preservada.
+
+### 8.3 B3: secuencia mínima que una futura propuesta tendría que probar
+
+Sin escoger formato, base de datos ni primitiva, cualquier diseño de estado debe probar como mínimo esta semántica:
+
+1. **Antes de cualquier efecto protegido:** la admisión viva está adquirida y el estado persistente que representa la operación en curso quedó confirmado al nivel de durabilidad que se reclama.
+2. **Durante la operación:** el registro no depende de memoria del proceso dueño; la exclusión viva y el estado persistente son mecanismos distintos.
+3. **Terminación inesperada:** si el proceso muere con operación en curso, una invocación independiente interpreta el estado inconcluso como BLOCKED/UNKNOWN; la liberación automática del lock no habilita readmisión.
+4. **Release ambiguo:** si la operación destructiva, el resultado de release o la persistencia del resultado son inciertos, se conserva el residuo y el estado permanece BLOCKED/UNKNOWN.
+5. **Lectura posterior:** ausencia, ENOENT, sustitución, corrupción, ilegibilidad o incompatibilidad del registro no equivalen a estado limpio y no disparan inicialización automática.
+6. **Reclasificación:** salir de BLOCKED requiere expediente por incidente y decisión manual del propietario conforme a O6; ninguna transacción, PID, lock, edad o token puede ejercer esa autoridad.
+7. **Separación O9:** resultado de negocio, resultado de release y elegibilidad/autorización de readmisión se registran y deciden por separado.
+
+Los puntos de corte que deben distinguirse son: crash antes de confirmar el estado de operación en curso; crash después de confirmarlo pero antes/durante el efecto; crash después del efecto pero antes de registrar su resultado; y crash durante la persistencia del resultado. La prueba tendría que cubrir lectura independiente y sincronización de archivo/directorio según el contrato. Un test de proceso no demuestra power-loss; invocar fsync no demuestra por sí solo durabilidad física universal.
+
+**Consecuencia B3:** un almacén transaccional es candidato para representar el estado, no prueba de B3. Si no puede demostrarse la persistencia requerida en el filesystem/target concreto, el sistema no puede degradar el claim: conserva UNKNOWN/BLOCKED. La captura f2fs del 2026-12-05 no resuelve esta obligación y no se repetirá como si fuera una prueba de crash.
+
+### 8.4 Orden de dependencias y criterio de avance
+
+La composición no debe implementarse ni probarse como un paquete monolítico. El orden lógico de suficiencia es:
+
+1. **Identidad y perímetro:** B1/P07-A y activo/auxiliares definidos, sin ambigüedad de root/namespace.
+2. **Cobertura:** O7/P09 demuestra qué participantes están COVERED y cuáles son RAW; ningún claim universal antes de resolver los actores que pueden afectar el activo.
+3. **Admisión:** solo entonces puede evaluarse si un lock por descriptor serializa realmente a los participantes COVERED.
+4. **Operación B2:** APP-OWNER y seam real prueban atribución del objeto afectado; si la sustitución no puede prevenirse dentro del modelo de actores, no se ejecuta cleanup.
+5. **Estado B3:** registro persistente, crash cutpoints, lectura independiente, fail-closed y sincronización se prueban separadamente.
+6. **Integración:** O9 mantiene separados commit de negocio, release y readmisión; P05/P07 solo se reevalúan con evidencia de cada obligación.
+
+No se afirma que el orden sea una nueva autorización de implementación. Es una dependencia de prueba para evitar que un resultado parcial (por ejemplo, openat2 disponible o flock funcional) se presente como suficiencia compuesta.
+
+### 8.5 Condiciones de refutación del candidato compuesto
+
+La composición queda descartada como solución suficiente —aunque sus componentes funcionen aisladamente— si se demuestra cualquiera de estas condiciones:
+
+- un actor relevante puede mutar el objeto o namespace sin pasar por la misma admisión y sin una barrera efectiva que lo excluya;
+- dos participantes pueden adquirir locks sobre objetos distintos a través del mismo nombre lógico;
+- la operación destructiva puede afectar un sustituto distinto del objeto APP-OWNER atribuido;
+- un crash libera el lock y permite readmisión sin consultar estado persistente confirmado;
+- el registro ausente, ilegible, sustituido o corrupto se interpreta como limpio, se recrea automáticamente o permite adquirir;
+- el estado BLOCKED no sobrevive al nivel de fallo que el sistema afirma tolerar;
+- la ruta de release permite cleanup cuando la atribución es ambigua o cuando el objeto protegido sufriría desplazamiento/nlink no permitido.
+
+Si cualquiera aparece, no se busca un fallback más débil. Se retiene el residuo, UNKNOWN/BLOCKED y M0 INCOMPLETE.
+
+### 8.6 Dictamen incremental
+
+- **B2/O4:** continúa UNKNOWN/BLOCKING. dirfd/openat2 + lock no demuestra APP-OWNER ni el seam destructivo replacement-safe.
+- **B3/O1/O2/O5:** continúa GAP/UNKNOWN. el almacén transaccional no está seleccionado y su durabilidad/crash behavior no está probado.
+- **O7/P09:** continúa UNKNOWN/OPEN; el lock solo podría cubrir participantes demostrablemente convergentes.
+- **B5/O8:** continúa GAP/UNKNOWN; no se infiere durabilidad desde el fingerprint/mount actual.
+- **Mecanismo seleccionado:** NINGUNO.
+- **Próxima acción única:** construir una matriz de obligaciones y evidencia por cada seam B2/B3 usando los oráculos ratificados ya existentes, y determinar si existe una vía verificable sin operación name-bound insegura. Si no existe, registrar imposibilidad dentro de R1 y mantener STOP, sin implementar.
+
+**No repetición:** no rehacer fingerprint, censo O7/P09, auditoría del snapshot `d8b5ca8`, comparación general de familias, ni pruebas Termux/POCO. No tocar código, tests, workflows, PR #110/#111, stores ni dispositivo. Esta delta no declara PASS, TESTED, CI-VERIFIED, ESTABLISHED ni cierre de gate.
