@@ -76,3 +76,34 @@ No se escoge una base de datos ni se autoriza un formato de estado. La composici
 ## 7. No ejecución
 
 No se modificó código, tests, workflows, configuración, PR #110/#111, Termux/POCO ni stores. No se ejecutaron tests, CI, syscalls, benchmark ni experimento filesystem. Esta evaluación no declara PASS, PASS_GATE, CI-VERIFIED, ESTABLISHED ni cierre de M0.
+
+
+## DELTA PRIORITARIA — P07 V2.2+V2.3 RATIFICADO; B1/O8 CAPTURA EVALUADA; P01-G CI (2026-12-05)
+
+### Precedencia normativa corregida
+La frase histórica en esta rama que dice que P07 V2.3 no está autorizado queda SUPERADA por la decisión expresa del propietario:
+- Ratificación P07 V2.2 + delta V2.3: blob `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`, rama `ncs-m0-p07-v22-v23-final-ratification-review-2026-11-27`, HEAD verificado `c8bc045f1eabd584090f99e9c8092f80df433b60`.
+- Decisiones P07-A / O6 / APP-OWNER / retención indefinida: blob `6cc5b21448abc3d31e284aebda0d1b7be3e32514` en la misma rama.
+- Perímetro protegido O7/P07: blob `ddb026275b64027f9fc95aab3861ed0614143c34`.
+La ratificación es documental y no selecciona mecanismo, no declara COVERED a ningún actor sin evidencia y no cierra P05/P07/P09/O7/O8/E2/E3. Mantener `authorization: NOT_EVALUATED`, commissioning/protected effects STOP y UNKNOWN-STOP.
+
+### Captura read-only B1/O8 del 2026-12-05 — efecto clasificatorio
+Se reutiliza la captura ya preservada en el handoff §9.10; no repetirla:
+- Target `$HOME/.nexo-continuity.json`: `st_dev=65109`, `st_ino=626506`, regular/no-symlink en checks anterior/posterior, modo `0600`, UID/GID `10378:10378`, tamaño 283; tupla observada igual antes/después.
+- Filesystem/mount: f2fs, bloque 4096, mount ID 11996, parent 10617, device 254:85, mountpoint `/data`, opciones `rw,nosuid,nodev,noatime`, super options incluyen `fsync_mode=nobarrier` y `barrier`; namespace `mnt:[4026536145]`.
+- Entorno: Android 16/API 36; POCO fingerprint `POCO/rodin_global/rodin:16/BP2A.250605.031.A3/OS3.0.304.0.WOJMIXM:user/release-keys`; kernel `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k`; UID/GID 10378; SELinux `u:r:untrusted_app_27:s0:c122,c257,c512,c768`; Node 26.4.0 arm64; CapEff 0; seccomp 2.
+- La captura no leyó bytes/contenido ni realizó escrituras. No está ligada retrospectivamente al SHA/ventana de publicación del 2026-11-02; no demuestra continuidad histórica R-OBJ/R-NAME, identidad del objeto coordinador, fsync(file)/fsync(directory), crash ni power-loss.
+
+**Clasificación:** fingerprint actual del target = evidencia parcial nueva; B1 sigue UNKNOWN porque no liga identidad del coordinador ni continuidad R-OBJ/R-NAME en operaciones relevantes. O8 sigue UNKNOWN porque falta vínculo al SHA/ventana del despliegue y cobertura completa de actores/permisos. B5 sigue GAP/UNKNOWN; no inferir durabilidad de las opciones de montaje.
+
+### P01-G — CI de rama aislada, sin transferencia de gate
+En la rama separada `ncs-m0-p01g-f1-f3-correction-2026-11-30`, GitHub Actions run [47481071757](https://github.com/snowdenxrp/aldea-ia/actions/runs/47481071757) terminó SUCCESS en exact branch HEAD `d59e2b14f5870470da7dc72d9b5a42a75ad7f263`; `npm test`, guard P01-G independiente y bounded temporary cleanup fueron SUCCESS. Este resultado no se atribuye a SHA `1207d091...`, no se transfiere a la rama activa de cierre ni cierra P01-G sin sus restantes criterios de aceptación.
+
+### Siguiente unidad / no repetición
+- Reutilizar la captura B1/O8; no repetir el fingerprint ni solicitar otra ronda genérica de Termux.
+- Continuar evaluación documental de la composición candidata contra B2/B3 y los criterios ratificados, sin seleccionar mecanismo por inferencia. La revisión de suficiencia existente concluyó que ningún candidato individual demuestra B2+B3+dependencias y que la composición dirfd/openat2 + lock de kernel + estado transaccional sigue siendo solo hipótesis de investigación.
+- No iniciar implementación B2/B3 ni operaciones en Termux/POCO, objeto protegido, bootstrap, cleanup, readmisión, commissioning o efectos protegidos sin autorización específica.
+- Gates sin promoción: P05 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; B1 UNKNOWN; B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; B5 GAP/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; NCS M0 INCOMPLETE.
+
+---
+
