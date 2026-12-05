@@ -4695,3 +4695,36 @@ Revisión acotada del código actual: el tokenizer elimina comentarios como triv
 El HEAD `1207d091...` es un checkpoint documental posterior al código; no tiene check-runs ni combined status asociados. El workflow `.github/workflows/nexo-deterministic-tests.yml` (blob `16c855ad89850a37a1131156f8bddddb86bbedb8`) incluye `workflow_dispatch` y ejecuta `npm test`, el guard P01-G independiente y bounded temporary cleanup. Su filtro de push no incluye esta rama actual; por tanto, la validación del HEAD actual debe solicitarse por dispatch manual seleccionando exactamente esta rama y verificando que el run devuelva `head_sha=1207d091...`. No se ha ejecutado todavía esa batería en este checkpoint.
 
 **Siguiente paso único:** ejecutar el workflow determinista por `workflow_dispatch` sobre la rama actual; revisar el SHA exacto y los tres pasos. No repetir F1–F3, R-TEST-10/11, tokenizer, fixture, fast-forward ni comparación local/remota. Mantener P01-G OPEN hasta evidencia CI exact-SHA aplicable y revisión de los demás requisitos vigentes; P09 OPEN/UNKNOWN y M0 INCOMPLETE.
+
+
+## DELTA — P01-G TEMPLATE INTERPOLATION REVIEW FIX PREPARED; SECOND REVIEW PENDING (2026-12-05)
+
+### Reconciled branch and exact patch
+- Branch: `ncs-m0-p01g-template-interpolation-fix-2026-12-05`.
+- Reconciled starting HEAD: `2eb45d26adc3a5c240201ff3eaa2817f6d2f14cc`; GitHub compare initially confirmed identical.
+- Code/test commits added:
+  - `0da5e99d4de9b3bf4739472898e766f911375bc6`: remove redundant `hadInterpolation` branch and report an unterminated interpolation when a nested template scan ends inside an interpolation.
+  - `d347443639cfb62a257c437dbe01944ce343b822`: permanent E1–E8 malformed-input fail-closed assertions and R–U escape-parity fixtures.
+- Guard path: `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`.
+- Guard blob at code/test tip: `f3c64601ec9dfb2eba192fd4b6b9f63434863ae4`.
+- Only this one code/test file changed in the two-commit code patch. No runtime, workflow, dependency, or production caller changes.
+
+### Claude review disposition and owner decisions
+- Independent review of the scanner baseline returned **REQUEST CHANGES**. No bypass/false negative was found in the cases exercised; the review requested permanent malformed-input assertions and a corrected diagnostic.
+- H-1 accepted: E1–E8 are now permanent `assert.throws` fixtures.
+- H-2 accepted: redundant variable/branch removed; E2 additionally asserts the unterminated-interpolation diagnostic.
+- R–U escape-parity cases promoted into permanent fixtures.
+- H-3 accepted as a documented pre-existing false positive (`obj.import(x)` may be treated as computed loader); do not change scanner behavior.
+- H-4 accepted as a documented recursion-depth limitation (very deep nesting can throw RangeError; fail-closed); do not rewrite recursion.
+- H-5: exclude broken predecessor `d3a0b48b` as valid evidence; retain corrected scanner baseline `1322a8e8`.
+- Full adjudication and exact-SHA second-review request: `NEXO_NCS/BUILD/NCS_M0_P01G_TEMPLATE_INTERPOLATION_REVIEW_ADJUDICATION_AND_SECOND_REVIEW_REQUEST_2026-12-05.md`.
+
+### Verification boundary / next action
+- GitHub compare confirms the branch contains the two code/test commits above plus this documentation checkpoint, with no divergence from the reconciled base.
+- Three adjacent workflows started on code/test SHA `d347443639cfb62a257c437dbe01944ce343b822`; they do not run the P01-G guard or full `npm test`, and cannot be used as acceptance evidence.
+- No local focused guard run, full `npm test`, or exact-SHA CI acceptance is claimed.
+- Claude's second independent review of the exact diff through `d347443639cfb62a257c437dbe01944ce343b822` is pending. After review: resolve any requested changes, then execute the focused guard and broader tests on the final code/test SHA, and obtain applicable exact-SHA CI.
+- Do not repeat the A–AD matrix, 209-file comparison, old tokenizer diagnosis, F1–F3, regex fixture repair, or earlier caller search absent new contradictory evidence.
+
+### Gates and safety
+P01-G remains OPEN pending second review and exact validation. P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending. `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP. NCS M0 remains INCOMPLETE. No M1, STEP 7, device/Termux/POCO, YubiKey, commissioning, or protected effects.
