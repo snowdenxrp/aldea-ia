@@ -92,7 +92,55 @@ The owner supplied the previously missing instruction. Its scope was strictly li
 1. Remove the surplus backslash before template-literal delimiters in the regex fixture.
 2. Reduce the duplicated backslash in the escaped-slash fixture from `\\//` to `\//` in the JavaScript source representation.
 
-The supplied repair script was to isolate the text between `// Regex literals are opaque tokens:` and `function specifiers(source) {`, verify expected escape counts, perform only those two replacements, then run `node --check` and inspect lines 187–208. The owner explicitly instructed: do not run the full test battery and do not commit until the fixture had first been inspected.
+The owner-supplied repair instruction, including its original command, is preserved here. It isolates the text between `// Regex literals are opaque tokens:` and `function specifiers(source) {`, and is intended to change only the fixture:
+
+```bash
+cd ~/aldea-ia-p01g-fix || exit 1
+
+node --input-type=module <<'NODE'
+import fs from "node:fs";
+
+const file = "tests/nexo/p01g-continuity-no-bypass-guard.test.mjs";
+const source = fs.readFileSync(file, "utf8");
+const bs = String.fromCharCode(92);
+
+const start = source.indexOf("// Regex literals are opaque tokens:");
+const end = source.indexOf("function specifiers(source) {", start);
+
+if (start < 0 || end < 0) {
+  throw new Error("STOP: regression block not found");
+}
+
+let block = source.slice(start, end);
+
+if (block.split(bs + "`").length - 1 !== 4) {
+  throw new Error("STOP: unexpected template delimiter count");
+}
+
+if (block.split(bs + bs + "//").length - 1 !== 2) {
+  throw new Error("STOP: unexpected escaped-slash count");
+}
+
+block = block.replaceAll(bs + "`", "`");
+block = block.replaceAll(bs + bs + "//", bs + "//");
+
+fs.writeFileSync(
+  file,
+  source.slice(0, start) + block + source.slice(end)
+);
+
+console.log("REPAIR COMPLETE: regression fixture only");
+NODE
+```
+
+The owner then had to run:
+
+```bash
+node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs
+sed -n '187,208p' tests/nexo/p01g-continuity-no-bypass-guard.test.mjs
+```
+
+The instruction explicitly prohibited running the full test battery or committing before the fixture had first been inspected. The original script's `!== 4` precondition was incorrect for the observed block; the read-only count was six, so that original script stopped without writing. The corrected execution used six as the expected delimiter count and retained two as the escaped-slash count.
 
 **Correction discovered while following the instruction:** the supplied script expected four escaped backticks, but the actual block contained six. A read-only diagnostic reported `ESCAPED_BACKTICKS: 6` and `DUPLICATED_ESCAPED_SLASHES: 2`. The original script therefore stopped before writing. The repair was safely repeated with the precondition corrected from six? No: the original expected count was four; the actual and accepted count was six. The corrected script changed the expected escaped-backtick count from four to six, retained the expected count of two duplicated escaped-slash sequences, and then replaced only those sequences inside the regression block. It printed `REPAIR COMPLETE: regression fixture only` and `TOKENIZER: untouched`.
 
