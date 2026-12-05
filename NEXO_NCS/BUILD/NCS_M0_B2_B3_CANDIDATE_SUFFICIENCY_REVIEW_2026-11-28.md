@@ -275,3 +275,30 @@ Aunque se demostrara serialización B2, eso no satisface B3. La terminación lib
 - **No implementar:** mantener el límite documental actual mientras B1/B5/O7 y los seams sigan abiertos.
 
 Esta precisión no cambia ningún gate ni autorización. No declara imposibilidad absoluta, no autoriza pruebas y no crea una alternativa más débil.
+
+
+## DELTA — COBERTURA DE ACTORES: CONDICIÓN NO SATISFECHA CON LA EVIDENCIA EXISTENTE (2026-12-05)
+
+Se aplica la matriz anterior a la trazabilidad O7/P07-C/P05 ya existente; no se repite el inventario.
+
+Fuente canónica: `NEXO_NCS/BUILD/NCS_M0_O7_P07C_P05_TRACEABILITY_EVALUATION_2026-11-27.md`, blob `b9e31dbf128992818ca829214a1404d3879dec30` (snapshot de código declarado `d8b5ca8720908d926acc18130614cce132a43b5d`). Esa evaluación clasifica:
+- RAW-1 (`scripts/assistants.mjs`): capacidad estática confirmada para dirigir `fs.writeFile()` al path Continuity mediante `NEXO_LUMINA_MEMORY_PATH`; admisión común no demostrada; uso sobre el objeto real no observado.
+- RAW-2 (`scripts/simulate.mjs` / `persistState()`): capacidad estática confirmada para persistir a un path suministrado; caller de producción y admisión común no demostrados.
+- Callers Nexo de Continuity: varias queries path-based y seams de Chronicle sin admisión común demostrada en la evaluación.
+- Loaders dinámicos/consumidores externos: UNKNOWN bajo el límite P09 ratificado.
+
+### 11.1 Resultado de la prueba de cobertura
+
+Con esta evidencia no puede afirmarse que todos los actores capaces de afectar el perímetro estén COVERED ni que exista una barrera efectiva que impida a RAW-1/RAW-2 alcanzar el activo. La ausencia de uso observado en una captura no elimina la capacidad estática ni demuestra exclusión sostenida. El lock por descriptor, incluso si se demostrara funcional, no serializaría rutas que no lo adquieren.
+
+**Resultado:** la precondición de SERIALIZATION completa para B2 no está satisfecha. Esto no prueba que sea imposible corregir la cobertura; prueba que la composición no puede reclamar hoy ese gate. No se repite el censo ni se atribuye uso runtime a RAW-1/RAW-2.
+
+### 11.2 Siguiente dependencia real
+
+Antes de reconsiderar un lock como base de gate, debe existir evidencia de una de estas dos condiciones dentro del perímetro ratificado:
+1. las rutas RAW relevantes quedan obligatoriamente detrás de la misma admisión que el cleanup; o
+2. una barrera de permisos/aislamiento efectiva impide que esas rutas modifiquen el activo/namespace protegido.
+
+La solución deberá cubrir además los callers/queries y seams de Chronicle ya enumerados en la trazabilidad, sin reabrir su inventario. Si no puede demostrarse ninguna condición, el claim permanece UNKNOWN/STOP y el residuo se conserva. Los loaders dinámicos/consumidores externos siguen UNKNOWN; no se hace claim universal fuera del universo P09.
+
+No se autoriza ni se ejecuta aquí modificación de código, tests, workflows, dispositivo, stores o PRs. La evidencia de esta sección es una reconciliación documental del registro O7 ya existente.
