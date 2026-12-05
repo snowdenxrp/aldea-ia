@@ -280,3 +280,16 @@ El propietario confirmó en Termux:
 
 **Siguiente acción:** continuar desde el siguiente gap técnico M0 ya registrado, reutilizando los diagnósticos y decisiones existentes. No repetir F1–F3, la reparación del fixture ni la sincronización recién completada. Antes de editar, verificar nuevamente rama/HEAD/worktree y usar solo la autorización M0 vigente.
 
+
+
+## DELTA — P01-G RECONCILIACIÓN LOCAL/REMOTA Y VALIDACIÓN EXACT-SHA (2026-12-05)
+
+**Evidencia del propietario (Termux):** branch `ncs-m0-p01g-f1-f3-correction-2026-11-30`; HEAD `1207d091637bc781879a6c15154f0f8fdfbb4652`; sin paths modificados en `git status --short --branch`; tracking ref local reportó `ahead 4`; blob del test `a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265`.
+
+**Comprobación GitHub:** compare de HEAD local contra rama remota real = `identical`, ahead 0 / behind 0; blob remoto del test = `a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265`. La tracking ref `origin` es obsoleta. No hacer operaciones de sincronización por el `ahead 4`.
+
+**Integridad de correcciones previas:** el guard actual conserva R-TEST-10/11 mediante tokenización (comentarios descartados como trivia), resolución URL de archivo y fixtures de regresión para comentarios, query/fragment y percent-encoding. No volver a inspeccionar ni restaurar el código del commit antiguo `412a062...`; sus correcciones ya están representadas en la versión actual.
+
+**CI:** HEAD `1207d091...` es documental y no tiene runs/status asociados. Workflow `.github/workflows/nexo-deterministic-tests.yml`, blob `16c855ad89850a37a1131156f8b8ddddb86bbedb8`, admite `workflow_dispatch`; el push filter no incluye esta rama. Próxima acción: disparar manualmente el workflow en esta rama y exigir `head_sha=1207d091...`, con éxito de `npm test`, guard P01-G independiente y bounded temporary cleanup. Aún no se ejecutó en este checkpoint.
+
+No se repiten tokenizer, fixtures, F1–F3, R-TEST-10/11 ni reconciliación de refs. No se cambia código ni se altera el worktree. P01-G permanece OPEN hasta CI exact-SHA y cumplimiento de los demás criterios; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; NCS M0 INCOMPLETE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP.
