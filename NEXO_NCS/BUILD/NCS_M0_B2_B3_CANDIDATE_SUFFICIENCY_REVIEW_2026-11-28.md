@@ -238,3 +238,40 @@ Si cualquiera aparece, no se busca un fallback más débil. Se retiene el residu
 5. Solo después de resolver esas dependencias puede evaluarse el resultado compuesto. Ningún PASS_CARAC, DETECTION_ONLY, RETENTION_VERIFIED o SERIALIZATION parcial se eleva por sí solo a PASS_GATE.
 
 **Dictamen de la matriz:** no existe todavía evidencia de producto para ninguno de estos seams en el target actual. La matriz hace explícita la evidencia futura requerida; no cambia los gates ni autoriza harness, tests, CI, syscalls, Termux/POCO, cleanup, readmisión o efectos protegidos. Mecanismo seleccionado: NINGUNO. NCS M0: INCOMPLETE.
+
+
+## DELTA — FRONTERA DE VIABILIDAD: SERIALIZACIÓN COMPLETA VS. COMPARE-AND-UNLINK (2026-12-05)
+
+Esta precisión evita dos conclusiones extremas incorrectas: (a) afirmar que dirfd/openat2 por sí solo hace seguro cleanup; y (b) afirmar que B2 es imposible únicamente porque no se haya identificado una syscall portable compare-and-unlink.
+
+### 10.1 Vía teórica admisible para B2
+
+P07 V2.3 permite que `SERIALIZATION` contribuya a PASS_GATE únicamente cuando el alcance completo del claim está demostrado. Por tanto, una operación name-bound no queda automáticamente descartada si el producto demuestra que **todos** los actores capaces de modificar el nombre/namespace relevante están serializados por la misma frontera durante toda la ventana crítica: última verificación → syscall destructiva. La prueba debe estar en el seam real y conservar APP-OWNER, R-OBJ/R-NAME y centinelas.
+
+Esto es una condición estricta, no una aprobación del diseño actual. Requiere simultáneamente:
+- identidad estable del objeto de lock y ausencia de división entre locks distintos bajo el mismo nombre (P07-12);
+- ciclo de vida y referencias fd completamente caracterizados (P07-13);
+- todos los participantes que pueden alterar el namespace dentro de la admisión, o una barrera efectiva demostrada para los demás;
+- actor class fijada antes de cada subcaso; RAW se caracteriza y no hereda enforcement;
+- seam interno instrumentable para P07-05/06/19 y prueba de que la syscall afectó el objeto atribuido.
+
+El lock de kernel puede contribuir a la serialización de participantes COVERED, pero no impone cumplimiento a un actor que no lo adquiere. dirfd/openat2 puede anclar resolución, pero no sustituye la exclusión de mutadores ni demuestra R-NAME. Si cualquiera de las condiciones falla, la vía SERIALIZATION no está disponible para ese claim; se retiene el residuo.
+
+### 10.2 Estado actual frente a esa vía
+
+La trazabilidad O7/P09 ya documenta RAW-1/RAW-2 como capacidades estáticas de escritura por rutas configurables sin admisión común demostrada. No se afirma que hayan modificado el store real; sí impiden afirmar hoy que todos los escritores relevantes son COVERED. La captura puntual sin alias activo no elimina la capacidad estática ni prueba exclusión sostenida.
+
+Por tanto, la composición no está refutada como posibilidad abstracta, pero **no es actualmente suficiente ni implementable como garantía B2** con la evidencia disponible. La dependencia bloqueante no es simplemente “falta probar flock”: es demostrar cobertura/enforcement del perímetro y el seam destructivo real bajo esa cobertura.
+
+### 10.3 B3 es una obligación separada
+
+Aunque se demostrara serialización B2, eso no satisface B3. La terminación libera la exclusión viva según la semántica del lock; una invocación independiente debe encontrar un registro persistente de operación inconclusa/BLOCKED y no inferir permiso a partir de la liberación. El almacén transaccional solo sería suficiente si demuestra orden durable, cutpoints, lectura independiente y fail-closed ante pérdida/sustitución/ilegibilidad. O6 permanece manual y O9 conserva separadas las tres decisiones.
+
+### 10.4 Decisión incremental
+
+- **B2:** viable solo condicionalmente mediante prevención o SERIALIZATION completa y demostrada. El estado actual O7/P09 y los seams no satisfacen esa condición; B2 permanece UNKNOWN/BLOCKING.
+- **B3:** independiente de B2; sigue GAP/UNKNOWN hasta evidencia de estado durable y crash/recovery conforme a O1/O2/O5/O6/O9.
+- **No seleccionar:** no hay base para elegir dirfd/openat2, flock/OFD ni SQLite; ninguno se ha validado en el target ni frente al perímetro completo.
+- **No implementar:** mantener el límite documental actual mientras B1/B5/O7 y los seams sigan abiertos.
+
+Esta precisión no cambia ningún gate ni autorización. No declara imposibilidad absoluta, no autoriza pruebas y no crea una alternativa más débil.
