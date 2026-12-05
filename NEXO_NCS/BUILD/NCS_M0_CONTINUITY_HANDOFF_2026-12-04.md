@@ -246,3 +246,20 @@ Se consultó GitHub para la rama `ncs-m0-p01g-f1-f3-correction-2026-11-30`:
 10. Gates conservadores sin promoción: P07-C UNKNOWN/BLOCKING; P05 OPEN (P05-C policy ratified no equivale a cierre); P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 decision recorded/implementation pending; C3/G2 closed bajo la regla nlink registrada; NCS M0 INCOMPLETE.
 
 **DO-NOT-REPEAT:** diagnóstico del literal regex, diseño/implementación de `canStartRegex(tokens)`, scanner de regex y fixture, corrección de delimitadores/slashes del fixture, F1–F3, inspección fuente ya documentada, lectura masiva del árbol BUILD. Reabrir solo ante delta verificable de SHA, nueva superficie concreta, test/CI contradictorio ligado a SHA o nueva decisión explícita del propietario.
+
+## DELTA — FAST-FORWARD LOCAL RECUPERADO Y P01-G FOCUSED PASS (2026-12-04)
+
+**Verificación remota directa:** la rama `ncs-m0-p01g-f1-f3-correction-2026-11-30` fue comparada contra `c0482758c0819137be9a371a13ba8f8e5ec8253a`; GitHub devolvió `identical`, `ahead_by=0`, `behind_by=0`. El HEAD remoto de la rama es, por tanto, `c0482758c0819137be9a371a13ba8f8e5ec8253a`.
+
+**Evidencia local proporcionada por el propietario en Termux:**
+- Fast-forward completado desde `2213084ed284a03318f7418e4ff165ba9ce89aa3` hasta `c0482758c0819137be9a371a13ba8f8e5ec8253a`; se incorporaron 12 commits, sin merge commit ni reescritura de historial.
+- `git status --short --branch` quedó limpio y alineado con la rama de seguimiento, sin `ahead/behind`.
+- `node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`: PASS.
+- `node tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`: PASS; salida: `P01-G no-bypass architecture guard passed for canonicalized static, literal-dynamic, and literal CommonJS imports across all declared product roots.`
+- El blob del test en el HEAD remoto es `a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265`.
+
+**Reconciliación:** el bloqueo del primer fast-forward se debió a que el índice local conservaba el blob anterior `c7320939...` mientras el archivo de trabajo ya contenía `a5e5d2e6...`. Se hizo `git add` únicamente del test después de comprobar que el archivo coincidía con el blob remoto; la comparación staged contra la rama remota quedó vacía. El fast-forward posterior terminó correctamente.
+
+**Límites:** la evidencia es de sintaxis y prueba focalizada local sobre el checkout verificado en `c0482758...`. No se ejecutaron la batería completa ni tests circundantes. No se verificó CI exact-SHA para `c0482758...` ni se debe inferir de otros SHAs. No declarar P01-G cerrado ni transferir CI de otro commit.
+
+**Siguiente acción:** continuar desde el siguiente gap registrado en el handoff y los documentos BUILD existentes; no repetir F1–F3, el diagnóstico del tokenizer, la reparación del fixture ni la sincronización local/remota ya completada. Antes de nuevas modificaciones, volver a comprobar rama/HEAD/worktree. Mantener NCS M0 INCOMPLETE y todos los gates conservadores sin promoción.
