@@ -1,3 +1,21 @@
+## DELTA — P01-G REGEX FIXTURE REPAIR, FOCUSED TEST PASS, AND REMOTE PRESERVATION (2026-12-04)
+
+Se actualizó el guard P01-G en la rama aislada `ncs-m0-p01g-f1-f3-correction-2026-11-30`:
+- Código/tests commit: `890195980ceac813b4ae7cccd07136589f842250`.
+- Archivo: `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`.
+- Blob: `a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265`.
+- El cambio conserva `canStartRegex(tokens)`, el branch de regex-literal dentro de `tokenize()` y el fixture de regresión. La reparación de delimitadores/slash fue exclusiva del fixture; el tokenizer no se alteró durante esa reparación.
+
+El propietario confirmó en Termux: `node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` PASS (`NODE_CHECK_EXIT=0`); `git diff --check` PASS (`DIFF_CHECK_EXIT=0`); y `node tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` PASS (`P01G_TEST_EXIT=0`), con el mensaje de éxito del architecture guard para imports estáticos, dinámicos literales y CommonJS literales dentro de los product roots declarados.
+
+La instrucción omitida del propietario quedó incorporada y actualizada en [NCS_M0_CONTINUITY_HANDOFF_2026-12-04.md](BUILD/NCS_M0_CONTINUITY_HANDOFF_2026-12-04.md), commit `6445a194674e0f889c192ef56f6d1d56401ef813` (posteriormente aclarado por un commit documental adicional). La instrucción limitaba la reparación al fixture; el script original esperaba 4 delimitadores escapados, pero el diagnóstico read-only encontró 6 y 2 patrones de slash duplicada. El script original se detuvo sin escribir; la corrección con precondición 6/2 se aplicó y se verificó.
+
+**Límites:** no se ejecutó la batería completa ni los tests circundantes. No hay status/check-run CI de P01-G para `89019598...`; las ejecuciones de workflows devueltas para el push no son evidencia de la prueba determinista P01-G. No transferir CI de otros SHAs. El trabajo local de Termux aún debe compararse byte a byte con el blob remoto antes de sincronizarlo; no descartar ni restaurar el archivo local.
+
+El estado global no cambia: P01-G tiene validación local enfocada, pero exact-SHA CI y validación más amplia siguen pendientes; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETE**.
+
+---
+
 ## DELTA — SOLICITUD DE REVISIÓN ADVERSARIAL P01-G R-TEST-10/R-TEST-11 (2026-11-30)
 
 Se preparó un encargo read-only para Claude sobre la corrección del scanner en código/tests SHA `412a062b74f03b2662b34d5011887fcccaf8ba2c`. Alcance: trivia/comentarios de loaders literales, canonicalización URL, self-tests, límites de parser y claim P09. No autoriza cambios ni operaciones de dispositivo.
