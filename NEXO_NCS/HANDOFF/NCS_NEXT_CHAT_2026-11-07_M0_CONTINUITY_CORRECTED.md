@@ -390,3 +390,11 @@ Dictamen: B3 bootstrap NO AUTORIZADO/NO DEFINIDO. No es imposibilidad técnica. 
 Separación de evidencia: B3-PROC (BLOCKED confirmado, process kill/reaping, lector independiente) solo demuestra process-crash; B5-POWER necesita expediente y prueba de pérdida de energía separados. B3-PROC no puede iniciar mientras falten preprovisión autorizada, objeto/mecanismo y cobertura O7/P09. No crear fixtures que se presenten como evidencia de producto; harness-only futuro debe etiquetarse así.
 
 No repetir inventarios O7/R1/fingerprint. No tests/CI/syscalls/Termux/POCO/bootstrap/cleanup/readmission. Gates: B2/O4 UNKNOWN/BLOCKING; B3 GAP/UNKNOWN; B5/O8 GAP/UNKNOWN; O7/P09 UNKNOWN/OPEN; P05 OPEN; P07-C UNKNOWN/BLOCKING; authorization NOT_EVALUATED; protected effects STOP; M0 INCOMPLETE.
+
+### 9.21 Propuesta de decisión B3 separando D0/D1/D2 — 2026-12-05
+
+BUILD §17 añade una ficha NO RATIFICADA para evitar confundir tres niveles: D0 revisión documental; D1 implementación de un diseño B3 seleccionado con branch/SHA/superficies/pruebas acotados; D2 preprovisión operacional real ligada a target/root/objeto/actor/ventana/operaciones/evidencia exactos. D0 no concede D1; D1 no concede D2. Los campos UNSET o ambiguos mantienen NO AUTORIZADO/UNKNOWN-STOP.
+
+La ficha no elige DB/marker/SQLite ni otro mecanismo, no fija root/target, no concede permisos y no cambia el contrato. Invariantes: normal read/verify-only; falta/corrupción/ilegibilidad/sustitución => UNKNOWN/BLOCKED; no autocreación; O6 manual; B3-PROC distinto de B5-POWER. No se ejecutaron código/tests/CI/Termux/POCO/syscalls/bootstrap/cleanup/readmission ni escrituras de producto.
+
+**Siguiente acción única:** revisión explícita del propietario de BUILD §17. Hasta entonces no implementar ni preprovisionar B3; avanzar solo por otros gaps M0 con evidencia y autoridad existentes. Gates sin cambio; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.

@@ -523,3 +523,75 @@ B3-PROC no puede comenzar aún: faltan autorización de preprovisión, selecció
 - authorization: NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
 
 No se repitieron inventarios O7/R1/fingerprint, ni se ejecutaron tests, CI, syscalls, Termux/POCO, bootstrap, cleanup o readmisión. No se seleccionó objeto ni mecanismo.
+
+## 17. PROPUESTA DE DECISIÓN DEL PROPIETARIO — B3 (BORRADOR NO RATIFICADO)
+
+**Clasificación:** propuesta documental para revisión del propietario. **NO RATIFICADA. NO ES AUTORIZACIÓN DE IMPLEMENTACIÓN NI DE OPERACIÓN.**
+
+### 17.1 Propósito y límites
+
+Esta sección convierte los requisitos de §16.3 en un instrumento explícito de decisión, sin volver a investigar las ratificaciones ya contrastadas y sin seleccionar un objeto, formato, almacenamiento o mecanismo. Su único resultado actual es dejar claro qué decisión faltaría y separar tres permisos que no deben inferirse uno del otro:
+
+- **D0 — revisión documental:** autorizar o rechazar que se siga elaborando/comparando documentación. No permite código, tests, CI, acceso al dispositivo, escrituras ni creación de objetos.
+- **D1 — implementación:** autorización futura, separada y específica, para implementar un diseño B3 previamente seleccionado. Debe identificar diseño, alcance de código, branch/base SHA, archivos/superficies permitidas y pruebas permitidas. No autoriza tocar el target real, crear/preprovisionar el registro ni ejecutar efectos protegidos.
+- **D2 — preprovisión operacional:** autorización futura, separada y ligada a una operación concreta para crear el objeto real. Debe identificar target, root, identidad exacta del objeto/perímetro, actor humano, ventana, operaciones de escritura exactas y evidencia pre/post. No se deriva de D0, D1, “continúa” ni de una ratificación genérica.
+
+Una decisión puede conceder D0 sin D1/D2. D1 no concede D2. Si los campos necesarios están vacíos, son ambiguos o contradicen una decisión vigente, el resultado es NO AUTORIZADO / UNKNOWN-STOP.
+
+### 17.2 Ficha mínima que el propietario tendría que completar
+
+**Identidad de decisión**
+- ID de decisión: UNSET.
+- Fecha y actor humano que decide: UNSET.
+- Fuente verificable de autoridad del actor: UNSET.
+- Resultado: NO DECIDIDO (opciones: rechazar / D0 documental / D1 implementación / D2 preprovisión operacional).
+
+**Objeto y alcance B3**
+- Finalidad exclusiva: registro de coordinación B3 para estado inconcluso/BLOCKED; no crear ni modificar Continuity.
+- Identidad lógica del objeto y perímetro (incluidos posibles auxiliares, temporales, journals/WAL/sidecars y directorio/namespace): UNSET; no seleccionar por inferencia.
+- Root/entorno/target y su identidad verificable: UNSET.
+- Diseño/mecanismo seleccionado por el propietario: NINGUNO.
+- Branch y SHA base exactos, si se solicita D1: UNSET.
+- Ventana, actor ejecutor y evidencia de vinculación, si se solicita D2: UNSET.
+
+**Permisos y prohibiciones**
+- Operaciones permitidas, enumeradas individualmente: UNSET.
+- Archivos/paths/auxiliares que podrían crearse o modificarse: UNSET.
+- Operaciones explícitamente prohibidas: modificar Continuity; auto-inicialización en operación normal; cleanup/reparación/reclasificación automática; readmisión; commissioning; efectos de negocio; acceso/escritura no incluidos en la autorización concreta.
+- Condición de STOP y preservación de cualquier residuo: obligatoria; detalle operacional UNSET hasta decisión específica.
+
+**Verificación y evidencia**
+- Método para establecer identidad inicial, ownership, permisos y detección de sustitución: UNSET.
+- Evidencia exigida antes/después y su vínculo a target/branch/SHA/ventana: UNSET.
+- Criterio de cierre limitado a “preprovisión realizada” (sin afirmar B3 probado): UNSET.
+
+### 17.3 Invariantes que no pueden relajarse
+
+1. Operación normal: solo lectura/verificación de un objeto ya preprovisionado; nunca crearlo si falta.
+2. Ausencia/ENOENT, ilegibilidad, corrupción, identidad ambigua o sustitución: UNKNOWN/BLOCKED; no READY, autocreación, reparación ni fallback.
+3. La publicación/confirmación de IN_PROGRESS/BLOCKED debe preceder cualquier efecto protegido; si la confirmación es fallida o ambigua, el efecto no comienza.
+4. La terminación/liberación del lock no transforma estado inconcluso en READY. La recuperación requiere lector independiente y conserva BLOCKED/UNKNOWN.
+5. O6 sigue siendo decisión manual por incidente; no es bootstrap ni permiso de cleanup/readmisión automática.
+6. B3-PROC (process-crash) y B5-POWER (power-loss) son expedientes y claims separados. Aprobar o probar uno no demuestra el otro.
+7. Ningún documento, marcador, receipt o flag caller-controlled crea por sí mismo autoridad legítima.
+
+### 17.4 Secuencia de decisión sin autorización implícita
+
+1. El propietario puede revisar, modificar o rechazar esta propuesta. El silencio o una instrucción general de continuidad no la ratifican.
+2. Si solo se acepta D0, el trabajo permanece documental y no se selecciona mecanismo por inferencia.
+3. D1 solo puede considerarse después de una decisión explícita que seleccione el diseño y delimite implementación, branch/SHA, superficies y pruebas; sigue prohibido el bootstrap real.
+4. D2 requiere una autorización operacional separada, exacta y previa. No se ejecutará con campos UNSET, ni se convertirá una autorización documental en permiso de escritura.
+5. Tras cualquier decisión, registrar el texto exacto, su procedencia, alcance y SHA; actualizar STATUS/handoff sin promover gates por el mero hecho de ratificar.
+
+### 17.5 Estado de esta propuesta
+
+- Propuesta documental: PREPARADA / NO RATIFICADA.
+- D0: no se solicita ni se presume una decisión adicional para registrar esta propuesta.
+- D1: NO AUTORIZADA por esta sección.
+- D2/bootstrap real: NO AUTORIZADO / NO DEFINIDO.
+- Objeto y mecanismo B3: NINGUNO seleccionado.
+- B3/O1/O2/O5: GAP/UNKNOWN; B5/O8: GAP/UNKNOWN.
+- O7/P09: UNKNOWN/OPEN; B2/O4: UNKNOWN/BLOCKING; P05 OPEN; P07-C UNKNOWN/BLOCKING.
+- authorization: NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+
+No se ejecutaron código, tests, CI, syscalls, Termux/POCO, bootstrap, cleanup, readmisión ni escrituras sobre objetos del producto. No se seleccionó arquitectura ni se creó un registro ficticio.

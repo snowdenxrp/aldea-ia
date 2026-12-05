@@ -1,3 +1,13 @@
+## DELTA PRIORITARIA — PROPUESTA DOCUMENTAL DE DECISIÓN B3 (2026-12-05)
+
+Se añadió §17 a [BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md](BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md): ficha de decisión del propietario que separa D0 (revisión documental), D1 (implementación de diseño seleccionado) y D2 (preprovisión operacional real). Los permisos no se heredan entre niveles; campos sin completar o ambiguos implican NO AUTORIZADO/UNKNOWN-STOP. No se seleccionó mecanismo, objeto, root, target, actor ni ventana.
+
+La propuesta es NO RATIFICADA y no concede D1 ni D2. Operación normal debe seguir siendo read/verify-only; ausencia/ENOENT/corrupción/ilegibilidad/sustitución => UNKNOWN/BLOCKED; O6 manual no equivale a bootstrap. B3-PROC y B5-POWER siguen separados. No se ejecutaron código, tests, CI, Termux/POCO, syscalls, bootstrap, cleanup, readmisión ni escrituras sobre el producto.
+
+**Siguiente acción única:** revisión del propietario de la propuesta §17; hasta una decisión expresa, mantener B3 bloqueado y continuar únicamente con gaps M0 que tengan evidencia y autoridad suficientes. Gates sin cambio: P05 OPEN; P07-C UNKNOWN/BLOCKING; P09/O7 UNKNOWN/OPEN; B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; B5/O8 GAP/UNKNOWN; E2/E3 PARTIAL; authorization NOT_EVALUATED; protected effects STOP; M0 INCOMPLETE.
+
+---
+
 ## DELTA PRIORITARIA — P07 V2.2+V2.3 RATIFICADO Y CAPTURA B1/O8 EVALUADA (2026-12-05)
 
 La sección histórica de esta rama que decía que P07 V2.3 no estaba autorizado queda SUPERADA. El propietario ratificó P07 V2.2 + delta V2.3: blob `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`, rama `ncs-m0-p07-v22-v23-final-ratification-review-2026-11-27` @ `c8bc045f1eabd584090f99e9c8092f80df433b60`. También ratificó P07-A/O6/APP-OWNER/retención indefinida (blob `6cc5b21448abc3d31e284aebda0d1b7be3e32514`). Estas decisiones fijan contrato y política; no seleccionan mecanismo ni cierran P05/P07/P09/O7/O8/E2/E3.
