@@ -4558,3 +4558,20 @@ Se añadió el checkpoint de continuidad al handoff vigente: [NCS_M0_CONTINUITY_
 **No se sincronizó ni modificó el worktree local.** No se declara igualdad byte-a-byte, no se afirma que las dos líneas en blanco sean el único delta sin hash local, y no se afirma CI exact-SHA para 89019598. No hubo ejecución nueva de tests en esta sesión.
 
 Gates sin cambio: P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; **NCS M0 INCOMPLETE**.
+
+
+## DELTA — P01-G LOCAL/REMOTE RECONCILIATION AND NEXT VALIDATION (2026-12-05)
+
+El propietario reportó desde `~/aldea-ia-p01g-fix`:
+- Branch `ncs-m0-p01g-f1-f3-correction-2026-11-30`.
+- HEAD local `1207d091637bc781879a6c15154f0f8fdfbb4652`.
+- `git status --short --branch` no mostró paths modificados; sí mostró `ahead 4` contra la tracking ref local `origin`.
+- Blob local de `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`: `a5e5d2e6ec1ed17d6b561471ca68a3075c9f0265`.
+
+Verificación directa GitHub (no se confió en la tracking ref): comparación de HEAD local contra la rama remota real devolvió `identical`, ahead 0 / behind 0. El blob del test recuperado desde la rama remota coincide exactamente con el blob local. La indicación `ahead 4` corresponde a una tracking ref local obsoleta; no representa commits pendientes de publicar. No ejecutar pull/push/reset/merge para resolver esa indicación.
+
+Revisión acotada del código actual: el tokenizer elimina comentarios como trivia antes del análisis de loaders; las pruebas actuales conservan casos R-TEST-10 (comentarios de bloque/línea y loaders calculados fail-closed) y R-TEST-11 (query, fragment y segmento percent-encoded). La resolución usa URL de archivo, limpia query/fragment y decodifica el pathname antes de resolver el filesystem. Las correcciones anteriores siguen integradas en el test actual junto con la corrección regex; no restaurar el archivo antiguo de `412a062...`.
+
+El HEAD `1207d091...` es un checkpoint documental posterior al código; no tiene check-runs ni combined status asociados. El workflow `.github/workflows/nexo-deterministic-tests.yml` (blob `16c855ad89850a37a1131156f8b8ddddb86bbedb8`) incluye `workflow_dispatch` y ejecuta `npm test`, el guard P01-G independiente y bounded temporary cleanup. Su filtro de push no incluye esta rama actual; por tanto, la validación del HEAD actual debe solicitarse por dispatch manual seleccionando exactamente esta rama y verificando que el run devuelva `head_sha=1207d091...`. No se ha ejecutado todavía esa batería en este checkpoint.
+
+**Siguiente paso único:** ejecutar el workflow determinista por `workflow_dispatch` sobre la rama actual; revisar el SHA exacto y los tres pasos. No repetir F1–F3, R-TEST-10/11, tokenizer, fixture, fast-forward ni comparación local/remota. Mantener P01-G OPEN hasta evidencia CI exact-SHA aplicable y revisión de los demás requisitos vigentes; P09 OPEN/UNKNOWN y M0 INCOMPLETE.
