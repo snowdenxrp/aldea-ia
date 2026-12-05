@@ -50,136 +50,144 @@ function tokenize(source) {
     tokens.push({ type, value, start, end, lineBreakBefore });
     lineBreakBefore = false;
   };
-  while (i < source.length) {
-    const c = source[i];
-    if (c === " " || c === "\t" || c === "\v" || c === "\f" || c === "\r" || c === "\n") {
-      if (c === "\r" || c === "\n") {
-        lineBreakBefore = true;
-        if (c === "\r" && source[i + 1] === "\n") i++;
+
+  // Template raw text is opaque. Each ${...} substitution is recursively
+  // scanned as JavaScript, with its own lexical context and brace depth.
+  // The closing interpolation brace is consumed but not emitted as code.
+  function scanTemplate() {
+    const start = i++;
+    let rawStart = start;
+    let escaped = false;
+    let hadInterpolation = false;
+    while (i < source.length) {
+      const ch = source[i];
+      if (escaped) { escaped = false; i++; continue; }
+      if (ch === "\\\\") { escaped = true; i++; continue; }
+      if (ch === "`") {
+        i++;
+        push("template", source.slice(rawStart, i), rawStart, i);
+        return;
+      }
+      if (ch === "$" && source[i + 1] === "{") {
+        push("template", source.slice(rawStart, i), rawStart, i);
+        hadInterpolation = true;
+        i += 2;
+        scanCode(true);
+        rawStart = i;
+        continue;
       }
       i++;
-      continue;
     }
-    if (c === "/" && source[i + 1] === "/") {
-      i += 2;
-      while (i < source.length && source[i] !== "\r" && source[i] !== "\n") i++;
-      lineBreakBefore = true;
-      continue;
-    }
-    if (c === "/" && source[i + 1] === "*") {
-      const end = source.indexOf("*/", i + 2);
-      if (end < 0) throw new Error("unterminated block comment in product source");
-      if (/[\r\n]/.test(source.slice(i + 2, end))) lineBreakBefore = true;
-      i = end + 2;
-      continue;
-    }
-    if (c === "/" && source[i + 1] !== "=" && canStartRegex(tokens)) {
-      const start = i++;
-      let inClass = false;
-      let escaped = false;
-      let closed = false;
-
-      while (i < source.length) {
-        const ch = source[i++];
-
-        if (ch === "\r" || ch === "\n") {
-          throw new Error("line terminator in JavaScript regular expression literal");
-        }
-        if (escaped) {
-          escaped = false;
-          continue;
-        }
-        if (ch === "\\") {
-          escaped = true;
-          continue;
-        }
-        if (ch === "[" && !inClass) {
-          inClass = true;
-          continue;
-        }
-        if (ch === "]" && inClass) {
-          inClass = false;
-          continue;
-        }
-        if (ch === "/" && !inClass) {
-          closed = true;
-          break;
-        }
-      }
-
-      if (!closed || escaped || inClass) {
-        throw new Error("unterminated JavaScript regular expression literal");
-      }
-      while (i < source.length && /[A-Za-z]/.test(source[i])) i++;
-      push("regex", source.slice(start, i), start, i);
-      continue;
-    }
-    if (c === "'" || c === '"') {
-      const start = i++;
-      let value = "";
-      let closed = false;
-      while (i < source.length) {
-        const ch = source[i++];
-        if (ch === c) { closed = true; break; }
-        if (ch === "\r" || ch === "\n") throw new Error("unescaped line terminator in JavaScript string literal");
-        if (ch !== "\\") { value += ch; continue; }
-        if (i >= source.length) throw new Error("trailing escape in JavaScript string literal");
-        let escaped = source[i++];
-        if (escaped === "\r" || escaped === "\n") {
-          if (escaped === "\r" && source[i] === "\n") i++;
-          lineBreakBefore = lineBreakBefore || false;
-          continue;
-        }
-        if (escaped === "x") {
-          const hex = source.slice(i, i + 2);
-          if (!/^[\da-fA-F]{2}$/.test(hex)) throw new Error("invalid hexadecimal escape in JavaScript string literal");
-          value += String.fromCharCode(parseInt(hex, 16));
-          i += 2;
-          continue;
-        }
-        if (escaped === "u") {
-          if (source[i] === "{") {
-            const end = source.indexOf("}", i + 1);
-            if (end < 0) throw new Error("unterminated Unicode code-point escape");
-            const hex = source.slice(i + 1, end);
-            if (!/^[\da-fA-F]{1,6}$/.test(hex) || parseInt(hex, 16) > 0x10ffff) throw new Error("invalid Unicode code-point escape");
-            value += String.fromCodePoint(parseInt(hex, 16));
-            i = end + 1;
-          } else {
-            const hex = source.slice(i, i + 4);
-            if (!/^[\da-fA-F]{4}$/.test(hex)) throw new Error("invalid Unicode escape in JavaScript string literal");
-            value += String.fromCharCode(parseInt(hex, 16));
-            i += 4;
-          }
-          continue;
-        }
-        const simple = { b: "\b", f: "\f", n: "\n", r: "\r", t: "\t", v: "\v", "0": "\0" };
-        value += Object.prototype.hasOwnProperty.call(simple, escaped) ? simple[escaped] : escaped;
-      }
-      if (!closed) throw new Error("unterminated JavaScript string literal");
-      push("string", value, start, i);
-      continue;
-    }
-    if (c === "\u0060") {
-      const start = i++;
-      let escaped = false;
-      while (i < source.length) {
-        const ch = source[i++];
-        if (!escaped && ch === "\u0060") break;
-        if (!escaped && ch === "\\") escaped = true;
-        else escaped = false;
-      }
-      push("template", source.slice(start, i), start, i);
-      continue;
-    }
-    if (/[A-Za-z_$]/.test(c)) {
-      const start = i++;
-      while (i < source.length && /[A-Za-z0-9_$]/.test(source[i])) i++;
-      push("id", source.slice(start, i), start, i);
-      continue;
-    }
-    push("punct", c, i, ++i);
+    if (hadInterpolation) throw new Error("unterminated JavaScript template literal");
+    throw new Error("unterminated JavaScript template literal");
   }
+
+  function scanCode(stopAtInterpolationEnd = false) {
+    const contextStart = tokens.length;
+    let braceDepth = 0;
+    while (i < source.length) {
+      const c = source[i];
+      if (c === " " || c === "\\t" || c === "\\v" || c === "\\f" || c === "\\r" || c === "\\n") {
+        if (c === "\\r" || c === "\\n") {
+          lineBreakBefore = true;
+          if (c === "\\r" && source[i + 1] === "\\n") i++;
+        }
+        i++;
+        continue;
+      }
+      if (c === "/" && source[i + 1] === "/") {
+        i += 2;
+        while (i < source.length && source[i] !== "\\r" && source[i] !== "\\n") i++;
+        lineBreakBefore = true;
+        continue;
+      }
+      if (c === "/" && source[i + 1] === "*") {
+        const end = source.indexOf("*/", i + 2);
+        if (end < 0) throw new Error("unterminated block comment in product source");
+        if (/[\\r\\n]/.test(source.slice(i + 2, end))) lineBreakBefore = true;
+        i = end + 2;
+        continue;
+      }
+      if (c === "/" && source[i + 1] !== "=" && canStartRegex(tokens.slice(contextStart))) {
+        const start = i++;
+        let inClass = false;
+        let escaped = false;
+        let closed = false;
+        while (i < source.length) {
+          const ch = source[i++];
+          if (ch === "\\r" || ch === "\\n") throw new Error("line terminator in JavaScript regular expression literal");
+          if (escaped) { escaped = false; continue; }
+          if (ch === "\\\\") { escaped = true; continue; }
+          if (ch === "[" && !inClass) { inClass = true; continue; }
+          if (ch === "]" && inClass) { inClass = false; continue; }
+          if (ch === "/" && !inClass) { closed = true; break; }
+        }
+        if (!closed || escaped || inClass) throw new Error("unterminated JavaScript regular expression literal");
+        while (i < source.length && /[A-Za-z]/.test(source[i])) i++;
+        push("regex", source.slice(start, i), start, i);
+        continue;
+      }
+      if (c === "'" || c === '"') {
+        const start = i++;
+        let value = "";
+        let closed = false;
+        while (i < source.length) {
+          const ch = source[i++];
+          if (ch === c) { closed = true; break; }
+          if (ch === "\\r" || ch === "\\n") throw new Error("unescaped line terminator in JavaScript string literal");
+          if (ch !== "\\\\") { value += ch; continue; }
+          if (i >= source.length) throw new Error("trailing escape in JavaScript string literal");
+          let escaped = source[i++];
+          if (escaped === "\\r" || escaped === "\\n") {
+            if (escaped === "\\r" && source[i] === "\\n") i++;
+            continue;
+          }
+          if (escaped === "x") {
+            const hex = source.slice(i, i + 2);
+            if (!/^[\\da-fA-F]{2}$/.test(hex)) throw new Error("invalid hexadecimal escape in JavaScript string literal");
+            value += String.fromCharCode(parseInt(hex, 16)); i += 2; continue;
+          }
+          if (escaped === "u") {
+            if (source[i] === "{") {
+              const end = source.indexOf("}", i + 1);
+              if (end < 0) throw new Error("unterminated Unicode code-point escape");
+              const hex = source.slice(i + 1, end);
+              if (!/^[\\da-fA-F]{1,6}$/.test(hex) || parseInt(hex, 16) > 0x10ffff) throw new Error("invalid Unicode code-point escape");
+              value += String.fromCodePoint(parseInt(hex, 16)); i = end + 1;
+            } else {
+              const hex = source.slice(i, i + 4);
+              if (!/^[\\da-fA-F]{4}$/.test(hex)) throw new Error("invalid Unicode escape in JavaScript string literal");
+              value += String.fromCharCode(parseInt(hex, 16)); i += 4;
+            }
+            continue;
+          }
+          const simple = { b: "\\b", f: "\\f", n: "\\n", r: "\\r", t: "\\t", v: "\\v", "0": "\\0" };
+          value += Object.prototype.hasOwnProperty.call(simple, escaped) ? simple[escaped] : escaped;
+        }
+        if (!closed) throw new Error("unterminated JavaScript string literal");
+        push("string", value, start, i);
+        continue;
+      }
+      if (c === "`") { scanTemplate(); continue; }
+      if (c === "{") { push("punct", c, i, i + 1); i++; braceDepth++; continue; }
+      if (c === "}") {
+        if (stopAtInterpolationEnd && braceDepth === 0) { i++; return; }
+        if (braceDepth > 0) braceDepth--;
+        push("punct", c, i, i + 1); i++; continue;
+      }
+      if (/[A-Za-z_$]/.test(c)) {
+        const start = i++;
+        while (i < source.length && /[A-Za-z0-9_$]/.test(source[i])) i++;
+        push("id", source.slice(start, i), start, i);
+        continue;
+      }
+      push("punct", c, i, i + 1);
+      i++;
+    }
+    if (stopAtInterpolationEnd) throw new Error("unterminated JavaScript template interpolation");
+  }
+
+  scanCode(false);
   return tokens;
 }
 
@@ -252,6 +260,26 @@ function hasComputedLoader(source) {
   }
   return false;
 }
+
+// Template interpolation is executable JavaScript; template raw text is not.
+const templateImport = "const value = `" + "${import('./template-import.mjs')}" + "`;";
+assert.deepEqual(specifiers(templateImport), ["./template-import.mjs"]);
+assert.equal(hasComputedLoader(templateImport), false);
+const templateComputedImport = "const value = `" + "${import(target)}" + "`;";
+assert.equal(hasComputedLoader(templateComputedImport), true, "computed import() inside a template interpolation must fail closed");
+const templateComputedRequire = "const value = `" + "${require(target)}" + "`;";
+assert.equal(hasComputedLoader(templateComputedRequire), true, "computed require() inside a template interpolation must fail closed");
+const nestedTemplateImport = "const value = `" + "${`nested ${import('./nested-template.mjs')}`}" + "`;";
+assert.deepEqual(specifiers(nestedTemplateImport), ["./nested-template.mjs"], "nested templates must expose executable nested substitutions");
+const templateLiteralText = "const value = `import('./text-only.mjs')`;";
+assert.deepEqual(specifiers(templateLiteralText), [], "loader-like text in template raw text must remain opaque");
+assert.equal(hasComputedLoader(templateLiteralText), false);
+const interpolationObjectBrace = "const value = `" + "${({ close: '}', load: import('./object-brace.mjs') })}" + "`;";
+assert.deepEqual(specifiers(interpolationObjectBrace), ["./object-brace.mjs"], "object braces and brace characters in strings must not terminate interpolation scanning");
+const interpolationCommentBrace = "const value = `" + "${/* } */ import('./comment-brace.mjs')}" + "`;";
+assert.deepEqual(specifiers(interpolationCommentBrace), ["./comment-brace.mjs"], "braces in comments must not terminate interpolation scanning");
+const interpolationRegexBrace = "const value = `" + "${/}/.test(input) ? import('./regex-brace.mjs') : null}" + "`;";
+assert.deepEqual(specifiers(interpolationRegexBrace), ["./regex-brace.mjs"], "braces in regex literals must not terminate interpolation scanning");
 
 async function resolve(from, spec) {
   if (spec.startsWith("node:")) return null;
