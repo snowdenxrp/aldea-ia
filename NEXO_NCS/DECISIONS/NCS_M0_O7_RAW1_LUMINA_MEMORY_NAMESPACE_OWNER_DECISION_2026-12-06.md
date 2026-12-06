@@ -1,7 +1,7 @@
 # NCS M0 — Decisión del propietario: namespace y destino de memoria Lúmina (RAW-1)
 
 **Fecha:** 2026-12-06  
-**Estado:** PAQUETE DE DECISIÓN PREPARADO — SIN RATIFICAR  
+**Estado:** RATIFICACIÓN PARCIAL REGISTRADA — C/A Y TRES ENTORNOS; ANCLAJES FÍSICOS Y LP-1…LP-6 SIN RATIFICAR  
 **Rama:** `ncs-m0-p01g-template-interpolation-fix-2026-12-05`  
 **Gate relacionado:** O7 / RAW-1 / LP-2  
 **Decisor requerido:** propietario de NCS  
