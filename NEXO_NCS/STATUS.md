@@ -4836,3 +4836,15 @@ Reconciliar la superficie de configuración RAW-1 y el procedimiento R1 autoriza
 
 ### Gates y límites
 P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; P09 OPEN/UNKNOWN; E2/E3 PARTIAL/NOT CLOSED; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0-only; no M1, STEP 7, YubiKey, commissioning, device operations or protected effects.
+
+
+## DELTA — PROPUESTA DE POLÍTICA DE LANZAMIENTO LÚMINA / RAW-1 (2026-12-06)
+
+- Propuesta creada: `NEXO_NCS/BUILD/NCS_M0_O7_RAW1_LUMINA_LAUNCH_POLICY_PROPOSAL_2026-12-06.md`; commit `9751afd954d72734b240db113596716ec60c6933`.
+- Clasificación: DOCUMENTACIÓN / PROPUESTA PENDIENTE DE RATIFICACIÓN. No es implementación, enforcement ni PASS O7.
+- Evidencia de base: `scripts/assistants.mjs` blob `5d773332acf1f762ea9e2eb48dfcf5a5267470d6` usa `NEXO_LUMINA_MEMORY_PATH` para seleccionar `MEMORY_PATH` y termina escribiendo con `fs.writeFile()`; `package.json` blob `3e3c5c2b950ef6539a6de2e94268c38190ba5a8d` expone `npm run assistants`; workflow `.github/workflows/lumina-simulation.yml` blob `e11a11b5101c992396737f3520c427c2c6c4f350` ejecuta `npm run assistants` y luego `npm run simulate`, sin declarar explícitamente el override en el YAML inspeccionado; test `tests/assistant-cli-decoupling.test.mjs` blob `fe8aa7f87ed402926669ffbb9fbb748845146da4` usa el env override para fixtures.
+- Política propuesta LP-1…LP-6: retirar el override ambiental de producción; rechazo fail-closed temprano si está presente; destino fijo dentro de namespace Lúmina aprobado tras verificar su mapping canónico P08; cubrir entrypoint directo y npm/workflow; conservar separación de stores y no producir efectos parciales. La propuesta NO decide todavía el path canónico exacto.
+- Criterios LP-T1…LP-T10 incluyen variable presente/vacía, invocación directa/npm/workflow, path/symlink/traversal, integridad de payload opaco, universo P09, CI exact-SHA y observación R1 solo con autorización aparte.
+- Plan de implementación documentado, no ejecutado. No se modificó runtime, tests, package, workflow ni configuración. No se ejecutaron tests, CI, Termux ni operaciones de filesystem sobre stores.
+- Estado sin cambio: RAW-1 capacidad estática condicional confirmada; R1 runtime use NOT OBSERVED; enforcement NOT DEMONSTRATED; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C ratificada / P05 OPEN; `authorization: NOT_EVALUATED`; M0 INCOMPLETE; STOP preservado.
+- Siguiente acción: revisión/ratificación del propietario de LP-1…LP-6 y confirmación documental del destino canónico Lúmina conforme al mapping P08. No implementar antes de resolver esas precondiciones.
