@@ -590,3 +590,16 @@ P08 OPEN / LAYOUT UNSELECTED; O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER C
 - No se borró ni modificó el archivo de memoria ya existente del repo; el cambio impide que este workflow invoque su writer o agregue ese archivo. No se cambió runtime/package/tests, secretos/permisos, `main`, Termux/R1 ni stores.
 - CI exact-SHA aún NO ACREDITADA. Las herramientas GitHub disponibles no exponen dispatch de workflow; no inventar run ni reutilizar el PASS P01-G previo. Antes de afirmar enforcement CI-VERIFIED, recuperar run/job/logs y confirmar SHA exacto.
 - O7 UNKNOWN/OPEN hasta exact-SHA y resolución de Termux/local; RAW-1 STATIC CONDITIONAL WRITER CONFIRMED en runtime, pero esta vía de Actions queda retirada en el workflow revisado; R1 USE NOT OBSERVED; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; `authorization: NOT_EVALUATED` para otros efectos; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — O7 RAW-1 ANCHOR MATRIX RECONCILED BY ENVIRONMENT (2026-12-06)
+
+- Nuevo artefacto: `NEXO_NCS/BUILD/NCS_M0_O7_RAW1_ENVIRONMENT_ANCHOR_MATRIX_2026-12-06.md`, commit `4d4d53de5821968ad7bcef0eabfdce75e5aa35fd`.
+- Reconciliación explícita: C provisional y A como arquitectura objetivo están ratificadas; R1/Termux, GitHub Actions y desarrollo local están dentro del alcance documental. No son entornos equivalentes.
+- R1/Termux: no se selecciona HOME ni subdirectorio como root Lúmina. Se conserva C; no se ejecuta observación nueva ni I/O.
+- Desarrollo local: no se infiere HOME/CWD/repo ni ruta; se conserva C, sin filesystem local ni I/O.
+- GitHub Actions: decisión específica ratificada de no persistir memoria entre runs. Workflow modificado en `e9daf693ccaa394df75518becc47a92465df68db` (blob `dde40bd6f0be1426d8402a5d3744c3ba26a21887`) para no invocar `npm run assistants` ni stagear/publicar `.lumina-assistant-memory.json`; conserva simulación y `world-state.json`. No se encontró run push para ese SHA; CI exact-SHA pendiente, no CI-VERIFIED.
+- LP-1…LP-6 no están ratificadas individualmente; LP-2 sigue BLOCKED donde se requiera persistencia. No se inventa un path ni se implementa enforcement por inferencia.
+- No repetir lecturas estáticas ya reconciliadas del writer, package, P08, inventario P09, captura histórica R1 ni workflow salvo nuevo blob/SHA o contradicción.
+- O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER CONFIRMED / R1 USE NOT OBSERVED / ENFORCEMENT NOT DEMONSTRATED. P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN. NCS M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.
+- Sin cambios de runtime/tests/package/workflow adicional, stores, filesystem operativo, Termux/R1 ni efectos protegidos.
