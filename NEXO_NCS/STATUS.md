@@ -4870,3 +4870,14 @@ P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; O7 UNKNOWN/OPEN; O8 UNKNOWN
 - No se modificó ni ejecutó código, tests, package, workflow, Termux, stores ni filesystem operativo. No se interpreta la autorización documental como autorización de implementación.
 - Estado: LP-1…LP-6 propuesta pendiente; LP-2 BLOCKED; RAW-1 static conditional writer confirmed / R1 use not observed / enforcement not demonstrated; O7 UNKNOWN/OPEN; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C ratificada / P05 OPEN; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.
 - Siguiente acción: obtener la ratificación/selección explícita del propietario según el documento de decisión. No repetir P08 ni el análisis de separación de stores sin delta verificable.
+
+
+## DELTA — RATIFICACIÓN DEL PROPIETARIO RAW-1 / LÚMINA (2026-12-06)
+
+- El propietario ratificó la recomendación C/A del documento `NEXO_NCS/DECISIONS/NCS_M0_O7_RAW1_LUMINA_MEMORY_NAMESPACE_OWNER_DECISION_2026-12-06.md`: **C** = deshabilitar provisionalmente la persistencia Lúmina con postura fail-closed, sin fallback ni escrituras; **A** = raíz dedicada de propiedad Lúmina como arquitectura permanente; **B** no adoptada.
+- Esta ratificación es documental/arquitectónica y se limita a C/A. No implica ratificación automática de LP-1…LP-6, no selecciona path físico ni determina entornos admitidos.
+- Pendiente: anclaje físico exacto por entorno; alcance de entornos (R1/Termux, GitHub Actions, desarrollo local); demostración de separación respecto de Continuity/Chronicle y revisión de LP-1…LP-6/autorización antes de implementar.
+- No se modificó ni ejecutó runtime, tests, package, workflow, Termux, stores ni filesystem operativo. No se ejecutó CI ni se hizo I/O sobre stores.
+- No declarar O7 contenido ni PASS: RAW-1 static conditional writer confirmed; R1 use not observed; enforcement not demonstrated; **O7 UNKNOWN/OPEN; LP-2 BLOCKED; P08 OPEN/LAYOUT UNSELECTED**.
+- Gates sin cambio: P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; authorization: NOT_EVALUATED; commissioning/protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+- Continuidad: no repetir P08 ni el análisis de separación de stores ya referenciado. Próximo paso: delimitar entornos y resolver el anclaje físico Lúmina; no implementar ni observar R1 sin autorización aplicable.
