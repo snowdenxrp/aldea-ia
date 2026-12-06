@@ -4728,3 +4728,13 @@ El HEAD `1207d091...` es un checkpoint documental posterior al código; no tiene
 
 ### Gates and safety
 P01-G remains OPEN pending second review and exact validation. P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending. `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP. NCS M0 remains INCOMPLETE. No M1, STEP 7, device/Termux/POCO, YubiKey, commissioning, or protected effects.
+
+
+### DELTA — P01-G ADJACENT WORKFLOWS FINISHED (2026-12-05)
+
+The three push-triggered workflows associated with code/test SHA `d347443639cfb62a257c437dbe01944ce343b822` have now completed successfully:
+- Run `47585171019`: STEP 4 semantic validation — SUCCESS.
+- Run `47585170993`: STEP 5 outcome classification — SUCCESS.
+- Run `47585170983`: bounded mission admission and restart continuity — SUCCESS.
+
+These runs remain adjacent regression signals only. They do not execute `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` or `npm test`; no P01-G guard PASS or full-suite PASS is inferred. No open pull request currently exists for this branch. Second independent Claude review remains pending; P01-G remains OPEN and NCS M0 remains INCOMPLETE.
