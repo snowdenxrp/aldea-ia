@@ -4891,3 +4891,14 @@ P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; O7 UNKNOWN/OPEN; O8 UNKNOWN
 - Alcance limitado a decisión documental. No autoriza implementación runtime/tests/package/workflow, ejecución u observación R1/Termux, ni I/O sobre stores reales. LP-1…LP-6 no se consideran automáticamente ratificadas.
 - Pendiente: anclaje físico por entorno, adjudicación LP-1…LP-6 y revisión de autorización antes de implementar. No repetir P08 ni la reconciliación de separación ya documentada.
 - Gates sin cambio: O7 UNKNOWN/OPEN; LP-2 BLOCKED; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; authorization: NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — RAW-1 GITHUB ACTIONS: C NO-PERSISTENCE NOT YET ENFORCED (2026-12-06)
+
+- Nueva adjudicación documental: `NEXO_NCS/DECISIONS/NCS_M0_O7_RAW1_GITHUB_ACTIONS_MEMORY_PERSISTENCE_DECISION_2026-12-06.md`.
+- Evidencia remota reutilizada, sin repetir inventarios: `scripts/assistants.mjs` blob `5d773332acf1f762ea9e2eb48dfcf5a5267470d6` conserva `NEXO_LUMINA_MEMORY_PATH` y `fs.writeFile(MEMORY_PATH,...)`; `package.json` blob `3e3c5c2b950ef6539a6de2e94268c38190ba5a8d` expone `npm run assistants`; workflow blob `e11a11b5101c992396737f3520c427c2c6c4f350` ejecuta ese writer y agrega/publica `.lumina-assistant-memory.json` junto a `world-state.json`; test blob `fe8aa7f87ed402926669ffbb9fbb748845146da4` usa override solo para fixtures temporales.
+- Dictamen limitado: el workflow contempla explícitamente persistencia/publicación de memoria Lúmina y, por ello, su diseño actual no aplica todavía la postura C ratificada. No prueba uso runtime de RAW-1, colisión con Continuity/Chronicle ni incidente concreto.
+- Recomendación: mientras C rija y no haya root A durable aprobado para Actions, no ejecutar el writer persistente ni stage/publish de `.lumina-assistant-memory.json`. Mantener `world-state.json` como artefacto separado; no inferir workspace runner/CWD/HOME como root A. Esto es propuesta documental, no cambio ni ratificación adicional.
+- Termux/R1 y desarrollo local: no seleccionar HOME/CWD/worktree por inferencia; sus anclajes físicos siguen pendientes. C permanece vigente; cualquier observación R1 requiere autorización separada.
+- No se modificaron runtime/tests/package/workflow/stores/filesystem; no se ejecutaron CI/workflow/Termux ni I/O. No se borró ni alteró memoria existente del repo.
+- Gates: O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER CONFIRMED; R1 USE NOT OBSERVED; ENFORCEMENT NOT DEMONSTRATED; LP-1…LP-6 pendientes de ratificación específica; LP-2 BLOCKED; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
