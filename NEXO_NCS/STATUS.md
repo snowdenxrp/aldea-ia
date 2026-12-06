@@ -14,12 +14,12 @@ Esta entrada prevalece sobre los párrafos iniciales anteriores que todavía ped
 
 **O7 / RAW-1 — decisión del propietario ya registrada**
 - El propietario ratificó C como protección provisional (persistencia Lúmina deshabilitada, fail-closed, sin fallback ni escrituras) y A como arquitectura permanente (raíz dedicada, propiedad exclusiva Lúmina, separada del perímetro Nexo); B no se adopta.
-- El propietario confirmó los tres entornos objetivo: R1/Termux, GitHub Actions y desarrollo local. La postura C aplica en los tres hasta aprobar anclaje físico y demostrar ownership/aislamiento por entorno.
+- El propietario confirmó los tres entornos dentro del alcance de política: R1/Termux, GitHub Actions y desarrollo local. La postura C aplica en los tres. GitHub Actions conserva la decisión específica de no persistir entre ejecuciones, por lo que el contrato actual no requiere una raíz durable allí. Un anclaje físico solo es requisito para R1/Termux y desarrollo local si se pretende habilitar persistencia futura; no inferir rutas.
 - No se ha elegido un path físico ni se han ratificado LP-1…LP-6 por inferencia. P08 sigue OPEN / LAYOUT UNSELECTED; LP-2 BLOCKED. No ejecutar R1, stores, runtime, workflow ni cambios de código sin la autorización aplicable.
 - La automatización de `main` aún conserva la superficie de persistencia histórica descrita en el informe O7. La corrección aislada no está desplegada en `main`; la divergencia impide usarla como base de integración segura.
 
 ### Siguiente acción única
-Resolver el anclaje físico de la raíz Lúmina y adjudicar LP-1…LP-6 por entorno, reutilizando la matriz y el paquete de decisión ya existentes. No repetir el inventario RAW-1/P09, la captura R1 anterior, la revisión P01-G ni el análisis de writers/locks ya registrado. Cualquier implementación u observación de R1 requiere autorización específica.
+Adjudicar LP-1…LP-6 usando la matriz y propuesta existentes. Mantener GitHub Actions sin persistencia entre ejecuciones; no seleccionar una raíz durable para ese contrato. Solicitar anclaje físico solo para R1/Termux y desarrollo local si el propietario desea habilitar persistencia futura; hasta entonces mantener C. No pedir rutas innecesarias para conservar la no-persistencia. No repetir el inventario RAW-1/P09, la captura R1 anterior, la revisión P01-G ni el análisis de writers/locks ya registrado. Cualquier implementación u observación R1 requiere autorización específica.
 
 ### Gates y límites
 NCS M0 **INCOMPLETE**; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 OPEN/LAYOUT UNSELECTED; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP. M0-only.
