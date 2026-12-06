@@ -83,3 +83,24 @@ Si no se aprueba y demuestra tal anclaje, Actions permanece en C (sin memoria pe
 - `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
 
 **No hay PASS O7 ni cierre M0 por este documento.**
+
+
+## DELTA — RATIFICACIÓN DEL PROPIETARIO: ACTIONS SIN MEMORIA PERSISTENTE (2026-12-06)
+
+El propietario aceptó la recomendación: **GitHub Actions no necesita conservar memoria de aprendizaje Lúmina entre ejecuciones**.
+
+Decisión específica:
+- En GitHub Actions se mantiene la postura C: no persistir la memoria Lúmina entre runs.
+- El workflow no debe ejecutar el writer persistente ni agregar/publicar `.lumina-assistant-memory.json`.
+- `world-state.json` puede continuar como artefacto de simulación separado; esta ratificación no lo elimina ni autoriza cambios no relacionados.
+- No se crea un path alternativo/efímero que se presente como raíz A durable.
+- Si en el futuro surge una necesidad de memoria entre runs, requerirá nueva decisión del propietario y un anclaje durable A aprobado, separado de Nexo Continuity/Chronicle.
+
+Alcance exacto:
+- Ratifica la decisión funcional de no persistencia en Actions y la recomendación de política correspondiente.
+- No constituye ratificación general de LP-1…LP-6 para Termux y desarrollo local.
+- No selecciona raíces físicas A para Termux ni desarrollo local.
+- No autoriza por sí sola cambios de workflow, runtime, package, tests, secretos, permisos, ejecución de Actions ni I/O de stores.
+- No declara enforcement implementado ni cierra O7.
+
+Estado: la decisión de producto para Actions está RATIFICADA; enforcement sigue NOT IMPLEMENTED / NOT VERIFIED hasta cambio autorizado y CI exact-SHA. O7 UNKNOWN/OPEN; LP-2 sigue bloqueada para Termux/local; P08 OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
