@@ -131,3 +131,22 @@ Una respuesta que apruebe la arquitectura pero no proporcione el anclaje físico
 - NCS M0: INCOMPLETE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP.
 
 **No se modificó ni ejecutó runtime, tests, package, workflow, Termux, stores ni filesystem operativo.** Este paquete es una propuesta de decisión, no una autorización de implementación.
+
+
+## 8. Ratificación del propietario — 2026-12-06
+
+El propietario ratificó explícitamente la recomendación técnica de este paquete:
+
+- **Opción C RATIFICADA como postura provisional:** deshabilitar temporalmente la persistencia de memoria Lúmina y adoptar comportamiento fail-closed, sin fallback ni escrituras, mientras no exista una raíz física aprobada.
+- **Opción A RATIFICADA como arquitectura permanente objetivo:** raíz de datos dedicada y de propiedad exclusiva de Lúmina, separada del perímetro protegido de Nexo.
+- **Opción B NO ADOPTADA:** se mantiene como alternativa no recomendada.
+
+**Alcance exacto de esta ratificación:** decisión documental/arquitectónica de C y A. No equivale a ratificación independiente de todos los requisitos LP-1…LP-6; no selecciona ruta física; no determina qué entornos quedan admitidos; no autoriza implementación, cambios de runtime/tests/package/workflow, operaciones en Termux/R1, observación del dispositivo ni I/O sobre stores reales.
+
+**Condiciones pendientes:**
+1. Seleccionar el anclaje físico exacto de la raíz Lúmina por cada entorno que se pretenda admitir.
+2. Delimitar explícitamente los entornos incluidos (R1/Termux, GitHub Actions y/o desarrollo local); no asumir equivalencia.
+3. Reconciliar la selección con P08 y demostrar que no existe colisión, alias, symlink, traversal ni acceso al perímetro Nexo/Chronicle.
+4. Revisar por separado LP-1…LP-6 y confirmar el alcance de autorización aplicable antes de cualquier implementación.
+
+Hasta cumplir esas condiciones, LP-2 permanece BLOCKED, el enforcement no está demostrado y O7 permanece UNKNOWN/OPEN. La ratificación no cambia authorization: NOT_EVALUATED, UNKNOWN-STOP, protected effects STOP ni el estado NCS M0 INCOMPLETE.
