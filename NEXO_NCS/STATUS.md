@@ -4780,3 +4780,19 @@ Claude completed the narrow independent follow-up review of exact code/test SHA 
 La preservación de la verificación anterior creó dos commits documentales después de `c230872254a5b9f70d855d02b86fe76dc3494dd6`: STATUS `3ee27a785c637250de7934d208253e364ddf3555` y handoff `1bbcf999382eac08765c2e5dfbe2c46511fb236d`. GitHub branch read-back confirma que el HEAD remoto actual es `1bbcf999382eac08765c2e5dfbe2c46511fb236d`.
 
 Compare desde el código/tests aprobado `40abc93d57d672afaabffeb398b37ed4a8e7b899` hasta este HEAD: 9 commits ahead, 0 behind; siguen modificados exclusivamente los mismos cuatro archivos documentales (STATUS, handoff y dos documentos de revisión P01-G). No cambió código, tests ni workflow. **La instrucción vigente para el dispatch es seleccionar esta rama y exigir `head_sha=1bbcf999382eac08765c2e5dfbe2c46511fb236d`**, no el HEAD anterior `c230872...` citado en el checkpoint precedente. El workflow determinista no tiene run `workflow_dispatch` registrado para el HEAD actual al momento de esta comprobación. P01-G OPEN; M0 INCOMPLETE; gates y límites sin cambio.
+
+
+## DELTA — P01-G DETERMINISTIC CI EXACT-SHA PASS VERIFIED (2026-12-06)
+
+GitHub Actions run [47587724371](https://github.com/snowdenxrp/aldea-ia/actions/runs/47587724371), run #4636, workflow `Nexo — deterministic persistence tests`:
+- Event: `workflow_dispatch`; branch: `ncs-m0-p01g-template-interpolation-fix-2026-12-05`.
+- Exact `head_sha`: `58c8683df8d28b72164e1826195ef16a23cb49d2`.
+- Run: `completed / success`; job `tests`: `completed / success`.
+- Steps: Checkout, Node.js, Install, `Run tests` (`npm test`), `Run P01-G architecture guard independently`, `Bounded temporary cleanup regression`, and post-job cleanup all completed successfully.
+- Job logs explicitly show `npm test` completing successfully, P01-G guard command `node tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` passing, and `node tests/nexo/temporary-cleanup-bounds.test.mjs` passing.
+- GitHub branch read-back independently confirms branch HEAD equals the run's exact `head_sha` `58c8683...`.
+- The approved code/test SHA is `40abc93d57d672afaabffeb398b37ed4a8e7b899`; its follow-up independent approval is limited to E1–E8 assertion specificity. Compare from `40abc93...` to run SHA `58c8683...` was previously established as documentation-only; this run tests the same code/test tree plus documentation. No code/test/workflow changes were introduced between those SHAs.
+
+**Disposition:** the previously pending deterministic validation is now evidenced on the exact branch HEAD. Record PASS for this validation set only. Do not infer universal loader coverage, close P09, or claim global M0 closure. Keep P01-G's overall gate disposition conservative until its canonical acceptance criteria are reconciled with this new evidence; do not repeat this CI, focused guard, npm test, cleanup regression, E1–E8 review, or SHA ancestry comparison absent new code/test SHA or contradictory evidence.
+
+Global gates unchanged pending adjudication: NCS M0 INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP. M0-only.
