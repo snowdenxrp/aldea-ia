@@ -496,3 +496,15 @@ Reconciliar superficie de configuración RAW-1 con el procedimiento de lanzamien
 
 ### Estado y límites
 P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0-only; no M1, STEP 7, YubiKey, commissioning, device operations or protected effects.
+
+
+## DELTA — PROPUESTA RAW-1 / POLÍTICA DE LANZAMIENTO LÚMINA (2026-12-06)
+
+**Artefacto:** `NEXO_NCS/BUILD/NCS_M0_O7_RAW1_LUMINA_LAUNCH_POLICY_PROPOSAL_2026-12-06.md` — commit `9751afd954d72734b240db113596716ec60c6933`.
+
+- Propuesta pendiente de ratificación, no implementación. LP-1…LP-6 plantean retirar `NEXO_LUMINA_MEMORY_PATH` como configuración productiva, fallar temprano si se hereda, fijar un destino Lúmina canónico aprobado por P08 y aplicar guard en el entrypoint real para cubrir invocación directa, npm y workflow.
+- Evidencia fuente y blobs, test actual que usa override para fixtures, workflow actual y criterios LP-T1…LP-T10 están registrados íntegramente en el artefacto. No repetir esas lecturas sin delta de blob/commit.
+- El path canónico exacto queda deliberadamente SIN DECIDIR hasta reconciliar el mapping root→stores P08; no inferir que el default actual es seguro por su nombre o path aparente.
+- No se modificó código, tests, package ni workflow; no hubo ejecución local/CI/R1 ni I/O de stores. La autorización de preparar propuesta no se interpreta como autorización automática para implementar.
+- RAW-1 static conditional writer confirmado; uso R1 no observado; enforcement no demostrado; O7 UNKNOWN/OPEN. P09 OPEN/UNKNOWN. P07-C UNKNOWN/BLOCKING; B2/B3 sin cambio. P05-C ratificada / P05 OPEN. M0 INCOMPLETE; `authorization: NOT_EVALUATED`; protected effects/commissioning STOP.
+- **Siguiente acción única:** adjudicar LP-1…LP-6 y resolver el destino canónico Lúmina conforme a P08; después, y solo dentro de autorización M0 aplicable, preparar el cambio mínimo y sus pruebas.
