@@ -508,3 +508,21 @@ P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; O7 UNKNOWN/OPEN; O8 UNKNOWN
 - No se modificó código, tests, package ni workflow; no hubo ejecución local/CI/R1 ni I/O de stores. La autorización de preparar propuesta no se interpreta como autorización automática para implementar.
 - RAW-1 static conditional writer confirmado; uso R1 no observado; enforcement no demostrado; O7 UNKNOWN/OPEN. P09 OPEN/UNKNOWN. P07-C UNKNOWN/BLOCKING; B2/B3 sin cambio. P05-C ratificada / P05 OPEN. M0 INCOMPLETE; `authorization: NOT_EVALUATED`; protected effects/commissioning STOP.
 - **Siguiente acción única:** adjudicar LP-1…LP-6 y resolver el destino canónico Lúmina conforme a P08; después, y solo dentro de autorización M0 aplicable, preparar el cambio mínimo y sus pruebas.
+
+
+## DELTA — CONTINUIDAD RAW-1 / P08: DESTINO LÚMINA SIGUE SIN DECISIÓN (2026-12-06)
+
+### Evidencia P08 reutilizada — no repetir
+- Rama: `ncs-m0-p01g-template-interpolation-fix-2026-12-05`; HEAD verificado antes de este checkpoint: `e3c06c942c791fcf1418ba6004ae382c8041cfc2`.
+- P08: `NEXO_NCS/BUILD/NCS_M0_P08_ROOT_TO_STORE_MAPPING_AND_CHRONICLE_INIT_RECONCILIATION_2026-11-07.md`, blob `1ced1d0d9c435db9d224a5d347e16ea0d89af237`. Estado explícito OPEN / LAYOUT UNSELECTED / NO LAYOUT RATIFIED.
+- P08 solo trata Continuity/Chronicle. La pareja `<root>/.nexo-continuity.json` + `<root>/.nexo-chronicle.json` es candidata no ratificada. No define ruta para `.lumina-assistant-memory.json`.
+- Separación de stores: `NCS_M0_CONTINUITY_MIGRATION_AND_STORE_SEPARATION_2026-10-24.md`, blob `503fb64dedc999c0ac0f386de798dd3cce65b8f6`; mantiene Lúmina separada de Continuity, sin seleccionar ubicación física de la memoria Lúmina.
+
+### Dictamen y próximo paso
+- No existe base documental para inferir que HOME, el default actual o un subdirectorio particular sea el destino canónico de memoria Lúmina.
+- LP-2 de la propuesta RAW-1 queda BLOCKED hasta una decisión explícita de namespace/path compatible con Nexo/Lúmina. LP-1…LP-6 siguen sin ratificación; no implementar por inferencia.
+- No se repiten inventarios RAW-1/P09, lectura de writers, captura Termux ni barridos de locks. No se ejecutaron runtime/tests/CI/Termux ni I/O de stores en esta continuación.
+- Próxima acción única: resolver documentalmente con el propietario el namespace/path canónico de Lúmina y la ratificación LP-1…LP-6; después reevaluar si la autorización M0 cubre el cambio mínimo. La observación R1 requiere autorización separada.
+
+### Gates
+P08 OPEN / LAYOUT UNSELECTED; O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER CONFIRMED, R1 USE NOT OBSERVED, ENFORCEMENT NOT DEMONSTRATED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
