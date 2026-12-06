@@ -629,3 +629,8 @@ Continue P07-C from the already-preserved evidence; do not repeat B2/B3 audits. 
 **One owner clarification is pending:** proposed rule: only explicitly approved durable `AVAILABLE` admits; every other state (`OWNED/IN_PROGRESS`, incomplete, corrupt, absent, unreadable or replaced) blocks/UNKNOWN-STOP; only an explicit O6 incident decision may restore AVAILABLE. The crash-cut analysis flags the distinction between a literal persisted `BLOCKED` value and interpreting other durable non-AVAILABLE states as blocking. Keep PROPOSED / NOT RATIFIED until owner confirmation.
 
 Gates remain P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; authorization NOT_EVALUATED; protected effects/commissioning STOP; UNKNOWN-STOP; M0 INCOMPLETE.
+
+
+## OWNER RATIFICATION — P07-C NON-AVAILABLE ADMISSION SEMANTICS (2026-12-06)
+
+The owner explicitly ratified: only an explicitly approved durable `AVAILABLE` state permits admission. Every other state—including `OWNED/IN_PROGRESS`, incomplete, corrupt, absent, unreadable or replaced—blocks admission / remains UNKNOWN-STOP; the persisted state need not literally be named `BLOCKED`. O6 remains the sole manual, incident-specific owner path to restore `AVAILABLE`. No automatic recovery, stale-owner inference, PID/token/age test, lock release or process exit may restore admission. This resolves the semantic ambiguity in the composed crash-cut analysis, but does not select any primitive, state format, path, storage location, syscall strategy or implementation. B2/B3 proof obligations remain open; P07-C UNKNOWN/BLOCKING and NCS M0 INCOMPLETE. No code/tests/workflow/device/filesystem/store/protected-effect/main/PR #110 operation was performed.
