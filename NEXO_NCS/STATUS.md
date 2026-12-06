@@ -4848,3 +4848,14 @@ P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; O7 UNKNOWN/OPEN; O8 UNKNOWN
 - Plan de implementación documentado, no ejecutado. No se modificó runtime, tests, package, workflow ni configuración. No se ejecutaron tests, CI, Termux ni operaciones de filesystem sobre stores.
 - Estado sin cambio: RAW-1 capacidad estática condicional confirmada; R1 runtime use NOT OBSERVED; enforcement NOT DEMONSTRATED; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C ratificada / P05 OPEN; `authorization: NOT_EVALUATED`; M0 INCOMPLETE; STOP preservado.
 - Siguiente acción: revisión/ratificación del propietario de LP-1…LP-6 y confirmación documental del destino canónico Lúmina conforme al mapping P08. No implementar antes de resolver esas precondiciones.
+
+
+## DELTA — P08 NO RESUELVE EL DESTINO CANÓNICO DE MEMORIA LÚMINA (2026-12-06)
+
+- Releído en la rama actual `ncs-m0-p01g-template-interpolation-fix-2026-12-05` el artefacto `NEXO_NCS/BUILD/NCS_M0_P08_ROOT_TO_STORE_MAPPING_AND_CHRONICLE_INIT_RECONCILIATION_2026-11-07.md`, blob `1ced1d0d9c435db9d224a5d347e16ea0d89af237`. Su estado explícito: **P08 OPEN / LAYOUT UNSELECTED / NO LAYOUT RATIFIED**.
+- P08 trata el mapping de stores Nexo Continuity y Chronicle. `<root>/.nexo-continuity.json` + `<root>/.nexo-chronicle.json` es pareja candidata no ratificada; no establece un path para la memoria de aprendizaje Lúmina `.lumina-assistant-memory.json`.
+- La reconciliación de separación de stores, blob `503fb64dedc999c0ac0f386de798dd3cce65b8f6`, apoya mantener la memoria Lúmina separada de Continuity operacional, pero tampoco ratifica su ubicación física.
+- **Resultado:** el destino canónico Lúmina no puede derivarse de P08. No asumir HOME, el default actual ni un subdirectorio. LP-2 permanece BLOCKED hasta una decisión explícita compatible con la separación de stores. LP-1…LP-6 siguen siendo propuesta documental no ratificada; no hay autorización de implementación derivada de esta lectura.
+- No repetir la lectura P08 ni la reconciliación de separación sin cambio de blob/decisión/evidencia. No se modificó ni ejecutó runtime, tests, package, workflow, stores o dispositivo; no se hizo I/O sobre stores.
+- Gates: P08 OPEN; O7 UNKNOWN/OPEN; RAW-1 static conditional writer confirmed / R1 use not observed / enforcement not demonstrated; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C ratificada / P05 OPEN; `authorization: NOT_EVALUATED`; NCS M0 INCOMPLETE; protected effects STOP; UNKNOWN-STOP. M0-only.
+- Siguiente acción: obtener una decisión explícita sobre namespace/path canónico de Lúmina compatible con la separación Nexo/Lúmina, y adjudicar LP-1…LP-6. No implementar ni ejecutar observación R1 mientras esas precondiciones sigan sin resolver/autorización.
