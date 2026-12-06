@@ -473,3 +473,26 @@ GitHub Actions run [47587724371](https://github.com/snowdenxrp/aldea-ia/actions/
 **Disposition:** the previously pending deterministic validation is now evidenced on the exact branch HEAD. Record PASS for this validation set only. Do not infer universal loader coverage, close P09, or claim global M0 closure. Keep P01-G's overall gate disposition conservative until its canonical acceptance criteria are reconciled with this new evidence; do not repeat this CI, focused guard, npm test, cleanup regression, E1–E8 review, or SHA ancestry comparison absent new code/test SHA or contradictory evidence.
 
 Global gates unchanged pending adjudication: NCS M0 INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP. M0-only.
+
+
+## DELTA DE CONTINUIDAD — P07-C / O7 RECONCILIADOS; P01-G CI EXACT-SHA (2026-12-06)
+
+### Punto de control CI
+- Run 47587724371 (#4636), `workflow_dispatch`, branch `ncs-m0-p01g-template-interpolation-fix-2026-12-05`, exact SHA `58c8683df8d28b72164e1826195ef16a23cb49d2`: job `tests`, `npm test`, guard P01-G independiente y bounded temporary cleanup SUCCESS.
+- Compare `40abc93d57d672afaabffeb398b37ed4a8e7b899` → `58c8683df8d28b72164e1826195ef16a23cb49d2`: 11 ahead / 0 behind; solo cuatro archivos documentales, ningún código/test/workflow. No repetir estas pruebas ni comparación salvo nuevo SHA/contradicción. PASS limitado a este set; no cierra M0 ni P09 y no resuelve por sí solo la adjudicación global del gate P01-G.
+
+### Reconciliación P07-C/O7 reutilizada
+- Perímetro O7/P07 ratificado por el propietario el 2026-11-27: Continuity primario; locks/coordinación; temporales/publicación/reemplazo; root/namespace relevante; Chronicle separado pero protegido contra interferencia/colisiones. No volver a preguntar ni redefinir el perímetro. La ratificación no selecciona mecanismo ni ratifica P07 V2.3.
+- O7: RAW-1 (`scripts/assistants.mjs`) es escritor estático condicional vía `NEXO_LUMINA_MEMORY_PATH`; si apunta al Continuity parseable, escribe directamente sin admisión Nexo visible. Runtime R1 NOT OBSERVED; enforcement/exclusión NOT DEMONSTRATED. `npm run assistants` es launch surface; default `.lumina-assistant-memory.json`; workflow Lúmina inspeccionado no establece override y está fuera de R1. Captura Termux UNSET es puntual, no prueba global. RAW-2 path configurable, pero overwrite del Continuity existente por caller inspeccionado NOT DEMONSTRATED por `loadStateStrict()` previo. No repetir censo P09 ni captura previa.
+- P09 y O7 son universos distintos: callers/imports vs todos los writers/affectors. O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; no claim universal.
+- B2 P07-C: cleanup por path tras token check; sin identidad atómica entre objeto validado y eliminado; test existente no cubre reemplazo entre check y rm. CONTRADICTED-CODE/GAP.
+- B3: marcador `lockReleaseFailures` process-local; test persistente same-process; sin prueba de proceso nuevo tras crash/restart observando BLOCKED durable. Ausencia/ENOENT puede limpiar marcador local en seams observados. CONTRADICTED-CODE/GAP.
+- Reconocer cobertura parcial existente (owner malformed/oversized, stale lock, contender, cleanup retry, persistencia vs handoff), pero no convertirla en PASS B2/B3 ni afirmar que no hay tests. No son pruebas fsync/power-loss.
+- P05-C ratificada; P05 OPEN. O1/O4/O5 GAP/CONTRADICTED-CODE; O6 GAP; O9 PARTIAL; O8 UNKNOWN. B2/P01-B = decisión C (no seleccionar todavía) en el registro de decisiones es distinta de B2 cleanup replacement-safe de P07-C; no confundirlas.
+- P07 V2.2 es base propuesta; V2.3 delta no ratificada. No seleccionar primitiva ni diseñar marker/lock hermano/tombstone/epoch/daemon/journal por inferencia.
+
+### Próxima acción única
+Reconciliar superficie de configuración RAW-1 con el procedimiento de lanzamiento R1, sin repetir inventario P09, captura Termux anterior ni barrido lock/release del snapshot `d8b5ca8`. Cualquier observación R1 debe ser nueva, invocation-bound y expresamente autorizada; esta delta documental no autoriza ejecutarla. B2/B3 permanecen bloqueados hasta decisión y autorización aplicables.
+
+### Estado y límites
+P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; P09 OPEN/UNKNOWN; E2/E3 PARTIAL; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0-only; no M1, STEP 7, YubiKey, commissioning, device operations or protected effects.
