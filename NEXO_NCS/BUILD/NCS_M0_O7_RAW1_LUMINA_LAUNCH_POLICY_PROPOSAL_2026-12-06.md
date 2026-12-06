@@ -146,3 +146,19 @@ No repetir sin delta verificable:
 - inventario previo P09, captura Termux UNSET, inventario de writers y perímetro ya ratificado.
 
 Reabrir solo ante cambio de blobs/SHAs, caller/launcher nuevo, prueba contradictoria ligada a SHA/entorno o ratificación de esta política.
+
+
+## DELTA — P08 ROOT→STORE RECONCILIATION: NO CANONICAL LÚMINA DESTINATION DERIVABLE (2026-12-06)
+
+The existing P08 reconciliation was read from the current branch:
+- File: `NEXO_NCS/BUILD/NCS_M0_P08_ROOT_TO_STORE_MAPPING_AND_CHRONICLE_INIT_RECONCILIATION_2026-11-07.md`
+- Blob: `1ced1d0d9c435db9d224a5d347e16ea0d89af237`
+- Its own status is **P08 OPEN / LAYOUT UNSELECTED / NO LAYOUT RATIFIED**.
+
+P08 addresses the Nexo Continuity and Chronicle stores. It records `<root>/.nexo-continuity.json` and `<root>/.nexo-chronicle.json` only as an unratified candidate pair; the Chronicle filename, common resolver, CLI contract and migration are expressly not selected. It does not specify a canonical root or path for Lúmina's `.lumina-assistant-memory.json`.
+
+The separate store-separation reconciliation (`NCS_M0_CONTINUITY_MIGRATION_AND_STORE_SEPARATION_2026-10-24.md`, blob `503fb64dedc999c0ac0f386de798dd3cce65b8f6`) supports keeping Lúmina learning memory distinct from operational Nexo Continuity. It does not ratify a physical Lúmina path.
+
+**Adjudication:** LP-2's required canonical Lúmina destination cannot be resolved from P08. The current default filename, HOME directory, or any guessed subdirectory is not an approved mapping. Do not select or implement a destination by inference. LP-1…LP-6 remain a documentary proposal pending owner ratification; LP-2 additionally remains blocked on an explicit, compatible Lúmina namespace/path decision. P08 remains OPEN and is not closed by this reconciliation.
+
+No runtime, tests, package, workflow, stores, or device were changed or executed. No path was created, inspected operationally, or written. O7 remains UNKNOWN/OPEN; RAW-1 remains STATIC CONDITIONAL WRITER CONFIRMED / R1 USE NOT OBSERVED / ENFORCEMENT NOT DEMONSTRATED. NCS M0 remains INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.
