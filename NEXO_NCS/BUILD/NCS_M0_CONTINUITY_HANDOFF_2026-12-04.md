@@ -614,3 +614,18 @@ P08 OPEN / LAYOUT UNSELECTED; O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER C
 - Compare GitHub `40abc93...` → `58c8683...`: 11 commits ahead, 0 behind; únicamente cuatro archivos documentales modificados (STATUS y tres artefactos BUILD). No cambiaron código, tests ni workflows. Por ello el árbol ejecutado en el run #47587724371 conserva exactamente el árbol de código/tests aprobado en `40abc93...`.
 - **Alcance:** CI determinista PASS para el árbol de código/tests del SHA asociado `58c8683...`, incluyendo `npm test`, guard P01-G independiente y cleanup regression. No ampliar este resultado a P09, loaders externos/reflectivos, cobertura universal, P07-C ni cierre global. P01-G permanece OPEN conservadoramente hasta adjudicar sus restantes criterios de aceptación registrados; NCS M0 INCOMPLETE.
 - No repetir test focalizado, suite completa, guard independiente, cleanup regression, revisión E1–E8 ni compare de blobs/árbol, salvo nuevo cambio de código/tests/workflow o evidencia contradictoria.
+
+
+## DELTA — P07-C NEXT-CHAT HANDOFF (2026-12-06)
+
+Continue P07-C from the already-preserved evidence; do not repeat B2/B3 audits. Verified branch HEAD before this documentary checkpoint: `f633db7e146c2242c3d5c508ad6d5ad51ec9ecc4`, 46 ahead / 0 behind `40abc93d57d672afaabffeb398b37ed4a8e7b899`. The only changed paths in that comparison were the Lúmina workflow and documentation; no P07-C code/tests changed. The STATUS checkpoint immediately preceding this handoff records the complete reconciliation and proposed owner clarification.
+
+**Normative precedence:** P07 V2.2 + V2.3 deltas ARE owner-ratified. Use the B2/B3 design package blob `23d37c07686342b74734729d46856eb95d909274` as the precedence correction; older V2.3-unratified wording in the 2026-11-27 traceability document is stale. Ratification does not select a mechanism or close P07-C.
+
+**Reuse / no-repeat blobs:** candidate sufficiency `e5e828c92132eac56f21cd5d2d73277a36175a3b`; composed crash-cut `1c700c023061239819e52c8a6a48a5d11a37747`; actor/obligation traceability `65ab25ffcba51f17ddf94777eaa1ead9ded65129`; proof obligations `7af04a84748bb1174ca5c361d8d0ed24b8d97a43`. These already establish: B2 needs real APP-OWNER linkage at the destructive syscall seam; B3 needs durable blocking across owner death and independent discovery; O6 is manual owner reclassification; no single candidate proves B2+B3+dependencies. The composed candidate is research-only.
+
+**Do not select or implement** any primitive or state format (including lock, marker, tombstone, epoch, daemon, journal, SQLite/VFS, dirfd/openat2 or syscall approach) by inference. No device/Termux/R1 interaction, filesystem/store I/O, protected effects, PR #110 or main changes. No code/tests/workflow actions in this continuation.
+
+**One owner clarification is pending:** proposed rule: only explicitly approved durable `AVAILABLE` admits; every other state (`OWNED/IN_PROGRESS`, incomplete, corrupt, absent, unreadable or replaced) blocks/UNKNOWN-STOP; only an explicit O6 incident decision may restore AVAILABLE. The crash-cut analysis flags the distinction between a literal persisted `BLOCKED` value and interpreting other durable non-AVAILABLE states as blocking. Keep PROPOSED / NOT RATIFIED until owner confirmation.
+
+Gates remain P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; authorization NOT_EVALUATED; protected effects/commissioning STOP; UNKNOWN-STOP; M0 INCOMPLETE.
