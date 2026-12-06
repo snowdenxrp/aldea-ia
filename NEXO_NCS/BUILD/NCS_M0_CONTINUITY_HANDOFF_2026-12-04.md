@@ -580,3 +580,13 @@ P08 OPEN / LAYOUT UNSELECTED; O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER C
 - El workflow actual sigue contemplando ejecución del writer y publicación de la memoria. Por tanto, C está RATIFICADA como política, pero su enforcement en Actions sigue NOT IMPLEMENTED / NOT VERIFIED. No afirmar contención O7 ni borrar el archivo ya existente sin cambio autorizado y verificación.
 - Próximo paso bajo autorización: resolver el perímetro exacto de implementación mínima y los tests/CI correspondientes. No ejecutar R1/Termux sin autorización específica.
 - Gates: O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER CONFIRMED; R1 USE NOT OBSERVED; ENFORCEMENT NOT DEMONSTRATED; LP-2 BLOCKED para Termux/local; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — ACTIONS SIN MEMORIA PERSISTENTE: CAMBIO AUTORIZADO APLICADO, CI PENDIENTE (2026-12-06)
+
+- El propietario autorizó expresamente la modificación mínima de `.github/workflows/lumina-simulation.yml`: retirar `npm run assistants`; retirar `.lumina-assistant-memory.json` del staging/publicación; conservar `npm run simulate` y `world-state.json`; validar en SHA exacto.
+- Cambio aplicado: eliminado el paso de diagnóstico persistente; ambos `git add` (flujo normal y retry) incluyen solo `world-state.json`. Se mantienen `npm test`, `npm run simulate`, rebase/retry y publicación del estado separado.
+- Workflow commit: `e9daf693ccaa394df75518becc47a92465df68db`; blob `dde40bd6f0be1426d8402a5d3744c3ba26a21887`.
+- No se borró ni modificó el archivo de memoria ya existente del repo; el cambio impide que este workflow invoque su writer o agregue ese archivo. No se cambió runtime/package/tests, secretos/permisos, `main`, Termux/R1 ni stores.
+- CI exact-SHA aún NO ACREDITADA. Las herramientas GitHub disponibles no exponen dispatch de workflow; no inventar run ni reutilizar el PASS P01-G previo. Antes de afirmar enforcement CI-VERIFIED, recuperar run/job/logs y confirmar SHA exacto.
+- O7 UNKNOWN/OPEN hasta exact-SHA y resolución de Termux/local; RAW-1 STATIC CONDITIONAL WRITER CONFIRMED en runtime, pero esta vía de Actions queda retirada en el workflow revisado; R1 USE NOT OBSERVED; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; `authorization: NOT_EVALUATED` para otros efectos; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
