@@ -292,12 +292,25 @@ const malformedTemplateFixtures = [
   ["E7", "const value = " + bt + "trailing" + String.fromCharCode(92)],
   ["E8", "const value = " + bt + interp + bt + "nested " + interp + "import('./nested.mjs')}"]
 ];
-for (const [name, source] of malformedTemplateFixtures) {
-  assert.throws(() => tokenize(source), undefined, name + " malformed input must fail closed");
+const malformedTemplateExpectedErrors = [
+  /unterminated JavaScript template literal/,        // E1
+  /unterminated JavaScript template interpolation/, // E2
+  /unterminated JavaScript string literal/,         // E3
+  /unterminated block comment in product source/,   // E4
+  /unterminated JavaScript regular expression literal/, // E5
+  /unterminated JavaScript template interpolation/, // E6
+  /unterminated JavaScript template literal/,       // E7
+  /unterminated JavaScript template interpolation/  // E8
+];
+for (const [[name, source], expectedError] of malformedTemplateFixtures.map(
+  (fixture, index) => [fixture, malformedTemplateExpectedErrors[index]]
+)) {
+  assert.throws(
+    () => tokenize(source),
+    expectedError,
+    name + " malformed input must fail with its expected lexical error"
+  );
 }
-assert.throws(() => tokenize(malformedTemplateFixtures[1][1]),
-  /unterminated JavaScript template interpolation/,
-  "E2 must identify an unterminated interpolation");
 
 // Escape parity fixtures R-U from the independent review.
 const escapedRawInterpolation = "const value = " + bt + String.fromCharCode(92) + interp + "import('./escaped-raw.mjs')}" + bt + ";";
