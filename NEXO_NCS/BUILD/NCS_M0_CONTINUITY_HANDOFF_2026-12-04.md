@@ -431,3 +431,11 @@ Se preparó `BUILD/NCS_M0_P01G_EXACT_SHA_ADVERSARIAL_REVIEW_REQUEST_2026-12-05.m
 - **Current disposition:** P01-G OPEN; second review applies to old SHA `d3474436...`, not the new SHA. Request a narrow follow-up review of `40abc93...` covering the E1–E8 expected-error assertions and confirming no collateral diff. Then execute the focused guard and required broader suite on the corrected exact SHA, followed by applicable exact-SHA CI. Do not claim tests/CI passed until actually observed.
 - NCS M0 remains INCOMPLETE. P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP. M0-only; no M1, STEP 7, YubiKey, commissioning, or protected effects.
 
+
+
+
+## DELTA — P01-G FOLLOW-UP REVIEW APPROVED (2026-12-05)
+
+Claude's narrow follow-up review of exact SHA `40abc93d57d672afaabffeb398b37ed4a8e7b899` (test blob `aca865e7fdc13f2375fb46cc1c9db775e7e22dca`) returned **APPROVE for the E1–E8 assertion-specificity observation only**. All eight regexes matched the actual tokenizer messages in a probe; a negative control with a deliberately wrong pattern was rejected; the focused guard on an export of this exact commit exited 0. The diff was limited to the E1–E8 assertion block and documentation. R–U were not re-executed in this narrow follow-up; their prior review evidence remains unchanged. Full `npm test` and CI were not run.
+
+This resolves the second-review request for E1–E8. It does **not** close P01-G. Next, execute the focused guard and required broader suite on exact code/test SHA `40abc93...`, then obtain applicable exact-SHA CI. Do not transfer CI from adjacent SHAs or infer test execution from GitHub blob verification. NCS M0 remains INCOMPLETE; all gates and safety boundaries remain unchanged.
