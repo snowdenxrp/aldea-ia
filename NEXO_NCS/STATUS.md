@@ -4796,3 +4796,43 @@ GitHub Actions run [47587724371](https://github.com/snowdenxrp/aldea-ia/actions/
 **Disposition:** the previously pending deterministic validation is now evidenced on the exact branch HEAD. Record PASS for this validation set only. Do not infer universal loader coverage, close P09, or claim global M0 closure. Keep P01-G's overall gate disposition conservative until its canonical acceptance criteria are reconciled with this new evidence; do not repeat this CI, focused guard, npm test, cleanup regression, E1–E8 review, or SHA ancestry comparison absent new code/test SHA or contradictory evidence.
 
 Global gates unchanged pending adjudication: NCS M0 INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP. M0-only.
+
+
+## DELTA — RECONCILIACIÓN P07-C / O7 TRAS CI P01-G EXACT-SHA (2026-12-06)
+
+### Evidencia nueva y límite de P01-G
+- GitHub Actions run 47587724371 (#4636), workflow `Nexo — deterministic persistence tests`, evento `workflow_dispatch`, ejecutó sobre SHA exacto `58c8683df8d28b72164e1826195ef16a23cb49d2`; job `tests` y los pasos `npm test`, guard P01-G independiente y bounded temporary cleanup regression terminaron SUCCESS.
+- GitHub fetch del run por SHA/evento y lectura de jobs confirma la ejecución. Compare `40abc93d57d672afaabffeb398b37ed4a8e7b899` → `58c8683df8d28b72164e1826195ef16a23cb49d2`: 11 commits ahead, 0 behind; exclusivamente cuatro documentos (STATUS, handoff y dos solicitudes/adjudicaciones de revisión P01-G). No hubo cambios posteriores de código/tests/workflows.
+- Registrar PASS solo para este conjunto de validación exact-SHA. No repetir npm test, guard independiente, cleanup, E1–E8 review ni comparación de ancestry sin nuevo SHA o evidencia contradictoria. No convertir este resultado en cierre global M0 ni en cierre de P09; conservar la adjudicación global de P01-G hasta reconciliar sus criterios canónicos.
+
+### Reconciliación reutilizada — no repetir inventarios
+Fuentes remotas ya existentes, leídas en esta rama:
+- `NEXO_NCS/BUILD/NCS_M0_D2_P05_P07_CRASH_PERSISTENCE_AND_ADMISSION_PROOF_OBLIGATIONS_2026-11-07.md`, blob `7af04a84748bb1174ca5c361d8d0ed24b8d97a43`.
+- `NEXO_NCS/BUILD/NCS_M0_O7_P07C_P05_TRACEABILITY_EVALUATION_2026-11-27.md`, blob `b9e31dbf128992818ca829214a1404d3879dec30`.
+- `NEXO_NCS/DECISIONS/NCS_M0_O7_P07_PROTECTED_ASSET_PERIMETER_OWNER_RATIFICATION_2026-11-27.md`, commit registrado `9e2d04f645f386853221228e5038f885ee27d13c`.
+- `NEXO_NCS/BUILD/NCS_M0_D0_D1_D2_D3_DECISION_REGISTER_2026-10-24.md`, blob `53691bce19edc20c6a3acb6dd99aca4d6d58e33a`; §10.6 mantiene la decisión C para B2/P01-B (no seleccionar todavía).
+- `NEXO_NCS/OPERATIONS/NON_REPETITION_PROTOCOL.md`, blob `0b96b8402b9db092b31841d6000723dac047e450`; el propio documento sigue marcado como propuesta en PR #111, no integrada en rama canónica. Se usa como disciplina de continuidad sin afirmar integración ni ampliar autoridad.
+
+### Activo protegido y perímetro — RATIFICADOS, no volver a definir
+El propietario ratificó el 2026-11-27: (1) archivo primario Nexo Continuity; (2) locks/objetos de coordinación; (3) temporales y archivos de publicación/reemplazo; (4) root/directorio y namespace relevante; (5) Chronicle como store separado, protegido contra interferencia y colisiones con el namespace Continuity. Nexo y Lúmina siguen separados. La ratificación no selecciona primitiva, no ratifica P07 V2.3, no autoriza implementación/operación y no cierra O7/P07-C. La anterior acción documental de “definir el perímetro” queda satisfecha por esta decisión; no repetirla.
+
+### O7 — capacidad, uso y enforcement separados
+- RAW-1: `scripts/assistants.mjs` lee `NEXO_LUMINA_MEMORY_PATH` de `process.env` y escribe directamente en esa ruta. Si apunta a Continuity y el JSON es parseable, existe capacidad estática condicional de escritura sin admisión Nexo visible. Clasificación: STATIC CONDITIONAL WRITER CONFIRMED; uso en R1 NOT OBSERVED; enforcement/exclusión NOT DEMONSTRATED.
+- Superficie conocida: `npm run assistants` invoca el entrypoint; sin variable usa `.lumina-assistant-memory.json`; el workflow Lúmina inspeccionado no establece el override y corre fuera de R1. Una captura Termux previa mostró la variable UNSET en ese shell/instante; no prueba ausencia sostenida ni sanitización de futuras invocaciones.
+- RAW-2: `NEXO_STATE_PATH` es una capacidad de path configurable, pero el overwrite de un Continuity existente por el caller inspeccionado NO ESTÁ DEMOSTRADO porque `loadStateStrict()` valida primero el schema de simulación. No repetir la afirmación más amplia sin contraejemplo compatible o caller nuevo.
+- P09 (grafo de callers/imports dentro del universo declarado) y O7 (todos los actores/capacidades que pueden escribir o afectar el perímetro) son universos distintos. No reutilizar clasificación ENTRYPOINT_LUMINA para excluir RAW-1 de O7.
+- Estado: O7 UNKNOWN/OPEN; la afirmación amplia de exclusión de Lúmina sin enforcement está CONTRADICTED por RAW-1. O8 UNKNOWN; P09 OPEN/UNKNOWN; no claim universal.
+
+### P07-C — B2 y B3 siguen bloqueantes; no escoger mecanismo
+- B2 (P07-C cleanup replacement-safe): Continuity/Chronicle validan token y después ejecutan cleanup por path (`rm(lockPath, { recursive: true })`); no hay vínculo atómico demostrado entre el objeto validado y el objeto eliminado. Los tests existentes cubren discrepancia de owner observada al leer, pero no sustitución adversarial entre check y rm. Estado: CONTRADICTED-CODE/GAP.
+- B3 (BLOCKED durable/interproceso): `lockReleaseFailures` es process-local en el snapshot inspeccionado; la cobertura de fallo persistente reintenta en el mismo proceso. No hay evidencia de que un proceso nuevo, después de crash/restart, observe BLOCKED durable; ENOENT/ausencia en seams descritos puede limpiar el marcador local y permitir nueva adquisición. Estado: CONTRADICTED-CODE/GAP.
+- Tests existentes sí cubren malformed/oversized owner fail-closed, stale lock fail-closed, espera de contender, retries de cleanup y separación entre persistencia confirmada y handoff fallido. No describirlos como inexistentes; tampoco elevarlos a PASS de B2/B3. No son pruebas fsync/power-loss.
+- P05-C RATIFICADA como política; P05 OPEN. O1/O4/O5 siguen GAP/CONTRADICTED-CODE; O6 GAP; O9 PARTIAL. P07-C UNKNOWN/BLOCKING.
+- Importante desambiguación: B2/P01-B del registro de decisiones tiene decisión del propietario C — NO SELECCIONAR TODAVÍA. Esa C no decide ni resuelve el subrequisito B2 de P07-C (cleanup replacement-safe). No mezclarlos.
+- P07 V2.2 permanece base de propuesta; P07 V2.3 es delta NO RATIFICADA. No implementar V2.3 ni escoger flock/fcntl/OFD/dirfd/openat2/marker/lock hermano/tombstone/epoch/daemon/journal por inferencia.
+
+### Siguiente acción acotada
+Reconciliar la superficie de configuración RAW-1 y el procedimiento R1 autorizado con el contrato O7, sin repetir el censo P09, la captura Termux anterior ni el barrido lock/release del snapshot `d8b5ca8`. Una observación de entorno solo será válida si es nueva, ligada a una invocación/ventana R1 y expresamente autorizada; la evidencia documental actual no autoriza ejecutar esa observación. Mantener B2/B3 bloqueados hasta que exista una decisión de mecanismo y autorización aplicable; no editar runtime/tests ni ejecutar cleanup/readmission.
+
+### Gates y límites
+P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; P09 OPEN/UNKNOWN; E2/E3 PARTIAL/NOT CLOSED; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0-only; no M1, STEP 7, YubiKey, commissioning, device operations or protected effects.
