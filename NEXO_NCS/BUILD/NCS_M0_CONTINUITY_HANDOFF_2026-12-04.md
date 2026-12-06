@@ -417,3 +417,17 @@ CI run `47481071757` está verificado en SHA exacto `d59e2b14...`; compare confi
 Se preparó `BUILD/NCS_M0_P01G_EXACT_SHA_ADVERSARIAL_REVIEW_REQUEST_2026-12-05.md` para revisión independiente exact-SHA. La solicitud antigua R-TEST-10/11 apuntaba a `412a062...` y no satisface la revisión del código actual. El análisis presente es preliminar y no sustituye la revisión externa designada. El checkpoint de corrección limita esta rama a F1–F3: no ampliar implementación hasta delimitar expresamente el nuevo alcance.
 
 **Siguiente acción única:** obtener y adjudicar la revisión independiente del SHA/guard exactos indicados en la nueva solicitud; mantener P01-G OPEN hasta resolver sus criterios restantes. Sin cambios de código, tests, CI, dispositivo ni efectos protegidos. Gates globales sin cambio; NCS M0 INCOMPLETE.
+
+
+
+## DELTA — P01-G SECOND REVIEW ADJUDICATED; E1–E8 ASSERTIONS STRENGTHENED (2026-12-05)
+
+- Independent reviewer Claude returned **REQUEST CHANGES** on exact code/test SHA `d347443639cfb62a257c437dbe01944ce343b822` (base `1322a8e8a4a0ff4964c11f242c0f8a9b4f75d94c`). Review found E1–E8 used `assert.throws(fn, undefined)`, which accepts any exception and does not lock the expected lexical failure.
+- Claude independently executed the focused guard on both base and target exports (Node v22.23.5): both exited 0. It separately probed E1–E8, R–U, H-3 and H-4, and used two scratchpad scanner mutants to test R–U sensitivity. It did **not** execute full `npm test` or CI.
+- Confirmed reported E1–E8 messages: E1 template literal; E2 template interpolation; E3 JavaScript string literal; E4 block comment; E5 regex literal; E6 template interpolation; E7 template literal; E8 template interpolation.
+- Minimal code/test correction committed on this isolated branch: `40abc93d57d672afaabffeb398b37ed4a8e7b899`; test blob `aca865e7fdc13f2375fb46cc1c9db775e7e22dca`. Each E1–E8 assertion now matches its expected lexical error message. No runtime, workflow, dependency, or production caller changed.
+- GitHub read-back verified the branch file has the new blob and exact assertion block. This is a remote content/commit verification, **not** test execution.
+- R–U, H-2, H-3, H-4 and regression conclusions from Claude are retained. H-3 remains pre-existing and unchanged; H-4 remains fail-closed by propagated RangeError at the observed depth. Do not reopen these items without new contradictory evidence.
+- **Current disposition:** P01-G OPEN; second review applies to old SHA `d3474436...`, not the new SHA. Request a narrow follow-up review of `40abc93...` covering the E1–E8 expected-error assertions and confirming no collateral diff. Then execute the focused guard and required broader suite on the corrected exact SHA, followed by applicable exact-SHA CI. Do not claim tests/CI passed until actually observed.
+- NCS M0 remains INCOMPLETE. P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP. M0-only; no M1, STEP 7, YubiKey, commissioning, or protected effects.
+
