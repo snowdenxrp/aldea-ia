@@ -4859,3 +4859,14 @@ P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; O7 UNKNOWN/OPEN; O8 UNKNOWN
 - No repetir la lectura P08 ni la reconciliación de separación sin cambio de blob/decisión/evidencia. No se modificó ni ejecutó runtime, tests, package, workflow, stores o dispositivo; no se hizo I/O sobre stores.
 - Gates: P08 OPEN; O7 UNKNOWN/OPEN; RAW-1 static conditional writer confirmed / R1 use not observed / enforcement not demonstrated; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C ratificada / P05 OPEN; `authorization: NOT_EVALUATED`; NCS M0 INCOMPLETE; protected effects STOP; UNKNOWN-STOP. M0-only.
 - Siguiente acción: obtener una decisión explícita sobre namespace/path canónico de Lúmina compatible con la separación Nexo/Lúmina, y adjudicar LP-1…LP-6. No implementar ni ejecutar observación R1 mientras esas precondiciones sigan sin resolver/autorización.
+
+
+## DELTA — PAQUETE DE DECISIÓN RAW-1: NAMESPACE FÍSICO DE LÚMINA (2026-12-06)
+
+- Creado `NEXO_NCS/DECISIONS/NCS_M0_O7_RAW1_LUMINA_MEMORY_NAMESPACE_OWNER_DECISION_2026-12-06.md`, commit `d8a3f21cc6bd527fdc9b801244eb3f0a1967c785`.
+- Se comparan: A) raíz dedicada de propiedad Lúmina (preferida como destino permanente, requiere anclaje físico exacto); B) archivo fijo junto al proyecto/repo (no recomendado con evidencia actual); C) deshabilitar temporalmente persistencia Lúmina y fallar fail-closed (recomendación provisional, no ratificada).
+- Recomendación: C como postura provisional si el propietario acepta no persistir memoria temporalmente; A como arquitectura permanente una vez que el propietario defina raíz física exacta por entorno y se demuestre separación del perímetro. No se propone path literal.
+- El documento solicita ratificación explícita de C/A, LP-1…LP-6 y entornos cubiertos (R1/Termux, workflow GitHub Actions, desarrollo local). La ratificación de arquitectura sin anclaje físico no autoriza escritura.
+- No se modificó ni ejecutó código, tests, package, workflow, Termux, stores ni filesystem operativo. No se interpreta la autorización documental como autorización de implementación.
+- Estado: LP-1…LP-6 propuesta pendiente; LP-2 BLOCKED; RAW-1 static conditional writer confirmed / R1 use not observed / enforcement not demonstrated; O7 UNKNOWN/OPEN; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C ratificada / P05 OPEN; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.
+- Siguiente acción: obtener la ratificación/selección explícita del propietario según el documento de decisión. No repetir P08 ni el análisis de separación de stores sin delta verificable.
