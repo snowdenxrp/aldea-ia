@@ -569,3 +569,14 @@ P08 OPEN / LAYOUT UNSELECTED; O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER C
 - Termux/R1 y desarrollo local: no seleccionar HOME/CWD/worktree por inferencia; sus anclajes físicos siguen pendientes. C permanece vigente; cualquier observación R1 requiere autorización separada.
 - No se modificaron runtime/tests/package/workflow/stores/filesystem; no se ejecutaron CI/workflow/Termux ni I/O. No se borró ni alteró memoria existente del repo.
 - Gates: O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER CONFIRMED; R1 USE NOT OBSERVED; ENFORCEMENT NOT DEMONSTRATED; LP-1…LP-6 pendientes de ratificación específica; LP-2 BLOCKED; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — RATIFICACIÓN DEL PROPIETARIO: ACTIONS SIN MEMORIA PERSISTENTE (2026-12-06)
+
+- El propietario aceptó la recomendación: **GitHub Actions no necesita conservar memoria de aprendizaje Lúmina entre ejecuciones**.
+- Decisión funcional RATIFICADA para Actions: mantener C; no ejecutar writer persistente ni agregar/publicar `.lumina-assistant-memory.json`. `world-state.json` permanece como artefacto separado de simulación.
+- No crear un path alternativo/efímero y llamarlo raíz A durable. Una futura necesidad de persistencia entre runs requiere nueva decisión del propietario y root/servicio A durable aprobado, separado de Continuity/Chronicle.
+- La decisión no ratifica LP-1…LP-6 para Termux/desarrollo local, no selecciona sus anclajes físicos y no autoriza por sí sola cambios de workflow/runtime/package/tests, secretos/permisos, ejecución de Actions ni I/O de stores.
+- El workflow actual sigue contemplando ejecución del writer y publicación de la memoria. Por tanto, C está RATIFICADA como política, pero su enforcement en Actions sigue NOT IMPLEMENTED / NOT VERIFIED. No afirmar contención O7 ni borrar el archivo ya existente sin cambio autorizado y verificación.
+- Próximo paso bajo autorización: resolver el perímetro exacto de implementación mínima y los tests/CI correspondientes. No ejecutar R1/Termux sin autorización específica.
+- Gates: O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER CONFIRMED; R1 USE NOT OBSERVED; ENFORCEMENT NOT DEMONSTRATED; LP-2 BLOCKED para Termux/local; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
