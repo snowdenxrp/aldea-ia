@@ -548,3 +548,13 @@ P08 OPEN / LAYOUT UNSELECTED; O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER C
 - No hubo cambios/ejecución de runtime, tests, package, workflow, Termux, stores, filesystem operativo o CI. No hubo I/O de stores.
 - Estado: O7 UNKNOWN/OPEN; LP-2 BLOCKED; enforcement NOT DEMONSTRATED; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; authorization: NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
 - Próxima acción: definir entornos admitidos y anclaje físico de la raíz Lúmina. No repetir el análisis P08/separación de stores; no implementar ni ejecutar observación R1 sin autorización aplicable.
+
+
+## DELTA — ALCANCE DE ENTORNOS C/A CONFIRMADO POR EL PROPIETARIO (2026-12-06)
+
+- El propietario aceptó la recomendación de incluir **los tres entornos**: R1/Termux, GitHub Actions y desarrollo local.
+- Es alcance documental objetivo, no afirmación de que los entornos sean equivalentes. Resolver anclaje físico, ownership y aislamiento de la raíz Lúmina individualmente por entorno.
+- Aplicar postura C en los tres: persistencia deshabilitada fail-closed, sin fallback ni escrituras hasta raíz aprobada y enforcement verificado. A sigue siendo la arquitectura permanente.
+- No implica ratificación automática de LP-1…LP-6 ni autorización de cambios de runtime/tests/package/workflow, observación R1 o I/O de stores reales.
+- Próximo paso: definir anclaje físico exacto por entorno y adjudicar LP-1…LP-6 bajo autorización aplicable. No repetir P08/store-separation ya inspeccionados.
+- Estado sin cambio: O7 UNKNOWN/OPEN; LP-2 BLOCKED; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; authorization: NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
