@@ -4762,3 +4762,14 @@ Claude completed the narrow independent follow-up review of exact code/test SHA 
 - Claude did not run full `npm test` or CI. This limited approval does not close P01-G.
 
 **Next validation:** execute the focused guard and required broader suite against exact code/test SHA `40abc93...`, then obtain applicable exact-SHA CI. Do not infer execution from GitHub read-back or adjacent workflows. P01-G OPEN; NCS M0 INCOMPLETE; all other gates and M0 safety boundaries unchanged.
+
+
+## DELTA — P01-G FOLLOW-UP APPROVAL PRESERVED; EXACT-SHA DETERMINISTIC CI STILL PENDING (2026-12-06)
+
+- Remote branch verified: `ncs-m0-p01g-template-interpolation-fix-2026-12-05`; exact HEAD `c230872254a5b9f70d855d02b86fe76dc3494dd6`.
+- Claude's narrow follow-up approval remains scoped to E1–E8 assertion specificity on code/test commit `40abc93d57d672afaabffeb398b37ed4a8e7b899`, guard blob `aca865e7fdc13f2375fb46cc1c9db775e7e22dca`; do not broaden this approval beyond that observation.
+- GitHub compare `40abc93...` → `c230872...`: 7 commits ahead, 0 behind. The only four paths changed are STATUS, the continuity handoff, and the two P01-G review documents. No code/test/workflow path changed after the approved code/test commit.
+- Workflow `.github/workflows/nexo-deterministic-tests.yml` exists on this branch and includes `workflow_dispatch`; its job runs `npm test`, the P01-G architecture guard independently, and bounded temporary cleanup regression.
+- GitHub reports no `workflow_dispatch` run associated with exact HEAD `c230872...`. The three adjacent push workflows on `40abc93...` are SUCCESS but do not replace this deterministic suite. No full-suite/guard/cleanup PASS is claimed here.
+- **Next action:** manually dispatch the deterministic workflow on this exact branch, then verify GitHub reports `head_sha=c230872254a5b9f70d855d02b86fe76dc3494dd6` and all three test steps succeed. Do not dispatch against another branch or transfer results from another SHA.
+- P01-G remains OPEN pending this exact-SHA evidence and any remaining acceptance criteria. NCS M0 remains INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP. M0-only; no M1, STEP 7, YubiKey, or protected effects.
