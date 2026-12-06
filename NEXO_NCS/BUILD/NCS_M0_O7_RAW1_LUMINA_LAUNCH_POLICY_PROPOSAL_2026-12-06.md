@@ -162,3 +162,17 @@ The separate store-separation reconciliation (`NCS_M0_CONTINUITY_MIGRATION_AND_S
 **Adjudication:** LP-2's required canonical Lúmina destination cannot be resolved from P08. The current default filename, HOME directory, or any guessed subdirectory is not an approved mapping. Do not select or implement a destination by inference. LP-1…LP-6 remain a documentary proposal pending owner ratification; LP-2 additionally remains blocked on an explicit, compatible Lúmina namespace/path decision. P08 remains OPEN and is not closed by this reconciliation.
 
 No runtime, tests, package, workflow, stores, or device were changed or executed. No path was created, inspected operationally, or written. O7 remains UNKNOWN/OPEN; RAW-1 remains STATIC CONDITIONAL WRITER CONFIRMED / R1 USE NOT OBSERVED / ENFORCEMENT NOT DEMONSTRATED. NCS M0 remains INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.
+
+
+## DELTA — PAQUETE DE DECISIÓN DEL PROPIETARIO PARA NAMESPACE LÚMINA (2026-12-06)
+
+Se preparó el documento `NEXO_NCS/DECISIONS/NCS_M0_O7_RAW1_LUMINA_MEMORY_NAMESPACE_OWNER_DECISION_2026-12-06.md` (commit inicial `d8a3f21cc6bd527fdc9b801244eb3f0a1967c785`).
+
+Compara tres alternativas sin inventar una ruta:
+- **A:** raíz de datos dedicada y de propiedad Lúmina, preferida como arquitectura permanente, pendiente de anclaje físico exacto por entorno.
+- **B:** archivo fijo junto al proyecto/repo, no recomendado con la evidencia actual porque CWD/proyecto no demuestra root estable ni separación.
+- **C:** deshabilitar temporalmente persistencia Lúmina y fallar explícitamente antes de I/O, recomendada como postura provisional si el propietario acepta que la memoria no persista durante el bloqueo.
+
+La recomendación separa postura provisional (C) de destino permanente (A). Ninguna está ratificada ni implementada. El paquete pide decisión explícita sobre postura provisional, arquitectura objetivo, LP-1…LP-6 y entornos admitidos (R1/Termux, workflow y desarrollo local). Ratificar arquitectura sin anclaje físico no habilita escrituras.
+
+No se cambió runtime/tests/package/workflow ni se ejecutó Termux/CI/I/O de stores. LP-2 permanece BLOCKED; O7 UNKNOWN/OPEN; P08 OPEN; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.
