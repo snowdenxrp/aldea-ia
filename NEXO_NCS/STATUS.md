@@ -4773,3 +4773,10 @@ Claude completed the narrow independent follow-up review of exact code/test SHA 
 - GitHub reports no `workflow_dispatch` run associated with exact HEAD `c230872...`. The three adjacent push workflows on `40abc93...` are SUCCESS but do not replace this deterministic suite. No full-suite/guard/cleanup PASS is claimed here.
 - **Next action:** manually dispatch the deterministic workflow on this exact branch, then verify GitHub reports `head_sha=c230872254a5b9f70d855d02b86fe76dc3494dd6` and all three test steps succeed. Do not dispatch against another branch or transfer results from another SHA.
 - P01-G remains OPEN pending this exact-SHA evidence and any remaining acceptance criteria. NCS M0 remains INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP. M0-only; no M1, STEP 7, YubiKey, or protected effects.
+
+
+## DELTA CORRECTIVA — HEAD DOCUMENTAL ACTUALIZADO TRAS PRESERVAR CHECKPOINT (2026-12-06)
+
+La preservación de la verificación anterior creó dos commits documentales después de `c230872254a5b9f70d855d02b86fe76dc3494dd6`: STATUS `3ee27a785c637250de7934d208253e364ddf3555` y handoff `1bbcf999382eac08765c2e5dfbe2c46511fb236d`. GitHub branch read-back confirma que el HEAD remoto actual es `1bbcf999382eac08765c2e5dfbe2c46511fb236d`.
+
+Compare desde el código/tests aprobado `40abc93d57d672afaabffeb398b37ed4a8e7b899` hasta este HEAD: 9 commits ahead, 0 behind; siguen modificados exclusivamente los mismos cuatro archivos documentales (STATUS, handoff y dos documentos de revisión P01-G). No cambió código, tests ni workflow. **La instrucción vigente para el dispatch es seleccionar esta rama y exigir `head_sha=1bbcf999382eac08765c2e5dfbe2c46511fb236d`**, no el HEAD anterior `c230872...` citado en el checkpoint precedente. El workflow determinista no tiene run `workflow_dispatch` registrado para el HEAD actual al momento de esta comprobación. P01-G OPEN; M0 INCOMPLETE; gates y límites sin cambio.
