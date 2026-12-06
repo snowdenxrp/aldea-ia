@@ -1,3 +1,30 @@
+## DELTA DE CORRECCIÓN — P01-G CI, REVISIÓN Y O7 RECONCILIADOS (2026-12-06)
+
+### Corrección de continuidad — supersede entradas superiores obsoletas
+
+Esta entrada prevalece sobre los párrafos iniciales anteriores que todavía pedían la segunda revisión de Claude o dejaban pendiente el CI determinista P01-G. No se repiten pruebas, revisión ni comparación de blobs.
+
+**P01-G — evidencia ya disponible**
+- Claude emitió **APPROVE**, limitado a la especificidad de las aserciones E1–E8, sobre el commit de código/tests `40abc93d57d672afaabffeb398b37ed4a8e7b899`, blob del guard `aca865e7fdc13f2375fb46cc1c9db775e7e22dca`. La aprobación no se extiende a otros hallazgos.
+- GitHub Actions run [47587724371](https://github.com/snowdenxrp/aldea-ia/actions/runs/47587724371), #4636, `workflow_dispatch`, terminó `completed / success` sobre el SHA exacto `58c8683df8d28b72164e1826195ef16a23cb49d2`. El job ejecutó `npm test`, el guard P01-G independiente y `temporary-cleanup-bounds`; los tres pasos terminaron SUCCESS.
+- La comparación ya registrada de `40abc93...` a `58c8683...` fue 11 ahead / 0 behind, con cuatro archivos documentales únicamente y sin cambios de código/tests/workflow. Por ello el run valida el mismo árbol de código/tests aprobado, no un SHA documental posterior.
+- En el HEAD documental consultado `584e480ece35e48f607f3aa2b9cb4fb18336432c`, el blob del guard sigue siendo exactamente `aca865e7fdc13f2375fb46cc1c9db775e7e22dca`. El compare desde `40abc93...` no muestra cambios posteriores en archivos de código/tests; el cambio de workflow observado es el de simulación Lúmina, no el workflow determinista NCS.
+- **No repetir** E1–E8 review, guard enfocado, `npm test`, cleanup regression, run #47587724371 ni la comparación de ancestry, salvo nuevo SHA de código/tests o contradicción concreta.
+- **Adjudicación conservadora:** la validación determinista P01-G está PASS en el alcance ejecutado y el follow-up review E1–E8 está APPROVED. No declarar automáticamente P01-G CLOSED ni M0 CLOSED: reconciliar la evidencia contra los criterios canónicos restantes; no ampliar el universo demostrado de loaders/callers.
+
+**O7 / RAW-1 — decisión del propietario ya registrada**
+- El propietario ratificó C como protección provisional (persistencia Lúmina deshabilitada, fail-closed, sin fallback ni escrituras) y A como arquitectura permanente (raíz dedicada, propiedad exclusiva Lúmina, separada del perímetro Nexo); B no se adopta.
+- El propietario confirmó los tres entornos objetivo: R1/Termux, GitHub Actions y desarrollo local. La postura C aplica en los tres hasta aprobar anclaje físico y demostrar ownership/aislamiento por entorno.
+- No se ha elegido un path físico ni se han ratificado LP-1…LP-6 por inferencia. P08 sigue OPEN / LAYOUT UNSELECTED; LP-2 BLOCKED. No ejecutar R1, stores, runtime, workflow ni cambios de código sin la autorización aplicable.
+- La automatización de `main` aún conserva la superficie de persistencia histórica descrita en el informe O7. La corrección aislada no está desplegada en `main`; la divergencia impide usarla como base de integración segura.
+
+### Siguiente acción única
+Resolver el anclaje físico de la raíz Lúmina y adjudicar LP-1…LP-6 por entorno, reutilizando la matriz y el paquete de decisión ya existentes. No repetir el inventario RAW-1/P09, la captura R1 anterior, la revisión P01-G ni el análisis de writers/locks ya registrado. Cualquier implementación u observación de R1 requiere autorización específica.
+
+### Gates y límites
+NCS M0 **INCOMPLETE**; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 OPEN/LAYOUT UNSELECTED; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP. M0-only.
+
+
 ## DELTA — P01-G SECOND REVIEW ADJUDICATED; E1–E8 ASSERTIONS STRENGTHENED (2026-12-05)
 
 - Independent reviewer Claude returned **REQUEST CHANGES** on exact code/test SHA `d347443639cfb62a257c437dbe01944ce343b822` (base `1322a8e8a4a0ff4964c11f242c0f8a9b4f75d94c`). Review found E1–E8 used `assert.throws(fn, undefined)`, which accepts any exception and does not lock the expected lexical failure.
