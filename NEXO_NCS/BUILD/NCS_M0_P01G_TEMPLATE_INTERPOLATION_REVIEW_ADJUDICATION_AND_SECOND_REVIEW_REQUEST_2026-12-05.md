@@ -83,3 +83,20 @@ Expected E1–E8 messages were recorded and assertions strengthened accordingly:
 Non-blocking findings retained: R–U behaved as expected and detected the tested escape mutations; H-2's diagnostic distinction is corrected; H-3 remains pre-existing and unchanged; H-4 propagates a RangeError at 8,000 nested templates. No regression was identified in the reviewed scope.
 
 **Next action:** request a narrow independent follow-up review of SHA `40abc93d57d672afaabffeb398b37ed4a8e7b899`, limited to E1–E8 assertion specificity and collateral-diff confirmation. Then run the focused guard and relevant broader suite on the corrected SHA, followed by applicable exact-SHA CI. P01-G remains OPEN; NCS M0 remains INCOMPLETE. M0-only boundaries remain unchanged.
+
+
+
+## FOLLOW-UP REVIEW RESULT — APPROVE FOR E1–E8 ONLY (2026-12-05)
+
+Claude reviewed exact follow-up target `40abc93d57d672afaabffeb398b37ed4a8e7b899` and blob `aca865e7fdc13f2375fb46cc1c9db775e7e22dca`. Result: **APPROVE**, explicitly limited to the prior E1–E8 assertion-specificity finding.
+
+Evidence reported:
+- All eight fixture-specific expected-error regexes matched the actual tokenizer messages.
+- A negative control using a deliberately mismatched pattern was rejected.
+- The eight-element fixture/pattern pairing and assertion loop were checked.
+- Focused guard executed on an export of exact SHA `40abc93...` and exited 0.
+- Diff was limited to the E1–E8 assertion block plus documentation; no runtime, workflow, dependency, or production caller changes.
+- R–U were not rerun in this follow-up, as explicitly scoped; previous review results remain the available evidence.
+- Full `npm test` and CI were not executed.
+
+The prior REQUEST CHANGES on `d347443...` is resolved for its sole blocking finding. This limited approval is not a P01-G closure or M0 PASS. Next validation: execute focused guard and relevant broader suite on exact SHA `40abc93...`, then obtain applicable exact-SHA CI. Keep P01-G OPEN and NCS M0 INCOMPLETE until all closure criteria are met.
