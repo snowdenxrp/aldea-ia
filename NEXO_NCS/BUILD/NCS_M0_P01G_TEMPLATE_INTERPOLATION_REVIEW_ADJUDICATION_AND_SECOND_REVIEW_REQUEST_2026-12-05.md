@@ -66,3 +66,20 @@ Do not repeat the old tokenizer diagnosis, A–AD matrix, 209-file comparison, o
 ## NCS boundaries
 
 M0 only. No M1, STEP 7, device/Termux/POCO, YubiKey, commissioning, or protected effects. Keep `authorization: NOT_EVALUATED`, UNKNOWN-STOP, P01-G OPEN, P07-C UNKNOWN/BLOCKING, P05 OPEN, P09 OPEN/UNKNOWN, and NCS M0 INCOMPLETE.
+
+
+## SECOND INDEPENDENT REVIEW RESULT — REQUEST CHANGES (2026-12-05)
+
+Reviewer Claude inspected exact target `d347443639cfb62a257c437dbe01944ce343b822` against base `1322a8e8a4a0ff4964c11f242c0f8a9b4f75d94c`. Result: **REQUEST CHANGES**. The sole blocking issue was insufficient E1–E8 assertions: `assert.throws(fn, undefined)` accepts any thrown exception and therefore does not establish the expected fail-closed lexical error.
+
+Execution evidence reported by Claude (Node v22.23.5): focused guard passed on both base and target exports; probes exercised E1–E8, R–U, H-3 and H-4; two scratchpad mutants tested R–U sensitivity. Full `npm test` and CI were not run.
+
+Expected E1–E8 messages were recorded and assertions strengthened accordingly:
+- E1 template literal; E2 template interpolation; E3 JavaScript string; E4 block comment; E5 regex literal; E6 template interpolation; E7 template literal; E8 template interpolation.
+- Follow-up code/test commit: `40abc93d57d672afaabffeb398b37ed4a8e7b899`.
+- New test blob: `aca865e7fdc13f2375fb46cc1c9db775e7e22dca`.
+- GitHub read-back confirmed the exact updated blob and assertions. This does not constitute execution of the new version.
+
+Non-blocking findings retained: R–U behaved as expected and detected the tested escape mutations; H-2's diagnostic distinction is corrected; H-3 remains pre-existing and unchanged; H-4 propagates a RangeError at 8,000 nested templates. No regression was identified in the reviewed scope.
+
+**Next action:** request a narrow independent follow-up review of SHA `40abc93d57d672afaabffeb398b37ed4a8e7b899`, limited to E1–E8 assertion specificity and collateral-diff confirmation. Then run the focused guard and relevant broader suite on the corrected SHA, followed by applicable exact-SHA CI. P01-G remains OPEN; NCS M0 remains INCOMPLETE. M0-only boundaries remain unchanged.
