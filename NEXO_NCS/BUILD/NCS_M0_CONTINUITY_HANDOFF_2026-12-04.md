@@ -603,3 +603,14 @@ P08 OPEN / LAYOUT UNSELECTED; O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER C
 - No repetir lecturas estáticas ya reconciliadas del writer, package, P08, inventario P09, captura histórica R1 ni workflow salvo nuevo blob/SHA o contradicción.
 - O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER CONFIRMED / R1 USE NOT OBSERVED / ENFORCEMENT NOT DEMONSTRATED. P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN. NCS M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.
 - Sin cambios de runtime/tests/package/workflow adicional, stores, filesystem operativo, Termux/R1 ni efectos protegidos.
+
+
+## DELTA — P01-G DETERMINISTIC CI VERIFIED AFTER E1–E8 REVIEW APPROVAL (2026-12-05)
+
+- GitHub Actions run [47587724371](https://github.com/snowdenxrp/aldea-ia/actions/runs/47587724371), run #4636, workflow `Nexo — deterministic persistence tests`, event `workflow_dispatch`.
+- SHA asociado al run y consultado directamente: `58c8683df8d28b72164e1826195ef16a23cb49d2`. Estado `completed / success`; job `tests` `completed / success`.
+- Steps confirmados como `completed / success`: Set up job, Checkout, Node.js, Install, Run tests (`npm test`), Run P01-G architecture guard independently, Bounded temporary cleanup regression, Post Node.js, Post Checkout y Complete job.
+- La revisión independiente de Claude sobre `40abc93d57d672afaabffeb398b37ed4a8e7b899` y blob `aca865e7fdc13f2375fb46cc1c9db775e7e22dca` fue **APPROVE**, limitada expresamente a la corrección de especificidad E1–E8; comprobó regex de error por fixture, control negativo y ejecución focalizada del guard en ese SHA. No repetir esa revisión.
+- Compare GitHub `40abc93...` → `58c8683...`: 11 commits ahead, 0 behind; únicamente cuatro archivos documentales modificados (STATUS y tres artefactos BUILD). No cambiaron código, tests ni workflows. Por ello el árbol ejecutado en el run #47587724371 conserva exactamente el árbol de código/tests aprobado en `40abc93...`.
+- **Alcance:** CI determinista PASS para el árbol de código/tests del SHA asociado `58c8683...`, incluyendo `npm test`, guard P01-G independiente y cleanup regression. No ampliar este resultado a P09, loaders externos/reflectivos, cobertura universal, P07-C ni cierre global. P01-G permanece OPEN conservadoramente hasta adjudicar sus restantes criterios de aceptación registrados; NCS M0 INCOMPLETE.
+- No repetir test focalizado, suite completa, guard independiente, cleanup regression, revisión E1–E8 ni compare de blobs/árbol, salvo nuevo cambio de código/tests/workflow o evidencia contradictoria.
