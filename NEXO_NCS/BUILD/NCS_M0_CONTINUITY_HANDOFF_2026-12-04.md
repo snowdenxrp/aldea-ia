@@ -526,3 +526,15 @@ P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; O7 UNKNOWN/OPEN; O8 UNKNOWN
 
 ### Gates
 P08 OPEN / LAYOUT UNSELECTED; O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER CONFIRMED, R1 USE NOT OBSERVED, ENFORCEMENT NOT DEMONSTRATED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — PAQUETE DE DECISIÓN DEL PROPIETARIO: MEMORIA LÚMINA / RAW-1 (2026-12-06)
+
+- Documento nuevo: `NEXO_NCS/DECISIONS/NCS_M0_O7_RAW1_LUMINA_MEMORY_NAMESPACE_OWNER_DECISION_2026-12-06.md`; commit inicial `d8a3f21cc6bd527fdc9b801244eb3f0a1967c785`.
+- Reutiliza P08 y store-separation ya leídos; no repetir esas lecturas. P08 solo propone una pareja Nexo Continuity/Chronicle no ratificada y no define el root Lúmina.
+- Alternativas presentadas: A) raíz dedicada Lúmina, arquitectura permanente preferida pero sin path físico aún; B) archivo junto al repo, no recomendado por falta de root estable/aislamiento probado; C) deshabilitar persistencia temporalmente, recomendación provisional fail-closed, no ratificada.
+- Recomendación separada: C provisional (si se acepta pérdida temporal de persistencia); A permanente después de fijar root exacto por entorno y validar no colisión/alias con el perímetro protegido.
+- Decisiones solicitadas: postura provisional, arquitectura permanente, ratificación LP-1…LP-6 y entornos admitidos (Termux/R1, workflow, desarrollo local). Una ratificación sin root físico no permite escribir.
+- Sin cambios ni ejecución de runtime/tests/package/workflow/Termux/CI/stores. No hay autorización de implementación ni observación R1 nueva.
+- Gates sin cambio: LP-2 BLOCKED; O7 UNKNOWN/OPEN; P08 OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; M0 INCOMPLETE; `authorization: NOT_EVALUATED`; protected effects STOP.
+- Próxima acción única: recibir decisión explícita del propietario; luego actualizar el registro y evaluar el siguiente paso dentro de M0.
