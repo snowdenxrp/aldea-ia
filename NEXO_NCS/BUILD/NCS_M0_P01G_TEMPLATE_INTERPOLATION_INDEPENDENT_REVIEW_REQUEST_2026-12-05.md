@@ -76,3 +76,30 @@ After independent review approval, the owner/maintainer must run the focused gua
 ## NCS boundaries
 
 This work remains M0-only. No M1, STEP 7, device/Termux/POCO, YubiKey, commissioning, or protected effects. Keep `authorization: NOT_EVALUATED`, UNKNOWN-STOP, and all existing global gates unchanged. NCS M0 remains INCOMPLETE until all gates are closed with exact evidence.
+
+
+
+## SECOND REVIEW RESULT AND MINIMAL FOLLOW-UP PATCH (2026-12-05)
+
+Claude's independent review returned **REQUEST CHANGES** for target `d347443639cfb62a257c437dbe01944ce343b822`. The sole blocking finding was that E1–E8 used `assert.throws(fn, undefined)`, which proves only that some exception occurred. Claude executed the focused guard against base and target exports (both exit 0), probed the expected exception messages, R–U, H-3 and H-4, and ran two scratchpad mutants. It did not run full `npm test` or CI.
+
+Observed expected errors:
+- E1: `unterminated JavaScript template literal`
+- E2: `unterminated JavaScript template interpolation`
+- E3: `unterminated JavaScript string literal`
+- E4: `unterminated block comment in product source`
+- E5: `unterminated JavaScript regular expression literal`
+- E6: `unterminated JavaScript template interpolation`
+- E7: `unterminated JavaScript template literal`
+- E8: `unterminated JavaScript template interpolation`
+
+A minimal correction was made on the same isolated branch:
+- New commit: `40abc93d57d672afaabffeb398b37ed4a8e7b899`
+- New guard blob: `aca865e7fdc13f2375fb46cc1c9db775e7e22dca`
+- Each E1–E8 fixture now asserts its corresponding expected error message.
+- No runtime, workflows, dependencies, or production callers changed.
+- GitHub read-back verified the new blob and assertion block; this is not execution evidence.
+
+Claude's prior findings remain: R–U behaved as expected and were sensitive to the tested escape mutants; H-2 corrected the diagnostic context; H-3 was pre-existing and unchanged; H-4 propagates RangeError at the observed 8,000 nesting depth. No regressions were identified in the tested scope.
+
+**Required next step:** narrow independent follow-up review of exact SHA `40abc93d57d672afaabffeb398b37ed4a8e7b899`, checking E1–E8 assertion specificity and confirming no collateral diff. After that, execute focused guard and broader suite on the corrected SHA and obtain applicable exact-SHA CI. Until then P01-G remains OPEN and NCS M0 INCOMPLETE. No M1/STEP 7/commissioning/protected effects.
