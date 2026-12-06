@@ -4959,3 +4959,12 @@ P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; O7 UNKNOWN/OPEN; O8 UNKNOWN
 - The existing composed candidate is research-only, not selected or demonstrated. No primitive, format, marker, lock sibling, tombstone, epoch, daemon, journal, SQLite/VFS or syscall strategy is selected. No code, tests, workflow, device, filesystem or store operations were performed in this P07-C continuation.
 - **Single unresolved contract clarification before any implementation design is frozen:** proposed interpretation for owner ratification — every durable admission state other than explicitly approved `AVAILABLE` (including `OWNED/IN_PROGRESS`, incomplete, corrupt, absent or unreadable) must block a new invocation; only an explicit O6 incident decision may restore `AVAILABLE`. The crash-cut analysis itself says this semantic equivalence must not be presumed if the contract requires the literal persisted value `BLOCKED`. Keep this as PROPOSED / NOT RATIFIED until the owner confirms.
 - Gates unchanged: P07-C UNKNOWN/BLOCKING; P05 OPEN (P05-C ratified); P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; protected effects/commissioning STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0 only.
+
+
+## OWNER RATIFICATION — P07-C NON-AVAILABLE ADMISSION SEMANTICS (2026-12-06)
+
+- The owner explicitly ratified the proposed semantic rule: only an explicitly approved `AVAILABLE` state permits admission. Every state other than that—including `OWNED/IN_PROGRESS`, incomplete, corrupt, absent, unreadable or replaced—blocks admission / remains UNKNOWN-STOP. The persisted state does NOT have to use the literal label `BLOCKED` for the rule to apply.
+- O6 remains the sole manual, incident-specific owner path to reclassify and restore `AVAILABLE`; no automatic recovery, stale-owner inference, PID/token/age test, lock release or process exit may restore admission.
+- This ratification resolves the semantic ambiguity identified in the composed crash-cut analysis. It does NOT select a coordination primitive, state representation, storage location, syscall strategy or implementation. B2/B3 must still be demonstrated at the real destructive seam and across owner death / independent invocation.
+- No code, tests, workflows, device/Termux/R1, filesystem/store I/O, protected effects, PR #110 or `main` changes were made by recording this decision.
+- P07-C remains UNKNOWN/BLOCKING pending implementation-independent proof obligations and exact evidence. Other gates unchanged; NCS M0 remains INCOMPLETE.
