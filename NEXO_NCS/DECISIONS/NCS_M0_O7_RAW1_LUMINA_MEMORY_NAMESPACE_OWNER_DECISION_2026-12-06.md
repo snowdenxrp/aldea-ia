@@ -150,3 +150,20 @@ El propietario ratificó explícitamente la recomendación técnica de este paqu
 4. Revisar por separado LP-1…LP-6 y confirmar el alcance de autorización aplicable antes de cualquier implementación.
 
 Hasta cumplir esas condiciones, LP-2 permanece BLOCKED, el enforcement no está demostrado y O7 permanece UNKNOWN/OPEN. La ratificación no cambia authorization: NOT_EVALUATED, UNKNOWN-STOP, protected effects STOP ni el estado NCS M0 INCOMPLETE.
+
+
+## 9. Delimitación de entornos ratificada — 2026-12-06
+
+El propietario aceptó la recomendación de aplicar el contrato C/A a los tres entornos:
+
+1. **R1 / Termux**.
+2. **GitHub Actions**.
+3. **Desarrollo local**.
+
+La aceptación incorpora los tres entornos al alcance documental objetivo de la política. No afirma que sus mecanismos de lanzamiento, filesystem, permisos o aislamiento sean equivalentes; cada entorno requiere resolver su propio anclaje físico Lúmina y demostrar separación del perímetro Nexo/Chronicle.
+
+En los tres entornos rigen las mismas invariantes: sin NEXO_LUMINA_MEMORY_PATH como override productivo; sin fallback hacia Continuity/Chronicle; sin rutas ambiguas ni aliases; y, mientras no exista raíz dedicada aprobada y enforcement verificado, la postura provisional C es no persistir y fallar de forma explícita antes de I/O de stores.
+
+**Límite de autorización:** esta respuesta ratifica el alcance documental de los tres entornos, no autoriza cambios de runtime, tests, package, workflows, ejecución R1/Termux, observación del dispositivo ni operaciones sobre stores reales. LP-1…LP-6 aún requieren adjudicación explícita y revisión de autorización antes de implementación.
+
+Pendientes: definir el anclaje físico exacto para cada entorno; verificar la frontera de ownership y los riesgos de symlink/traversal/alias; revisar LP-1…LP-6; y preservar O7 UNKNOWN/OPEN, LP-2 BLOCKED, P08 OPEN/LAYOUT UNSELECTED, authorization: NOT_EVALUATED y NCS M0 INCOMPLETE hasta evidencia de enforcement y CI aplicable.
