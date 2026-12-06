@@ -538,3 +538,13 @@ P08 OPEN / LAYOUT UNSELECTED; O7 UNKNOWN/OPEN; RAW-1 STATIC CONDITIONAL WRITER C
 - Sin cambios ni ejecución de runtime/tests/package/workflow/Termux/CI/stores. No hay autorización de implementación ni observación R1 nueva.
 - Gates sin cambio: LP-2 BLOCKED; O7 UNKNOWN/OPEN; P08 OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; M0 INCOMPLETE; `authorization: NOT_EVALUATED`; protected effects STOP.
 - Próxima acción única: recibir decisión explícita del propietario; luego actualizar el registro y evaluar el siguiente paso dentro de M0.
+
+
+## DELTA — RATIFICACIÓN C/A DEL PROPIETARIO (2026-12-06)
+
+- Ratificación recibida: **Opción C** como protección provisional (persistencia Lúmina deshabilitada, fail-closed, sin fallback ni escrituras hasta raíz aprobada) y **Opción A** como arquitectura permanente (raíz dedicada, propiedad exclusiva de Lúmina, separada del perímetro Nexo). Opción B no adoptada.
+- Alcance limitado a la decisión documental/arquitectónica C/A. No presumir ratificación de LP-1…LP-6 ni autorización de implementación.
+- El anclaje físico exacto sigue sin seleccionar; tampoco se ha definido si el contrato cubrirá R1/Termux, GitHub Actions y desarrollo local. Reconciliar por entorno con P08 y demostrar aislamiento antes de permitir escrituras.
+- No hubo cambios/ejecución de runtime, tests, package, workflow, Termux, stores, filesystem operativo o CI. No hubo I/O de stores.
+- Estado: O7 UNKNOWN/OPEN; LP-2 BLOCKED; enforcement NOT DEMONSTRATED; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; authorization: NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+- Próxima acción: definir entornos admitidos y anclaje físico de la raíz Lúmina. No repetir el análisis P08/separación de stores; no implementar ni ejecutar observación R1 sin autorización aplicable.
