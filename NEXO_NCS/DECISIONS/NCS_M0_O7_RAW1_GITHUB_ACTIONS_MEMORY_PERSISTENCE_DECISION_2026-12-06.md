@@ -104,3 +104,24 @@ Alcance exacto:
 - No declara enforcement implementado ni cierra O7.
 
 Estado: la decisión de producto para Actions está RATIFICADA; enforcement sigue NOT IMPLEMENTED / NOT VERIFIED hasta cambio autorizado y CI exact-SHA. O7 UNKNOWN/OPEN; LP-2 sigue bloqueada para Termux/local; P08 OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — AUTORIZACIÓN EXPRESA E IMPLEMENTACIÓN MÍNIMA EN WORKFLOW (2026-12-06)
+
+El propietario autorizó expresamente modificar `.github/workflows/lumina-simulation.yml` dentro de estos límites:
+1. retirar `npm run assistants`;
+2. retirar `.lumina-assistant-memory.json` del staging/publicación;
+3. conservar `npm run simulate` y `world-state.json` como artefacto separado;
+4. validar el cambio mediante evidencia del SHA exacto.
+
+Cambio aplicado en el workflow:
+- Se eliminó el paso `Ejecutar diagnóstico de asistentes` que invocaba `npm run assistants`.
+- En el guardado normal y en el camino de reintento por carrera, `git add` ahora incluye solo `world-state.json`.
+- Se conservaron `npm test`, `npm run simulate`, la lógica de rebase/retry y la publicación de estado de simulación.
+- No se eliminó ni modificó el archivo `.lumina-assistant-memory.json` del repositorio; esta modificación solo impide que este workflow lo regenere mediante el writer o lo agregue en sus commits.
+
+Workflow commit: `e9daf693ccaa394df75518becc47a92465df68db`; blob `dde40bd6f0be1426d8402a5d3744c3ba26a21887`.
+
+**Estado de validación:** el cambio remoto fue escrito; todavía no se ha acreditado una ejecución CI/workflow exitosa sobre este SHA exacto. No declarar enforcement CI-VERIFIED hasta recuperar el run/job/logs y confirmar el SHA ejecutado. No se encontró en las acciones GitHub disponibles una operación de dispatch; no se simula una ejecución ni se reutiliza el PASS previo de P01-G.
+
+Alcance de autorización: únicamente este workflow y los límites anteriores. No autoriza runtime/package/tests, secretos/permisos, cambios a `main`, ejecución R1/Termux ni I/O de stores. O7 permanece UNKNOWN/OPEN hasta la evidencia exact-SHA y hasta resolver los otros entornos; NCS M0 sigue INCOMPLETE.
