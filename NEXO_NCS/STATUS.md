@@ -4749,3 +4749,16 @@ The three push-triggered workflows associated with code/test SHA `d347443639cfb6
 - Run `47585170983`: bounded mission admission and restart continuity — SUCCESS.
 
 These runs remain adjacent regression signals only. They do not execute `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` or `npm test`; no P01-G guard PASS or full-suite PASS is inferred. No open pull request currently exists for this branch. Second independent Claude review remains pending; P01-G remains OPEN and NCS M0 remains INCOMPLETE.
+
+
+
+### DELTA — P01-G FOLLOW-UP REVIEW APPROVED (2026-12-05)
+
+Claude completed the narrow independent follow-up review of exact code/test SHA `40abc93d57d672afaabffeb398b37ed4a8e7b899`, test blob `aca865e7fdc13f2375fb46cc1c9db775e7e22dca`. Result: **APPROVE for the E1–E8 assertion-specificity observation only**.
+- All eight expected-error regexes matched the actual tokenizer messages in a fixture-by-fixture probe.
+- A negative control with a deliberately mismatched pattern was rejected.
+- The assertion loop pairs the eight fixtures with the eight expected patterns; focused test on an export of the exact commit exited 0.
+- Diff was limited to E1–E8 assertion strengthening plus documentation; no runtime, workflow, dependency, or production caller changes. R–U were not re-executed in this follow-up, by design; their earlier review results remain the available evidence.
+- Claude did not run full `npm test` or CI. This limited approval does not close P01-G.
+
+**Next validation:** execute the focused guard and required broader suite against exact code/test SHA `40abc93...`, then obtain applicable exact-SHA CI. Do not infer execution from GitHub read-back or adjacent workflows. P01-G OPEN; NCS M0 INCOMPLETE; all other gates and M0 safety boundaries unchanged.
