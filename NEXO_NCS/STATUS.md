@@ -4881,3 +4881,13 @@ P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; O7 UNKNOWN/OPEN; O8 UNKNOWN
 - No declarar O7 contenido ni PASS: RAW-1 static conditional writer confirmed; R1 use not observed; enforcement not demonstrated; **O7 UNKNOWN/OPEN; LP-2 BLOCKED; P08 OPEN/LAYOUT UNSELECTED**.
 - Gates sin cambio: P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; authorization: NOT_EVALUATED; commissioning/protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
 - Continuidad: no repetir P08 ni el análisis de separación de stores ya referenciado. Próximo paso: delimitar entornos y resolver el anclaje físico Lúmina; no implementar ni observar R1 sin autorización aplicable.
+
+
+## DELTA — ALCANCE MULTIENTORNO RAW-1 RATIFICADO (2026-12-06)
+
+- El propietario aceptó la recomendación de incluir **R1/Termux, GitHub Actions y desarrollo local** en el alcance documental objetivo de la política C/A.
+- La aceptación no presupone equivalencia de filesystem, permisos, entorno heredado ni lifecycle entre plataformas. Cada entorno necesita anclaje físico Lúmina propio, o un contrato inequívoco aprobado, y prueba de separación del perímetro Nexo/Chronicle.
+- En los tres entornos: no override productivo NEXO_LUMINA_MEMORY_PATH; no fallback a Continuity/Chronicle; no alias ni rutas ambiguas; persistencia deshabilitada fail-closed hasta root aprobado y enforcement probado.
+- Alcance limitado a decisión documental. No autoriza implementación runtime/tests/package/workflow, ejecución u observación R1/Termux, ni I/O sobre stores reales. LP-1…LP-6 no se consideran automáticamente ratificadas.
+- Pendiente: anclaje físico por entorno, adjudicación LP-1…LP-6 y revisión de autorización antes de implementar. No repetir P08 ni la reconciliación de separación ya documentada.
+- Gates sin cambio: O7 UNKNOWN/OPEN; LP-2 BLOCKED; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; authorization: NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
