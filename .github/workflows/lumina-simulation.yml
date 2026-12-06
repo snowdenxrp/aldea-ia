@@ -36,9 +36,6 @@ jobs:
       - name: Validar asistentes de Lúmina
         run: npm test
 
-      - name: Ejecutar diagnóstico de asistentes
-        run: npm run assistants
-
       - name: Avanzar simulación
         run: npm run simulate
 
@@ -46,7 +43,7 @@ jobs:
         run: |
           git config user.name "lumina-simulation"
           git config user.email "lumina-simulation@users.noreply.github.com"
-          git add world-state.json .lumina-assistant-memory.json
+          git add world-state.json
           if git diff --cached --quiet; then
             echo "Sin cambios que guardar."
             exit 0
@@ -61,7 +58,7 @@ jobs:
           git rebase --abort || true
           git reset --hard origin/main
           npm run simulate
-          git add world-state.json .lumina-assistant-memory.json
+          git add world-state.json
           if git diff --cached --quiet; then
             echo "Sin cambios tras reintento."
             exit 0
