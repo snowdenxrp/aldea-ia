@@ -4968,3 +4968,37 @@ P07-C UNKNOWN/BLOCKING; P05-C RATIFICADA / P05 OPEN; O7 UNKNOWN/OPEN; O8 UNKNOWN
 - This ratification resolves the semantic ambiguity identified in the composed crash-cut analysis. It does NOT select a coordination primitive, state representation, storage location, syscall strategy or implementation. B2/B3 must still be demonstrated at the real destructive seam and across owner death / independent invocation.
 - No code, tests, workflows, device/Termux/R1, filesystem/store I/O, protected effects, PR #110 or `main` changes were made by recording this decision.
 - P07-C remains UNKNOWN/BLOCKING pending implementation-independent proof obligations and exact evidence. Other gates unchanged; NCS M0 remains INCOMPLETE.
+
+
+## DELTA — P07-C OWNER SEMANTICS ADJUDICATED; B2/B3 PROOF REMAINS (2026-12-06)
+
+### Adjudicación de la ratificación — sin reauditar B2/B3
+La ratificación del propietario sobre estados non-AVAILABLE elimina la única ambigüedad contractual pendiente del análisis composed crash-cut:
+
+- Solo un estado durable, íntegro y explícitamente aprobado `AVAILABLE` permite admisión.
+- `OWNED/IN_PROGRESS`, cualquier estado incompleto o inesperado, corrupto, ausente, ilegible o sustituido bloquea la admisión / produce UNKNOWN-STOP. No se exige que el valor persistido se denomine literalmente `BLOCKED`.
+- O6 es la única vía para restaurar `AVAILABLE`: decisión manual del propietario, específica del incidente y con evidencia. PID, token, edad, stale-owner inference, lock release, proceso terminado o restart nunca readmiten automáticamente.
+- Esta semántica coincide con la regla ya modelada en el crash-cut: toda lectura distinta de AVAILABLE o no inequívoca debe detenerse; OWNED durable precede cualquier store I/O. No hace falta cambiar ni reauditar el análisis original.
+
+### Evidencia canónica reutilizada — blobs confirmados
+- Candidate sufficiency: `NEXO_NCS/BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md`, blob `e5e828c92132eac56f21cd5d2d73277a36175a3b`.
+- Composed crash-cut: `NEXO_NCS/BUILD/NCS_M0_COMPOSED_ADMISSION_CRASH_CUT_ANALYSIS_2026-11-28.md`, blob `1c700c023061239819e52c8a6a48a5d11a37747`.
+- Actor/obligation traceability: `NEXO_NCS/BUILD/NCS_M0_A1_A5_B1_B6_ACTOR_AND_OBLIGATION_TRACEABILITY_2026-11-28.md`, blob `65ab25ffcba51f17ddf94777eaa1ead9ded65129`.
+- D2 proof obligations: `NEXO_NCS/BUILD/NCS_M0_D2_P05_P07_CRASH_PERSISTENCE_AND_ADMISSION_PROOF_OBLIGATIONS_2026-11-07.md`, blob `7af04a84748bb1174ca5c361d8d0ed24b8d97a43`.
+- P07 V2.2 + V2.3 ratification and B2/B3 design package precedence remain as previously recorded. No source-code, test, runtime, workflow, device, filesystem or store audit was repeated.
+
+### Remaining independent proof obligations — exact boundary
+1. **B2/O4 — replacement-safe cleanup:** prove APP-OWNER linkage from the admitted operation to the exact object, role and lifecycle at the real destructive syscall seam. The syscall's actual target must be observable through the ratified oracles. If attribution or identity is ambiguous, retain the residue and do not cleanup. Path/token checks, dirfd anchoring or serialization alone do not satisfy this obligation.
+2. **B3/O1/O2/O5 — durable non-AVAILABLE admission:** prove the non-AVAILABLE state is durably committed before store I/O, survives owner termination/crash, and is observed by an independent invocation. Absent, corrupt, unreadable, replaced or ENOENT state must remain UNKNOWN/STOP; bootstrap must not recreate AVAILABLE. A live kernel lock alone is not durable quarantine.
+3. **B5/O8 — target-specific crash claim:** any future proof must identify the actual target filesystem/runtime and distinguish process termination, restart, filesystem recovery and power-loss. No existing document or historical fingerprint is a crash-durability test.
+4. **Dependencies remain separate:** P09/O7 coverage, O9 business/release/readmission separation, P05 enforcement, B1 target/namespace identity, and E2/E3 environment evidence are not closed by this semantic ratification.
+
+### Candidate disposition and no-repeat
+- No candidate currently demonstrates B2 + B3 + dependencies. The composed candidate remains research-only; **no primitive, representation, path, storage, syscall strategy or implementation is selected**.
+- Do not repeat the candidate comparison, crash-cut enumeration, actor/obligation traceability, D2 obligation inventory, B2/B3 source audits, or historical target fingerprint without a new blob/SHA, new admissible evidence, or a contradictory result.
+- The old handoff sentence saying the owner clarification is pending is superseded by this ratification. Historical source documents remain unchanged; this delta is the current adjudication.
+
+### Next gate
+The semantic contract question is CLOSED. P07-C is still UNKNOWN/BLOCKING until B2/O4 and B3/O1/O2/O5 are demonstrated with admissible, target-bound evidence and their dependencies are resolved. No mechanism selection or implementation is justified by the clarification alone.
+
+**Global gates unchanged:** P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0-only.
