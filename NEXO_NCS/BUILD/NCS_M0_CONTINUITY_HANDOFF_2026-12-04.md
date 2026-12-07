@@ -738,3 +738,13 @@ La ratificación del propietario sobre estados non-AVAILABLE elimina la única a
 The semantic contract question is CLOSED. P07-C is still UNKNOWN/BLOCKING until B2/O4 and B3/O1/O2/O5 are demonstrated with admissible, target-bound evidence and their dependencies are resolved. No mechanism selection or implementation is justified by the clarification alone.
 
 **Global gates unchanged:** P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0-only.
+
+
+## DELTA — RAW-1 CI #4640 FAILURE DIAGNOSIS AND NARROW TEST-HARNESS CORRECTION (2026-12-07)
+
+- Run [47735884636](https://github.com/snowdenxrp/aldea-ia/actions/runs/47735884636), #4640, `workflow_dispatch`, branch `ncs-m0-p01g-template-interpolation-fix-2026-12-05`, checked out exact HEAD `89110351db5e1906283dc1fe90945edb6a68ac6f`; conclusion FAILURE.
+- Job `tests`: install succeeded; `npm test` failed in `tests/assistant-cli-decoupling.test.mjs`. The direct invocation scenarios passed; fail-closed override cases passed; Lúmina workflow guard passed. Three npm-launcher scenarios failed because default `npm run assistants` writes its command banner to stdout, while the test parsed all stdout as JSON at line 101. Result: 9 passed / 4 failed in the focused TAP suite.
+- This is a test-harness stdout contamination issue, not evidence of a failure in the assistant memory guard or persistence behavior. The runtime launcher was not changed.
+- Narrow correction committed on the same isolated branch: `tests/assistant-cli-decoupling.test.mjs` now invokes `npm run --silent assistants` for the npm-path fixture, preserving the npm script execution while suppressing npm's non-JSON banner. Commit `c4e7f114d5a143a05d68689f077b680427291ca0`; new blob `d3af7ed9cbbd6e6f9c3c15b47adfde88d5aaae23`. Remote read-back verified at that commit; exact content includes the `--silent` argument.
+- No rerun yet on the corrected commit. Exact-SHA CI remains PENDING; do not claim tests pass or CI-VERIFIED. Next action: dispatch the deterministic workflow on this branch's corrected HEAD, then inspect the run's head SHA, job steps and logs. If it fails, diagnose only the new failure.
+- No changes to `main`, PR #110, NCS core, `src/`, runtime launcher, workflow definition, package scripts, R1/Termux, real stores or protected effects. O7 UNKNOWN/OPEN; RAW-1 enforcement remains NOT VERIFIED; NCS M0 INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
