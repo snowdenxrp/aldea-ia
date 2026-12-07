@@ -2,7 +2,7 @@ name: Nexo — deterministic persistence tests
 
 on:
   push:
-    branches: [main, ncs-clean-architecture, ncs-m0-p01g-no-bypass-implementation-2026-11-28]
+    branches: [main, ncs-clean-architecture, ncs-m0-p01g-no-bypass-implementation-2026-11-28, ncs-m0-p01g-template-interpolation-fix-2026-12-05]
   workflow_dispatch:
 
 # Keep evidence-producing full-suite runs queued rather than cancelling the
