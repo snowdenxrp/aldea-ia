@@ -5183,3 +5183,17 @@ The semantic contract question is CLOSED. P07-C is still UNKNOWN/BLOCKING until 
 - **Adjudication:** exact-SHA deterministic CI is PASS for this isolated branch tree and the configured checks. The npm stdout contamination regression is resolved in the tested tree. This does not establish full O7 closure, physical root A, R1/Termux persistence readiness, P07-C B2/B3 proof, P05 enforcement, or global M0 closure. Do not broaden the PASS beyond the executed suite/guard/cleanup scope.
 - No changes to `main`, PR #110, NCS core, R1/Termux, real stores or protected effects. O7 remains UNKNOWN/OPEN pending remaining environment/anchor obligations; NCS M0 remains INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; P08 OPEN/LAYOUT UNSELECTED; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
 - No repeat required for this exact-SHA run, full suite, P01-G guard or bounded cleanup regression unless code/tests/workflow change or contradictory evidence appears.
+
+
+## DELTA — P07 V2.2/V2.3 OWNER-RATIFICATION PROVENANCE RESTORED TO M0 WORK BRANCH (2026-12-07)
+
+- Reconciliation found that the isolated M0 work branch cited the P07 V2.2+V2.3 ratification and the 2026-11-27 owner decisions, but did not contain the four source records themselves. The authoritative records were fetched from ratification commit `c8bc045f1eabd584090f99e9c8092f80df433b60`; this was a provenance gap, not a new policy question.
+- Preserved the exact source contents (no edits, no re-authorship, no duplicate paths) in this branch:
+  - `NEXO_NCS/DECISIONS/NCS_M0_P07_V22_V23_OWNER_RATIFICATION_2026-11-27.md`, source blob `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`, commit `ca007af348a25a0a050fe1196c422a8f58009f48`.
+  - `NEXO_NCS/DECISIONS/NCS_M0_P07_A_P05_O6_OWNER_DECISIONS_2026-11-27.md`, source blob `6cc5b21448abc3d31e284aebda0d1b7be3e32514`, commit `a921631941504607c7a48f208436e927a8b37c68`.
+  - `NEXO_NCS/BUILD/NCS_M0_P07_A_P05_O6_OWNER_DECISION_SHEET_2026-11-27.md`, source blob `aaff38e17e5f0d02ea30a817ba26857b9e76145d`, commit `1732ccd5da7dd78edcaf084cf9bbad0135529c01`.
+  - `NEXO_NCS/BUILD/NCS_M0_P07_V22_V23_FINAL_RATIFICATION_REVIEW_2026-11-27.md`, source blob `a209d58d12376f53226c6fc3c371da61d5513e47`, commit `b11c587bde3394ffc16ed53c509ed36fee67acc0`.
+- The decision records confirm: P07 V2.2+V2.3 is ratified as a documentary contract; P07-A, P05-O6, APP-OWNER cleanup attribution and indefinite retention policy are ratified in their stated scope. They explicitly do NOT select an implementation primitive, prove B2 replacement-safe cleanup, prove B3 durable BLOCKED, close P05/P07/P09/O7, or change `authorization: NOT_EVALUATED`.
+- Read-back of all four files on the work branch returned the exact source blob SHAs above. This restores local branch provenance; it does not merge the ratification branch or alter `main`, PR #110, runtime, tests, workflows, R1/Termux, stores, or protected effects.
+- No CI/test rerun: no executable files changed. Do not repeat this provenance recovery unless a source blob changes or branch history is rewritten.
+- Gates unchanged: P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0-only.
