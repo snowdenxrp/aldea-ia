@@ -5256,3 +5256,19 @@ Esta entrada corrige estados históricos contradictorios en deltas anteriores de
 - RAW-2: la ratificación P08 elimina la dependencia de volver a decidir el mapping, pero no autoriza por sí sola cambiar `NEXO_STATE_PATH`/`persistState()`, elegir una ruta física para world-state, resolver aliases/TOCTOU ni alterar comportamiento. La autorización vigente sigue siendo preparación documental/propuesta mínima condicionada; no runtime.
 
 Gates actualizados sin promoción indebida: P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; P09 DECLARED SCOPE RATIFIED — COVERAGE OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN (P05-C policy ratified); O7 UNKNOWN/OPEN; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+---
+
+## DELTA DE CONTINUIDAD — HANDOFF CANÓNICO SINCRONIZADO (2026-12-07)
+
+- Se corrigió el handoff canónico existente `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-11-07_M0_CONTINUITY_CORRECTED.md` para que sus instrucciones finales reflejen la precedencia ya registrada en este STATUS y en el handoff detallado de BUILD. No se creó documento nuevo.
+- Rama: `ncs-m0-p01g-template-interpolation-fix-2026-12-05`. HEAD de base verificado antes de esta actualización: `5e356131e5566047dd2f240f5d41208f925ade61`. El cambio es documental y se limita a STATUS/handoff.
+- P08 permanece DECIDED/RATIFIED — IMPLEMENTATION PENDING; P09 scope RATIFIED — coverage OPEN/UNKNOWN; P07 V2.2+V2.3 y la semántica non-AVAILABLE están RATIFICADAS. No volver a solicitar esas decisiones.
+- B2/O4 sigue UNKNOWN/BLOCKING; B3/O1/O2/O5 sigue GAP/UNKNOWN; P05 OPEN. No hay primitiva seleccionada ni evidencia nueva que habilite implementación. No inferir mecanismo ni repetir auditorías/tests/CI existentes.
+- RAW-1 CI #4641 sigue limitado al SHA exacto `ac01c1f31ac663a8f35b4cffbd6bf0f4afeba056`; O7 no está cerrado. RAW-2 no tiene autorización de runtime; no tocar `NEXO_STATE_PATH`, `persistState()`, tests, workflow, R1/Termux ni stores reales.
+- PR #111 continúa OPEN/DRAFT/NOT MERGED; el protocolo en esta rama aislada no está integrado en la rama canónica.
+- No se modificaron runtime, tests, workflows, configuración, `main`, PR #110, R1/Termux, stores ni efectos protegidos. No se ejecutaron tests/CI; no corresponde CI por este cambio exclusivamente documental.
+- Próxima acción: ninguna implementación hasta que exista mecanismo B2/B3 seleccionado con autorización específica y evidencia admisible. Mantener M0 INCOMPLETE, `authorization: NOT_EVALUATED`, protected effects STOP y UNKNOWN-STOP.
+
+**Handoff canónico:** `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-11-07_M0_CONTINUITY_CORRECTED.md`.
