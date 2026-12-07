@@ -5280,3 +5280,18 @@ Gates actualizados sin promoción indebida: P08 DECIDED/RATIFIED — IMPLEMENTAT
 - Próxima acción: ninguna implementación hasta que exista mecanismo B2/B3 seleccionado con autorización específica y evidencia admisible. Mantener M0 INCOMPLETE, `authorization: NOT_EVALUATED`, protected effects STOP y UNKNOWN-STOP.
 
 **Handoff canónico:** `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-11-07_M0_CONTINUITY_CORRECTED.md`.
+
+## DELTA DE IMPLEMENTACIÓN AUTORIZADA — RAW-2 (2026-12-07)
+
+El propietario autorizó explícitamente la implementación mínima RAW-2 en esta rama aislada. Se aplicó únicamente el seam CLI de assistants y su prueba de aislamiento:
+
+- Commit runtime: `c1addf6307411e914a6298153e82ff13a1a59ce7`; archivo `scripts/assistants.mjs`; blob `37d9f902a197aa757807e4af4520527a69459395`.
+- Commit test: `3475013e0d461f439748ed689825179f981fa97c`; archivo `tests/assistant-cli-decoupling.test.mjs`; blob `c257cd5633782a4f9781a7ebf96c336c42db5b36`.
+- `assistants.mjs` fija `STATE_PATH` a `world-state.json` relativo al launcher. Se elimina la selección ambiental por `NEXO_STATE_PATH`.
+- Los tests CLI operan sobre el sandbox que ya copia el launcher y `src`, con su propio `world-state.json`; dejaron de inyectar `NEXO_STATE_PATH` como mecanismo de fixture.
+- Se agregó un test que suministra un `NEXO_STATE_PATH` externo y verifica que el archivo centinela externo permanezca idéntico mientras avanza solo el estado local del sandbox.
+- No se modificaron `persistState()`, `scripts/simulate.mjs`, workflows, package scripts, locks/temporales, stores reales, R1/Termux ni el dispositivo.
+
+**Verificación:** GitHub confirmó que la rama está dos commits adelante de `f9882ddda8c0bd2cfd77c988281453175873be6d` y cero atrás. Se leyeron de nuevo ambos blobs en el HEAD `3475013e0d461f439748ed689825179f981fa97c`. No se obtuvo ejecución CI asociada al evento push para ese SHA (la consulta devolvió cero runs y cero status checks); por tanto, los tests aún no están ejecutados/verificados y no se declara CI-VERIFIED ni PASS. El cambio queda implementado pero pendiente de ejecución de tests y CI exact-SHA.
+
+RAW-2: IMPLEMENTED / VERIFICATION PENDING; O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. Esta implementación no prueba aislamiento frente a symlinks, hardlinks, montajes, alias ni TOCTOU y no autoriza apuntar a stores reales.
