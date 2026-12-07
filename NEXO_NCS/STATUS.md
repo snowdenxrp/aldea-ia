@@ -1,3 +1,32 @@
+## DELTA — IMPLEMENTACIÓN MODO C AUTORIZADA Y PARCIALMENTE COMMITED (2026-12-06)
+
+**Autorización:** el propietario autorizó explícitamente la implementación mínima, condicionada a no afectar el cierre de M0. Alcance: guard del launcher, pruebas asociadas y verificación de que el workflow Lúmina no invoque/publique memoria. No autoriza despliegue en `main`, PR #110, R1/Termux, stores reales, ni efectos protegidos.
+
+### Cambios actuales en la rama aislada
+- `scripts/assistants.mjs`: blob `258d5cdefabf62a4f83ad49bf5a9e228acd0cc2a`; commit final del archivo `2ad7d719441ba903eaa1b7b61cdc74f616cd0eaf`. Rechaza `NEXO_LUMINA_MEMORY_PATH` incluso vacío antes de filesystem I/O; elimina resolución, lectura y escritura del archivo de memoria Lúmina; el aprendizaje queda efímero y la salida declara `persistence: disabled`.
+- `tests/assistant-cli-decoupling.test.mjs`: blob `7c08b5e82e0c2acabe444b3301b5f53fa182ff9d`; commit `9de1d1199ff4c82b32fecdf577f56cc52c3b12b1`. Cubre invocación directa y npm, memoria existente válida/malformada/ausente, override no vacío/vacío, ausencia de Continuity y guard del workflow.
+- `tests/assistant-squad-audit.test.mjs`: blob `f427224d80023f65063767ba5afed419cb21f406`; commit `9f99e8584d59932503083ffcca52ea4b3eecee42`. Sustituye aserciones obsoletas de lectura persistente por el contrato C.
+- Workflow Lúmina: blob existente `dde40bd6f0be1426d8402a5d3744c3ba26a21887`; ya no invoca `npm run assistants` ni stagea/publica `.lumina-assistant-memory.json`; el test ahora protege esta condición. No requirió cambio adicional.
+- Workflow determinista NCS quedó sin cambio neto (blob restaurado `16c855ad89850a37a1131156f8bddddb86bbedb8)); no se amplió su allowlist de ramas.
+
+### CI y corrección
+- Run #4637, ID `47734997293`, ejecutado sobre SHA `907b15bce5ddf0d1448f09679a7aae9aab7189a5`, falló en `npm test` porque `tests/assistant-squad-audit.test.mjs` aún esperaba la antigua lectura de `MEMORY_PATH`. Ese contrato obsoleto fue corregido en commit `9f99e858...`.
+- La comprobación de Actions no devuelve todavía un run para el HEAD corregido. El intento de añadir temporalmente esta rama al trigger del workflow NCS no produjo run y fue revertido para no ampliar el alcance de CI sin efecto.
+- Por tanto: **tests finales NO CI-VERIFIED**; no declarar PASS. No se obtuvo ejecución local: el clone de GitHub falló por DNS en el entorno de trabajo.
+
+### No impacto en M0
+- Diff desde `40abc93d57d672afaabffeb398b37ed4a8e7b899`: 74 ahead / 0 behind.
+- Los únicos cambios de runtime/tests de esta fase son `scripts/assistants.mjs`, `tests/assistant-cli-decoupling.test.mjs` y `tests/assistant-squad-audit.test.mjs`. Sin cambios en `src/`, `tests/nexo/`, guard P01-G, P07-C, P05 ni package scripts.
+- No se tocó `main`, PR #110, R1/Termux ni stores reales.
+- HEAD de trabajo después de la reversión del trigger temporal: `6e3ce9ef18b8e23751a2e100f856c6979b64db66`. Rama aislada, no desplegada.
+
+**Estado:** implementación de modo C parcial, revisión/CI exact-SHA pendiente. O7 permanece UNKNOWN/OPEN; RAW-1 enforcement NOT DEMONSTRATED hasta validar tests y CI exact-SHA. NCS M0 INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; P08 OPEN/LAYOUT UNSELECTED; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
+
+### Siguiente acción
+Obtener CI exact-SHA mediante un mecanismo autorizado sin tocar `main` ni alterar el alcance de CI protegido. Si el entorno actual no permite dispararlo, conservar explícitamente el bloqueo y no declarar PASS. Revisar cualquier fallo nuevo y corregir solo la causa demostrada; no repetir pruebas históricas P01-G ni auditorías no afectadas.
+
+---
+
 ## DELTA — PLAN MÍNIMO RAW-1 LP-1…LP-6 PREPARADO (2026-12-06)
 
 - Política LP-1…LP-6 RATIFICADA por el propietario. Ratificación y límites registrados en propuesta, decisión de propietario, STATUS y handoff; read-back remoto verificado.
