@@ -1,3 +1,11 @@
+## PRECEDENCIA ACTUAL — RAW-1 / O7 CI EXACT-SHA #4641 (2026-12-06)
+
+Esta nota supersede la sección histórica inicial que deja pendiente el CI final de modo C. El run #4641 ([47736651085](https://github.com/snowdenxrp/aldea-ia/actions/runs/47736651085)) terminó SUCCESS sobre el SHA exacto `ac01c1f31ac663a8f35b4cffbd6bf0f4afeba056`, rama `ncs-m0-p01g-template-interpolation-fix-2026-12-05`. Pasaron el job `tests`, `npm test`, el guard P01-G independiente y la regresión de limpieza temporal. El árbol probado contiene el blob de test `d3af7ed9cbbd6e6f9c3c15b47adfde88d5aaae23`; los cambios entre el fix y el SHA probado fueron documentales únicamente.
+
+Este PASS se limita a esas verificaciones y no cierra O7, P07-C/B2/B3, P05, P09 ni M0. No autoriza cambios en `main`, PR #110, R1/Termux, stores reales ni efectos protegidos.
+
+---
+
 ## DELTA — IMPLEMENTACIÓN MODO C AUTORIZADA Y PARCIALMENTE COMMITED (2026-12-06)
 
 **Autorización:** el propietario autorizó explícitamente la implementación mínima, condicionada a no afectar el cierre de M0. Alcance: guard del launcher, pruebas asociadas y verificación de que el workflow Lúmina no invoque/publique memoria. No autoriza despliegue en `main`, PR #110, R1/Termux, stores reales, ni efectos protegidos.
