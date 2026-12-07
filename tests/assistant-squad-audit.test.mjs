@@ -15,14 +15,16 @@ assert.deepEqual(squad.reports.map(r=>r.assistant),["VisualAgent","ExplorerAgent
 assert.ok(["ok","warning","error"].includes(squad.status));
 console.log("Lúmina assistant squad audit: 5 especialistas + auditor coordinador verificados.");
 
-// NCS regression: the Lúmina launcher must isolate its learning projection
-// and preserve historical Nexo data as an opaque field, without normalizing it.
+// NCS/O7 regression: the Lúmina launcher enforces the ratified C posture.
+// It rejects the path override before state I/O and never reads or writes a
+// persistent assistant-memory file; learning remains process-local.
 {
   const source = await fs.readFile(new URL("../scripts/assistants.mjs", import.meta.url), "utf8");
-  assert.match(source, /const rawMemory = await readJson\(MEMORY_PATH, null\)/);
-  assert.match(source, /runs: rawMemory\?\.runs,\s*lessons: rawMemory\?\.lessons,\s*patterns: rawMemory\?\.patterns/s);
-  assert.match(source, /if \(rawMemory && Object\.hasOwn\(rawMemory, "nexo"\)\)\s*\{\s*learned\.nexo = structuredClone\(rawMemory\.nexo\);/s);
-  assert.doesNotMatch(source, /createLearningMemory\(await readJson\(MEMORY_PATH, null\)\)/);
+  assert.match(source, /Object\.hasOwn\(process\.env, "NEXO_LUMINA_MEMORY_PATH"\)/);
+  assert.match(source, /NEXO_LUMINA_MEMORY_PATH is prohibited/);
+  assert.match(source, /const memory = createLearningMemory\(\)/);
+  assert.match(source, /persistence: "disabled"/);
+  assert.doesNotMatch(source, /const MEMORY_PATH|readJson\(|writeFile\(MEMORY_PATH/);
 }
 
 // NCS regression: simulation state must preserve legacy Nexo data opaquely,
