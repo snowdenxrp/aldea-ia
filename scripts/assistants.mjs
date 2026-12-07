@@ -14,8 +14,7 @@ import { runAssistantSquad } from "../src/assistants/squad.js";
 // The memory-path override is prohibited even when empty. Reject it before
 // any state/store filesystem access; no production test bypass is provided.
 if (Object.hasOwn(process.env, "NEXO_LUMINA_MEMORY_PATH")) {
-  process.stderr.write("NEXO_LUMINA_MEMORY_PATH is prohibited while Lúmina memory persistence is disabled.\n");
-  process.exit(1);
+  throw new Error("NEXO_LUMINA_MEMORY_PATH is prohibited while Lúmina memory persistence is disabled.");
 }
 
 const STATE_PATH = process.env.NEXO_STATE_PATH
