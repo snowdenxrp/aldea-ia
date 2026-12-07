@@ -1,3 +1,27 @@
+## PRECEDENCIA — P07-C B2/B3: RECONCILIACIÓN DEL CÓDIGO Y TESTS DEL HEAD (2026-12-06)
+
+Esta reconciliación actualiza la evidencia del snapshot histórico `d8b5ca8` al HEAD de trabajo `7113e4075e0df92a94d48e2df9bd76e7f675a638`. Los seis blobs indicados abajo fueron comprobados idénticos entre ese HEAD y el SHA CI exacto `ac01c1f31ac663a8f35b4cffbd6bf0f4afeba056`; no se repite CI ni la suite.
+
+### Evidencia actual, reutilizable
+- `src/nexo/core/continuity-store-internal.mjs` blob `129ece5a2cd3d7cbe05e6cdac1dc7be653eb46d7`: `acquireLock` guarda PID/token/createdAt; la liberación lee token y ejecuta `rm(lockPath, { recursive: true, force: true })`. `lockReleaseFailures` es un `Set` en memoria del proceso. La rama stale usa edad + `processIsAlive(pid)` y detiene con `LOCK_STALE_RECOVERY_REQUIRED`; no recupera automáticamente.
+- `src/nexo/core/continuity-store.mjs` blob `4a32531175ca42ea2bc34513d7be0fce640abd8c`; `continuity-service.mjs` blob `8dbb81a21139bff03b8887ae9686d19b690deb04`; `chronicle-append.mjs` blob `898c5af1e93734666e2924a675503739ed17e9bf`.
+- `tests/nexo/continuity-store.test.mjs` blob `5c622a3c3bd95ba996b57e7ee7037f43e33f06da`: cubre owner malformado/oversized, stale lock fail-closed, espera interproceso, cleanup retry y resultado de persistencia separado de release. El caso interproceso permite reanudar al contender tras retirada explícita del lock; no es crash del dueño ni prueba de BLOCKED durable. No se encontró en este test un caso de sustitución adversarial entre lectura de token y `rm`.
+- `tests/nexo/repair-settlement-crash-cuts.test.mjs` blob `475ae54ec814250261c82966ec9cc98b246b547b` prueba cortes de settlement del efecto/negocio; no sustituye una prueba de crash del dueño del lock y descubrimiento durable por proceso independiente.
+- CI #4641, run `47736651085`, SUCCESS sobre SHA exacto `ac01c1f31ac663a8f35b4cffbd6bf0f4afeba056`. Los seis blobs anteriores son idénticos en ese SHA y en el HEAD actual. Este PASS no demuestra B2/B3.
+
+### Dictamen conservador
+- **B2/O4: UNKNOWN/BLOCKING.** El token leído no demuestra que el objeto alcanzado por el `rm` posterior sea el objeto atribuido por APP-OWNER. No se ha demostrado seam interno real, syscall/objeto afectado ni oráculo R-OBJ/R-NAME/centinelas para sustitución entre check y operación destructiva.
+- **B3/O1/O2/O5: GAP / UNKNOWN.** El `Set` process-local no sobrevive al proceso; PID/edad no pueden ser el predicado autoritativo de descubrimiento; no hay evidencia de crash real del dueño, reaping confirmado, persistencia sincronizada y lectura independiente de un estado BLOCKED. La existencia del lock directory/owner.json y pruebas de espera no equivalen a esa demostración.
+- Las pruebas existentes no se descartan ni se repiten: se conservan como evidencia parcial de fail-closed/coordination. No hay mecanismo seleccionado. No inferir SQLite, flock/fcntl/OFD, dirfd/openat2, marker, journal ni otra primitiva.
+- No se modificó runtime, tests, workflow, PR #110, Termux/R1 ni stores reales. No se ejecutaron syscalls, cleanup ni readmission.
+
+### No repetir / siguiente frontera
+No repetir el barrido del snapshot `d8b5ca8`, la matriz O1–O9, la comparación de familias, las pruebas de owner malformed/stale/contender/retry ni CI #4641 mientras los blobs permanezcan idénticos. No implementar B2/B3 hasta que exista mecanismo elegido y autorización explícita aplicable a P07 V2.3. Continuar con la siguiente brecha independiente O7/P09/RAW-2 usando solo deltas verificables respecto del inventario ya preservado.
+
+Gates sin cambio: P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## PRECEDENCIA ACTUAL — RAW-1 / O7 CI EXACT-SHA #4641 (2026-12-06)
 
 Esta nota supersede la sección histórica inicial que deja pendiente el CI final de modo C. El run #4641 ([47736651085](https://github.com/snowdenxrp/aldea-ia/actions/runs/47736651085)) terminó SUCCESS sobre el SHA exacto `ac01c1f31ac663a8f35b4cffbd6bf0f4afeba056`, rama `ncs-m0-p01g-template-interpolation-fix-2026-12-05`. Pasaron el job `tests`, `npm test`, el guard P01-G independiente y la regresión de limpieza temporal. El árbol probado contiene el blob de test `d3af7ed9cbbd6e6f9c3c15b47adfde88d5aaae23`; los cambios entre el fix y el SHA probado fueron documentales únicamente.
