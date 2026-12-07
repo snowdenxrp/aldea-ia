@@ -328,3 +328,16 @@ No se modificaron `persistState()`, `scripts/simulate.mjs`, workflows, package s
 **No declarar tests ejecutados ni CI-VERIFIED:** la consulta de workflows/status para el SHA `3475013e0d461f439748ed689825179f981fa97c` devolvió cero runs y cero checks. Siguiente acción no repetitiva: obtener una ejecución de test/CI sobre ese SHA exacto mediante el mecanismo de validación autorizado de la rama; corregir solo si aparece un fallo nuevo y concreto. No reabrir la política RAW-2 ni repetir inventarios ya archivados.
 
 RAW-2 IMPLEMENTED / VERIFICATION PENDING; O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. El cambio no prueba separación física frente a symlinks, hardlinks, montajes, alias o TOCTOU.
+
+
+---
+
+## 12. RAW-2 — VALIDACIÓN DINÁMICA BLOQUEADA POR TRIGGERS CI (2026-12-07)
+
+Revisión estática de `3475013e0d461f439748ed689825179f981fa97c`: el launcher fija el destino relativo a `scripts/assistants.mjs`; todos los accesos usan la constante; `NEXO_STATE_PATH` no se lee. `simulate.mjs` queda intacto. El test nuevo usa sandbox y centinela externo.
+
+No hay ejecución dinámica: `ncs-lumina-decoupling-validation.yml` solo dispara push en `ncs-lumina-decoupling-2026-10-29` o PR hacia `ncs-clean-architecture` con filtro de paths. La rama M0 no coincide con el trigger de push y la comparación hacia el base de PR requerido muestra divergencia 587 adelante / 39 atrás, merge base `4d6432cd74af7c24c15b5a3c4bd1dbb79f181bc8`; no crear un PR masivo para disparar CI. GitHub devolvió cero runs/checks para el SHA de código y el entorno local no resuelve github.com. No alterar workflow ni crear PR de validación masivo sin autorización separada.
+
+Siguiente paso: ejecutar el test exact-SHA desde un entorno de trabajo remoto ya autorizado, o solicitar autorización específica para un trigger CI mínimo y aislado. No repetir la inspección estática ni la política RAW-2.
+
+RAW-2 IMPLEMENTED / STATIC REVIEWED / DYNAMIC VERIFICATION BLOCKED; O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
