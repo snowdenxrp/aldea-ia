@@ -11,28 +11,16 @@ import { runDebugger, runTester, analyzeLumina, buildAssistantReport } from "../
 import { createLearningMemory, learnFromReports } from "../src/assistants/memory.js";
 import { runAssistantSquad } from "../src/assistants/squad.js";
 
+// The memory-path override is prohibited even when empty. Reject it before
+// any state/store filesystem access; no production test bypass is provided.
+if (Object.hasOwn(process.env, "NEXO_LUMINA_MEMORY_PATH")) {
+  process.stderr.write("NEXO_LUMINA_MEMORY_PATH is prohibited while Lúmina memory persistence is disabled.\n");
+  process.exit(1);
+}
+
 const STATE_PATH = process.env.NEXO_STATE_PATH
   ? pathToFileURL(resolve(process.env.NEXO_STATE_PATH))
   : new URL("../world-state.json", import.meta.url);
-const MEMORY_PATH = process.env.NEXO_LUMINA_MEMORY_PATH
-  ? pathToFileURL(resolve(process.env.NEXO_LUMINA_MEMORY_PATH))
-  : new URL("../.lumina-assistant-memory.json", import.meta.url);
-
-async function readJson(path, fallback) {
-  let contents;
-  try {
-    contents = await fs.readFile(path, "utf8");
-  } catch (error) {
-    if (error?.code === "ENOENT") return fallback;
-    throw error;
-  }
-  try {
-    return JSON.parse(contents);
-  } catch (error) {
-    throw new SyntaxError(`Invalid JSON in ${path}: ${error.message}`, { cause: error });
-  }
-}
-
 function normalizeCoreAgents(agents) {
   const initial = createInitialAgents();
   for (const fallback of initial) {
@@ -60,14 +48,9 @@ for (const path of ["src/main.js", "src/main-stable.js", "src/simulation.js", "s
   try { codeFiles[path] = await fs.readFile(new URL("../" + path, import.meta.url), "utf8"); } catch {}
 }
 
-// Treat any historical Nexo payload as opaque data. Lúmina learning only receives
-// its own fields; it must not normalize, prune, interpret, or rewrite Nexo records.
-const rawMemory = await readJson(MEMORY_PATH, null);
-const memory = createLearningMemory({
-  runs: rawMemory?.runs,
-  lessons: rawMemory?.lessons,
-  patterns: rawMemory?.patterns
-});
+// C is enforced here: learning is ephemeral. No Lúmina memory file is opened,
+// read, created, rewritten, repaired, or used as a fallback.
+const memory = createLearningMemory();
 const debuggerReport = runDebugger({ files: codeFiles, simulation });
 const testerReport = runTester({ simulation, tick, moveAgent, setMovementTarget });
 const analystReport = analyzeLumina({
@@ -96,17 +79,18 @@ const learned = learnFromReports(
   { day: simulation.day, hour: simulation.hour, agents: simulation.agents.length }
 );
 
-// Preserve any historical Nexo payload as opaque data. The Lúmina learning
-// module no longer creates, normalizes, or interprets operational Nexo memory.
-if (rawMemory && Object.hasOwn(rawMemory, "nexo")) {
-  learned.nexo = structuredClone(rawMemory.nexo);
-} else {
-  delete learned.nexo;
-}
-await fs.writeFile(MEMORY_PATH, JSON.stringify(learned, null, 2) + "\n", "utf8");
 const nextRevision = Number(persisted.stateRevision ?? 0) + 1;
 await persistState(STATE_PATH, simulation, Date.now(), { expectedRevision: Number(persisted.stateRevision ?? 0), stateRevision: nextRevision });
 
-console.log(JSON.stringify({ ...report, learning: { runs: learned.runs.length, lessons: learned.lessons.length, patterns: learned.patterns.length }, stateRevision: nextRevision }, null, 2));
+console.log(JSON.stringify({
+  ...report,
+  learning: {
+    runs: learned.runs.length,
+    lessons: learned.lessons.length,
+    patterns: learned.patterns.length,
+    persistence: "disabled"
+  },
+  stateRevision: nextRevision
+}, null, 2));
 
 if (report.status === "error") process.exitCode = 1;
