@@ -272,7 +272,7 @@ Esta sección prevalece sobre las instrucciones históricas anteriores de este h
 - Rama aislada: `ncs-m0-p01g-template-interpolation-fix-2026-12-05`.
 - HEAD verificado antes de esta sincronización: `5e356131e5566047dd2f240f5d41208f925ade61`; el compare remoto confirmó 0 ahead / 0 behind respecto de la rama.
 - Esta actualización es documental. No modifica runtime, tests, workflows, configuración, `main`, PR #110, R1/Termux, stores ni efectos protegidos.
-- Fuentes detalladas ya presentes en la rama: STATUS y `BUILD/NCS_M0_CONTINUITY_HANDOFF_2026-12-04.md` (blob previo `6c8bf69effe5cd41328963a03ed014f84633af61)). Reutilizar sus referencias y no repetir las auditorías.
+- Fuentes detalladas ya presentes en la rama: STATUS y `BUILD/NCS_M0_CONTINUITY_HANDOFF_2026-12-04.md` (blob previo `6c8bf69effe5cd41328963a03ed014f84633af61`). Reutilizar sus referencias y no repetir las auditorías.
 
 ### Decisiones que NO deben reabrirse
 - **P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING:** root canónica única deriva `<root>/.nexo-continuity.json` y `<root>/.nexo-chronicle.json`; sin rutas independientes ni fallback ambiental en operación normal; Chronicle init separado y append nunca inicializa Chronicle. No hay path físico de producción ratificado ni implementación demostrada.
