@@ -895,3 +895,12 @@ The semantic contract question is CLOSED. P07-C is still UNKNOWN/BLOCKING until 
 
 ### Estado de gates al cierre de esta sesión
 NCS M0 INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 OPEN/LAYOUT UNSELECTED; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
+
+
+## DELTA DE CONTINUIDAD — PROTOCOLO NO REPETICIÓN / PR #111 (2026-12-07)
+
+- Ruta verificada del protocolo en este snapshot: `NEXO_NCS/OPERATIONS/NON_REPETITION_PROTOCOL.md`, blob `0b96b8402b9db092b31841d6000723dac047e450`. La ruta raíz `OPERATIONS/NON_REPETITION_PROTOCOL.md` devuelve 404; no inferir rutas.
+- PR #111 fue consultado: OPEN / DRAFT / NOT MERGED. El archivo presente en esta rama aislada no significa que el protocolo esté integrado en la rama canónica; no hacer merge ni cambiar el estado del PR sin autorización.
+- Se siguió el protocolo: no repetir auditorías, matrices, CI #4641, P01-G, RAW-1, P07-C B2/B3, P05 ni inventario P09/Termux. No existe delta técnico que habilite reapertura.
+- Próxima acción ejecutable: NINGUNA de runtime bajo las decisiones actuales. RAW-2 requiere resolver P08 y autorización específica antes de tocar `NEXO_STATE_PATH`, `persistState()`, tests o workflow. P07-C sigue sin primitiva seleccionada y B2/B3 sin evidencia de prueba nueva; P05 sigue OPEN; P09 permanece subordinado a esos bloqueos.
+- No hubo cambios funcionales, tests, workflows, CI, main, PR #110, R1/Termux, stores ni efectos protegidos. M0 INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; P08 OPEN/LAYOUT UNSELECTED; authorization NOT_EVALUATED; UNKNOWN-STOP.
