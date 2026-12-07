@@ -5208,3 +5208,29 @@ The semantic contract question is CLOSED. P07-C is still UNKNOWN/BLOCKING until 
 - V2.1 does not authorize M1, STEP 7, Termux/POCO changes, PR #110 changes, commissioning, repair execution, external/protected effects, or lifting STOP; it does not itself close any M0 gate. P07 V2.3 ratification remains a separate documentary contract ratification, not a mechanism selection.
 - Both files were read back from this branch with the exact source blob SHAs. No runtime/tests/workflows changed; no CI rerun is warranted by documentary-only provenance restoration.
 - Gates unchanged: P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0-only.
+
+
+## CHECKPOINT DE CONTINUIDAD — M0 / NUEVO CHAT (2026-12-07)
+
+- Rama confirmada por compare remoto: `ncs-m0-p01g-template-interpolation-fix-2026-12-05`; HEAD exacto `fee6b2134e83f94a3ca9c10546d0255855ea8e55`. Compare HEAD→rama: `identical`, 0 ahead / 0 behind.
+- STATUS previo: blob `be199dd7af01fa15e78805cc43e06a0c791d7cb5`; handoff previo: blob `75eb2df3e7d127f5ddc0ba94c1ecab1621977663`. Commit HEAD confirmado: `fee6b2134e83f94a3ca9c10546d0255855ea8e55`.
+- Verificados los expedientes vigentes. No se repitieron auditorías P07-C B2/B3, P05, P09, P01-G, RAW-1 ni inventario Termux.
+- RAW-2: la autorización vigente permite preparar política y cambio mínimo solo bajo condición de no alterar comportamiento ni afectar stores, datos, workflows o dispositivo. **No autoriza implementación de runtime/tests/workflow.** P08 sigue OPEN / LAYOUT UNSELECTED; no seleccionar ruta fija, allowlist ni identidad física por comparación textual. Mantener intactos `NEXO_STATE_PATH`, `persistState()`, fixtures y workflow hasta resolver P08 y revisar seam/autoridad aplicable. Reutilizar opción B ya ratificada; no duplicar documento.
+- El lookup de `OPERATIONS/NON_REPETITION_PROTOCOL.md` en la raíz del repo devolvió 404; no asumir una ruta alternativa. La regla operativa de no repetición y la navegación canónica quedan preservadas en este STATUS/handoff.
+- Para HEAD `fee6b2134e83f94a3ca9c10546d0255855ea8e55`: no hay workflow run asociado al evento `push` ni status checks reportados. Es un commit documental; no afirmar CI PASS para este SHA ni ejecutar CI sin cambios ejecutables.
+- En esta continuación no se modificó código, tests, workflows, configuración, PR #110, `main`, R1/Termux, stores ni efectos protegidos. No apareció evidencia nueva que cierre un gate; por tanto no se creó cambio funcional ni se repitieron pruebas.
+- Gates conservadores: NCS M0 INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 OPEN/LAYOUT UNSELECTED; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
+
+### Instrucciones de continuidad para el siguiente chat
+
+1. Empezar leyendo `NEXO_NCS/STATUS.md`, `NEXO_NCS/MASTER/README.md` y su directiva enlazada, `NEXO_NCS/CORE/README.md`, y este handoff. Después verificar en GitHub rama, HEAD, blobs y estado remoto antes de cualquier cambio.
+2. Mantener como rama de trabajo `ncs-m0-p01g-template-interpolation-fix-2026-12-05` salvo que la evidencia Git demuestre un cambio posterior. No tocar `main` ni PR #110. Comprobar estado Git antes de editar; nunca sobrescribir cambios concurrentes.
+3. Aplicar el protocolo de no repetición: reutilizar blobs, tests, revisiones y CI exact-SHA registrados. Repetir solo si cambia un blob/SHA relevante, aparece evidencia admisible nueva o existe contradicción concreta.
+4. M0 exclusivamente. No M1, STEP 7, YubiKey, commissioning, efectos protegidos, cleanup/readmission/bootstrap, ni operaciones en POCO/Termux/R1 o stores reales.
+5. P07-C: la semántica de admisión non-AVAILABLE ya está ratificada; no volver a pedirla. No seleccionar primitiva. B2 exige prueba APP-OWNER del objeto exacto en el seam destructivo; B3 exige estado non-AVAILABLE durable antes de store I/O, supervivencia a crash y lectura independiente. P05 debe demostrar enforcement durable; no sustituirlo por lock/PID/TTL.
+6. P09 permanece bloqueado por P07-C/P05: no introducir admisión pre-read improvisada. Reutilizar D1–D6 y su mapa de callers ya registrado.
+7. O7/RAW-1: CI #4641 SUCCESS solo para SHA `ac01c1f31ac663a8f35b4cffbd6bf0f4afeba056` y su alcance. No repetirlo. RAW-2 requiere P08/root mapping y prueba de identidad/separación; autorización actual es solo para preparar política, no para implementar.
+8. P01-G: reutilizar APPROVE de Claude y CI exact-SHA #4636 según su alcance; no declarar P01-G CLOSED ni ampliar cobertura. Pedir a Claude revisión independiente solo ante nuevos cambios de tests o revisión adversarial concreta.
+9. Guardar cada nuevo resultado/decisión relevante en STATUS y handoff existentes, sin crear documentos duplicados. Tras cada commit, verificar SHA del commit, read-back remoto de blobs y compare de rama; nunca afirmar guardado remoto sin read-back.
+10. Estado global inicial para continuar: **M0 INCOMPLETE**. Avanzar solo cuando exista una acción M0 segura y demostrable; si todos los caminos están bloqueados por dependencias, registrar el bloqueo exacto y solicitar únicamente la evidencia/decisión imprescindible.
+
