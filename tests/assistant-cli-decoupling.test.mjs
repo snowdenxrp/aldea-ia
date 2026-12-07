@@ -64,7 +64,7 @@ async function writeStateFixture(statePath, stateRevision = 0) {
 
 async function invoke(directory, launcher, env) {
   return launcher === "npm"
-    ? runCommand("npm", ["run", "assistants"], { cwd: directory, env, stdio: ["ignore", "pipe", "pipe"] })
+    ? runCommand("npm", ["run", "--silent", "assistants"], { cwd: directory, env, stdio: ["ignore", "pipe", "pipe"] })
     : runCommand(process.execPath, ["scripts/assistants.mjs"], { cwd: directory, env, stdio: ["ignore", "pipe", "pipe"] });
 }
 
