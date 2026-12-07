@@ -1,3 +1,29 @@
+## DELTA — RATIFICACIÓN DEL PROPIETARIO LP-1…LP-6 (2026-12-06)
+
+**Decisión:** El propietario ratificó el paquete normativo LP-1…LP-6 como política para el entrypoint RAW-1 de Lúmina.
+
+### Alcance ratificado
+- LP-1: no aceptar `NEXO_LUMINA_MEMORY_PATH` como autoridad de escritura; su presencia debe provocar rechazo fail-closed antes de I/O.
+- LP-2: destino productivo único dentro de namespace dedicado de propiedad Lúmina, separado del perímetro protegido Nexo. **La ratificación no selecciona un path físico ni autoriza persistencia hasta que exista anclaje explícito aprobado por entorno.**
+- LP-3: identidad y separación del destino deben verificarse antes de cualquier I/O; ambigüedad, alias, symlink o traversal no resuelto implica STOP.
+- LP-4: la política debe residir en el entrypoint real y cubrir invocación directa e indirecta; wrappers no son bypass aceptable.
+- LP-5: mantener separación de stores y payload histórico Nexo opaco; sin sincronización ni fallback hacia Continuity/Chronicle.
+- LP-6: fallar antes de efectos parciales ante configuración prohibida, destino no aprobado o identidad/permisos ambiguos.
+
+### Límites que permanecen vigentes
+- Opción C continúa como postura provisional: persistencia deshabilitada, fail-closed, sin fallback ni escrituras.
+- Opción A permanece como arquitectura permanente objetivo; no se elige ruta literal.
+- Opción B no se adopta.
+- Entornos dentro del alcance: R1/Termux, GitHub Actions y desarrollo local. Actions conserva la decisión específica de no persistir memoria entre ejecuciones; no requiere un root durable para el contrato actual. R1/Termux y desarrollo local permanecen sin persistencia hasta que exista anclaje físico aprobado si se desea habilitarla.
+- Esta ratificación **no autoriza** cambios de runtime, tests, package o workflow; operaciones R1/Termux; observación nueva del dispositivo; ni I/O de stores reales.
+- La propuesta LP-T1…LP-T10 sigue siendo el conjunto de criterios de aceptación técnica. Un futuro cambio requiere autorización de implementación aplicable, pruebas y CI en SHA exacto antes de afirmar enforcement.
+- No se declara O7 cerrado: RAW-1 enforcement NOT DEMONSTRATED; O7 UNKNOWN/OPEN. P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; NCS M0 INCOMPLETE; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP.
+
+### Próximo paso
+Preparar el plan mínimo de implementación y pruebas LP-T1…LP-T10, sin modificar código ni ejecutar pruebas/CI/R1. Identificar por separado cualquier punto bloqueado por P08/anclaje y someter el plan a autorización de implementación antes de tocar runtime o workflow.
+
+
+
 # NCS M0 — Propuesta de política de lanzamiento Lúmina para cerrar RAW-1 (O7)
 
 **Fecha:** 2026-12-06  
