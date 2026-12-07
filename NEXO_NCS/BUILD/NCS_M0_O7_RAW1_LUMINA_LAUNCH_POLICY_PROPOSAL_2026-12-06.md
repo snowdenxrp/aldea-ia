@@ -27,7 +27,7 @@ Preparar el plan mínimo de implementación y pruebas LP-T1…LP-T10, sin modifi
 # NCS M0 — Propuesta de política de lanzamiento Lúmina para cerrar RAW-1 (O7)
 
 **Fecha:** 2026-12-06  
-**Estado:** PROPUESTA DOCUMENTAL — PENDIENTE DE REVISIÓN/RATIFICACIÓN; NO IMPLEMENTADA  
+**Estado:** LP-1…LP-6 RATIFICADAS POR EL PROPIETARIO — NO IMPLEMENTADA; LP-2 ROOT FÍSICO BLOCKED  
 **Rama de preparación:** `ncs-m0-p01g-template-interpolation-fix-2026-12-05`  
 **Alcance:** RAW-1 / `NEXO_LUMINA_MEMORY_PATH` en `scripts/assistants.mjs`; política de lanzamiento y criterios de aceptación O7.  
 **No alcance:** selección de primitiva P07-C, cambios de runtime/tests/workflows, operación Termux/POCO, escritura/lectura de stores protegidos, cleanup/readmission, commissioning o efectos protegidos.
@@ -131,7 +131,7 @@ Los tests de paths deben ejecutarse en directorios temporales desechables y nunc
 
 ## 5. Plan de implementación propuesto (no ejecutado)
 
-1. Ratificar LP-1…LP-6 y confirmar la ubicación canónica Lúmina compatible con P08.
+1. LP-1…LP-6 ya están ratificadas. Mantener C; no seleccionar ni implementar ubicación canónica hasta anclaje físico aprobado compatible con P08.
 2. Preparar cambio mínimo en `scripts/assistants.mjs`: rechazo temprano del env override y uso del destino fijo aprobado.
 3. Adaptar `tests/assistant-cli-decoupling.test.mjs` para aislar fixtures sin variable ambiental de producción; añadir LP-T1…LP-T8.
 4. Revisar `.github/workflows/lumina-simulation.yml` para declarar explícitamente el entorno esperado y evitar overrides heredados/configurados; no tocar permisos `contents: write` salvo decisión separada, pues excede RAW-1.
@@ -154,7 +154,7 @@ Esta propuesta no:
 ## 7. Estado resultante
 
 - RAW-1: STATIC CONDITIONAL WRITER CONFIRMED; R1 runtime use NOT OBSERVED; enforcement NOT DEMONSTRATED.
-- Política LP-1…LP-6: PROPUESTA / PENDING OWNER RATIFICATION.
+- Política LP-1…LP-6: RATIFICADA POR EL PROPIETARIO; implementación no autorizada; LP-2 anclaje físico BLOCKED.
 - O7: UNKNOWN / OPEN; no PASS.
 - P09: OPEN / UNKNOWN; universo declarado, sin claim universal.
 - P07-C: UNKNOWN / BLOCKING; B2/B3 sin cambio.
@@ -185,7 +185,7 @@ P08 addresses the Nexo Continuity and Chronicle stores. It records `<root>/.nexo
 
 The separate store-separation reconciliation (`NCS_M0_CONTINUITY_MIGRATION_AND_STORE_SEPARATION_2026-10-24.md`, blob `503fb64dedc999c0ac0f386de798dd3cce65b8f6`) supports keeping Lúmina learning memory distinct from operational Nexo Continuity. It does not ratify a physical Lúmina path.
 
-**Adjudication:** LP-2's required canonical Lúmina destination cannot be resolved from P08. The current default filename, HOME directory, or any guessed subdirectory is not an approved mapping. Do not select or implement a destination by inference. LP-1…LP-6 remain a documentary proposal pending owner ratification; LP-2 additionally remains blocked on an explicit, compatible Lúmina namespace/path decision. P08 remains OPEN and is not closed by this reconciliation.
+**Adjudication:** LP-2's required canonical Lúmina destination cannot be resolved from P08. The current default filename, HOME directory, or any guessed subdirectory is not an approved mapping. Do not select or implement a destination by inference. LP-1…LP-6 were subsequently ratified by the owner on 2026-12-06; this does not select a physical path or authorize implementation. LP-2 remains blocked on an explicit, compatible Lúmina namespace/path decision. P08 remains OPEN and is not closed by this reconciliation.
 
 No runtime, tests, package, workflow, stores, or device were changed or executed. No path was created, inspected operationally, or written. O7 remains UNKNOWN/OPEN; RAW-1 remains STATIC CONDITIONAL WRITER CONFIRMED / R1 USE NOT OBSERVED / ENFORCEMENT NOT DEMONSTRATED. NCS M0 remains INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.
 
@@ -199,6 +199,6 @@ Compara tres alternativas sin inventar una ruta:
 - **B:** archivo fijo junto al proyecto/repo, no recomendado con la evidencia actual porque CWD/proyecto no demuestra root estable ni separación.
 - **C:** deshabilitar temporalmente persistencia Lúmina y fallar explícitamente antes de I/O, recomendada como postura provisional si el propietario acepta que la memoria no persista durante el bloqueo.
 
-La recomendación separa postura provisional (C) de destino permanente (A). Ninguna está ratificada ni implementada. El paquete pide decisión explícita sobre postura provisional, arquitectura objetivo, LP-1…LP-6 y entornos admitidos (R1/Termux, workflow y desarrollo local). Ratificar arquitectura sin anclaje físico no habilita escrituras.
+La ratificación posterior del propietario adopta C como postura provisional y A como arquitectura permanente objetivo; ninguna está implementada. El paquete pide decisión explícita sobre postura provisional, arquitectura objetivo, LP-1…LP-6 y entornos admitidos (R1/Termux, workflow y desarrollo local). Ratificar arquitectura sin anclaje físico no habilita escrituras.
 
 No se cambió runtime/tests/package/workflow ni se ejecutó Termux/CI/I/O de stores. LP-2 permanece BLOCKED; O7 UNKNOWN/OPEN; P08 OPEN; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.
