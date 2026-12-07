@@ -904,3 +904,16 @@ NCS M0 INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOW
 - Se siguió el protocolo: no repetir auditorías, matrices, CI #4641, P01-G, RAW-1, P07-C B2/B3, P05 ni inventario P09/Termux. No existe delta técnico que habilite reapertura.
 - Próxima acción ejecutable: NINGUNA de runtime bajo las decisiones actuales. RAW-2 requiere resolver P08 y autorización específica antes de tocar `NEXO_STATE_PATH`, `persistState()`, tests o workflow. P07-C sigue sin primitiva seleccionada y B2/B3 sin evidencia de prueba nueva; P05 sigue OPEN; P09 permanece subordinado a esos bloqueos.
 - No hubo cambios funcionales, tests, workflows, CI, main, PR #110, R1/Termux, stores ni efectos protegidos. M0 INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; P08 OPEN/LAYOUT UNSELECTED; authorization NOT_EVALUATED; UNKNOWN-STOP.
+
+
+## PRECEDENCIA CORRECTIVA — P08/P09 RATIFICATION (2026-12-07)
+
+**No reabrir la decisión P08.** La fuente primaria preservada en `NEXO_NCS/STATUS.md`, sección `DELTA PRIORITARIA — RATIFICACIONES P08/P09 DEL PROPIETARIO (2026-11-09; REGISTRADAS 2026-11-12)`, registra que el propietario ratificó el 2026-11-09: una única root canónica deriva `<root>/.nexo-continuity.json` y `<root>/.nexo-chronicle.json`; no se aceptan rutas independientes ni fallback ambiental; Chronicle init es separado y append nunca inicializa Chronicle. Resolver común, admisión y separación init/append siguen pendientes de implementación y pruebas. No se seleccionó aquí un path físico de producción.
+
+**P09:** el propietario ratificó el universo declarado (repositorio/package, entrypoints, procesos hijos, workflows y launchers declarados). Loaders dinámicos y consumidores externos no identificados permanecen UNKNOWN. P09 sigue OPEN/UNKNOWN en cobertura efectiva; no afirmar cobertura universal.
+
+Esta decisión supersede las frases de este handoff que describen P08 como OPEN/LAYOUT UNSELECTED o el mapping como no ratificado. El documento P08 del 2026-11-07 sigue siendo válido como análisis histórico de brechas, no como estado vigente de la decisión del propietario.
+
+**Siguiente trabajo:** no solicitar de nuevo la decisión P08. Mantener P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING. P09 scope RATIFIED — COVERAGE OPEN/UNKNOWN. RAW-2 no recibe permiso de implementación por esta ratificación: la autorización vigente solo permite preparar política/propuesta mínima sin alterar comportamiento. No tocar runtime, tests, workflows, dispositivo, stores ni efectos protegidos sin autorización específica.
+
+Gates: P07-C UNKNOWN/BLOCKING; P05 OPEN; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN (coverage); P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
