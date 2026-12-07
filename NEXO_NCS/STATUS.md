@@ -5197,3 +5197,14 @@ The semantic contract question is CLOSED. P07-C is still UNKNOWN/BLOCKING until 
 - Read-back of all four files on the work branch returned the exact source blob SHAs above. This restores local branch provenance; it does not merge the ratification branch or alter `main`, PR #110, runtime, tests, workflows, R1/Termux, stores, or protected effects.
 - No CI/test rerun: no executable files changed. Do not repeat this provenance recovery unless a source blob changes or branch history is rewritten.
 - Gates unchanged: P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0-only.
+
+
+## DELTA — M0 AUTHORIZATION V2.1 SOURCE AND RATIFICATION PROVENANCE RESTORED (2026-12-07)
+
+- The isolated M0 work branch referenced the owner's V2.1 authorization but lacked its two source records. Recovered them byte-for-byte from the ratification commit `7d89f37f14f81c9eb25e051515a91d3e931cd13d` and preserved them on this branch:
+  - `NEXO_NCS/BUILD/NCS_M0_CONSTITUTIONAL_AUTHORIZATION_DECLARATION_V2_1_DRAFT_2026-11-27.md`, blob `9ae2fca3972a8b3c688346f26f6f0a267e2454ad`, commit `93ee9f2c0659bda659416c32d40d56e9d39b3e6b`.
+  - `NEXO_NCS/DECISIONS/NCS_M0_CONSTITUTIONAL_AUTHORIZATION_DECLARATION_V2_1_RATIFICATION_2026-11-26.md`, blob `7113f04becbd4cbe047cdb53b63b16692881e22a`, commit `dd529f7908884eca4068ed14cdbeeed50b624c1c`.
+- V2.1 authorizes bounded M0 contract research/design, code/tests/workflow changes where necessary, local tests/CI and GitHub evidence preservation, subject to its safeguards. Any test modification requires independent review/approval; the author cannot approve their own test changes alone.
+- V2.1 does not authorize M1, STEP 7, Termux/POCO changes, PR #110 changes, commissioning, repair execution, external/protected effects, or lifting STOP; it does not itself close any M0 gate. P07 V2.3 ratification remains a separate documentary contract ratification, not a mechanism selection.
+- Both files were read back from this branch with the exact source blob SHAs. No runtime/tests/workflows changed; no CI rerun is warranted by documentary-only provenance restoration.
+- Gates unchanged: P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0-only.
