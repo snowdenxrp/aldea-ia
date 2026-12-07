@@ -1,3 +1,22 @@
+## PRECEDENCIA — O7/P09: RAW-2 SIGUE SIENDO UNA CAPACIDAD DE ESCRITURA CONFIGURABLE (2026-12-06)
+
+Reconciliación estática del HEAD anterior `5e8ac4cf8bb87221868fe2621d1e24831da3b25b`, sin repetir el inventario P09/Termux de `d8b5ca8`:
+
+- `scripts/assistants.mjs` blob `258d5cdefabf62a4f83ad49bf5a9e228acd0cc2a`, líneas 20–22 y 82: el guard nuevo rechaza `NEXO_LUMINA_MEMORY_PATH`, pero sigue aceptando `NEXO_STATE_PATH` para resolver el destino de world-state y luego llamar `persistState(STATE_PATH,...)`.
+- `scripts/simulate.mjs` blob `ec322cdff76392d7c99a4f45bf35f76a8b91b667`, líneas 215–217 y su helper `acquireStateLock`: `persistState(statePath,...)` acepta un path del caller; usa lock hermano, token/PID/edad y, si clasifica stale, elimina el lock por nombre antes de continuar. La publicación usa temporal y `rename` al path suministrado.
+- `tests/assistant-cli-decoupling.test.mjs` blob `d3af7ed9cbbd6e6f9c3c15b47adfde88d5aaae23`, líneas 44–49 y 71–121: configura deliberadamente `NEXO_STATE_PATH` a un archivo sandbox y comprueba la persistencia normal de world-state. La prueba de guard cubre `NEXO_LUMINA_MEMORY_PATH`, no la colisión de `NEXO_STATE_PATH` con Continuity.
+- `package.json` blob `3e3c5c2b950ef6539a6de2e94268c38190ba5a8d` conserva los entrypoints `assistants`, `simulate` y `nexo:continuity:bootstrap`.
+
+**Clasificación:** RAW-1 memoria Lúmina queda bloqueado por el guard del launcher y CI exact-SHA #4641 para el código/tests de ese SHA. RAW-2 continúa como capacidad estática configurable; alias activo al store Continuity NO OBSERVADO/UNKNOWN. Esto mantiene O7 UNKNOWN/OPEN y P09 OPEN/UNKNOWN; no es prueba de que el alias esté activo en R1.
+
+**Límite de no repetición:** no repetir el inventario de escritores, el censo de Termux ni las pruebas de memoria RAW-1. No inferir que el PASS de #4641 cubre la colisión RAW-2: la prueba actual usa un path sandbox legítimo y no prueba exclusión del path protegido.
+
+**Siguiente decisión necesaria:** antes de modificar RAW-2, el propietario debe ratificar el contrato de path de world-state (por ejemplo, si se prohíbe el override de launcher, se conserva solo una raíz Lúmina fija o se admite una allowlist explícita). No hay raíz física canónica P08 implementada ni autorización específica para cambiar ese contrato. No cambiar aún `NEXO_STATE_PATH`, `persistState`, pruebas ni workflow; no tocar R1/Termux ni stores reales. Tras la decisión, corregir solo el seam autorizado y probar en sandbox.
+
+Gates: O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P08 decided/implementation pending; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+---
+
 ## PRECEDENCIA — P07-C B2/B3: RECONCILIACIÓN DEL CÓDIGO Y TESTS DEL HEAD (2026-12-06)
 
 Esta reconciliación actualiza la evidencia del snapshot histórico `d8b5ca8` al HEAD de trabajo `7113e4075e0df92a94d48e2df9bd76e7f675a638`. Los seis blobs indicados abajo fueron comprobados idénticos entre ese HEAD y el SHA CI exacto `ac01c1f31ac663a8f35b4cffbd6bf0f4afeba056`; no se repite CI ni la suite.
