@@ -917,3 +917,14 @@ Esta decisión supersede las frases de este handoff que describen P08 como OPEN/
 **Siguiente trabajo:** no solicitar de nuevo la decisión P08. Mantener P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING. P09 scope RATIFIED — COVERAGE OPEN/UNKNOWN. RAW-2 no recibe permiso de implementación por esta ratificación: la autorización vigente solo permite preparar política/propuesta mínima sin alterar comportamiento. No tocar runtime, tests, workflows, dispositivo, stores ni efectos protegidos sin autorización específica.
 
 Gates: P07-C UNKNOWN/BLOCKING; P05 OPEN; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN (coverage); P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+## PRECEDENCIA CORRECTIVA — P07 V2.2/V2.3 Y SEMÁNTICA NON-AVAILABLE YA RATIFICADAS (2026-12-07)
+
+- P07 V2.2 + V2.3 fue ratificado expresamente por el propietario el 2026-11-27. Fuente primaria ya preservada en esta rama: `NEXO_NCS/DECISIONS/NCS_M0_P07_V22_V23_OWNER_RATIFICATION_2026-11-27.md`, blob `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94`. V2.3 aplica como delta normativo únicamente en los puntos que corrige respecto de V2.2.
+- También están preservadas las decisiones P07-A, P05-O6, APP-OWNER cleanup attribution y retención indefinida de residuos en `NEXO_NCS/DECISIONS/NCS_M0_P07_A_P05_O6_OWNER_DECISIONS_2026-11-27.md`, blob `6cc5b21448abc3d31e284aebda0d1b7be3e32514`.
+- La semántica de admisión P07-C ya fue ratificada el 2026-12-06 y está registrada en STATUS: solo un estado durable, íntegro y explícitamente aprobado `AVAILABLE` permite admisión. `OWNED/IN_PROGRESS`, incompleto, corrupto, ausente, ilegible o sustituido bloquea/produce UNKNOWN-STOP; no se exige que el valor persistido se llame literalmente `BLOCKED`. Solo O6, mediante decisión manual del propietario por incidente y evidencia, puede restaurar AVAILABLE.
+- No volver a solicitar ratificación de V2.3 ni de la semántica non-AVAILABLE. Estas ratificaciones no eligen mecanismo, representación, ubicación, syscall ni arquitectura y no prueban B2/B3. No seleccionar SQLite, flock/fcntl/OFD, dirfd/openat2, marker, journal ni composición por inferencia.
+- Frontera técnica restante: B2/O4 debe demostrar APP-OWNER y que la operación destructiva afecta al objeto atribuido en el seam real; B3/O1/O2/O5 debe demostrar estado no disponible durable tras muerte del dueño y lectura independiente, con fail-closed ante ausencia/sustitución/ilegibilidad. P07-C UNKNOWN/BLOCKING y P05 OPEN.
+
+Gates: P07 V2.2+V2.3 CONTRACT RATIFIED; P07-C UNKNOWN/BLOCKING; P05-C policy ratified / P05 OPEN; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; P09 scope ratified / coverage OPEN/UNKNOWN; O7 UNKNOWN/OPEN; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
