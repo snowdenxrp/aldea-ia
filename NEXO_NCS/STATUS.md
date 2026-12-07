@@ -5234,3 +5234,12 @@ The semantic contract question is CLOSED. P07-C is still UNKNOWN/BLOCKING until 
 9. Guardar cada nuevo resultado/decisión relevante en STATUS y handoff existentes, sin crear documentos duplicados. Tras cada commit, verificar SHA del commit, read-back remoto de blobs y compare de rama; nunca afirmar guardado remoto sin read-back.
 10. Estado global inicial para continuar: **M0 INCOMPLETE**. Avanzar solo cuando exista una acción M0 segura y demostrable; si todos los caminos están bloqueados por dependencias, registrar el bloqueo exacto y solicitar únicamente la evidencia/decisión imprescindible.
 
+
+
+## DELTA DE CONTINUIDAD — UBICACIÓN DEL PROTOCOLO Y ESTADO DE PR #111 (2026-12-07)
+
+- La ruta física correcta del protocolo de no repetición en este snapshot es `NEXO_NCS/OPERATIONS/NON_REPETITION_PROTOCOL.md`, blob `0b96b8402b9db092b31841d6000723dac047e450`. La ruta raíz `OPERATIONS/NON_REPETITION_PROTOCOL.md` no existe; no inferirla.
+- El protocolo declara que su vigencia operativa en la rama canónica depende de integrar el cambio. PR #111 (`ncs-continuity-handoff-correction-2026-11-07` → `ncs-strategic-vision-preservation-2026-11-05`) fue consultado y sigue OPEN / DRAFT / NOT MERGED. Su presencia en esta rama aislada no equivale a integración canónica ni autoriza merge.
+- Se leyó el protocolo y se aplicaron sus reglas de no repetición: reutilizar evidencia; reabrir solo ante delta verificable; no fabricar trabajo si la siguiente acción está bloqueada.
+- La lectura confirma que no hay tarea de runtime segura habilitada para RAW-2 mientras P08 siga OPEN/LAYOUT UNSELECTED y la autorización actual sea solo preparación documental. P07-C B2/B3 no tiene mecanismo seleccionado ni prueba nueva; P05 enforcement depende de esas obligaciones; P09 no se adelanta.
+- Sin cambios funcionales, tests, workflows, CI, main, PR #110, dispositivo/R1/Termux, stores ni efectos protegidos. Gates sin cambio: M0 INCOMPLETE; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; P08 OPEN/LAYOUT UNSELECTED; authorization NOT_EVALUATED; UNKNOWN-STOP.
