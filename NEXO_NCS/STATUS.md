@@ -1,3 +1,12 @@
+## DELTA — PLAN MÍNIMO RAW-1 LP-1…LP-6 PREPARADO (2026-12-06)
+
+- Política LP-1…LP-6 RATIFICADA por el propietario. Ratificación y límites registrados en propuesta, decisión de propietario, STATUS y handoff; read-back remoto verificado.
+- Plan: `NEXO_NCS/BUILD/NCS_M0_O7_RAW1_LP1_LP6_MINIMAL_IMPLEMENTATION_AND_VERIFICATION_PLAN_2026-12-06.md`; commit `a005b0428f58d314ef7d99156dc292013ee2f5a3`; blob `f47df76525a8d33e2875a49dd7eda6a27a0480ce`. Define guard fail-closed, fixtures sin override productivo, pruebas, workflow sin persistencia y CI exact-SHA.
+- Plan documental únicamente. No se modificó runtime/tests/package/workflow; no se ejecutaron pruebas, CI, R1/Termux, filesystem operativo ni I/O de stores.
+- LP-T5 sigue BLOCKED hasta anclaje físico aprobado; no es necesario para mantener C. Actions no persiste memoria entre runs; R1/Termux y desarrollo local siguen sin persistencia.
+- No hay autorización de implementación. Requiere autorización explícita acotada a scripts/assistants.mjs, tests asociados y workflow aislado; main/PR #110, R1, stores reales, permisos protegidos y efectos protegidos permanecen excluidos.
+- Gates: O7 UNKNOWN/OPEN; RAW-1 enforcement NOT DEMONSTRATED; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; NCS M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.
+
 ## DELTA DE ESTADO — LP-1…LP-6 RATIFICADAS (2026-12-06)
 
 El propietario ratificó LP-1…LP-6 como política normativa para RAW-1. La persistencia Lúmina permanece deshabilitada y fail-closed (opción C); la raíz dedicada (opción A) es objetivo permanente, sin path físico seleccionado. Actions conserva no persistencia entre ejecuciones; R1/Termux y desarrollo local no persisten hasta anclaje aprobado. La ratificación no autoriza implementación, cambios runtime/tests/package/workflow, operaciones R1 ni I/O de stores. Próximo paso: plan mínimo de implementación y pruebas LP-T1…LP-T10, solo documental, para autorización separada. O7 UNKNOWN/OPEN; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; NCS M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.
