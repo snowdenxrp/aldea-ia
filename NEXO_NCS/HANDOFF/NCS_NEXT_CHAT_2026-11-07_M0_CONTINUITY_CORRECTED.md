@@ -286,7 +286,7 @@ Esta sección prevalece sobre las instrucciones históricas anteriores de este h
 - No seleccionar por inferencia SQLite, flock/fcntl/OFD, dirfd/openat2, marker, journal, tombstone, epoch, daemon ni composición. No repetir la comparación de familias, matriz O1–O9, tests owner malformed/stale/contender/retry ni CI #4641 mientras los blobs sigan idénticos.
 - **P05 OPEN:** política P05-C ratificada; enforcement durable/interproceso y evidencia siguen pendientes.
 - **O7/RAW-1:** CI #4641 / run `47736651085` SUCCESS únicamente sobre SHA exacto `ac01c1f31ac663a8f35b4cffbd6bf0f4afeba056` y el alcance ejecutado. No cierra O7, P07-C, P05, P09 ni M0.
-- **RAW-2:** P08 ratificado no autoriza por sí solo cambiar `NEXO_STATE_PATH`/`persistState()`; no modificar runtime/tests/workflow ni tocar R1/Termux/stores reales sin autorización específica.
+- **RAW-2:** P08 ratifica el mapping lógico root→Continuity/Chronicle, pero no selecciona ni autoriza el contrato de destino `NEXO_STATE_PATH`/world-state; esa decisión es independiente. El propietario autorizó preparar la política/propuesta mínima solo documental y sin alterar comportamiento. RAW-2 sigue UNKNOWN/OPEN; no modificar `NEXO_STATE_PATH`, `persistState()`, runtime/tests/workflow ni tocar R1/Termux/stores reales sin autorización específica aplicable.
 - PR #111 permanece OPEN/DRAFT/NOT MERGED; el protocolo presente en esta rama aislada no está integrado en la rama canónica.
 
 ### Orden de continuidad
