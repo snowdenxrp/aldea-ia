@@ -315,3 +315,16 @@ El propietario delegó expresamente la elección de la política técnica RAW-2.
 **Límite de autorización:** la delegación resuelve la decisión de política, pero la autorización RAW-2 previa era documental y excluía cambios de runtime/tests/workflow. Por tanto, no implementar aún el cambio del launcher ni reescribir fixtures. Se requiere autorización específica para ese cambio acotado, revisión independiente de tests y CI exact-SHA. Mientras tanto, el comportamiento actual sigue configurable y RAW-2/O7 permanecen OPEN.
 
 M0 sigue siendo la misión única. No repetir inventarios ni auditorías ya preservados; continuar desde el delta más reciente de STATUS y mantener `authorization: NOT_EVALUATED`, protected effects STOP y UNKNOWN-STOP.
+
+
+---
+
+## 11. IMPLEMENTACIÓN RAW-2 AUTORIZADA — VERIFICACIÓN PENDIENTE (2026-12-07)
+
+El propietario autorizó la implementación mínima. Se fijó `scripts/assistants.mjs` a `world-state.json` relativo al launcher (commit `c1addf6307411e914a6298153e82ff13a1a59ce7`, blob `37d9f902a197aa757807e4af4520527a69459395`). Se adaptó `tests/assistant-cli-decoupling.test.mjs` para que el fixture use el sandbox ya existente y se añadió una prueba que verifica que `NEXO_STATE_PATH` no puede redirigir la escritura a un archivo externo (commit `3475013e0d461f439748ed689825179f981fa97c`, blob `c257cd5633782a4f9781a7ebf96c336c42db5b36`).
+
+No se modificaron `persistState()`, `scripts/simulate.mjs`, workflows, package scripts, locks/temporales, stores reales ni R1/Termux. La rama se comparó con su base previa: dos commits adelante, cero atrás. Ambos archivos fueron leídos de nuevo en el HEAD `3475013e0d461f439748ed689825179f981fa97c`.
+
+**No declarar tests ejecutados ni CI-VERIFIED:** la consulta de workflows/status para el SHA `3475013e0d461f439748ed689825179f981fa97c` devolvió cero runs y cero checks. Siguiente acción no repetitiva: obtener una ejecución de test/CI sobre ese SHA exacto mediante el mecanismo de validación autorizado de la rama; corregir solo si aparece un fallo nuevo y concreto. No reabrir la política RAW-2 ni repetir inventarios ya archivados.
+
+RAW-2 IMPLEMENTED / VERIFICATION PENDING; O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. El cambio no prueba separación física frente a symlinks, hardlinks, montajes, alias o TOCTOU.
