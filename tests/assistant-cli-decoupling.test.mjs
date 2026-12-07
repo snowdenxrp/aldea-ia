@@ -12,10 +12,11 @@ const repoRoot = fileURLToPath(new URL("../", import.meta.url));
 const sourceDirectory = path.join(repoRoot, "src");
 const assistantsLauncher = path.join(repoRoot, "scripts", "assistants.mjs");
 const simulateLauncher = path.join(repoRoot, "scripts", "simulate.mjs");
+const luminaWorkflow = path.join(repoRoot, ".github", "workflows", "lumina-simulation.yml");
 
-function runNode(args, options) {
+function runCommand(command, args, options) {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, args, options);
+    const child = spawn(command, args, options);
     let stdout = "";
     let stderr = "";
     child.stdout.setEncoding("utf8");
@@ -27,153 +28,133 @@ function runNode(args, options) {
   });
 }
 
-test("assistants CLI keeps historical Nexo opaque and never invents it", async t => {
-  const cases = [
-    {
-      name: "preserves an existing Nexo subtree exactly",
-      memory: {
-        runs: [],
-        lessons: [],
-        patterns: [],
-        nexo: {
-          sentinel: "__NCS_OPAQUE_NEXO_SENTINEL__",
-          unknown: { nested: [null, 7, { state: "UNKNOWN", bytes: "keep-exactly" }] }
-        }
-      },
-      expectedNexo: true
-    },
-    {
-      name: "does not add Nexo when historical memory has no Nexo field",
-      memory: { runs: [], lessons: [], patterns: [] },
-      expectedNexo: false
-    },
-    {
-      name: "initializes Lúmina memory only when the file is absent",
-      memory: null,
-      expectedNexo: false
+async function createSandbox() {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "ncs-assistant-cli-"));
+  await fs.cp(sourceDirectory, path.join(directory, "src"), { recursive: true });
+  await fs.mkdir(path.join(directory, "scripts"), { recursive: true });
+  await fs.copyFile(assistantsLauncher, path.join(directory, "scripts", "assistants.mjs"));
+  await fs.copyFile(simulateLauncher, path.join(directory, "scripts", "simulate.mjs"));
+  await fs.writeFile(path.join(directory, "package.json"), JSON.stringify({
+    type: "module",
+    scripts: { assistants: "node scripts/assistants.mjs" }
+  }));
+  return directory;
+}
+
+function cleanEnvironment(statePath) {
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
+    !["NEXO_LUMINA_MEMORY_PATH", "NEXO_STATE_PATH", "NEXO_CONTINUITY_PATH"].includes(key)
+  ));
+  env.NEXO_STATE_PATH = statePath;
+  return env;
+}
+
+async function writeStateFixture(statePath, stateRevision = 0) {
+  await fs.writeFile(statePath, JSON.stringify({
+    version: 5,
+    stateRevision,
+    savedAt: Date.now(),
+    day: 1,
+    hour: 8,
+    world: structuredClone(world),
+    agents: structuredClone(createInitialAgents()),
+    events: []
+  }));
+}
+
+async function invoke(directory, launcher, env) {
+  return launcher === "npm"
+    ? runCommand("npm", ["run", "assistants"], { cwd: directory, env, stdio: ["ignore", "pipe", "pipe"] })
+    : runCommand(process.execPath, ["scripts/assistants.mjs"], { cwd: directory, env, stdio: ["ignore", "pipe", "pipe"] });
+}
+
+test("assistants CLI keeps Lúmina memory ephemeral and never touches the historical file", async t => {
+  const validOpaqueMemory = Buffer.from(JSON.stringify({
+    runs: [{ legacy: true }],
+    lessons: [],
+    patterns: [],
+    nexo: {
+      sentinel: "__NCS_OPAQUE_NEXO_SENTINEL__",
+      unknown: { nested: [null, 7, { state: "UNKNOWN", bytes: "keep-exactly" }] }
     }
+  }, null, 2) + "\n");
+  const malformedMemory = Buffer.from('{ "runs": [broken JSON and Nexo bytes must remain untouched');
+  const scenarios = [
+    { name: "existing valid memory with opaque Nexo payload", bytes: validOpaqueMemory },
+    { name: "existing malformed memory", bytes: malformedMemory },
+    { name: "absent memory file", bytes: null }
   ];
 
-  for (const scenario of cases) {
-    await t.test(scenario.name, async () => {
-      const directory = await fs.mkdtemp(path.join(os.tmpdir(), "ncs-assistant-cli-"));
-      try {
-        // Run the actual launcher from a disposable project copy. This keeps any
-        // legacy/default Continuity path inside the sandbox rather than the checkout.
-        await fs.cp(sourceDirectory, path.join(directory, "src"), { recursive: true });
-        await fs.mkdir(path.join(directory, "scripts"), { recursive: true });
-        await fs.copyFile(assistantsLauncher, path.join(directory, "scripts", "assistants.mjs"));
-        await fs.copyFile(simulateLauncher, path.join(directory, "scripts", "simulate.mjs"));
-        await fs.writeFile(path.join(directory, "package.json"), JSON.stringify({ type: "module" }));
+  for (const launcher of ["direct", "npm"]) {
+    for (const scenario of scenarios) {
+      await t.test(`${launcher} invocation: ${scenario.name}`, async () => {
+        const directory = await createSandbox();
+        try {
+          const statePath = path.join(directory, "world-state.json");
+          const memoryPath = path.join(directory, ".lumina-assistant-memory.json");
+          const continuityPath = path.join(directory, ".nexo-continuity.json");
+          await writeStateFixture(statePath);
+          if (scenario.bytes) await fs.writeFile(memoryPath, scenario.bytes);
 
-        const statePath = path.join(directory, "world-state.json");
-        const memoryPath = path.join(directory, "lumina-memory.json");
-        const continuityPath = path.join(directory, ".nexo-continuity.json");
-        const historicalNexo = scenario.memory?.nexo === undefined ? undefined : structuredClone(scenario.memory.nexo);
-        await fs.writeFile(statePath, JSON.stringify({
-          version: 5,
-          stateRevision: 0,
-          savedAt: Date.now(),
-          day: 1,
-          hour: 8,
-          world: structuredClone(world),
-          agents: structuredClone(createInitialAgents()),
-          events: []
-        }));
-        if (scenario.memory !== null) await fs.writeFile(memoryPath, JSON.stringify(scenario.memory));
+          const result = await invoke(directory, launcher, cleanEnvironment(statePath));
+          assert.equal(result.code, 0, `assistant launcher failed (signal=${result.signal}). stderr: ${result.stderr}`);
+          const output = JSON.parse(result.stdout);
+          assert.equal(output.stateRevision, 1, "The isolated simulation state must advance.");
+          assert.equal(output.learning.persistence, "disabled", "The report must disclose disabled memory persistence.");
 
-        const result = await runNode(["scripts/assistants.mjs"], {
-          cwd: directory,
-          env: {
-            ...process.env,
-            NEXO_STATE_PATH: statePath,
-            NEXO_LUMINA_MEMORY_PATH: memoryPath,
-            NEXO_CONTINUITY_PATH: continuityPath
-          },
-          stdio: ["ignore", "pipe", "pipe"]
-        });
-        assert.equal(result.code, 0, `assistants.mjs failed (signal=${result.signal}). stderr: ${result.stderr}`);
-        const output = JSON.parse(result.stdout);
-        assert.equal(output.stateRevision, 1, "The launcher must persist the next state revision.");
+          const persistedState = JSON.parse(await fs.readFile(statePath, "utf8"));
+          assert.equal(persistedState.stateRevision, 1, "Only the disposable simulation state may be persisted.");
 
-        const persistedState = JSON.parse(await fs.readFile(statePath, "utf8"));
-        assert.equal(persistedState.stateRevision, 1, "The isolated state file must be updated.");
-
-        const learned = JSON.parse(await fs.readFile(memoryPath, "utf8"));
-        assert.equal(learned.runs.length, 1, "The real learning path must append a run.");
-        assert.ok(Array.isArray(learned.lessons));
-        assert.ok(Array.isArray(learned.patterns));
-        assert.equal(Object.hasOwn(learned, "nexo"), scenario.expectedNexo,
-          "The launcher must preserve field presence, not manufacture a Nexo projection.");
-        if (scenario.expectedNexo) {
-          assert.deepEqual(learned.nexo, historicalNexo,
-            "Historical Nexo data must survive the CLI round-trip byte-structure-equivalently.");
+          if (scenario.bytes) {
+            assert.deepEqual(await fs.readFile(memoryPath), scenario.bytes,
+              "Existing Lúmina memory bytes, including opaque Nexo data, must remain exactly untouched.");
+          } else {
+            await assert.rejects(fs.access(memoryPath), { code: "ENOENT" },
+              "The launcher must not create a Lúmina memory file.");
+          }
+          await assert.rejects(fs.access(continuityPath), { code: "ENOENT" },
+            "The assistant launcher must not create a Continuity store.");
+        } finally {
+          await fs.rm(directory, { recursive: true, force: true });
         }
-
-        const learningProjection = JSON.stringify({
-          runs: learned.runs,
-          lessons: learned.lessons,
-          patterns: learned.patterns
-        });
-        assert.equal(learningProjection.includes("__NCS_OPAQUE_NEXO_SENTINEL__"), false,
-          "The Nexo sentinel must not enter Lúmina learning fields.");
-        await assert.rejects(fs.access(continuityPath), { code: "ENOENT" },
-          "The assistant launcher must not create a Continuity store in its sandbox.");
-      } finally {
-        await fs.rm(directory, { recursive: true, force: true });
-      }
-    });
+      });
+    }
   }
 });
 
+test("assistants CLI rejects NEXO_LUMINA_MEMORY_PATH before state or memory I/O", async t => {
+  for (const launcher of ["direct", "npm"]) {
+    for (const value of ["/tmp/forbidden-lumina-memory.json", ""]) {
+      await t.test(`${launcher} invocation rejects ${JSON.stringify(value)}`, async () => {
+        const directory = await createSandbox();
+        try {
+          const statePath = path.join(directory, "must-not-be-created.json");
+          const memoryPath = path.join(directory, "must-not-be-created-memory.json");
+          const env = cleanEnvironment(statePath);
+          env.NEXO_LUMINA_MEMORY_PATH = value;
 
-test("assistants CLI fails closed on malformed memory without overwriting either persisted file", async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "ncs-assistant-invalid-memory-"));
-  try {
-    await fs.cp(sourceDirectory, path.join(directory, "src"), { recursive: true });
-    await fs.mkdir(path.join(directory, "scripts"), { recursive: true });
-    await fs.copyFile(assistantsLauncher, path.join(directory, "scripts", "assistants.mjs"));
-    await fs.copyFile(simulateLauncher, path.join(directory, "scripts", "simulate.mjs"));
-    await fs.writeFile(path.join(directory, "package.json"), JSON.stringify({ type: "module" }));
-
-    const statePath = path.join(directory, "world-state.json");
-    const memoryPath = path.join(directory, "lumina-memory.json");
-    const continuityPath = path.join(directory, ".nexo-continuity.json");
-    const originalState = Buffer.from(JSON.stringify({
-      version: 5,
-      stateRevision: 7,
-      savedAt: Date.now(),
-      day: 1,
-      hour: 8,
-      world: structuredClone(world),
-      agents: structuredClone(createInitialAgents()),
-      events: []
-    }));
-    const originalMemory = Buffer.from('{ "runs": [broken JSON and Nexo bytes must remain untouched');
-    await fs.writeFile(statePath, originalState);
-    await fs.writeFile(memoryPath, originalMemory);
-
-    const result = await runNode(["scripts/assistants.mjs"], {
-      cwd: directory,
-      env: {
-        ...process.env,
-        NEXO_STATE_PATH: statePath,
-        NEXO_LUMINA_MEMORY_PATH: memoryPath,
-        NEXO_CONTINUITY_PATH: continuityPath
-      },
-      stdio: ["ignore", "pipe", "pipe"]
-    });
-
-    assert.notEqual(result.code, 0, "Malformed existing memory must stop the launcher.");
-    assert.match(result.stderr, /Invalid JSON in .*lumina-memory\.json/,
-      "The failure must identify the invalid memory file.");
-    assert.deepEqual(await fs.readFile(memoryPath), originalMemory,
-      "Malformed memory bytes must remain exactly unchanged.");
-    assert.deepEqual(await fs.readFile(statePath), originalState,
-      "State persistence must not proceed after memory parsing fails.");
-    await assert.rejects(fs.access(continuityPath), { code: "ENOENT" },
-      "The failed launcher must not create a Continuity store.");
-  } finally {
-    await fs.rm(directory, { recursive: true, force: true });
+          const result = await invoke(directory, launcher, env);
+          assert.notEqual(result.code, 0, "A present memory-path override must fail closed.");
+          assert.match(result.stderr, /NEXO_LUMINA_MEMORY_PATH is prohibited/,
+            "The launcher must report the prohibited override.");
+          await assert.rejects(fs.access(statePath), { code: "ENOENT" },
+            "The guard must run before state filesystem access.");
+          await assert.rejects(fs.access(memoryPath), { code: "ENOENT" },
+            "The launcher must not create the supplied memory path.");
+        } finally {
+          await fs.rm(directory, { recursive: true, force: true });
+        }
+      });
+    }
   }
+});
+
+test("Lúmina Actions workflow never invokes or publishes assistant memory", async () => {
+  const workflow = await fs.readFile(luminaWorkflow, "utf8");
+  assert.doesNotMatch(workflow, /npm run assistants/,
+    "Actions must not invoke the Lúmina assistant memory writer.");
+  assert.doesNotMatch(workflow, /\.lumina-assistant-memory\.json/,
+    "Actions must not stage or publish Lúmina assistant memory.");
+  assert.match(workflow, /git add world-state\.json/,
+    "The existing simulation-state persistence path remains separate.");
 });
