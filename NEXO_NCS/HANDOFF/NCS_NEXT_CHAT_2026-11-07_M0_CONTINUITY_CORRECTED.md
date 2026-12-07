@@ -260,3 +260,42 @@ Commits:
 - P01-G review: `4917318efb21b607d06fb843a3d751d832e0b00d`.
 
 Chronicle append bloquea initializeContinuity=true antes de store I/O; no contarlo como caller que ejerce auto-init. En los archivos de producto revisados, el caller productivo visible de bootstrap directo es el CLI; los otros usos directos observados son tests sobre fixtures. No hay evidencia de uso alterno en el objeto real. La brecha es de superficie exportada y consumidores externos/dinámicos aún UNKNOWN, no un caller productivo alterno observado. Mantener P01-G/P09 abiertos.
+
+
+---
+
+## DELTA VIGENTE — HANDOFF CANÓNICO SINCRONIZADO CON STATUS (2026-12-07)
+
+Esta sección prevalece sobre las instrucciones históricas anteriores de este handoff. El handoff detallado de construcción se conserva en `NEXO_NCS/BUILD/NCS_M0_CONTINUITY_HANDOFF_2026-12-04.md`; no se crea un documento paralelo ni se sustituye este punto de entrada canónico.
+
+### Snapshot y precedencia
+- Rama aislada: `ncs-m0-p01g-template-interpolation-fix-2026-12-05`.
+- HEAD verificado antes de esta sincronización: `5e356131e5566047dd2f240f5d41208f925ade61`; el compare remoto confirmó 0 ahead / 0 behind respecto de la rama.
+- Esta actualización es documental. No modifica runtime, tests, workflows, configuración, `main`, PR #110, R1/Termux, stores ni efectos protegidos.
+- Fuentes detalladas ya presentes en la rama: STATUS y `BUILD/NCS_M0_CONTINUITY_HANDOFF_2026-12-04.md` (blob previo `6c8bf69effe5cd41328963a03ed014f84633af61)). Reutilizar sus referencias y no repetir las auditorías.
+
+### Decisiones que NO deben reabrirse
+- **P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING:** root canónica única deriva `<root>/.nexo-continuity.json` y `<root>/.nexo-chronicle.json`; sin rutas independientes ni fallback ambiental en operación normal; Chronicle init separado y append nunca inicializa Chronicle. No hay path físico de producción ratificado ni implementación demostrada.
+- **P09 SCOPE RATIFIED — COVERAGE OPEN/UNKNOWN:** universo declarado: repositorio/package, entrypoints, procesos hijos, workflows y launchers declarados. Loaders dinámicos y consumidores externos no identificados siguen UNKNOWN; no afirmar cobertura universal.
+- **P07 V2.2 + V2.3 CONTRACT RATIFIED:** V2.2 es la base y V2.3 prevalece solo como delta en los puntos que corrige. La semántica P07-C non-AVAILABLE también está ratificada: solo estado durable, íntegro y explícitamente aprobado AVAILABLE permite admisión; ausencia, corrupción, ilegibilidad, sustitución o estado incompleto bloquean/UNKNOWN-STOP. No volver a pedir estas ratificaciones.
+- P07-A, P05-O6, atribución APP-OWNER y retención indefinida de residuos están ratificadas en su alcance. Ninguna de estas decisiones selecciona una primitiva de implementación ni demuestra B2/B3.
+
+### Brechas técnicas y evidencia reutilizable
+- **B2/O4 UNKNOWN/BLOCKING:** falta demostrar APP-OWNER y que el objeto realmente alcanzado por la operación destructiva es el mismo objeto atribuido en el seam real, incluyendo R-OBJ/R-NAME y sustitución TOCTOU.
+- **B3/O1/O2/O5 GAP/UNKNOWN:** falta demostrar estado non-AVAILABLE durable tras muerte del propietario, supervivencia a crash y lectura independiente; fail-closed ante ausencia, sustitución o ilegibilidad.
+- No seleccionar por inferencia SQLite, flock/fcntl/OFD, dirfd/openat2, marker, journal, tombstone, epoch, daemon ni composición. No repetir la comparación de familias, matriz O1–O9, tests owner malformed/stale/contender/retry ni CI #4641 mientras los blobs sigan idénticos.
+- **P05 OPEN:** política P05-C ratificada; enforcement durable/interproceso y evidencia siguen pendientes.
+- **O7/RAW-1:** CI #4641 / run `47736651085` SUCCESS únicamente sobre SHA exacto `ac01c1f31ac663a8f35b4cffbd6bf0f4afeba056` y el alcance ejecutado. No cierra O7, P07-C, P05, P09 ni M0.
+- **RAW-2:** P08 ratificado no autoriza por sí solo cambiar `NEXO_STATE_PATH`/`persistState()`; no modificar runtime/tests/workflow ni tocar R1/Termux/stores reales sin autorización específica.
+- PR #111 permanece OPEN/DRAFT/NOT MERGED; el protocolo presente en esta rama aislada no está integrado en la rama canónica.
+
+### Orden de continuidad
+1. Mantener M0 como única misión; no M1, STEP 7, commissioning, efectos protegidos ni operaciones de dispositivo/stores reales.
+2. No repetir evidencia ya preservada. Reabrir solo ante cambio verificable de blob/SHA, nueva superficie/caller, test/CI/experimento contradictorio o nueva decisión/autorización del propietario.
+3. No implementar B2/B3 hasta que exista mecanismo elegido y autorización específica aplicable. No volver a pedir decisiones P08/P09/P07 V2.3 ni la semántica non-AVAILABLE.
+4. Si no aparece evidencia nueva ni una acción segura habilitada, la siguiente acción ejecutable es NINGUNA; conservar UNKNOWN-STOP y M0 INCOMPLETE. No fabricar progreso documental.
+
+### Gates vigentes
+P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN (cobertura); O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+No se ejecutaron tests ni CI por tratarse de una sincronización documental.
