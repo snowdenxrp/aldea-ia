@@ -5295,3 +5295,18 @@ El propietario autorizó explícitamente la implementación mínima RAW-2 en est
 **Verificación:** GitHub confirmó que la rama está dos commits adelante de `f9882ddda8c0bd2cfd77c988281453175873be6d` y cero atrás. Se leyeron de nuevo ambos blobs en el HEAD `3475013e0d461f439748ed689825179f981fa97c`. No se obtuvo ejecución CI asociada al evento push para ese SHA (la consulta devolvió cero runs y cero status checks); por tanto, los tests aún no están ejecutados/verificados y no se declara CI-VERIFIED ni PASS. El cambio queda implementado pero pendiente de ejecución de tests y CI exact-SHA.
 
 RAW-2: IMPLEMENTED / VERIFICATION PENDING; O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. Esta implementación no prueba aislamiento frente a symlinks, hardlinks, montajes, alias ni TOCTOU y no autoriza apuntar a stores reales.
+
+
+## DELTA DE VALIDACIÓN RAW-2 — RUTA CI BLOQUEADA SIN CAMBIAR WORKFLOW (2026-12-07)
+
+Se completó revisión estática del cambio en el HEAD de código `3475013e0d461f439748ed689825179f981fa97c`:
+
+- `scripts/assistants.mjs` define `STATE_PATH = new URL("../world-state.json", import.meta.url)`; todas las referencias de lectura y persistencia del launcher usan esa constante. Ya no hay referencia a `NEXO_STATE_PATH` en el launcher.
+- `scripts/simulate.mjs` conserva su destino fijo existente y no fue modificado.
+- La nueva prueba opera con sandbox, estado local y centinela externo. No se encontraron duplicados del test RAW-2.
+
+**Limitación de ejecución demostrada:** el workflow `.github/workflows/ncs-lumina-decoupling-validation.yml` solo dispara por push a `ncs-lumina-decoupling-2026-10-29` o por PR cuyo base sea `ncs-clean-architecture`, con filtro de paths. La rama M0 actual no es la rama de push configurada. Compararla con el base de PR requerido da divergencia de 587 commits adelante y 39 atrás (merge base `4d6432cd74af7c24c15b5a3c4bd1dbb79f181bc8`); crear PR contra ese base introduciría un diff masivo y no es una ruta segura de validación. La consulta de Actions/status para SHA `3475013e...` devolvió cero runs y cero checks. El entorno local disponible no puede resolver `github.com`, por lo que no es posible clonar para ejecutar los tests aquí.
+
+No se modificará el workflow ni se abrirá un PR de 587 commits para forzar CI: ambos serían una ampliación de alcance/riesgo no necesaria para RAW-2. La implementación permanece sin validación dinámica. La siguiente acción segura es obtener ejecución exact-SHA desde un entorno de trabajo autorizado ya conectado al repo, o una autorización separada para habilitar un disparador de CI acotado; no fingir un PASS.
+
+RAW-2 IMPLEMENTED / STATIC REVIEWED / DYNAMIC VERIFICATION BLOCKED; O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
