@@ -1,3 +1,8 @@
+## DELTA DE ESTADO — LP-1…LP-6 RATIFICADAS (2026-12-06)
+
+El propietario ratificó LP-1…LP-6 como política normativa para RAW-1. La persistencia Lúmina permanece deshabilitada y fail-closed (opción C); la raíz dedicada (opción A) es objetivo permanente, sin path físico seleccionado. Actions conserva no persistencia entre ejecuciones; R1/Termux y desarrollo local no persisten hasta anclaje aprobado. La ratificación no autoriza implementación, cambios runtime/tests/package/workflow, operaciones R1 ni I/O de stores. Próximo paso: plan mínimo de implementación y pruebas LP-T1…LP-T10, solo documental, para autorización separada. O7 UNKNOWN/OPEN; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; NCS M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.
+
+
 ## DELTA DE CORRECCIÓN — P01-G CI, REVISIÓN Y O7 RECONCILIADOS (2026-12-06)
 
 ### Corrección de continuidad — supersede entradas superiores obsoletas
