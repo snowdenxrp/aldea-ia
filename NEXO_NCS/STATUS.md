@@ -1,26 +1,28 @@
 ## DELTA DE AUTORIZACIÓN — RAW-2 / NO DUPLICAR DOCUMENTOS (2026-12-06)
 
+**Corrección de precedencia (2026-12-07):** esta entrada conserva la autorización documental RAW-2 y sus límites, pero sus frases históricas que clasifican P08 como OPEN/LAYOUT UNSELECTED quedan supersedidas por la ratificación P08 ya registrada en este STATUS y en el handoff canónico. P08 está DECIDED/RATIFIED — IMPLEMENTATION PENDING. El mapping lógico root→Continuity/Chronicle está ratificado; el path físico de producción y la implementación del resolver siguen pendientes. RAW-2 (`NEXO_STATE_PATH` / world-state) es una decisión de contrato separada y no se resuelve por la ratificación P08.
+
 El propietario autoriza preparar la política RAW-2 y el cambio mínimo propuesto **solo bajo condición de no alterar el comportamiento ni afectar stores, datos, workflows o dispositivo**. Esta autorización no se interpreta como permiso para implementar cambios de runtime ni para habilitar persistencia, bootstrap, cleanup, readmission o efectos protegidos.
 
 ### Reconciliación con decisiones ya existentes
 - No crear un documento nuevo: reutilizar este STATUS/handoff y los expedientes existentes.
 - La política general de frontera `persistState()` opción B ya está ratificada en `NEXO_NCS/BUILD/NCS_M0_PERSISTENCE_PATH_POLICY_RATIFICATION_2026-10-26.md`: string nativo o URL `file:`, normalización única a ruta absoluta, rechazo de relativos/tipos/esquemas no admitidos y misma ruta para operaciones auxiliares. No volver a solicitar ni duplicar esa ratificación.
 - El paquete LP-1…LP-6 de RAW-1 ya está ratificado en `NEXO_NCS/BUILD/NCS_M0_O7_RAW1_LUMINA_LAUNCH_POLICY_PROPOSAL_2026-12-06.md`; no confundirlo con RAW-2 (`NEXO_STATE_PATH` / world-state).
-- P08 sigue OPEN / LAYOUT UNSELECTED. El candidato root→Continuity/Chronicle no está ratificado; la evidencia existente dice expresamente que no se deben aceptar rutas independientes ni fallback ambiental en el contrato normal, pero no autoriza aún el resolver/mapping.
+- P08 está DECIDED/RATIFIED — IMPLEMENTATION PENDING: root canónica y mapping lógico Continuity/Chronicle ratificados; resolver y path físico de producción aún no implementados/aprobados. No reabrir la ratificación ni confundirla con el contrato RAW-2.
 - El delta de writer boundary del 2026-11-01 ya advierte que el lock cooperativo no es sandbox, fencing token ni protección TOCTOU contra un writer que manipule el filesystem.
 
 ### Política mínima a preparar (sin implementación)
 1. Conservar el contrato de tipos de opción B ya ratificado; no cambiar `persistState()` ni su normalización por esta tarea.
 2. Tratar `NEXO_STATE_PATH` como una interfaz de selección de destino, no como prueba de que el destino pertenece a Lúmina. La variable no debe poder seleccionar ni aliasar nombres reservados, stores, sidecars o namespaces protegidos de Nexo.
-3. No inventar una ruta fija de producción ni una allowlist hasta que P08 ratifique root/mapping y exista prueba verificable de identidad física y separación. Una comparación textual de paths no resuelve symlinks/alias ni TOCTOU.
-4. Mientras P08 no esté resuelto, no se cambia el destino actual ni se prohíbe globalmente el override de forma que rompa la simulación/fixtures existentes. La capacidad permanece documentada como RAW-2 UNKNOWN/OPEN; no se declara protegida.
+3. No inventar una ruta física de producción ni una allowlist para RAW-2. La ratificación P08 del mapping lógico no selecciona el destino `NEXO_STATE_PATH` ni prueba identidad física/separación. Una comparación textual de paths no resuelve symlinks/alias ni TOCTOU.
+4. Mientras el contrato propio de RAW-2 y la separación física verificable no estén resueltos, no se cambia el destino actual ni se prohíbe globalmente el override de forma que rompa la simulación/fixtures existentes. La capacidad permanece documentada como RAW-2 UNKNOWN/OPEN; no se declara protegida.
 5. El cambio mínimo futuro deberá ser fail-closed antes de I/O y preservar el uso aislado de tests mediante fixture/seam no expuesto como autoridad ambiental de producción. La forma concreta del seam queda para la autorización de implementación, después de revisar cobertura existente.
 6. La validación futura será solo con sandbox temporal y centinelas; no apuntar a stores reales, no leer/escribir R1 y no ejecutar bootstrap/cleanup/readmission.
 
 ### No repetición y límites
 No repetir la política opción B, el inventario de callers, la matriz P08 ni el inventario Termux ya existentes. No crear archivos nuevos ni duplicar propuestas. Esta nota no cambia código/tests/workflows ni CI y no convierte la autorización documental en D1 implementation authorization.
 
-Gates: RAW-2 UNKNOWN/OPEN; O7 UNKNOWN/OPEN; P08 OPEN/LAYOUT UNSELECTED; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+Gates: RAW-2 UNKNOWN/OPEN; O7 UNKNOWN/OPEN; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; P09 OPEN/UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
 
 ---
 
