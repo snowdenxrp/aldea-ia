@@ -11,13 +11,24 @@ El propietario autoriza preparar la política RAW-2 y el cambio mínimo propuest
 - P08 está DECIDED/RATIFIED — IMPLEMENTATION PENDING: root canónica y mapping lógico Continuity/Chronicle ratificados; resolver y path físico de producción aún no implementados/aprobados. No reabrir la ratificación ni confundirla con el contrato RAW-2.
 - El delta de writer boundary del 2026-11-01 ya advierte que el lock cooperativo no es sandbox, fencing token ni protección TOCTOU contra un writer que manipule el filesystem.
 
-### Política mínima a preparar (sin implementación)
-1. Conservar el contrato de tipos de opción B ya ratificado; no cambiar `persistState()` ni su normalización por esta tarea.
-2. Tratar `NEXO_STATE_PATH` como una interfaz de selección de destino, no como prueba de que el destino pertenece a Lúmina. La variable no debe poder seleccionar ni aliasar nombres reservados, stores, sidecars o namespaces protegidos de Nexo.
-3. No inventar una ruta física de producción ni una allowlist para RAW-2. La ratificación P08 del mapping lógico no selecciona el destino `NEXO_STATE_PATH` ni prueba identidad física/separación. Una comparación textual de paths no resuelve symlinks/alias ni TOCTOU.
-4. Mientras el contrato propio de RAW-2 y la separación física verificable no estén resueltos, no se cambia el destino actual ni se prohíbe globalmente el override de forma que rompa la simulación/fixtures existentes. La capacidad permanece documentada como RAW-2 UNKNOWN/OPEN; no se declara protegida.
-5. El cambio mínimo futuro deberá ser fail-closed antes de I/O y preservar el uso aislado de tests mediante fixture/seam no expuesto como autoridad ambiental de producción. La forma concreta del seam queda para la autorización de implementación, después de revisar cobertura existente.
-6. La validación futura será solo con sandbox temporal y centinelas; no apuntar a stores reales, no leer/escribir R1 y no ejecutar bootstrap/cleanup/readmission.
+### Decisión del propietario — contrato RAW-2 (2026-12-07)
+
+El propietario delegó expresamente la elección de la política técnica. Se adopta la alternativa conservadora siguiente:
+
+1. **El launcher de producción no aceptará `NEXO_STATE_PATH` como selector ambiental de destino.** El destino de la simulación queda fijo en el archivo `world-state.json` relativo a `scripts/assistants.mjs` (y, para `scripts/simulate.mjs`, el destino predeterminado relativo a ese launcher). La variable de entorno no será una autoridad para redirigir escrituras.
+2. **No se cambia el contrato de la API interna `persistState(statePath,...)` ni la normalización opción B ya ratificada.** La capacidad de pasar una ruta explícita permanece disponible a los callers internos autorizados; no convierte al entorno del proceso en autoridad para el CLI.
+3. Los tests CLI deberán usar una copia temporal/sandbox del árbol y colocar allí su propio `world-state.json`; no dependerán de `NEXO_STATE_PATH`. Los tests de API pueden seguir inyectando rutas temporales por la interfaz programática existente.
+4. El workflow de simulación conserva su destino de repositorio `world-state.json`; esta decisión no cambia sus permisos, concurrencia, publicación ni ramas.
+5. No se declara resuelta la identidad física contra symlinks, hardlinks, montajes, alias o TOCTOU. El destino fijo relativo al launcher reduce la superficie de redirección ambiental, pero **no prueba por sí solo** aislamiento físico respecto de stores Nexo. No apuntar a stores reales ni realizar pruebas de alias contra ellos.
+6. P08 permanece DECIDED/RATIFIED — IMPLEMENTATION PENDING. Esta decisión no elige ni implementa la root física de Nexo, no habilita memoria Lúmina y no promueve O7/P09 a PASS.
+
+**Estado de autorización:** la delegación resuelve la decisión de política/documentación RAW-2. La autorización previa sigue excluyendo cambios de runtime/tests/workflow y cualquier efecto sobre stores, datos, R1/Termux o dispositivo. Por tanto, esta entrada **no autoriza todavía implementar** el cambio del launcher ni reescribir fixtures. La implementación mínima requiere autorización separada y revisión del impacto de tests; mientras tanto el comportamiento actual sigue siendo configurable y RAW-2/O7 permanecen OPEN.
+
+### Política futura de implementación (sin ejecución)
+- Cambiar solo el seam del CLI para ignorar/rechazar la variable `NEXO_STATE_PATH` y usar el destino fijo predeterminado.
+- Reescribir exclusivamente las fixtures CLI afectadas para crear el archivo de estado dentro del sandbox copiado. Mantener intactas las pruebas de `persistState` que prueban inyección programática.
+- No modificar `persistState()`, sus locks/temporales, el workflow, package scripts, stores reales ni R1/Termux.
+- Añadir pruebas que demuestren que el launcher no puede ser redirigido por la variable y que opera solo sobre el fixture del sandbox. Revisión independiente de tests y CI exact-SHA serán obligatorios.
 
 ### No repetición y límites
 No repetir la política opción B, el inventario de callers, la matriz P08 ni el inventario Termux ya existentes. No crear archivos nuevos ni duplicar propuestas. Esta nota no cambia código/tests/workflows ni CI y no convierte la autorización documental en D1 implementation authorization.
@@ -897,7 +908,6 @@ Detalle actualizado:
 Gates: M0 INCOMPLETO; raíz legítima PENDING/UNKNOWN; `authorization: NOT_EVALUATED`; `ROOT_READY` no habilitado; primera publicación y efectos protegidos STOP.
 
 ---
-
 ## DELTA — FRONTERA NEXO/LÚMINA IMPLEMENTADA Y VALIDADA; SIGUIENTE BLOQUE M0 (2026-11-01)
 
 ### Autorización y estado del trabajo
@@ -1797,8 +1807,7 @@ Referencias: [entrypoints E3 versionados](BUILD/NCS_M0_E3_VERSIONED_CONTINUITY_E
 - Hallazgo principal: **no crear otra línea de meta M0**. Ya existe `NCS_M0_FINISH_LINE_AND_ACCEPTANCE_CRITERIA_2026-10-24.md`, cuya base de cierre fue aceptada por el propietario; los criterios A1–A7 del contrato candidato deben mapearse como sub-obligaciones a los criterios A–E existentes, no reemplazarlos.
 - Revisión cruzada realizada contra el registro D0–D3, el manifiesto D1, el contrato de raíz de instancia, las decisiones de bootstrap A/B y los contratos STEP 7 de Constitution Authority Context / Trust Foundation.
 - No se halló contradicción que invalide las decisiones de alcance A u operacional B. Sí permanecen dependencias críticas: protocolo de bootstrap/quiescencia, cierre del grafo D1, definición de B2 como obligación de diseño y evidencia independiente de Trust Foundation. La inicialización de estado local no concede autoridad constitucional.
-- B2 sigue candidato pendiente, no regla ratificada. La ruta Chronicle es una brecha estática identificada, no una prueba de ejecución ni una autorización para reparar.
-- No se ejecutaron runtime/tests/CI/Actions ni se modificó runtime, tests, workflows o configuración ejecutable.
+- B2 sigue candidato pendiente, no regla ratificada. La ruta Chronicle es una brecha estática identificada, no una prueba de ejecución ni una autorización para reparar.- No se ejecutaron runtime/tests/CI/Actions ni se modificó runtime, tests, workflows o configuración ejecutable.
 - Siguiente acción: resolver solo decisiones abiertas del registro D0–D3 y enlazar obligaciones a la línea de meta existente; no repetir el censo D1 sin cambio de fuente y no crear un segundo acta/línea de cierre.
 - Gates intactos: M0 `INCOMPLETO`; autoridad raíz `PENDING/UNKNOWN`; autorización `NOT_EVALUATED`; efectos protegidos `STOP`; exclusión global de repair `UNKNOWN`.
 
@@ -2697,7 +2706,6 @@ Esta actualización solo reconcilia el índice de continuidad con los artefactos
 ---
 
 # HANDOFF NEXT CHAT — 2026-10-23
-
 - Continuidad maestra: [NCS_MASTER_HANDOFF_NEXT_CHAT_2026-10-23_OPEN_LOOPS.md](BUILD/NCS_MASTER_HANDOFF_NEXT_CHAT_2026-10-23_OPEN_LOOPS.md).
 - Handoff actualizado tras verificar Open Loops: [commit `bda1cac258464db61583ea7595844dcce976d6eb`](https://github.com/snowdenxrp/aldea-ia/commit/bda1cac258464db61583ea7595844dcce976d6eb), con el SHA de código+pruebas `962d1a327683b412c401f323514d401e7e8ec8f1` y su CI exacta.
 - Próxima acción única: consultar MASTER/CORE y BUILD/DECISIONS y escoger una capacidad interna con un caso de aceptación concreto. La CI exacta de Open Loops ya está verificada; no repetirla sin cambios de implementación/tests.
@@ -3598,7 +3606,6 @@ Corrección precisa del estado previo: sí hay guard de arquitectura parcial; fa
 Se propuso el contexto único de instancia: raíz explícita y validada; paths Chronicle/Continuity derivados internamente; contexto de admisión no falsificable por un booleano; operaciones completas dentro de una frontera común; helpers sin reentrada. CLI inicial recomendada: \`--root\`, sin env override, raíz existente obligatoria y sin bootstrap implícito. Chronicle pasa solo la raíz al child, que es dueño del lock.
 
 Se fijó propuesta explícita para \`scripts/assistants.mjs\`: integración compuesta; world-state y memoria Lúmina quedan fuera de la raíz Nexo en esta fase; solo la suboperación Continuity puede entrar a través de la API de instancia. No se promete atomicidad entre ficheros y \`NEXO_CONTINUITY_PATH\` no será override productivo del modo root. La exclusión \`NEXO_M0_OPTION_A_EFFECT_EXCLUDED\` permanece intacta.
-
 Se añadieron gates de inventario, API, lock, no-bypass, concurrencia, migración, seguridad y CI al contrato. Esto avanza el diseño pero no cierra D1/D2/D3: faltan cierre reproducible de callers, semántica probada de lock/canonicalización y decisión de compatibilidad de assistants. Runtime, tests y workflows sin cambios. Estado canónico: M0 INCOMPLETO; autorización NOT_EVALUATED; raíz legítima PENDING/UNKNOWN; efectos protegidos STOP.
 
 
@@ -4497,8 +4504,7 @@ Gate disposition unchanged: O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P
 - No se ejecutó reset, clean, checkout, stash, stage, commit ni modificación del árbol. Todo permanece intacto y su procedencia sigue sin clasificarse por completo.
 
 ### Reutilización de evidencia técnica existente — NO REABRIR D5/D6
-- D5/D6, geometría `-46..46`, región 8, origen `5:5`, uso dinámico de `getRegionKey()` y test settlement 1 PASS/0 FAIL permanecen como evidencia ya documentada. No repetir la auditoría.
-- C3/G2 permanece resuelto en `87decf9ec993b24f88ab2fb38bdeb117f458df3a`.
+- D5/D6, geometría `-46..46`, región 8, origen `5:5`, uso dinámico de `getRegionKey()` y test settlement 1 PASS/0 FAIL permanecen como evidencia ya documentada. No repetir la auditoría.- C3/G2 permanece resuelto en `87decf9ec993b24f88ab2fb38bdeb117f458df3a`.
 - P07-C/B2/B3: reutilizar la inspección estática fijada al snapshot de producto `d8b5ca8720908d926acc18130614cce132a43b5d`; blobs Continuity `c1eb81bf74d2df576079b3269ac4db22d87fe7b6`, Chronicle `59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a`, tests Continuity `1219b88a78d4c2994e004566905a778ad3b67183`, tests Chronicle `8e182932ae98ad40c3655f6be3bf5e0585bfac26`. Estos son los mismos objetos identificados por la reconciliación previa; no representan una nueva auditoría ni un PASS.
 - Los gaps siguen siendo: B2 no demuestra identidad atómica entre objeto validado y objeto eliminado frente a sustitución TOCTOU; B3 no demuestra BLOCKED durable después de restart/crash en proceso independiente; no hay evidencia de fsync/power-loss.
 - O7 sigue UNKNOWN/OPEN: la configuración efectiva durante la invocación R1 no está demostrada.
