@@ -1,6 +1,4 @@
 import fs from "node:fs/promises";
-import { pathToFileURL } from "node:url";
-import { resolve } from "node:path";
 import { world as defaultWorld } from "../src/world.js";
 import { createInitialAgents } from "../src/agents.js";
 import { createSimulation } from "../src/simulation.js";
@@ -17,9 +15,9 @@ if (Object.hasOwn(process.env, "NEXO_LUMINA_MEMORY_PATH")) {
   throw new Error("NEXO_LUMINA_MEMORY_PATH is prohibited while Lúmina memory persistence is disabled.");
 }
 
-const STATE_PATH = process.env.NEXO_STATE_PATH
-  ? pathToFileURL(resolve(process.env.NEXO_STATE_PATH))
-  : new URL("../world-state.json", import.meta.url);
+// CLI state destination is fixed relative to this launcher. Environment variables
+// cannot redirect simulation writes into another store.
+const STATE_PATH = new URL("../world-state.json", import.meta.url);
 function normalizeCoreAgents(agents) {
   const initial = createInitialAgents();
   for (const fallback of initial) {
