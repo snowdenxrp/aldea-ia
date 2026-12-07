@@ -299,3 +299,19 @@ Esta sección prevalece sobre las instrucciones históricas anteriores de este h
 P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN (cobertura); O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
 
 No se ejecutaron tests ni CI por tratarse de una sincronización documental.
+
+---
+
+## 10. DELTA VIGENTE — DECISIÓN RAW-2 DEL PROPIETARIO (2026-12-07)
+
+El propietario delegó expresamente la elección de la política técnica RAW-2. La decisión vigente, registrada primero en `NEXO_NCS/STATUS.md`, es:
+
+- El launcher de producción no aceptará `NEXO_STATE_PATH` como selector ambiental. Usará el `world-state.json` predeterminado relativo al launcher.
+- No se modifica el contrato de `persistState(statePath,...)` ni la normalización opción B ratificada. Las rutas explícitas siguen siendo una capacidad de la API interna para callers autorizados y pruebas programáticas aisladas.
+- Las pruebas CLI deberán operar sobre una copia temporal del árbol con su propio `world-state.json`; no dependerán de `NEXO_STATE_PATH`.
+- No se modifican workflow, permisos, concurrencia, publicación, stores reales ni R1/Termux.
+- Esta decisión no demuestra separación física frente a symlinks, hardlinks, montajes, alias o TOCTOU; tampoco selecciona la root física de Nexo ni altera P08.
+
+**Límite de autorización:** la delegación resuelve la decisión de política, pero la autorización RAW-2 previa era documental y excluía cambios de runtime/tests/workflow. Por tanto, no implementar aún el cambio del launcher ni reescribir fixtures. Se requiere autorización específica para ese cambio acotado, revisión independiente de tests y CI exact-SHA. Mientras tanto, el comportamiento actual sigue configurable y RAW-2/O7 permanecen OPEN.
+
+M0 sigue siendo la misión única. No repetir inventarios ni auditorías ya preservados; continuar desde el delta más reciente de STATUS y mantener `authorization: NOT_EVALUATED`, protected effects STOP y UNKNOWN-STOP.
