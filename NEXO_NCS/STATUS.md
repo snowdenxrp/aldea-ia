@@ -5310,3 +5310,15 @@ Se completó revisión estática del cambio en el HEAD de código `3475013e0d461
 No se modificará el workflow ni se abrirá un PR de 587 commits para forzar CI: ambos serían una ampliación de alcance/riesgo no necesaria para RAW-2. La implementación permanece sin validación dinámica. La siguiente acción segura es obtener ejecución exact-SHA desde un entorno de trabajo autorizado ya conectado al repo, o una autorización separada para habilitar un disparador de CI acotado; no fingir un PASS.
 
 RAW-2 IMPLEMENTED / STATIC REVIEWED / DYNAMIC VERIFICATION BLOCKED; O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA DE VALIDACIÓN CI RAW-2 — RUN #4642 (2026-12-12)
+
+- GitHub Actions run ID `48922910614`, número visible **#4642**, workflow `Nexo — deterministic persistence tests` (`.github/workflows/nexo-deterministic-tests.yml`), evento `workflow_dispatch`, intento 1.
+- Resultado remoto: `completed / success`; rama `ncs-m0-p01g-template-interpolation-fix-2026-12-05`; `head_sha` exacto `14419197c3529cef744705eac3c3dc2615bb3578`. La rama fue comparada contra ese SHA y el resultado fue `identical`, 0 ahead / 0 behind, antes del checkpoint documental.
+- Job `150466214406` completado satisfactoriamente. Logs verifican `npm test` con la cadena completa de pruebas declarada por el workflow, incluida `tests/assistant-cli-decoupling.test.mjs`; el subtest “assistants CLI ignores NEXO_STATE_PATH and persists only beside its launcher” pasó (`tests 14 / pass 14 / fail 0`). La suite `simulate-cli-decoupling` también reportó `tests 3 / pass 3 / fail 0`.
+- Guard independiente P01-G: PASS; limpieza temporal acotada: PASS; integración real `persistState` (STEP 3C): PASS. No se observaron fallos en el job.
+- Alcance: esta ejecución confirma validación dinámica CI de los cambios RAW-2 presentes en el árbol de código del SHA `14419197c3529cef744705eac3c3dc2615bb3578`, además de los pasos indicados. No demuestra aislamiento frente a symlinks, hardlinks, montajes, alias o TOCTOU; no cierra O7, P07-C, P05, P09 ni M0 por sí sola.
+- El checkpoint es documental y posterior al run. No se modifican runtime, tests, workflow, configuración, `main`, PR #110, R1/Termux, stores reales ni efectos protegidos.
+
+Estado reconciliado: **RAW-2 IMPLEMENTED / CI-VERIFIED para el alcance del run #4642 en SHA `14419197c3529cef744705eac3c3dc2615bb3578`**; O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
