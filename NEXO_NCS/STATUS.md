@@ -5386,3 +5386,30 @@ Node 22 accepts this syntax. The scanner can consume the import as comment text 
 No code, tests, workflows, runtime, main, PRs, device, Termux/R1, real stores, bootstrap, cleanup, readmission, commissioning, or protected effects were changed or executed in this review.
 
 **Gates unchanged:** P01-G OPEN; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — P01-G REGEX/CONTROL-HEADER FIX CANDIDATE CHECKPOINT (2026-12-12)
+
+**Rama de trabajo aislada:** `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`, creada desde el HEAD exacto `75803abc002ec38ace73f584fad0d6b75e2257ab` de la rama activa. No se tocó `main` ni la rama activa.
+
+### Cambio candidato publicado
+- Archivo único modificado: `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`.
+- Blob actual: `9deb79f49ba9cb6950c7a544406342b530cb9fd3`.
+- HEAD de esta rama al checkpoint: `50005dff076a56edb4a92fdf3233b2ba8341d954`.
+- El tokenizer conserva contexto de paréntesis de cabeceras `if/while/for/with` (incluido `for await`) y marca el `)` de cierre; `canStartRegex()` permite regex tras ese cierre.
+- Se añade `default` al contexto de inicio de regex y se excluyen identificadores que son propiedades, incluidas formas `obj?.property`.
+- Métodos `obj.for(...)` y `obj?.for(...)` no se clasifican como cabeceras de control.
+- Slash ambiguo inmediatamente después de `}` (excepto `/=`) falla de forma explícita y cerrada.
+- Fixtures añadidos: regex tras `if` y `while`, import literal y computed loader, interpolación multilinea, `export default /regex/`, división tras llamada/agrupación, cabeceras anidadas, propiedades keyword, métodos con nombre keyword y slash ambiguo tras llave.
+
+### Estado de validación — NO CONFUNDIR CON PASS
+- La escritura del archivo y los commits fueron confirmados por GitHub; compare indica un solo archivo de código/test modificado respecto de la base, sin divergencia detrás.
+- **No se ejecutó Node, el guard ni `npm test` en un runtime.** La inspección del contenido remoto es estática; no acredita sintaxis ni comportamiento dinámico.
+- **No hay CI exact-SHA.** El workflow `.github/workflows/nexo-deterministic-tests.yml` dispara por push solo en `main`, `ncs-clean-architecture` y `ncs-m0-p01g-no-bypass-implementation-2026-11-28`; esta rama candidata no está en esa allowlist. No se alteró el workflow para forzar ejecución.
+- Revisión independiente final de Claude: pendiente. El reporte previo de Claude fue sobre scratchpad y no es aprobación de este blob.
+- Por lo tanto, este cambio es CANDIDATE / UNVERIFIED; P01-G permanece OPEN. No declarar PASS, CI-VERIFIED ni cierre.
+
+### Siguiente paso acotado
+Ejecutar en Codespace conectado a esta rama: `node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, el guard independiente y `npm test`. Confirmar que las pruebas nuevas fallan contra el guard base y pasan con este candidato. Luego solicitar a Claude revisión del diff exacto de `50005dff076a56edb4a92fdf3233b2ba8341d954`; obtener CI exact-SHA mediante un mecanismo autorizado sin ampliar triggers ni tocar ramas protegidas. Si falla cualquier prueba, corregir solo el fallo demostrado y volver a verificar.
+
+Gates: P01-G OPEN; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
