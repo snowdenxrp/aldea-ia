@@ -300,7 +300,7 @@ const computedAfterWhile = "while (condition) /\\/\\//.test(value); import(targe
 assert.equal(hasComputedLoader(computedAfterWhile), true,
   "computed import after a regex literal following a while header must fail closed");
 const interpolationRegexNewline = "const value = " + String.fromCharCode(96) + "$" +
-  "{(() => { if (condition) /\\/\\//.test(value); import(\"../core/continuity-store-internal.mjs\");\\n})()}" +
+  "{(() => { if (condition) /\\/\\//.test(value); import(\"../core/continuity-store-internal.mjs\");\n})()}" +
   String.fromCharCode(96) + ";";
 assert.deepEqual(specifiers(interpolationRegexNewline), ["../core/continuity-store-internal.mjs"],
   "regex after a control header inside a multiline interpolation must preserve imports");
