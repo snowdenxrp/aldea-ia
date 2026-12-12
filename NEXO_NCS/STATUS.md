@@ -5421,3 +5421,57 @@ La consulta posterior encontró tres workflows automáticos SUCCESS sobre el SHA
 - Run `48932003306`, bounded mission admission and restart continuity: suite delimitada de admission/runtime/continuity.
 - Run `48932003212`, STEP 4 semantic validation: test final-semantic-validator.
 Estos runs no ejecutaron `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, ni `npm test`, ni el workflow determinista completo. Por tanto no son evidencia de validación de la corrección P01-G. Corrige cualquier lectura de “cero Actions runs”: sí hubo tres runs exact-SHA, pero son de alcance distinto. La verificación P01-G y el CI determinista exact-SHA siguen pendientes.
+
+
+## DELTA — CHECKPOINT PARA NUEVO CHAT / CONTINUIDAD Y CODESPACE (2026-12-12)
+
+### Punto exacto de reanudación
+- Repositorio: `snowdenxrp/aldea-ia`.
+- Rama candidata aislada: `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`.
+- Último HEAD remoto verificado antes de este checkpoint: `aca60984069c7e1df1c319bb52854b272daa25f3`.
+- Base exacta de la candidata: `75803abc002ec38ace73f584fad0d6b75e2257ab`.
+- Compare remoto: 8 commits ahead / 0 behind; solo tres archivos modificados: guard P01-G, `NEXO_NCS/STATUS.md`, y este handoff.
+- Blob actual del guard: `9deb79f49ba9cb6950c7a544406342b530cb9fd3`.
+- No tocar `main`, ni fusionar con la rama activa, ni crear otra rama para repetir este trabajo.
+
+### Hallazgos técnicos ya realizados — NO REPETIR
+- Se revisó remotamente el contenido íntegro del guard y se localizaron las áreas de `canStartRegex()`, `scanCode()`, contexto de paréntesis y fixtures.
+- La corrección candidata identifica regex tras cierres de cabeceras `if/while/for/with` (incluido `for await`), agrega `default` como palabra de inicio de regex, evita clasificar propiedades dot/optional-chain y métodos `.for()` como keywords de control, y falla cerrada ante slash ambiguo inmediatamente después de `}` (salvo `/=`).
+- Fixtures incorporados: regex tras control headers, imports literales/computed tras regex, interpolación multilinea, `export default /regex/`, división tras llamada/agrupación, headers anidados, propiedades keyword, métodos keyword y slash ambiguo tras llave.
+- Riesgo/tradeoff identificado: expresiones válidas como `const value = {} / 2;` también fallan cerradas. Debe evaluarse en pruebas/revisión; no relajar sin evidencia.
+- Riesgo de cobertura residual señalado por revisión previa de Claude en scratchpad: loaders construidos dinámicamente (`globalThis["req"+"uire"]`, `module["require"]`, `eval("import(...)")`, `new Function`) y filtros de extensiones de paquetes. El scratchpad de Claude NO es aprobación del diff real.
+- Se inspeccionó el código remoto de forma estática. No se ha ejecutado Node, ni el guard, ni `npm test` en Codespace/runtime.
+- Tres Actions SUCCESS en SHA de código `50005dff076a56edb4a92fdf3233b2ba8341d954`: runs `48932003545`, `48932003306`, `48932003212`. Ninguno ejecutó el guard P01-G ni `npm test`; no sirven como evidencia de validación P01-G.
+- El workflow determinista no incluye esta rama en su allowlist push. No modificar triggers solo para forzar CI.
+
+### Próxima secuencia obligatoria
+1. En Codespace, verificar rama y HEAD, traer solo fast-forward y confirmar que HEAD coincide con el candidato actual (o con el nuevo HEAD tras este checkpoint documental).
+2. Ejecutar `node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`.
+3. Ejecutar `node tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`.
+4. Ejecutar `npm test` y conservar salida íntegra.
+5. Probar que los nuevos fixtures detectan el fallo contra el guard/base anterior y pasan con candidato; no afirmar esto hasta evidencia reproducible.
+6. Solicitar revisión de Claude sobre el diff real y SHA exacto, no sobre scratchpad.
+7. Obtener CI exact-SHA por ruta autorizada sin ampliar triggers ni tocar ramas protegidas.
+8. Solo entonces reconsiderar estado P01-G. No mergear todavía.
+
+Comandos de Codespace propuestos (confirmar ruta real antes de ejecutar; el workspace previamente visto era `/workspaces/aldea-ia`):
+```bash
+cd /workspaces/aldea-ia || exit 1
+git fetch origin
+git switch ncs-m0-p01g-regex-context-fix-candidate-2026-12-12
+git pull --ff-only
+git branch --show-current
+git rev-parse HEAD
+node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs || exit 1
+node tests/nexo/p01g-continuity-no-bypass-guard.test.mjs || exit 1
+npm test
+```
+
+### Snow y Codespace — aclaración de coordinación
+- No existe evidencia registrada de que Snow tenga acceso operativo autorizado a este Codespace, ni de que comparta automáticamente terminal, sesión, credenciales o workspace con ChatGPT.
+- No asumir colaboración simultánea ni acceso compartido. Codespace es el entorno remoto; cada agente necesita integración/autorización explícita y trabajar sobre la misma rama/HEAD para coordinar cambios.
+- En este punto ChatGPT ha verificado y actualizado GitHub mediante integración GitHub; eso NO equivale a una sesión de terminal dentro del Codespace ni a haber ejecutado Node/tests.
+- Si Snow ya fue conectado a este Codespace por una integración externa, verificarlo en esa integración antes de delegarle acciones. Hasta entonces, tratar a Snow como agente separado sin acceso probado. No compartir tokens ni credenciales.
+
+### Gates conservados
+P01-G OPEN / candidato UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
