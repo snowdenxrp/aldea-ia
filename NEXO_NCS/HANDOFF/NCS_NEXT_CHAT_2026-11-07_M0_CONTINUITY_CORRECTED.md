@@ -375,3 +375,15 @@ The owner explicitly ratified the P01-G design: encapsulated first-creation prim
 ### Gate disposition
 
 This owner ratification resolves the design-selection question only. It does not by itself close P01-G's overall acceptance gate, P09, P05, P07-C, E2/E3, O7/O8/O9, or M0. Keep P01-G conservatively OPEN pending reconciliation of its remaining acceptance/review criteria; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0-only; no M1, STEP 7, YubiKey, main/merge, device changes, or protected effects.
+
+
+## CONTINUITY CHECKPOINT — P01-G REGEX FIX CANDIDATE (2026-12-12)
+
+Current isolated branch: `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`.
+Current HEAD at checkpoint: `d8d96a7242ad7803fafc4eb07817dbe685be2678` (documentation checkpoint after code/test candidate commit `50005dff076a56edb4a92fdf3233b2ba8341d954`). Base: `75803abc002ec38ace73f584fad0d6b75e2257ab`.
+
+The only code/test file changed is `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` (blob `9deb79f49ba9cb6950c7a544406342b530cb9fd3`). Candidate changes recognize regex literals after control-header closing parentheses, treat `default` as a regex-start keyword, exclude dot/optional-chain properties from keyword classification, preserve method-name division cases, and fail closed on ambiguous slash after `}`. New regression fixtures cover control headers, computed imports, multiline template interpolation, export-default regex, division, nested headers, optional chaining, keyword-named methods, and ambiguous brace/slash.
+
+**Verification remains pending:** no Node syntax check, focused guard, full `npm test`, or exact-SHA CI has been run on this candidate. The deterministic workflow push allowlist excludes this branch; do not edit workflow triggers just to force a run. Claude's scratchpad review is not approval of this actual diff; independent review remains pending. P01-G stays OPEN and candidate stays UNVERIFIED.
+
+Next action: use the connected Codespace on this exact branch to run `node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, the focused guard, and `npm test`; prove the new regression cases fail against the base guard; then request Claude review of the exact diff. Obtain CI exact-SHA through an already authorized route, without touching `main`, protected branches, device/R1, or workflows. Keep M0-only and preserve all existing gates: P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; M0 INCOMPLETE.
