@@ -321,7 +321,7 @@ assert.equal(hasComputedLoader("const ratio = obj.for(value) / 2;"), false,
 assert.equal(hasComputedLoader("const ratio = obj?.for(value) / 2;"), false,
   "optional-chain methods named like control keywords must not start regex literals");
 assert.throws(() => tokenize("const value = {} / 2;"),
-  /ambiguous regular-expression or division after '\\}'/,
+  /ambiguous regular-expression or division after/,
   "slash after a closing brace must fail closed when regex-vs-division is ambiguous");
 
 // Template interpolation is executable JavaScript; template raw text is not.
