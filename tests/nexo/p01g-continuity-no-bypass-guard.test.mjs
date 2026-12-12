@@ -37,6 +37,7 @@ function canStartRegex(tokens) {
   }
 
   if (previous.type !== "punct") return false;
+  if (previous.value === ")") return previous.controlHeader === true;
   if (
     (previous.value === "+" && tokens[tokens.length - 2]?.value === "+") ||
     (previous.value === "-" && tokens[tokens.length - 2]?.value === "-")
@@ -291,18 +292,19 @@ function hasComputedLoader(source) {
 }
 
 // R1-R4 — adversarial regex/division contexts must preserve loader visibility.
-const regexAfterIf = String.raw`if (condition) /\\/\\//.test(value); import("../core/continuity-store-internal.mjs");`;
+const regexAfterIf = "if (condition) /\\/\\//.test(value); import(\"../core/continuity-store-internal.mjs\");";
 assert.deepEqual(specifiers(regexAfterIf), ["../core/continuity-store-internal.mjs"],
   "regex literal after an if header must not hide a later dynamic import");
 assert.equal(hasComputedLoader(regexAfterIf), false);
-const computedAfterWhile = String.raw`while (condition) /\\/\\//.test(value); import(target);`;
+const computedAfterWhile = "while (condition) /\\/\\//.test(value); import(target);";
 assert.equal(hasComputedLoader(computedAfterWhile), true,
   "computed import after a regex literal following a while header must fail closed");
-const interpolationRegexNewline = String.raw`const value = \`\${(() => { if (condition) /\\/\\//.test(value); import("../core/continuity-store-internal.mjs");
-})()}\`;`;
+const interpolationRegexNewline = "const value = " + String.fromCharCode(96) + "$" +
+  "{(() => { if (condition) /\\/\\//.test(value); import(\"../core/continuity-store-internal.mjs\");\\n})()}" +
+  String.fromCharCode(96) + ";";
 assert.deepEqual(specifiers(interpolationRegexNewline), ["../core/continuity-store-internal.mjs"],
   "regex after a control header inside a multiline interpolation must preserve imports");
-assert.deepEqual(specifiers(String.raw`export default /\\/\\//;`), [],
+assert.deepEqual(specifiers("export default /\\/\\//;"), [],
   "export default regex literals must remain opaque");
 assert.equal(hasComputedLoader("const ratio = call() / denominator;"), false,
   "division after a call must not be treated as a regex");
