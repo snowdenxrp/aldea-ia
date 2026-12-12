@@ -5322,3 +5322,22 @@ RAW-2 IMPLEMENTED / STATIC REVIEWED / DYNAMIC VERIFICATION BLOCKED; O7 UNKNOWN/O
 - El checkpoint es documental y posterior al run. No se modifican runtime, tests, workflow, configuración, `main`, PR #110, R1/Termux, stores reales ni efectos protegidos.
 
 Estado reconciliado: **RAW-2 IMPLEMENTED / CI-VERIFIED para el alcance del run #4642 en SHA `14419197c3529cef744705eac3c3dc2615bb3578`**; O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA — OWNER RATIFICATION OF P01-G NO-BYPASS DESIGN; REUSE EXISTING IMPLEMENTATION (2026-12-11)
+
+The owner explicitly ratified the P01-G design: encapsulated first-creation primitives, one foreground interactive production launcher, and an architectural import-graph guard over the declared product roots; test fixtures remain isolated through test-only support. This records selection of the already documented design, not a new implementation or permission to broaden scope.
+
+### Non-repetition reconciliation
+
+- The design is already implemented in the repository history. The isolated implementation branch `ncs-m0-p01g-no-bypass-implementation-2026-11-28` contains the private store/bootstrap modules, load/commit-only public store facade, load-only owner service, foreground launcher boundary, test-support helper, and P01-G guard.
+- Do not cherry-pick, recreate, or merge that old branch: comparison shows it is 173 commits behind the active branch `ncs-m0-p01g-template-interpolation-fix-2026-12-05`.
+- The active branch already contains the implementation and subsequent P01-G guard corrections. Current guard blob: `aca865e7fdc13f2375fb46cc1c9db775e7e22dca`.
+- R-TEST-10/R-TEST-11 corrections are retained in the guard; their later exact-SHA correction CI was recorded at `412a062b74f03b2662b34d5011887fcccaf8ba2c`. Subsequent F1-F3 and tokenizer/template-interpolation corrections are also present in the current guard.
+- Claude's follow-up review approved the E1-E8 assertion-specificity correction only, at code/test SHA `40abc93d57d672afaabffeb398b37ed4a8e7b899`; do not broaden that approval into a blanket approval of every P01-G property.
+- Deterministic CI run #4636 (`47587724371`) completed SUCCESS on `58c8683df8d28b72164e1826195ef16a23cb49d2`, including `npm test`, the independent P01-G guard, and bounded cleanup. Run #4642 (`48922910614`) completed SUCCESS on `14419197c3529cef744705eac3c3dc2615bb3578` and again passed `npm test`, the independent P01-G guard, and bounded cleanup. The active branch is three documentation-only commits beyond that exact code/test SHA; no code/test/workflow change followed it.
+- No new code, test, workflow, device, Termux/POCO, real-store, bootstrap, or protected-effect operation is required to implement this ratification. Do not repeat the above CI or scanner corrections while the relevant blobs remain unchanged.
+
+### Gate disposition
+
+This owner ratification resolves the design-selection question only. It does not by itself close P01-G's overall acceptance gate, P09, P05, P07-C, E2/E3, O7/O8/O9, or M0. Keep P01-G conservatively OPEN pending reconciliation of its remaining acceptance/review criteria; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0-only; no M1, STEP 7, YubiKey, main/merge, device changes, or protected effects.
