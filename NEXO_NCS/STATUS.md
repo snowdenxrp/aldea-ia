@@ -5354,7 +5354,7 @@ In `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, `canStartRegex()` does
 Minimal valid JavaScript counterexample (confirmed syntactically with Node 22 `node --check`):
 
 ```js
-if (condition) /\\/\\//.test(value); import("../core/continuity-store-internal.mjs");
+if (condition) /\/\//.test(value); import("../core/continuity-store-internal.mjs");
 ```
 
 When used in a product-root module such as `src/nexo/application/consumer.mjs`, the relative import resolves to the private store module. With the current scanner logic, the final escaped slash and regex closing delimiter form a `//` character pair after the regex has been misclassified; the comment scanner then consumes the rest of the line, including the real `import()`. A faithful isolated reproduction of the tokenizer logic completed without throwing and emitted no `import` token. Therefore both `specifiers()` and `hasComputedLoader()` can miss this loader; the import-graph guard can omit the private-store importer edge.
@@ -5362,7 +5362,7 @@ When used in a product-root module such as `src/nexo/application/consumer.mjs`, 
 The same pattern can occur inside a template interpolation when the closing interpolation is placed on a later line:
 
 ```js
-const value = `${(() => { if (condition) /\\/\\//.test(value); import("../core/continuity-store-internal.mjs");
+const value = `${(() => { if (condition) /\/\//.test(value); import("../core/continuity-store-internal.mjs");
 })()}`;
 ```
 
