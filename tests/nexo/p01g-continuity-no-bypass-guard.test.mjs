@@ -25,9 +25,14 @@ function canStartRegex(tokens) {
   if (!previous) return true;
 
   if (previous.type === "id") {
+    const prior = tokens[tokens.length - 2];
+    const priorPrior = tokens[tokens.length - 3];
+    const isProperty = prior?.value === "." ||
+      (prior?.value === "?" && priorPrior?.value === ".");
+    if (isProperty) return false;
     return new Set([
       "return", "throw", "case", "delete", "void", "typeof",
-      "instanceof", "in", "of", "yield", "await", "else", "do"
+      "instanceof", "in", "of", "yield", "await", "else", "do", "default"
     ]).has(previous.value);
   }
 
@@ -83,6 +88,8 @@ function tokenize(source) {
   function scanCode(stopAtInterpolationEnd = false) {
     const contextStart = tokens.length;
     let braceDepth = 0;
+    const parenControl = [];
+    const controlKeywords = new Set(["if", "while", "for", "with"]);
     while (i < source.length) {
       const c = source[i];
       if (c === " " || c === "\t" || c === "\v" || c === "\f" || c === "\r" || c === "\n") {
@@ -167,6 +174,30 @@ function tokenize(source) {
         continue;
       }
       if (c === "`") { scanTemplate(stopAtInterpolationEnd); continue; }
+      if (c === "(") {
+        const current = tokens.slice(contextStart);
+        const previous = current[current.length - 1];
+        const beforePrevious = current[current.length - 2];
+        const beforeBeforePrevious = current[current.length - 3];
+        const isProperty = beforePrevious?.value === "." ||
+          (beforePrevious?.value === "?" && beforeBeforePrevious?.value === ".");
+        const isControl = !isProperty && previous?.type === "id" &&
+          (controlKeywords.has(previous.value) ||
+            (previous.value === "await" && beforePrevious?.value === "for"));
+        parenControl.push(isControl);
+        push("punct", c, i, i + 1); i++; continue;
+      }
+      if (c === ")") {
+        push("punct", c, i, i + 1);
+        tokens[tokens.length - 1].controlHeader = parenControl.pop() === true;
+        i++; continue;
+      }
+      if (c === "/") {
+        const previous = tokens[tokens.length - 1];
+        if (source[i + 1] !== "=" && previous?.type === "punct" && previous.value === "}") {
+          throw new Error("ambiguous regular-expression or division after '}' in product source");
+        }
+      }
       if (c === "{") { push("punct", c, i, i + 1); i++; braceDepth++; continue; }
       if (c === "}") {
         if (stopAtInterpolationEnd && braceDepth === 0) { i++; return; }
@@ -258,6 +289,38 @@ function hasComputedLoader(source) {
   }
   return false;
 }
+
+// R1-R4 — adversarial regex/division contexts must preserve loader visibility.
+const regexAfterIf = String.raw`if (condition) /\\/\\//.test(value); import("../core/continuity-store-internal.mjs");`;
+assert.deepEqual(specifiers(regexAfterIf), ["../core/continuity-store-internal.mjs"],
+  "regex literal after an if header must not hide a later dynamic import");
+assert.equal(hasComputedLoader(regexAfterIf), false);
+const computedAfterWhile = String.raw`while (condition) /\\/\\//.test(value); import(target);`;
+assert.equal(hasComputedLoader(computedAfterWhile), true,
+  "computed import after a regex literal following a while header must fail closed");
+const interpolationRegexNewline = String.raw`const value = \`\${(() => { if (condition) /\\/\\//.test(value); import("../core/continuity-store-internal.mjs");
+})()}\`;`;
+assert.deepEqual(specifiers(interpolationRegexNewline), ["../core/continuity-store-internal.mjs"],
+  "regex after a control header inside a multiline interpolation must preserve imports");
+assert.deepEqual(specifiers(String.raw`export default /\\/\\//;`), [],
+  "export default regex literals must remain opaque");
+assert.equal(hasComputedLoader("const ratio = call() / denominator;"), false,
+  "division after a call must not be treated as a regex");
+assert.equal(hasComputedLoader("const ratio = (left + right) / denominator;"), false,
+  "division after grouped expressions must not be treated as a regex");
+assert.equal(hasComputedLoader("if (outer) { while (inner) /x/.test(value); }"), false,
+  "nested control headers must retain their own parenthesis context");
+assert.equal(hasComputedLoader("const ratio = obj.return / 2;"), false,
+  "keyword-like property names must not start regex literals");
+assert.equal(hasComputedLoader("const ratio = obj?.return / 2;"), false,
+  "optional-chain keyword properties must not start regex literals");
+assert.equal(hasComputedLoader("const ratio = obj.for(value) / 2;"), false,
+  "methods named like control keywords must not start regex literals");
+assert.equal(hasComputedLoader("const ratio = obj?.for(value) / 2;"), false,
+  "optional-chain methods named like control keywords must not start regex literals");
+assert.throws(() => tokenize("const value = {} / 2;"),
+  /ambiguous regular-expression or division after '\\}'/,
+  "slash after a closing brace must fail closed when regex-vs-division is ambiguous");
 
 // Template interpolation is executable JavaScript; template raw text is not.
 const templateImport = "const value = `" + "${import('./template-import.mjs')}" + "`;";
