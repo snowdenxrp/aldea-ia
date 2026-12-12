@@ -5413,3 +5413,11 @@ No code, tests, workflows, runtime, main, PRs, device, Termux/R1, real stores, b
 Ejecutar en Codespace conectado a esta rama: `node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, el guard independiente y `npm test`. Confirmar que las pruebas nuevas fallan contra el guard base y pasan con este candidato. Luego solicitar a Claude revisión del diff exacto de `50005dff076a56edb4a92fdf3233b2ba8341d954`; obtener CI exact-SHA mediante un mecanismo autorizado sin ampliar triggers ni tocar ramas protegidas. Si falla cualquier prueba, corregir solo el fallo demostrado y volver a verificar.
 
 Gates: P01-G OPEN; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+### Aclaración de Actions — runs automáticos en SHA de código (2026-12-12)
+La consulta posterior encontró tres workflows automáticos SUCCESS sobre el SHA exacto de código/tests `50005dff076a56edb4a92fdf3233b2ba8341d954`:
+- Run `48932003545`, STEP 5 outcome classification: tests de outcome-classifier, restart-reconstruction y protected-transition.
+- Run `48932003306`, bounded mission admission and restart continuity: suite delimitada de admission/runtime/continuity.
+- Run `48932003212`, STEP 4 semantic validation: test final-semantic-validator.
+Estos runs no ejecutaron `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, ni `npm test`, ni el workflow determinista completo. Por tanto no son evidencia de validación de la corrección P01-G. Corrige cualquier lectura de “cero Actions runs”: sí hubo tres runs exact-SHA, pero son de alcance distinto. La verificación P01-G y el CI determinista exact-SHA siguen pendientes.
