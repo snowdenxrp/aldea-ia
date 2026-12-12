@@ -5341,3 +5341,48 @@ The owner explicitly ratified the P01-G design: encapsulated first-creation prim
 ### Gate disposition
 
 This owner ratification resolves the design-selection question only. It does not by itself close P01-G's overall acceptance gate, P09, P05, P07-C, E2/E3, O7/O8/O9, or M0. Keep P01-G conservatively OPEN pending reconciliation of its remaining acceptance/review criteria; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE. M0-only; no M1, STEP 7, YubiKey, main/merge, device changes, or protected effects.
+
+
+## DELTA — P01-G ADVERSARIAL FINDING: REGEX/DIVISION CONTEXT CAN HIDE A DYNAMIC IMPORT (2026-12-12)
+
+**Review target:** branch `ncs-m0-p01g-template-interpolation-fix-2026-12-05`; exact CI-tested code/test SHA `14419197c3529cef744705eac3c3dc2615bb3578`; guard blob `aca865e7fdc13f2375fb46cc1c9db775e7e22dca`. This is a source-level adversarial finding from the exact fetched guard, not a Claude review and not a new CI run.
+
+### Finding — HIGH, scanner false negative in the declared product roots
+
+In `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, `canStartRegex()` does not recognize a regular-expression literal at the beginning of a statement following a control-header closing parenthesis (notably `if (...)`). The preceding `)` is not in its regex-start set, so the tokenizer treats the opening slash as punctuation instead of a regex literal.
+
+Minimal valid JavaScript counterexample (confirmed syntactically with Node 22 `node --check`):
+
+```js
+if (condition) /\\/\\//.test(value); import("../core/continuity-store-internal.mjs");
+```
+
+When used in a product-root module such as `src/nexo/application/consumer.mjs`, the relative import resolves to the private store module. With the current scanner logic, the final escaped slash and regex closing delimiter form a `//` character pair after the regex has been misclassified; the comment scanner then consumes the rest of the line, including the real `import()`. A faithful isolated reproduction of the tokenizer logic completed without throwing and emitted no `import` token. Therefore both `specifiers()` and `hasComputedLoader()` can miss this loader; the import-graph guard can omit the private-store importer edge.
+
+The same pattern can occur inside a template interpolation when the closing interpolation is placed on a later line:
+
+```js
+const value = `${(() => { if (condition) /\\/\\//.test(value); import("../core/continuity-store-internal.mjs");
+})()}`;
+```
+
+Node 22 accepts this syntax. The scanner can consume the import as comment text and then continue to the interpolation close, rather than failing closed.
+
+### Evidence and boundary
+
+- Exact source lines to inspect: `canStartRegex()` and the slash/comment branches in `tokenize()` in the guard blob above.
+- This is a confirmed lexical-scanner false-negative counterexample, not evidence that the current product tree contains such an importer or that a live production bypass has been exercised.
+- CI #4642 remains valid for the exact SHA and tests it ran; it does not cover this missing adversarial fixture. Do not rerun it merely to reproduce the finding.
+- This finding blocks an unconditional P01-G no-bypass acceptance claim for the declared product roots until corrected and covered by a regression test plus exact-SHA CI and the required independent review.
+
+### Required bounded next action
+
+1. Correct regex-vs-division handling at statement starts after control headers and other valid block-statement boundaries, without misclassifying ordinary division after calls/grouping.
+2. Add permanent top-level and template-interpolation regression fixtures proving the literal private-module import remains visible (and computed loaders remain fail-closed) in these contexts.
+3. Add adversarial tests for both the valid regex case and ordinary division cases to prevent a false fix.
+4. Request the owner's designated independent reviewer (Claude) to review the exact corrected guard blob/diff. ChatGPT's source-level finding is not represented as Claude approval.
+5. Run focused guard, relevant suite, and exact-SHA CI only after the corrected code/test SHA exists. Keep P01-G OPEN until review and evidence are reconciled.
+
+No code, tests, workflows, runtime, main, PRs, device, Termux/R1, real stores, bootstrap, cleanup, readmission, commissioning, or protected effects were changed or executed in this review.
+
+**Gates unchanged:** P01-G OPEN; P09 OPEN/UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
