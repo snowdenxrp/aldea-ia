@@ -341,3 +341,18 @@ No hay ejecución dinámica: `ncs-lumina-decoupling-validation.yml` solo dispara
 Siguiente paso: ejecutar el test exact-SHA desde un entorno de trabajo remoto ya autorizado, o solicitar autorización específica para un trigger CI mínimo y aislado. No repetir la inspección estática ni la política RAW-2.
 
 RAW-2 IMPLEMENTED / STATIC REVIEWED / DYNAMIC VERIFICATION BLOCKED; O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+---
+
+## 13. RAW-2 — CI-VERIFIED EN RUN #4642 (2026-12-12)
+
+- Run: [GitHub Actions #4642](https://github.com/snowdenxrp/aldea-ia/actions/runs/48922910614); ID `48922910614`; workflow `Nexo — deterministic persistence tests`; evento `workflow_dispatch`; intento 1; conclusión `success`.
+- Rama `ncs-m0-p01g-template-interpolation-fix-2026-12-05`; `head_sha` exacto `14419197c3529cef744705eac3c3dc2615bb3578`. Job `150466214406` SUCCESS.
+- `npm test`: PASS. El subtest RAW-2 “assistants CLI ignores NEXO_STATE_PATH and persists only beside its launcher” pasó; `assistant-cli-decoupling` reportó 14/14 y `simulate-cli-decoupling` 3/3. Guard independiente P01-G PASS; regresión de limpieza temporal acotada PASS; integración real STEP 3C PASS.
+- Esto valida dinámicamente RAW-2 en el alcance de los tests ejecutados sobre ese SHA. No prueba symlink/hardlink/mount/alias/TOCTOU ni cierra O7, P07-C, P05, P09 o M0.
+- El registro de evidencia en STATUS y este handoff es documental; no se modificaron runtime/tests/workflow ni stores/dispositivo.
+
+**Gates vigentes:** RAW-2 IMPLEMENTED / CI-VERIFIED (alcance acotado al run #4642 y SHA indicado); O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+**Continuidad:** conservar el run #4642 como evidencia exact-SHA; no repetirlo mientras blobs relevantes permanezcan idénticos. Continuar desde STATUS vigente, respetar no repetición y no inferir cierre de gates no cubiertos.
