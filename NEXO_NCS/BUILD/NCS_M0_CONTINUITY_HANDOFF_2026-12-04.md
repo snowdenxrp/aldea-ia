@@ -928,3 +928,14 @@ Gates: P07-C UNKNOWN/BLOCKING; P05 OPEN; O7 UNKNOWN/OPEN; P09 OPEN/UNKNOWN (cove
 - Frontera técnica restante: B2/O4 debe demostrar APP-OWNER y que la operación destructiva afecta al objeto atribuido en el seam real; B3/O1/O2/O5 debe demostrar estado no disponible durable tras muerte del dueño y lectura independiente, con fail-closed ante ausencia/sustitución/ilegibilidad. P07-C UNKNOWN/BLOCKING y P05 OPEN.
 
 Gates: P07 V2.2+V2.3 CONTRACT RATIFIED; P07-C UNKNOWN/BLOCKING; P05-C policy ratified / P05 OPEN; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; P09 scope ratified / coverage OPEN/UNKNOWN; O7 UNKNOWN/OPEN; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+## DELTA DE VALIDACIÓN RAW-2 — CI EXACT-SHA #4642 (2026-12-12)
+
+- Run [48922910614](https://github.com/snowdenxrp/aldea-ia/actions/runs/48922910614), número #4642; workflow `Nexo — deterministic persistence tests`; `workflow_dispatch`; intento 1; `completed / success`.
+- Rama `ncs-m0-p01g-template-interpolation-fix-2026-12-05`; SHA probado exacto `14419197c3529cef744705eac3c3dc2615bb3578`; job `150466214406` SUCCESS.
+- `npm test` terminó correctamente. El test `tests/assistant-cli-decoupling.test.mjs` reportó 14/14, incluido el subtest que demuestra que `NEXO_STATE_PATH` no redirige la persistencia del launcher. `simulate-cli-decoupling` reportó 3/3. Guard independiente P01-G PASS; bounded temporary cleanup PASS; integración STEP 3C real `persistState` PASS.
+- Este run aporta la validación dinámica que faltaba a RAW-2 para el árbol de código/tests de ese SHA. No demuestra resistencia a symlink/hardlink/mount/alias/TOCTOU, no valida root física P08, y no cierra O7 ni los demás gates M0.
+- No hubo cambios ejecutables en este checkpoint. STATUS y el handoff canónico contienen el mismo resultado y sus límites. No repetir este CI mientras los blobs ejecutables permanezcan idénticos.
+
+**Estado:** RAW-2 IMPLEMENTED / CI-VERIFIED en el alcance exacto de #4642; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; O7 UNKNOWN/OPEN; P07-C UNKNOWN/BLOCKING (B2/B3 sin prueba); P05 OPEN; P09 OPEN/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
