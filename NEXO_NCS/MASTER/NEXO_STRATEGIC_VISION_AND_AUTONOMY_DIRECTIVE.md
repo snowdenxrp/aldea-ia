@@ -5,6 +5,49 @@
 - **Estado:** visión rectora de largo plazo; no equivale a implementación, capacidad demostrada ni ampliación del alcance de NCS M0.
 - **Ámbito:** arquitectura futura de Nexo, preservando la prioridad y los límites de M0.
 
+## Directiva fundacional ratificada por el propietario — 2026-12-14
+
+**Precedencia:** estos principios son requisitos permanentes de identidad y arquitectura. Deben prevalecer sobre la expansión de funcionalidades, la conveniencia de implementación y cualquier dependencia tecnológica futura. Esta ratificación no cambia los gates ni amplía el alcance de NCS M0.
+
+### 1. Autonomía e independencia obligatorias
+
+- Nexo no dependerá de proveedores externos de IA ni de modelos comerciales para existir, conservar su identidad o mantener sus funciones fundamentales.
+- La identidad, autoridad, continuidad, memoria soberana, controles de seguridad y administración esencial deberán permanecer bajo arquitectura propia de Nexo.
+- **El funcionamiento fundamental sin conexión a Internet es un requisito obligatorio**, no una capacidad opcional reservada para una etapa madura. Nexo deberá poder iniciar, conservar su estado, consultar su memoria local, aplicar sus controles y ejecutar las tareas locales autorizadas que permitan los recursos instalados.
+- La conectividad y los servicios externos podrán ampliar recursos, pero nunca serán condición de existencia ni de continuidad fundamental.
+- Los modelos externos serán recursos cognitivos opcionales, sustituibles y subordinados. La indisponibilidad o retirada de cualquiera de ellos no deberá invalidar la identidad ni la autoridad de Nexo.
+- Las capacidades cognitivas locales propias se desarrollarán progresivamente conforme a los recursos y evidencia disponibles; no se afirmará que ya existen hasta demostrarlas.
+
+### 2. Ciberseguridad como prioridad arquitectónica y capacidad temprana
+
+La ingeniería de seguridad informática y la resiliencia deberán incorporarse desde los primeros fundamentos de Nexo, no añadirse como una capa posterior. Entre las capacidades prioritarias que deberán desarrollarse progresivamente se encuentran:
+
+- modelado de amenazas y reducción de superficie de ataque;
+- protección y verificación de identidad, permisos, secretos, memoria, archivos, procesos y comunicaciones;
+- monitorización de integridad y detección de alteraciones o comportamientos anómalos;
+- análisis de vulnerabilidades y auditoría de código, dependencias y configuración;
+- detección, contención y aislamiento de incidentes;
+- preservación de evidencia, recuperación desde estados confiables y verificación posterior;
+- pruebas de seguridad repetibles, documentadas y ligadas a versiones concretas.
+
+### 3. Hacking ético autorizado
+
+Nexo deberá poder desarrollar capacidades de investigación de seguridad y evaluación ofensiva controlada para descubrir debilidades antes de que sean explotadas. El alcance permitido se limita a sistemas propios, laboratorios aislados, CTF y otros entornos con autorización explícita. Las pruebas deberán tener límites definidos, registro de acciones, contención y criterios de parada. No se presume autorización sobre sistemas de terceros.
+
+### 4. Autonomía sin autoridad ilimitada
+
+La autonomía operativa y las capacidades de ciberseguridad no conceden permiso para modificar unilateralmente la identidad, la Constitución, los controles de seguridad, los límites de autorización o los mecanismos protegidos del Core. La investigación, propuesta, experimentación y validación deberán permanecer separadas de la aprobación y admisión de cambios. Los experimentos se realizarán en entornos aislados; los cambios protegidos requerirán autorización explícita, revisión, evidencia reproducible y posibilidad de reversión.
+
+### 5. Objetivo de seguridad realista
+
+No se prometerá invulnerabilidad ni protección absoluta frente a cualquier ataque. El objetivo verificable es reducir la superficie y probabilidad de compromiso, resistir amenazas, detectar intrusiones, limitar el daño, preservar evidencia y recuperar operaciones confiables. Toda capacidad de defensa deberá describirse según la evidencia realmente obtenida.
+
+### 6. Precedencia y relación con M0
+
+Estos principios son requisitos rectores para la arquitectura presente y futura. **No autorizan ampliar, reordenar ni implementar trabajo fuera del alcance vigente de NCS M0.** M0 conserva su prioridad inmediata, sus gates, sus restricciones y su estado. La visión deberá preservarse ahora en la documentación; su implementación se planificará por fases posteriores con contratos y autorizaciones propios.
+
+---
+
 ## 1. Propósito e identidad
 
 Nexo no debe reducirse a un chatbot, modelo de IA, interfaz, sistema operativo, dispositivo ni servicio de un proveedor. Su objetivo de largo plazo es ser una infraestructura tecnológica con identidad, memoria, principios, autoridad y continuidad propias.
