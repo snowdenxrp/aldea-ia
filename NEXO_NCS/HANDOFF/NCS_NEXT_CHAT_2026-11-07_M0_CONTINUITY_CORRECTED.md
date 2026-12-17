@@ -445,3 +445,66 @@ npm test
 
 ### Gates conservados
 P01-G OPEN / candidato UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+---
+
+## CONTINUITY CHECKPOINT — RECONCILIACIÓN M0 Y AUDITORÍA DE RAMAS (2026-12-16)
+
+**Repositorio:** `snowdenxrp/aldea-ia`  
+**Rama de continuidad/candidata:** `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`  
+**Naturaleza:** reconciliación documental y preservación de evidencia; no es cierre técnico ni integración de ramas.
+
+### 1. Estado exacto de la candidata P01-G
+
+- Base declarada de la candidata: `75803abc002ec38ace73f584fad0d6b75e2257ab`.
+- SHA de código/tests que contiene la corrección candidata: `50005dff076a56edb4a92fdf3233b2ba8341d954`.
+- Blob del guard P01-G: `9deb79f49ba9cb6950c7a544406342b530cb9fd3`.
+- Blob actual de `src/nexo/core/chronicle-store.mjs` en esta rama: `59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a`.
+- Blob actual de `tests/nexo/chronicle-store.test.mjs` en esta rama: `8e182932ae98ad40c3655f6be3bf5e0585bfac26`.
+- Compare remoto base→candidata: 10 commits ahead / 0 behind; tres rutas modificadas: este handoff, `NEXO_NCS/STATUS.md` y el guard P01-G. Compare desde el SHA de código/tests `50005dff...`: seis commits documentales posteriores, 0 behind, solo STATUS y handoff. No se observó cambio de código/tests posterior a `50005dff...`.
+- Los tres workflows SUCCESS sobre `50005dff...` son runs `48932003545`, `48932003306` y `48932003212`; sus pasos no ejecutaron el guard P01-G ni `npm test`. No son validación de esta corrección.
+- Run #4642, ID `48922910614`, sí ejecutó `npm test`, el guard independiente P01-G y cleanup acotado, pero sobre SHA anterior `14419197c3529cef744705eac3c3dc2615bb3578`, con guard blob anterior `aca865e7fdc13f2375fb46cc1c9db775e7e22dca`. Es evidencia histórica/base, no CI de `9deb79...`.
+- Por tanto: P01-G sigue **OPEN**; la corrección de regex/control-header es **CANDIDATE / UNVERIFIED**. No declarar PASS, CI-VERIFIED ni cierre. La revisión independiente de Claude sobre el diff exacto sigue pendiente; el scratchpad previo no es aprobación del blob actual.
+
+### 2. Delta Chronicle recuperado de la rama B2 — preservar, no integrar a ciegas
+
+Rama: `ncs-m0-b2-chronicle-lock-release-race-2026-11-29`.
+
+- Código Chronicle en esa rama: blob `a239e50a1d9420337864d84f22c31391858cb820`.
+- Test Chronicle en esa rama: blob `de93c0e84cba9da1eb7ba6cfa8c5342ce1460c84`.
+- Informe de corrección: `NEXO_NCS/BUILD/NCS_M0_B2_CHRONICLE_LOCK_RELEASE_RACE_CORRECTION_2026-11-29.md`, blob `eba1870e9485d6b267cd4e699a36fcfc99426604`.
+- Matriz de suficiencia B2/B3: `NEXO_NCS/BUILD/NCS_M0_B2_B3_COMPOSITION_SUFFICIENCY_MATRIX_2026-11-29.md`, blob `adecd73aa5dcc15984b0cee0812b6d9950a741aa`.
+- El cambio espera/reintenta cuando falta `owner.json` pero `stat(lock)` confirma que el directorio sigue presente; el test introduce una ventana determinista de liberación, verifica que el contender observa el directorio sin owner y espera a que desaparezca antes de adquirir.
+- Informe: implementación `79c86350f0b4ff72002b26841d89ecefb026b2c0`; test `86aff15c9097589488482739ba6c83564b34ef0e`; CI run `46324636724`, job `141540486384`, SUCCESS en SHA exacto `74452d987bda950c5e442d8014458571e6bc37c8`.
+- Los blobs Chronicle de esta rama **no coinciden** con los de la candidata P01-G (`59d2fde...` y `8e1829...`), que no contienen este seam/test de release-gap. La comparación entre ramas muestra divergencia amplia; no hacer merge/cherry-pick de la rama completa. Reconciliar únicamente el diff de fuente y prueba, con su evidencia, antes de decidir cualquier integración.
+- Este fix corrige una carrera acotada de liberación/adquisición; **no demuestra por sí solo B2 ni B3**. La matriz concluye que no hay composición suficiente ni mecanismo seleccionado que cierre esos requisitos. B2/B3 siguen abiertos/bloqueantes.
+
+### 3. Directiva fundacional del 14-12-2026 preservada
+
+- Commit fuente: `e91212f4705ceac9842ed0580af80da4542146c6`, rama `ncs-m0-p01g-template-interpolation-fix-2026-12-05`.
+- La directiva ratifica autonomía e independencia de proveedores externos, operación fundamental offline, identidad/memoria/autoridad propias, ciberseguridad temprana, auditoría/detección/contención/recuperación y hacking ético solo en sistemas propios o entornos autorizados.
+- El documento deja explícito que estos principios no amplían M0 ni equivalen a capacidades implementadas.
+- Se preservó el contenido íntegro en esta rama mediante commit documental `f5253805d7c8e5502fd4278146c0264e0b1ae9df`; blob resultante `1da6463c8d80235483ced9cfeffa1105bb6a60c4`. El contenido ahora coincide con el documento de la rama fuente. No fusionar ramas por esta copia documental.
+
+### 4. Estado M0 que debe conservarse
+
+- P01-G: OPEN; candidato UNVERIFIED.
+- P07-C: UNKNOWN / BLOCKING.
+- B2: no demostrada la identidad del objeto borrado frente a sustitución TOCTOU; la corrección de carrera Chronicle no cierra este requisito.
+- B3: no demostrada la existencia durable de BLOCKED tras muerte del owner y lectura independiente.
+- P05-C: política ratificada; P05 continúa OPEN.
+- P08: mapping lógico root→Continuity/Chronicle DECIDED/RATIFIED; resolver y path físico de producción pendientes.
+- P09: alcance del universo declarado ratificado, pero cobertura efectiva OPEN/UNKNOWN; loaders dinámicos y consumidores externos no identificados siguen UNKNOWN.
+- O6: política de reclasificación por incidente ratificada; falta evidencia operativa suficiente de su aplicación.
+- RAW-2: IMPLEMENTED / CI-VERIFIED solo para el alcance del run #4642 y SHA `14419197...`; esto no cierra O7. O7 sigue UNKNOWN/OPEN. No confundir RAW-2 con RAW-1 ni con P08.
+- O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL / NOT CLOSED.
+- `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 **INCOMPLETE**.
+
+### 5. No repetir y siguiente acción única
+
+**No repetir:** la inspección estática del guard/blob `9deb79...`, el inventario de regex/control-header/fixtures, los tres runs automáticos de `50005dff...`, run #4642 en su SHA histórico, ni la reproducción del release-gap Chronicle mientras los blobs y evidencia citados permanezcan iguales.
+
+**Siguiente acción:** en el Codespace conectado, confirmar primero que el worktree esté limpio y que la rama sea `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`; si `git status --short` muestra cambios, detenerse sin stash/reset/checkout. Después ejecutar sobre el HEAD actualizado `node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, el guard enfocado y `npm test`, conservar salidas íntegras, demostrar los fixtures nuevos contra el guard base, y solicitar revisión de Claude sobre el diff/SHA exactos. Obtener CI exact-SHA por una ruta ya autorizada; no modificar workflows para forzar el trigger.
+
+**Límites de este checkpoint:** no se modificaron código, tests, workflows, `main`, PR #110/#111, runtime, Termux/R1, dispositivo, stores reales, bootstrap, cleanup, readmission, commissioning ni efectos protegidos. No se ejecutó Node, tests ni CI en esta auditoría. No se integra ninguna rama.
