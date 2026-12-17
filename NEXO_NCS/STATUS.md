@@ -5475,3 +5475,53 @@ npm test
 
 ### Gates conservados
 P01-G OPEN / candidato UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+---
+
+## DELTA — RECONCILIACIÓN DE RAMAS Y CHECKPOINT DE CONTINUIDAD (2026-12-16)
+
+**Tipo:** auditoría remota de solo lectura + reconciliación documental acotada.  
+**Rama:** `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`.  
+**Handoff actualizado:** `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-11-07_M0_CONTINUITY_CORRECTED.md`, commit `da78159a88e9508cd7baf5c55a7764a9d4d684e4`, blob `c0a2a7989404fd3a0c08b00fb7c37902b6610a92`.
+
+### P01-G — candidata y evidencia CI correctamente separadas
+
+- Base de candidata: `75803abc002ec38ace73f584fad0d6b75e2257ab`.
+- SHA de código/tests candidato: `50005dff076a56edb4a92fdf3233b2ba8341d954`.
+- Guard candidato: `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, blob `9deb79f49ba9cb6950c7a544406342b530cb9fd3`.
+- Antes de este checkpoint, compare base→candidata: 10 ahead / 0 behind; tres rutas tocadas (guard, STATUS y handoff). Desde el SHA de código/tests `50005dff...`, el compare mostró seis commits documentales posteriores y 0 behind, con STATUS y handoff como únicas rutas. No se observó cambio de código/tests posterior a ese SHA.
+- Runs `48932003545`, `48932003306` y `48932003212` fueron SUCCESS en `50005dff...`, pero sus pasos no ejecutaron el guard P01-G ni `npm test`; no validan esta candidata.
+- Run #4642, ID `48922910614`, sí ejecutó `npm test`, guard independiente y cleanup acotado, pero en el SHA anterior `14419197c3529cef744705eac3c3dc2615bb3578`, cuyo guard era el blob `aca865e7fdc13f2375fb46cc1c9db775e7e22dca`. Es evidencia válida para ese snapshot, no para el blob candidato `9deb79...`.
+- **Disposición:** P01-G OPEN; candidata UNVERIFIED. Node check, guard enfocado, `npm test`, prueba de regresión contra el guard base, revisión independiente de Claude sobre el diff exacto y CI exact-SHA siguen pendientes. No repetir las ejecuciones de otros SHAs.
+
+### Chronicle — corrección recuperada en rama separada
+
+- Rama fuente: `ncs-m0-b2-chronicle-lock-release-race-2026-11-29`.
+- Fuente/test allí: blobs `a239e50a1d9420337864d84f22c31391858cb820` y `de93c0e84cba9da1eb7ba6cfa8c5342ce1460c84`.
+- La corrección espera/reintenta cuando falta `owner.json` pero el directorio del lock sigue presente según `stat(lock)`; existe un test determinista del release-gap.
+- Evidencia: commits `79c86350f0b4ff72002b26841d89ecefb026b2c0` y `86aff15c9097589488482739ba6c83564b34ef0e`; run #463? ID `46324636724`, job `141540486384`, SUCCESS en SHA exacto `74452d987bda950c5e442d8014458571e6bc37c8`.
+- Los blobs de la rama candidata son distintos (`59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a` y `8e182932ae98ad40c3655f6be3bf5e0585bfac26`); la corrección y su test no están integrados en ella. Las ramas son ampliamente divergentes: no mergear ni cherry-pickear la rama completa. Reconciliar solo el diff acotado de fuente/test antes de decidir integración.
+- La matriz B2/B3 concluye que la composición evaluada no es suficiente y no hay mecanismo seleccionado. Esta corrección de carrera no demuestra B2 ni B3. Ambos permanecen abiertos dentro de P07-C UNKNOWN/BLOCKING.
+
+### Directiva fundacional — 14-12-2026
+
+La directiva ratificada en commit `e91212f4705ceac9842ed0580af80da4542146c6` de la rama template ya está preservada íntegramente en esta rama. Se actualizó `NEXO_NCS/MASTER/NEXO_STRATEGIC_VISION_AND_AUTONOMY_DIRECTIVE.md` mediante commit documental `f5253805d7c8e5502fd4278146c0264e0b1ae9df`; blob resultante `1da6463c8d80235483ced9cfeffa1105bb6a60c4`, igual al blob de la fuente. La directiva fija autonomía, independencia de proveedores, operación fundamental offline y ciberseguridad temprana; no declara capacidades ya implementadas ni amplía M0.
+
+### Estado de gates preservado
+
+- P07-C UNKNOWN/BLOCKING; B2 identidad del objeto borrado frente a sustitución TOCTOU no demostrada; B3 BLOCKED durable tras muerte del owner + lectura independiente no demostrado.
+- P05-C ratificada; P05 OPEN.
+- P08 DECIDED/RATIFIED; implementación del resolver y path físico de producción pendiente.
+- P09 alcance declarado ratificado; cobertura efectiva OPEN/UNKNOWN, con loaders dinámicos y consumidores externos no identificados en UNKNOWN.
+- O6 política de reclasificación ratificada; evidencia operativa de aplicación pendiente.
+- RAW-2 IMPLEMENTED / CI-VERIFIED únicamente para el alcance del run #4642 y SHA `14419197...`; O7 continúa UNKNOWN/OPEN. No inferir cierre O7.
+- O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL / NOT CLOSED.
+- `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+### Alcance y continuidad
+
+No se modificaron runtime, código de producción, tests, workflows, `main`, PR #110/#111, Termux/R1, dispositivo, stores reales, bootstrap, cleanup, readmission, commissioning ni efectos protegidos. No se ejecutó Node, suite ni CI en esta auditoría. Los únicos cambios publicados en este checkpoint son documentales: preservar la directiva ratificada y actualizar el handoff y este STATUS.
+
+**Siguiente acción única:** verificar worktree y rama en el Codespace; si hay cambios locales, detenerse. En la rama candidata actualizada, ejecutar `node --check` del guard, guard enfocado y `npm test`; después probar los nuevos fixtures contra el guard base, solicitar revisión de Claude sobre el diff/SHA exactos y obtener CI exact-SHA por una ruta ya autorizada. No alterar triggers ni integrar la corrección Chronicle antes de una reconciliación acotada.
+
