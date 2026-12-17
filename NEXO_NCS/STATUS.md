@@ -5500,7 +5500,7 @@ P01-G OPEN / candidato UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UN
 - Rama fuente: `ncs-m0-b2-chronicle-lock-release-race-2026-11-29`.
 - Fuente/test allí: blobs `a239e50a1d9420337864d84f22c31391858cb820` y `de93c0e84cba9da1eb7ba6cfa8c5342ce1460c84`.
 - La corrección espera/reintenta cuando falta `owner.json` pero el directorio del lock sigue presente según `stat(lock)`; existe un test determinista del release-gap.
-- Evidencia: commits `79c86350f0b4ff72002b26841d89ecefb026b2c0` y `86aff15c9097589488482739ba6c83564b34ef0e`; run #463? ID `46324636724`, job `141540486384`, SUCCESS en SHA exacto `74452d987bda950c5e442d8014458571e6bc37c8`.
+- Evidencia: commits `79c86350f0b4ff72002b26841d89ecefb026b2c0` y `86aff15c9097589488482739ba6c83564b34ef0e`; Actions run ID `46324636724`, job `141540486384`, SUCCESS en SHA exacto `74452d987bda950c5e442d8014458571e6bc37c8`.
 - Los blobs de la rama candidata son distintos (`59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a` y `8e182932ae98ad40c3655f6be3bf5e0585bfac26`); la corrección y su test no están integrados en ella. Las ramas son ampliamente divergentes: no mergear ni cherry-pickear la rama completa. Reconciliar solo el diff acotado de fuente/test antes de decidir integración.
 - La matriz B2/B3 concluye que la composición evaluada no es suficiente y no hay mecanismo seleccionado. Esta corrección de carrera no demuestra B2 ni B3. Ambos permanecen abiertos dentro de P07-C UNKNOWN/BLOCKING.
 
