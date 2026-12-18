@@ -508,3 +508,43 @@ Rama: `ncs-m0-b2-chronicle-lock-release-race-2026-11-29`.
 **Siguiente acción:** en el Codespace conectado, confirmar primero que el worktree esté limpio y que la rama sea `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`; si `git status --short` muestra cambios, detenerse sin stash/reset/checkout. Después ejecutar sobre el HEAD actualizado `node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, el guard enfocado y `npm test`, conservar salidas íntegras, demostrar los fixtures nuevos contra el guard base, y solicitar revisión de Claude sobre el diff/SHA exactos. Obtener CI exact-SHA por una ruta ya autorizada; no modificar workflows para forzar el trigger.
 
 **Límites de este checkpoint:** no se modificaron código, tests, workflows, `main`, PR #110/#111, runtime, Termux/R1, dispositivo, stores reales, bootstrap, cleanup, readmission, commissioning ni efectos protegidos. No se ejecutó Node, tests ni CI en esta auditoría. No se integra ninguna rama.
+
+
+---
+
+## CONTINUITY CHECKPOINT — CHRONICLE D1 READ-ONLY / NEXT CHAT (2026-12-18)
+
+**Reanudación exacta:** repositorio `snowdenxrp/aldea-ia`; rama `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`; HEAD de referencia D1 `6dd7638ed410c06435bc3721f5d51cafa24edb4d`; guard P01-G blob `9deb79f49ba9cb6950c7a544406342b530cb9fd3`.
+
+**Registro autoritativo actualizado:** [NEXO_NCS/STATUS.md](../STATUS.md), delta “D1 CHRONICLE READ-ONLY ADJUDICATION / CHECKPOINT DE CONTINUIDAD” (2026-12-18), commit documental `93b9b6634237fca1491aacd60bff170f381c46ac`, blob `7ba66cd8126037c475ff4c9b5f0b3f6828eb2237`.
+
+### D1 — resultado que debe reutilizarse, NO REPETIR
+
+- `D1 READ-ONLY: COMPLETADO`; no se ejecutaron pruebas/scripts durante D1 ni se modificó el repositorio.
+- La suite previa, en el checkout `6dd7638e…`, falló en `tests/nexo/chronicle-store.test.mjs:621`: dos append concurrentes, esperaba un resultado bloqueado por límite documental y observó cero. Los cuatro comandos previamente autorizados ya fueron consumidos; `npm test` falló después de ~4m16s.
+- La prueba prepara 126 entradas de 256 KiB; un append cabe (127), dos exceden 32 MiB (128). El lock exclusivo por `mkdir` serializa read-modify-write; el candidato se valida antes de escribir y la persistencia usa temporal+rename.
+- El segundo append tiene presupuesto de adquisición del lock de 2.000 ms. La dependencia de temporización del oráculo está **confirmada estáticamente**; el timeout real del segundo append es **plausible, no demostrado**, porque la salida no imprime el resultado completo de ambos append. Causa raíz UNKNOWN.
+- El ganador serializa repetidamente un documento de ~32 MiB bajo lock. Un resultado `blocked / NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT` es compatible con el código y no lo contempla la aserción.
+- No hay relación causal demostrada con P01-G: el fallo Chronicle ocurre antes del guard en la cadena `npm test`; el guard directo pasó. No inferir que el PASS del guard representa aceptación integral.
+- No declarar doble commit por encima del límite: `committed == 1` pasó.
+- Entorno anterior reportado: Ubuntu 24.04, Node 24.22.1. Node 24 vs 22 como causa no demostrada.
+- El único untracked mencionado en el clon desechable es `package-lock.json`, generado por el `npm install` autorizado anteriormente. No limpiarlo sin autorización.
+
+### Clasificación de hipótesis
+
+- **Confirmada estáticamente:** la prueba exige que el perdedor adquiera el lock en 2.000 ms y no acepta el timeout legítimo; el costo de serialización bajo lock hace sensible el presupuesto.
+- **Plausible, no demostrada:** el segundo append agotó ese plazo. Alternativas: `unknown/APPEND_OUTCOME_UNKNOWN` o `blocked/LOCK_RELEASE_FAILED`.
+- **Descartada según evidencia reportada:** doble commit; conflicto/already-present entre claves distintas; throw no capturado como explicación de la aserción; causalidad con el guard P01-G.
+- **No demostrada:** incompatibilidad Node 24/22.
+
+### Siguiente acción única
+
+**D2 recomendado, todavía NO AUTORIZADO:** reproducción diagnóstica aislada y acotada del bloque concurrente, capturando resultados completos de ambos append y tiempos de adquisición/retención del lock. No ejecutar suite completa. No cambiar producción, guard, test, workflow, rama, HEAD ni entorno; no limpiar el untracked. Solicitar autorización expresa nueva antes de ejecutar cualquier diagnóstico.
+
+### Gates y restricciones
+
+P01-G OPEN / CANDIDATE UNVERIFIED; Chronicle test FAIL en el SHA de referencia; causa raíz UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+M0-only. No `main`, no PR #110/#111, no merge, no cambios de producción, no integración de ramas Chronicle divergentes, no R1/Termux/dispositivo, no stores reales, no cleanup/readmission/commissioning ni efectos protegidos.
+
+**Continuidad:** leer STATUS actualizado primero y reutilizar este checkpoint. No repetir D1 ni los cuatro comandos ya consumidos. D2 solo tras nueva autorización expresa.
