@@ -1,0 +1,22 @@
+# 07 — Matriz final de requisitos M0 (reconciliación 2026-12-17)
+
+Controles aplicados: (1) evidencia histórica (snapshot 14419197) separada de vigente (e91212f/bb60c1b6 verificados solo por ls-remote); ninguna conclusión se atribuye a e91212f sin continuidad demostrada — como el diff no pudo inspeccionarse por la comprobación de riesgo, la continuidad de blobs es UNKNOWN en todas las filas. (2) Trazabilidad: documento Snow + sección; blob SHA solo cuando los nueve documentos lo registraron. (3) Impacto por cambio entre snapshots: UNKNOWN fila por fila hasta ver el diff; no se afirma «no afecta» sin evidencia. (4) Contradicciones registradas con ambas referencias en 04; ninguna resuelta arbitrariamente. (5) Esta matriz. `authorization: NOT_EVALUATED`; ningún PASS; UNKNOWN-STOP preservados.
+
+| Requisito | Estado demostrado | Evidencia disponible | Evidencia faltante | Dependencias | Próxima acción mínima | ¿Autorización humana? |
+|---|---|---|---|---|---|---|
+| Procedencia snapshot | 14419197 existió, HEAD fuente foto 2026-12-11; fuente hoy e91212f; entrega bb60c1b6; U2 ae6f52ad; main 49495f81 (ls-remote) | 01 §1–2 de esta reconciliación; doc Snow 01 | Diff 14419197..e91212f; merge-base entrega/fuente; blobs nueve docs en entrega | — | Autorizar plumbing git solo-lectura | Sí (Kevin) |
+| P07-C / B2 (identidad, TOCTOU) | UNKNOWN/BLOCKING en 14419197; vigente UNKNOWN | Docs Snow 02, 03 área A §1–5, 06 P-1/P-2/P-4 | Continuidad de blobs lock/tests en e91212f; decisión alcance claim; oráculo; mecanismo; CI exact-SHA | Decisión alcance; sonda target | Contraste diff + decisión alcance | Sí |
+| P07-C / B3 (BLOCKED durable, crash) | GAP/UNKNOWN en 14419197; vigente UNKNOWN | Docs Snow 02, 03 área A §1.3/§4–5 | Ídem B2 + descubrimiento durable demostrado | B2, P05 | Ídem B2 | Sí |
+| P05 (criterios/enforcement) | OPEN en 14419197; política ≠ mecanismo | Docs Snow 02, área C | Checklist único; continuidad en e91212f | P07-C, O7 | Fijar checklist por escrito | Sí |
+| O7 (cobertura escritores) | UNKNOWN/OPEN, conjunción 6 condiciones en 14419197 | Docs Snow 02, 03 área B | RAW-2(a) dinámico en HEAD vigente; RAW-2(b) adjudicación; pre-read; alias; divergencia main actual | P07-C, P05, P09 | Dispatch RAW-2(a) autorizado tras contraste blobs | Sí |
+| P09 (callers Nexo) | OPEN/UNKNOWN en 14419197 | Docs Snow 02, 03 área B §1.2/§2.4 | Pre-read enforced o claim acotado aceptado; censo en e91212f | O7 | Decisión alcance claim | Sí |
+| P08 (root lógica Continuity/Chronicle) | RATIFIED, implementación divergente en 14419197 | Docs Snow 02, área D; STATUS L526–537 (14419197) | Resolver común; path físico ratificado; excepciones; estado en e91212f | O7 | Paquete de decisión sin código | Sí |
+| E2/E3 (escritores/relanzadores) | Criterio canónico existe (STATUS L640–660, 14419197); evidencia ventana R1 falta | Doc Snow 02 §F.1/F.4 | Ventana R1 sostenida; líneas en e91212f | R1 | Programar ventana R1 autorizada | Sí |
+| O8 / O9 | O8 UNKNOWN, O9 PARTIAL en 14419197 | Doc Snow 02 §F.5 | Fingerprint completo, fsync/power-loss, O9b/c; contraste e91212f | R1, P07-C | Contraste diff + ventana | Sí |
+| P01-G | OPEN; APPROVE E1–E8 acotado, CI #4636 documental; bfb08abd ausente en foto | Docs Snow 01 §4, 02 §F.6; memoria | Archive+manifiesto; integridad; aprobación siguiente paso; ¿bfb08abd en e91212f? UNKNOWN | Kevin entrega | Entregar archive o autorizar contraste | Sí |
+| RAW-1 / RAW-2 | RAW-1 mitigado documental; RAW-2(a) sin dinámico, RAW-2(b) sin adjudicar (14419197) | Doc Snow 03 área B §2.1–2.3 | Dinámico exact-SHA vigente; adjudicación (b) | O7 | Ver O7 | Sí |
+| U2 rama active-closure | UNKNOWN-STOP; ae6f52ad confirmado sin cambio por ls-remote | Doc Snow 01 §2/§6; esta reconciliación 01 §2 | Decisión qué rama manda; relación con e91212f | Todos los gates documentales | Decisión propietario | Sí |
+| PR #111 / NON_REPETITION / L415 | Presente en 14419197 blob 0b96b840…; integración canónica UNKNOWN; L415 pendiente | Doc Snow 01 §2/§6 | Estado en e91212f; decisión revisión suficiente | Procedencia | Contraste diff + decisión | Sí |
+| CI / revisión independiente | Solo documental, sin reverificar; PR/CI actuales UNKNOWN | Doc Snow 02 §F.7 | CI exact-SHA vigente + revisión | Todos | Tras contraste y mecanismos | Sí |
+
+Lectura honesta: lo realmente resuelto y demostrado hoy es la procedencia del snapshot y los HEADs remotos; ningún requisito M0 puede declararse cerrado, y ninguno de los bloqueos conocidos puede declararse superado sin el contraste con e91212f y las decisiones/pruebas listadas.
