@@ -5591,3 +5591,55 @@ No repetir D1, la lectura de los mismos bloques/blobs, ni los cuatro comandos an
 **Siguiente acción recomendada, NO AUTORIZADA AÚN:** D2, una reproducción diagnóstica aislada y acotada del bloque concurrente que capture ambos resultados completos y tiempos de adquisición/retención del lock. Debe especificar entorno, checkout y aislamiento; no ejecutar `npm test` completo, no modificar producción y no limpiar el `package-lock.json` untracked. Requiere autorización expresa nueva del propietario antes de cualquier ejecución. Según los resultados, adjudicar si corresponde corregir el oráculo del test, el presupuesto temporal o el costo de serialización; no decidirlo antes.
 
 **Límites:** este delta es documental. No cierra P01-G, Chronicle, P07-C ni M0; no autoriza D2, cambios de código, CI, merge ni efectos protegidos.
+
+
+---
+
+## DELTA — CHRONICLE D2 CONTROLLED REPRODUCTION / EVIDENCE RECONCILIATION (2026-12-18)
+
+**Clasificación:** D2 CONTROLLED DIAGNOSTIC — COMPLETADO. Este delta supersede la recomendación D2 “todavía NO AUTORIZADO” del checkpoint D1: el propietario concedió autorización nueva y Snow ejecutó una sola reproducción aislada y acotada. No supersede ni reescribe el resultado histórico de la ejecución fallida de `npm test`.
+
+### Anclas y aislamiento
+
+- Rama: `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`.
+- Checkout desechable de D2: `6dd7638ed410c06435bc3721f5d51cafa24edb4d`, con los mismos blobs de código/test Chronicle ya registrados en D1.
+- Entorno reportado: Ubuntu/Linux x86_64, Node v24.22.1, Git 2.43.0.
+- Una reproducción controlada; instrumentación externa en `/tmp/d2-exp/run.mjs`.
+- No se ejecutó `npm test`, `npm install`, la suite completa ni el guard; no hubo repeticiones/stress trials, cambios de código/tests/workflows, commits, pushes, PR, cambios de remotes, R1/Termux ni operaciones sobre stores reales.
+
+### Evidencia experimental — ambos resultados capturados
+
+Se sembró un documento Chronicle con 126 entradas de 256 KiB, revisión 126 y tamaño inicial 33,040,842 bytes. Se lanzaron dos append concurrentes con claves distintas, conservando el límite de documento de 33,554,432 bytes y el presupuesto de adquisición del lock de 2,000 ms.
+
+- Append `a` (`concurrent-budget-a`): inició en 5,226 ms; terminó en 26,442 ms; duración 21,216 ms; resultado `committed`; revisión final 127.
+- Append `b` (`concurrent-budget-b`): inició en 5,312 ms; terminó en 7,314 ms; duración 2,002 ms; resultado `blocked`; código `NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT`; fase `lock_acquisition`; `writeStarted: false`.
+- El lock se observó creado en 5,323 ms y tokenizado en 5,334 ms. El ganador retuvo el lock aproximadamente 21.1 s. La observación del poller tiene el límite descrito en el informe: la serialización síncrona bloqueó el event loop y la retención se acota por las marcas de lock/retorno disponibles.
+- Estado final: revisión 127; 127 entradas; `a` presente; `b` ausente; 33,303,064 bytes, por debajo del límite de 33,554,432.
+
+### Adjudicación precisa
+
+- **Confirmado experimentalmente para esta reproducción:** el segundo append agotó el presupuesto de adquisición de 2,000 ms y devolvió `NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT` antes de iniciar escritura. No hubo doble commit ni se excedió el límite documental.
+- **Relación con D1:** D2 demuestra que el timeout es un resultado real bajo la misma carga concurrente controlada y no solo una posibilidad estática. Sin embargo, la salida de la ejecución original de `npm test` no capturó el objeto completo del segundo append; por tanto, no se puede afirmar retrospectivamente que ese mismo código de resultado fue el que produjo el fallo original. La causa exacta de aquella ejecución permanece UNKNOWN.
+- **Alcance estadístico/ambiental:** una sola reproducción, un entorno Node 24/Linux. No estima frecuencia ni permite extrapolar a Node 22, Android/Termux o R1.
+- **No decidido:** no se seleccionó una corrección. Las líneas de investigación que deja D2 son revisar el oráculo/presupuesto temporal del test y el costo de serialización completa repetida bajo lock. No modificar el test ni Chronicle sin una decisión y autorización separadas.
+
+### Artefactos preservados
+
+Directorio: `NEXO_NCS/RESEARCH/CHRONICLE_D2/2026-12-18/`
+
+- `Registro crudo D2.json` — Git blob `0cee1805c73af033b672326de43bc4be5e7e1841`; JSON parseado y resultados finales reconciliados.
+- `Script de instrumentación D2.mjs` — Git blob `2e6b34c70d390a05c4aefd76b653704dfa7d1c6d`; recuperado, no re-ejecutado.
+- SHA-256 comunicados por Snow: registro `509be5fe4c6b68c3435f8cfba6d4e08ea38c903780aeb78e268547c1e0fb28dd`; script `ba29e5a2ddd74acada7a7ad249ea1dea8c1bea1827d4b5834f7d660aaf54b66f`. Estos SHA-256 se conservan como valores reportados, no como recálculo independiente de este read-back.
+
+### Estado y no repetición
+
+- D1: COMPLETADO; no repetir su inspección estática ni sus cuatro comandos consumidos.
+- D2: COMPLETADO; no volver a ejecutar el script, reproducir la carga, ni lanzar `npm test` para confirmar el mismo hallazgo mientras los blobs/condiciones no cambien.
+- Chronicle test: FAIL histórico en checkout `6dd7638e…`; timeout reproducido bajo experimento D2; causa exacta de la ejecución original UNKNOWN.
+- P01-G: OPEN / CANDIDATE UNVERIFIED. D2 no valida el guard ni la corrección regex.
+- P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING.
+- `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+**Siguiente acción única:** conservar D1+D2 como evidencia diagnóstica y, antes de cualquier modificación, obtener una decisión explícita sobre si investigar primero el oráculo/presupuesto del test o el costo de serialización; no implementar ni re-ejecutar por inferencia.
+
+**Límites:** solo documentación y preservación de evidencia. Sin cambios de runtime, tests, workflows, `main`, PR #110/#111, R1/Termux, dispositivo, stores reales, bootstrap, cleanup, readmission, commissioning, merge ni efectos protegidos.
