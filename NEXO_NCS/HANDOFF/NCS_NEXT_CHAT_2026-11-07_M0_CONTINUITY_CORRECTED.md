@@ -548,3 +548,38 @@ P01-G OPEN / CANDIDATE UNVERIFIED; Chronicle test FAIL en el SHA de referencia; 
 M0-only. No `main`, no PR #110/#111, no merge, no cambios de producción, no integración de ramas Chronicle divergentes, no R1/Termux/dispositivo, no stores reales, no cleanup/readmission/commissioning ni efectos protegidos.
 
 **Continuidad:** leer STATUS actualizado primero y reutilizar este checkpoint. No repetir D1 ni los cuatro comandos ya consumidos. D2 solo tras nueva autorización expresa.
+
+
+---
+
+## CONTINUITY CHECKPOINT — CHRONICLE D2 COMPLETADO / 2026-12-18
+
+**Reanudación exacta:** repositorio `snowdenxrp/aldea-ia`; rama `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`. D1 y D2 se realizaron sobre checkout desechable `6dd7638ed410c06435bc3721f5d51cafa24edb4d`; no se debe confundir ese checkout con el HEAD documental actualizado de esta rama.
+
+**Registro autoritativo:** [STATUS.md](../STATUS.md), delta “CHRONICLE D2 CONTROLLED REPRODUCTION / EVIDENCE RECONCILIATION (2026-12-18)”. D2 sustituye la recomendación D2 no autorizada del checkpoint anterior; no cambia el resultado histórico ni cierra ningún gate.
+
+### D2 — resultado reutilizable, NO REPETIR
+
+- Una sola reproducción controlada en Linux x86_64 / Node v24.22.1, con el snapshot Chronicle de D1 y la carga concurrente de 126 entradas de 256 KiB.
+- Append `a`: `committed`, 21,216 ms, revisión 127.
+- Append `b`: `blocked / NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT`, 2,002 ms, fase `lock_acquisition`, `writeStarted: false`.
+- Estado final: 127 entradas; `a` presente; `b` ausente; 33,303,064 bytes < 33,554,432.
+- D2 confirma experimentalmente que el timeout de adquisición es un resultado real bajo esa reproducción. No prueba que fuera el resultado exacto del segundo append en el `npm test` original, cuya salida no capturó el objeto completo; la causa exacta de aquella ejecución permanece UNKNOWN.
+- Una sola muestra: no extrapolar frecuencia ni comportamiento a Node 22, Android/Termux o R1.
+- No se eligió una corrección. No modificar oráculo, presupuesto, serialización ni código Chronicle sin decisión y autorización separadas.
+
+### Evidencia remota preservada
+
+- `NEXO_NCS/RESEARCH/CHRONICLE_D2/2026-12-18/Registro crudo D2.json`, blob `0cee1805c73af033b672326de43bc4be5e7e1841`; JSON parseado y reconciliado.
+- `NEXO_NCS/RESEARCH/CHRONICLE_D2/2026-12-18/Script de instrumentación D2.mjs`, blob `2e6b34c70d390a05c4aefd76b653704dfa7d1c6d`; recuperado, no re-ejecutado.
+- README del expediente corregido para reflejar los nombres reales y los límites de verificación.
+
+### No repetir
+
+No repetir D1, sus cuatro comandos consumidos, la reproducción D2, la ejecución del script, la carga concurrente ni `npm test` completo para este mismo snapshot. No borrar ni limpiar artefactos de clones desechables sin autorización.
+
+### Estado de gates
+
+P01-G OPEN / CANDIDATE UNVERIFIED; Chronicle `npm test` FAIL histórico en SHA `6dd7638e…`; mecanismo de timeout reproducido en D2, pero resultado exacto del segundo append original UNKNOWN; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+**Siguiente acción única:** solicitar decisión explícita sobre la siguiente línea diagnóstica (oráculo/presupuesto del test frente a costo de serialización) antes de autorizar cualquier cambio. M0-only; no `main`, no PR #110/#111, no merge, no runtime/tests/workflows, no R1/Termux/dispositivo, no stores reales ni efectos protegidos.
