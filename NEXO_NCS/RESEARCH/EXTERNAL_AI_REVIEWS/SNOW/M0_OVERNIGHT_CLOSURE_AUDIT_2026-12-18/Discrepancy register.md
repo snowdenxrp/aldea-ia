@@ -1,0 +1,7 @@
+# 04 — Discrepancy register
+Clasificación RESUELTA / PARCIALMENTE / NO RESUELTA / FALSA DISCREPANCIA. Detalle en fragmentos.
+- D-A1 blobs specs/checkpoint: FALSA/RESUELTA (A-13). D-A2 STATUS fc713a1a vs b1134e18: RESUELTA, citar b1134e18 canónico. D-A3 V2.3 blobs: RESUELTA, ratificado 7a6fcd2e. D-A4 claim actores: PARCIAL (límite R1 firmado, COVERED UNKNOWN). D-A5 «B3 AUSENTE»: PARCIAL, etiqueta GAP/UNKNOWN. D-A6 conteos ENOENT: RESUELTA corrección. D-A7 αβγδ: RESUELTA corrección. D-A8 alcance APP-OWNER/R-OBJ: NO RESUELTA documental, propietario. D-A9 Chronicle perímetro: PARCIAL. D-A10 D4 lock vivo: RESUELTA corrección (O4/O6/APP-OWNER).
+- B: subcasos P01-G exagerados y loaders minimizados (B-02/B-03), corrección insuficiente vs N12 (B-04), dependencias P05/P09 exageradas (B-07/B-08), RAW-2(a)/(b) taxonomía Snow (B-09), 14/14 falso en doc08 (B-06).
+- C: precedencia STATUS no posicional (C-01), gates omitidos (C-09/C-11/C-15), capas propuestas como gates (C-12), ratificaciones por autodeclaración (C-18), completitud matrices refutada (C-19).
+- D-01 c15 subió reconciliación no Closure: FALSA corregida. D-02/D-03 GM02/nocturna sí subidos principales, fragmentos sin read-back: PARCIAL. D-05 integridad excedida: PARCIAL. D-07 CI-VERIFIED alcance: PARCIAL. D-09 líneas entre snapshots: NO RESUELTA, exigir archivo@blob:líneas. D-11 U2: PARCIAL. D-12 NON_REPETITION: RESUELTA no-contradicción. D-13 circularidad Snow: NO RESUELTA método. D-15 rama auditoría≠canónica: RESUELTA.
+Pasadas 2–3 sin discrepancias nuevas de fondo; ver 01.
