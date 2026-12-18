@@ -1,0 +1,6 @@
+# GM03 — Integrity and provenance (2026-12-18)
+
+Anclas: auditoría ncs-m0-overnight-closure-audit-2026-12-18 @ 32fc79ac07fbfd4d8e890a28bcada38946091276; canónica e91212f4705ceac9842ed0580af80da4542146c6; snapshot 14419197c3529cef744705eac3c3dc2615bb3578 (ancestro, código idéntico); STATUS blob b1134e18; guard aca865e7; continuity-store-internal 129ece5a. Refs remotos sin inspeccionar: 6ba490e7 (entrega Closure Intelligence), 6dd7638e (candidata P01-G).
+14 documentos: tabla completa en Integrity manifest corrected.md; bytes íntegros, manifiesto histórico desactualizado en rutas/estado, no en hashes.
+Fragmentos GM03: F1 138939d6801660c486830f6f28d81b9065c065571687b709fc26938821bdb43a; F2 6e598f5d47817ddeacb809a60b6899f71d24cfa74bbc5b31ec46912ac0d4f1b4; F3 a59cea0efafab08e60228eda77ed7cb737745911c7863113a13a3a49f01fce39; F4 30e7a4651887017445dcf770c94d025a81a1c136a4fb63da5f802fc6e70d0559.
+Límites: F1/F3 plumbing bloqueado en su entorno (lectura plana/locales, blobs heredados declarados); F4 con plumbing y ls-remote real; sin ejecutar código/tests/CI; sin R1; CI solo registro documental. Tres pasadas consistencia, parada tras dos estables. Entregables locales pendientes subida Kevin + read-back agente principal; subida no declarada verificada.
