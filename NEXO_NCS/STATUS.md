@@ -5525,3 +5525,69 @@ No se modificaron runtime, código de producción, tests, workflows, `main`, PR 
 
 **Siguiente acción única:** verificar worktree y rama en el Codespace; si hay cambios locales, detenerse. En la rama candidata actualizada, ejecutar `node --check` del guard, guard enfocado y `npm test`; después probar los nuevos fixtures contra el guard base, solicitar revisión de Claude sobre el diff/SHA exactos y obtener CI exact-SHA por una ruta ya autorizada. No alterar triggers ni integrar la corrección Chronicle antes de una reconciliación acotada.
 
+
+
+---
+
+## DELTA — D1 CHRONICLE READ-ONLY ADJUDICATION / CHECKPOINT DE CONTINUIDAD (2026-12-18)
+
+**Rama:** `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`  
+**HEAD remoto de referencia y checkout inspeccionado:** `6dd7638ed410c06435bc3721f5d51cafa24edb4d`.  
+**Guard P01-G:** `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, blob `9deb79f49ba9cb6950c7a544406342b530cb9fd3`.  
+**Informe D1:** entregado por Snow en la conversación del 2026-12-18; SHA-256 comunicado con prefijo `996e9056…` (hash completo no disponible en este registro).
+
+### 1. Validación anterior que originó el fallo — conservar exactamente
+
+En el clon desechable y checkout `6dd7638e…`, Snow ejecutó únicamente los cuatro comandos previamente autorizados:
+1. `node --check tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` — PASS.
+2. `node tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` — PASS.
+3. `npm install` — PASS; auditó 1 paquete, 0 vulnerabilidades.
+4. `npm test` — FAIL después de ~4m16s en `tests/nexo/chronicle-store.test.mjs:621`.
+
+El fallo: dos append concurrentes debían producir un commit y un rechazo explícito por límite documental; la aserción observó 0 resultados bloqueados en vez de 1. La salida capturada no imprimió el resultado completo del segundo append. No atribuir todavía un código concreto al segundo resultado. La autorización de esos cuatro comandos está CONSUMIDA y no concede permiso para nuevas ejecuciones.
+
+### 2. D1 — inspección estática completada
+
+**Declaración:** `D1 READ-ONLY: COMPLETADO`.
+
+Snow reporta que conservó rama y HEAD exactos, no ejecutó pruebas ni scripts durante D1 y no modificó el repositorio remoto ni el checkout. El único untracked señalado en el clon desechable es `package-lock.json`, generado por el `npm install` del paso 3 anterior; no borrarlo ni limpiarlo sin autorización.
+
+Archivos y superficies inspeccionados:
+- `tests/nexo/chronicle-store.test.mjs`, bloque L571–644; aserción fallida L621–623.
+- `src/nexo/core/chronicle-store.mjs`, blob `59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a`, 392 líneas; `acquireLock` L54–138, `readDocument` L140–150, `writeDocument` L176–190, `append` L311–390.
+- `src/nexo/core/lock-deadline.mjs`: espera predeterminada del lock 2.000 ms.
+- `src/nexo/core/resource-limits.mjs`: entrada 256 KiB, documento 32 MiB; cálculo de bytes UTF-8 mediante serialización JSON completa y validación de límites.
+- `package.json` L9: cadena de `npm test`; Chronicle corre antes que el guard P01-G en esa cadena.
+
+### 3. Reconstrucción y adjudicación
+
+Preparación del test: 126 entradas de 256 KiB (revisión 126); un append produce 127 y cabe; dos append producirían 128 y excederían el límite de 32 MiB. `Promise.all` lanza dos append con claves distintas.
+
+Mecanismo observado estáticamente: lock exclusivo por `mkdir` del directorio `.lock`, owner token/PID, reintentos cada 10 ms; read-modify-write serializado bajo lock; validación del documento candidato antes de persistir; escritura temporal y rename. El ganador puede serializar un documento cercano a 32 MiB varias veces bajo lock (al menos cuatro según la reconstrucción de D1). El perdedor debe adquirir el lock, leer la revisión 127 y rechazar el candidato 128 por límite documental.
+
+**Confirmada por evidencia estática:** la prueba depende de que el segundo append adquiera el lock dentro del presupuesto por defecto de 2.000 ms. El contrato/implementación permite que la adquisición expire con `blocked / NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT`; la aserción del test no acepta ese resultado. El costo de serializar repetidamente el documento grande hace que el test sea sensible al rendimiento del entorno.
+
+**Plausible, no demostrada:** el segundo append realmente expiró esperando el lock en la ejecución fallida. La salida no captura `concurrentLimitResults` completo. Alternativas menores que siguen abiertas: `unknown/APPEND_OUTCOME_UNKNOWN` o `blocked/LOCK_RELEASE_FAILED` que sustituya el resultado.
+
+**Descartada por la evidencia reportada:** doble commit por encima del límite (la aserción `committed == 1` pasó); conflicto/already-present entre claves distintas; throw no capturado como explicación de esta aserción; causalidad con P01-G. El guard directo pasó y el fallo Chronicle ocurre antes del guard en `npm test`. No hay causalidad demostrada con P01-G.
+
+**Node 24 frente a Node 22:** causa no demostrada; no inferir incompatibilidad ni equivalencia absoluta a partir de esta inspección.
+
+### 4. Estado resultante
+
+- D1: COMPLETADO.
+- Chronicle `npm test`: FAIL en SHA `6dd7638ed410c06435bc3721f5d51cafa24edb4d`.
+- Código de resultado del segundo append: UNKNOWN.
+- Causa raíz: UNKNOWN; la dependencia temporal del test está confirmada estáticamente, pero el timeout real no está demostrado.
+- Guard P01-G enfocado: PASS local reportado en el mismo checkout; no equivale a aceptación integral ni CI exact-SHA.
+- P01-G: OPEN / CANDIDATE UNVERIFIED.
+- P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING.
+- `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+### 5. No repetir y siguiente acción
+
+No repetir D1, la lectura de los mismos bloques/blobs, ni los cuatro comandos anteriores mientras los SHAs no cambien. No modificar el guard, Chronicle, pruebas, package scripts, workflows, `main`, PR #110/#111, dispositivo, Termux/R1 ni stores reales.
+
+**Siguiente acción recomendada, NO AUTORIZADA AÚN:** D2, una reproducción diagnóstica aislada y acotada del bloque concurrente que capture ambos resultados completos y tiempos de adquisición/retención del lock. Debe especificar entorno, checkout y aislamiento; no ejecutar `npm test` completo, no modificar producción y no limpiar el `package-lock.json` untracked. Requiere autorización expresa nueva del propietario antes de cualquier ejecución. Según los resultados, adjudicar si corresponde corregir el oráculo del test, el presupuesto temporal o el costo de serialización; no decidirlo antes.
+
+**Límites:** este delta es documental. No cierra P01-G, Chronicle, P07-C ni M0; no autoriza D2, cambios de código, CI, merge ni efectos protegidos.
