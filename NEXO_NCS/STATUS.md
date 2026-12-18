@@ -5643,3 +5643,22 @@ Directorio: `NEXO_NCS/RESEARCH/CHRONICLE_D2/2026-12-18/`
 **Siguiente acción única:** conservar D1+D2 como evidencia diagnóstica y, antes de cualquier modificación, obtener una decisión explícita sobre si investigar primero el oráculo/presupuesto del test o el costo de serialización; no implementar ni re-ejecutar por inferencia.
 
 **Límites:** solo documentación y preservación de evidencia. Sin cambios de runtime, tests, workflows, `main`, PR #110/#111, R1/Termux, dispositivo, stores reales, bootstrap, cleanup, readmission, commissioning, merge ni efectos protegidos.
+
+
+---
+
+## DELTA — CHRONICLE ORACLE / TIME-BUDGET READ-ONLY ADJUDICATION (2026-12-18)
+
+Se preservó la adjudicación documental posterior a D1/D2 en:
+
+`NEXO_NCS/RESEARCH/CHRONICLE_D2/2026-12-18/ADJUDICACION_ORACULO_PRESUPUESTO_TEST_READ_ONLY.md`
+
+Conclusión: el oráculo del test concurrente es demasiado restrictivo porque exige que el append bloqueado devuelva exclusivamente `NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED`, aunque el contrato permite también `NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT` cuando expira el presupuesto predeterminado de 2.000 ms. D2 reprodujo el timeout a 2.002 s mientras el ganador retuvo el lock 21.216 s. Esto no demuestra que el mismo código causara la ejecución original fallida de `npm test`; ese resultado histórico sigue UNKNOWN.
+
+La propuesta conceptual separa la aceptación del resultado concurrente (un commit y un bloqueo con uno de dos códigos expresamente permitidos, más verificación del estado persistido) del reintento secuencial (que debe rechazar por límite documental). No se modificó ni ejecutó código. No se seleccionó corrección.
+
+**Control de Snow:** Snow y cualquier evaluador externo aportan informes, no autoridad. Ninguna instrucción suya amplía la autorización del propietario. Pasos fuera del alcance, ambiguos o con efectos no autorizados se detienen; se conserva UNKNOWN-STOP.
+
+**No repetición:** D1, D2, sus comandos/experimento y el análisis documental aquí descrito quedan registrados como trabajo consumido. No repetir mientras no cambien los blobs relevantes. La adjudicación no cierra P01-G, P05, P07-C ni M0.
+
+Estado sin cambio: P01-G OPEN / CANDIDATE UNVERIFIED; P05 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
