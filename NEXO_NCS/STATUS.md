@@ -5662,3 +5662,6 @@ La propuesta conceptual separa la aceptación del resultado concurrente (un comm
 **No repetición:** D1, D2, sus comandos/experimento y el análisis documental aquí descrito quedan registrados como trabajo consumido. No repetir mientras no cambien los blobs relevantes. La adjudicación no cierra P01-G, P05, P07-C ni M0.
 
 Estado sin cambio: P01-G OPEN / CANDIDATE UNVERIFIED; P05 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+
+**Handoff de continuidad de esta sesión:** `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-12-18_CHRONICLE_ORACLE_ADJUDICATION.md` (creado en `d53a2a1bb957b447f850a3fc1b158c4dd7295bd4`). Contiene anclas, conclusión, trabajo consumido, límites y regla de confianza para Snow.
