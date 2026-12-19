@@ -5840,3 +5840,49 @@ Owner authorization received for a bounded fail-closed policy covering indirect/
 - Claude review requested as the next independent gate on exact diff base 50005dff076a56edb4a92fdf3233b2ba8341d954 → 1115722a64763d839bab1e8477fae4a639d715ef, guard blob 34b4705e52f020ab88898d1d3d91e29cc98ab07d. No review received yet.
 
 **Disposition:** P01-G OPEN; candidate NOT TEST-VERIFIED. Next action: independent exact-diff review, followed by isolated node --check, focused guard, npm test, base-vs-candidate regression and authorized exact-SHA CI. Do not alter workflow triggers, main, PRs or protected environments.
+
+
+---
+
+## DELTA — P01-G ADJUDICACIÓN FINAL CLAUDE / V3 CANDIDATA, NO APLICADA (2026-12-19)
+
+Informe completo preservado:
+`NEXO_NCS/RESEARCH/P01G_CLAUDE_FINAL_REVIEW_ADJUDICATION_2026-12-19.md`.
+
+Claude emitió **APPROVE WITH CONDITIONS** únicamente para que el parche v3 pase a una fase posterior de revisión humana. No autoriza su incorporación. El informe completo conserva evidencia, SHA/blob, resultados focalizados, clasificación de bloqueos, riesgos residuales y diff adicional reportado.
+
+### Reconciliación de base
+- Commit de implementación revisado: `1115722a64763d839bab1e8477fae4a639d715ef`.
+- Blob del guard en ese commit: `34b4705e52f020ab88898d1d3d91e29cc98ab07d`.
+- Blob del guard en base original `50005dff076a56edb4a92fdf3233b2ba8341d954`: `9deb79f49ba9cb6950c7a544406342b530cb9fd3`.
+- Exportación `git archive 1115722` reportada con blob `34b4705...`; SHA-256 `a05854d4ee5406f9b7c98b45f38d92d19e0c12b6f8cccc5d40dc3edfe6d9cf7b`.
+- La diferencia `9deb79f` / `34b4705` corresponde a dos commits distintos, no a una base equivocada según la verificación reportada.
+
+### Hallazgos técnicos
+- El falso positivo de `...process.env` se corrige con el ajuste de `isProperty()`; `f(...process)` continúa rechazado.
+- La entrega original tenía una evasión real: `global["process"]["mainModule"]["require"]("./private.cjs")` cargó un módulo en Node mientras el scanner final devolvía `hasComputedLoader=false` y `specifiers=[]`.
+- v3 propone tres cambios adicionales: incluir `global` como raíz, tratar claves computadas de raíz sensibles y alinear `global` con `globalThis` para evaluadores globales. Claude reporta que v3 detecta/rechaza la evasión.
+- El backslash de `src/main.js` línea 371 está en código ejecutable inválido y existía ya en la base; la regla del lexer se mantiene. Reparar `src/main.js` es un asunto separado y BLOCKED por alcance/decisión del dueño.
+- `process.mainModule.require("./x")` produce la arista literal `["./x"]`; formas no literales probadas son rechazadas.
+- Falso positivo `obj.require("./missing")`: UNRESOLVED, fail-closed.
+- Residuales R1–R4: UNRESOLVED.
+- `window/self/this`, mecanismos de constructor/reflexión/VM y `child_process`: BLOCKED / fuera del alcance actual.
+
+### Evidencia de ejecución — alcance estricto
+- Test individual del guard sobre copia limpia v3: `TEST_EXIT=0`, PASS reportado.
+- 34 sondeos: 33 coinciden; cambio intencional `global.eval`.
+- Barrido de 50 archivos: 0 marcados.
+- Evasión global demostrada en Node y detectada por v3, según informe.
+- `npm test) completo: NO EJECUTADO.
+- CI exact-SHA: NO VERIFICADA.
+- Artefacto v3 temporal reportado: SHA-256 `af1bca7341e3d0fafdd6bf156627cb6b245562e931ffe11d436116e60d1b2bcf`; blob Git `86c7ad3078da32b11191db804997a51760c8e6ab`. No afirmar que ese blob está publicado en esta rama.
+
+### Estado y decisión
+- Commit `1115722`: REJECT como propuesta de implementación original.
+- v3: CANDIDATE / APPROVE WITH CONDITIONS; NO APLICADA.
+- P01-G: OPEN.
+- NCS M0: INCOMPLETE.
+- Autorización de código: NO CONCEDIDA.
+- Esta actualización es documental y no cambia runtime, tests, workflows, branches protegidas, CI, R1/Termux, dispositivo ni stores.
+
+**Siguiente frontera:** antes de autorizar cualquier aplicación, resolver/documentar R1–R4 y el falso positivo de `specifiers()`, ejecutar `npm test) completo en limpio y obtener CI exact-SHA por ruta ya autorizada. La corrección de `src/main.js` requiere decisión independiente. No crear aún rama de corrección ni commit de código.
