@@ -131,3 +131,27 @@ Qwen permanece como auditoría estática `SIN HALLAZGO` del fragmento 595–655,
 **Estado sin promoción:** P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
 
 **No repetir:** no volver a ejecutar este test, D1 o D2 mientras el blob y las condiciones relevantes permanezcan iguales. No duplicar con otro agente. CI exact-SHA y `npm test` no fueron ejecutados.
+
+
+## 11. DeepSeek — adjudicación incremental P07-C B2/B3 (2026-12-19)
+
+DeepSeek entregó revisión adversarial incremental limitada al material suministrado, sin acceso al repositorio y sin ejecutar código, tests, syscalls ni experimentos.
+
+**Resultado literal: NO DELTA — NO REOPEN.**
+
+Informe:
+`NEXO_NCS/RESEARCH/CHRONICLE_D2/2026-12-19/DEEPSEEK_P07C_NO_DELTA_ADJUDICATION_2026-12-19.md`
+- Commit de creación: `97b1c53600e0cbf09c8d63622b602b49214ab570`.
+- Blob confirmado por read-back: `73ea3d10494f25588c59c3698b4649df7cee7807`.
+
+No apareció caller, transición, superficie, dependencia, prueba, SHA ni blob nuevo que cambie D1–D2 o la matriz O1–O9.
+
+**B2/O4 permanece no demostrado:** falta APP-OWNER, identidad exacta, rol/lifecycle y observabilidad/oráculo en el seam destructivo real para distinguir objeto original de sustituto en el instante de `rm`.
+
+**B3/O1/O2/O5 permanece no demostrado:** el Set local no es durable; edad/PID/proceso terminado/lock ausente no prueban non-AVAILABLE durable, supervivencia a crash ni descubrimiento por invocación independiente. No se identificó mecanismo implementado que satisfaga B3. No se demostró ruta concreta de readmisión automática; no inventar una.
+
+La confianza es alta solo respecto de la evidencia suministrada y media-baja para afirmar ausencia global fuera de ella, dado que DeepSeek no tuvo acceso al repositorio.
+
+**Evidencia mínima pendiente:** para B2, observabilidad real del seam destructivo y vínculo APP-OWNER/identidad/rol/lifecycle; para B3, compromiso durable previo, supervivencia a crash, observación independiente, STOP/UNKNOWN ante estados inciertos, prohibición de recreación silenciosa de AVAILABLE y restauración manual O6.
+
+No reabrir ni repetir D1/D2/O1–O9 por este resultado. No seleccionar mecanismo ni implementar. Gates sin cambio: P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
