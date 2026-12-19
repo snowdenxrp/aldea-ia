@@ -166,3 +166,120 @@ P01-G OPEN; M0 INCOMPLETE; commit `1115722` REJECT; v3 candidata, no aplicada; a
 Antes de cualquier aplicación: decidir/documentar R1–R4 y el falso positivo de `specifiers()`; ejecutar `npm test` completo en limpio; CI exact-SHA mediante ruta ya autorizada; decisión separada para `src/main.js`. No crear rama de corrección ni commit de código todavía.
 
 **No repetir:** reconciliación de blobs `34b4705` / `9deb79f`, los sondeos ya reportados, la demostración Node de la evasión `global[...]`, la localización del backslash ni la prueba literal de `process.mainModule.require("./x")`, salvo que aparezca un delta verificable o se autorice una validación nueva.
+
+
+---
+
+## CHECKPOINT AUTORITATIVO PARA EL SIGUIENTE CHAT — CIERRE DE SESIÓN 2026-12-19
+
+Este bloque prevalece sobre instrucciones anteriores del mismo handoff que todavía pidan solicitar la revisión independiente de Claude: **esa revisión ya fue recibida y adjudicada**. No repetirla.
+
+### 1. Qué se hizo en esta sesión y qué quedó guardado
+
+El usuario pidió preservar la respuesta final de Claude y toda la continuidad técnica para iniciar un chat nuevo sin repetir trabajo. Se preservó en GitHub, en la rama:
+
+`ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`
+
+Repositorio: `snowdenxrp/aldea-ia`.
+
+Documentos canónicos que deben leerse primero:
+
+1. `NEXO_NCS/STATUS.md` — autoridad de estado.
+2. Este handoff — continuidad operativa y qué no repetir.
+3. `NEXO_NCS/RESEARCH/P01G_CLAUDE_FINAL_REVIEW_ADJUDICATION_2026-12-19.md` — informe completo de Claude, tabla de clasificación, resultados, riesgos y diff v3 reportado.
+
+El informe de adjudicación contiene un **Apéndice A con el diff v3 completo presentado en el chat**. No se debe confundir ese diff documental con un archivo fuente instalado en el repositorio.
+
+### 2. V3: identidad y condición exacta
+
+Claude reportó el artefacto final temporal v3 con:
+
+- SHA-256: `af1bca7341e3d0fafdd6bf156627cb6b245562e931ffe11d436116e60d1b2bcf`
+- Blob Git calculado en scratchpad: `86c7ad3078da32b11191db804997a51760c8e6ab`
+- Ruta temporal informada por Claude: `/tmp/claude-0/-home-claude/d85d79ca-1223-5d86-aae8-2e1a5c49f732/scratchpad/final/v3final/tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`
+- Diff temporal: `.../scratchpad/final/v3final/p01g-v3.patch`
+- Base declarada y verificada por Claude: commit `1115722a64763d839bab1e8477fae4a639d715ef`, blob del guard `34b4705e52f020ab88898d1d3d91e29cc98ab07d`.
+
+**Importante:** la ruta `/tmp/claude-0/...` pertenece al entorno temporal de Claude; no asumir que está accesible desde otro chat, Codespaces o este runtime. El SHA-256/blob son identificadores reportados por Claude, no prueba de que el archivo fuente v3 esté publicado en GitHub. El diff completo quedó conservado textualmente en el informe. Si se requiere reproducir el archivo byte por byte, primero obtener el artefacto original de Claude o reconstruirlo desde el diff preservado y verificar SHA-256 y blob; no copiar a ciegas ni declarar identidad antes de comprobarla.
+
+### 3. Resumen técnico final ya adjudicado — no volver a investigar sin delta
+
+**Base**
+- Commit `1115722a64763d839bab1e8477fae4a639d715ef`: blob guard `34b4705e52f020ab88898d1d3d91e29cc98ab07d`.
+- Base original `50005dff076a56edb4a92fdf3233b2ba8341d954`: blob guard `9deb79f49ba9cb6950c7a544406342b530cb9fd3`.
+- No hay discrepancia real: son blobs de dos snapshots/commits diferentes. Claude reportó que `git archive 1115722` produjo el blob `34b4705...`.
+
+**Propagación / isProperty**
+- El tokenizer representa `...` como tres tokens `.`; la lógica anterior confundía spread con acceso a propiedad.
+- El ajuste de `isProperty()` evita el falso positivo de `{...process.env}` y `[...process.env]`.
+- `f(...process)` permanece rechazado (en Node, process no es iterable).
+- La variante corregida también rechaza `f(...module)`, `f(...globalThis)` y `f(...eval)`.
+
+**Evasión real y v3**
+- La entrega anterior tenía evasión ejecutable: `global["process"]["mainModule"]["require"]("./private.cjs")`.
+- Node cargó el módulo privado mientras el scanner anterior devolvía `hasComputedLoader=false` y `specifiers=[]`.
+- Causa: `global` no se modelaba como raíz y las claves de cadena sensibles no se trataban como acceso a raíz.
+- v3 añade `global` a `ROOTS`, contempla claves computadas de raíces/claves sensibles y alinea `global.eval`/`global.Function`/`global.createRequire` con `globalThis`.
+- La corrección está acotada a las raíces y patrones nombrados en el informe; **no equivale a resolver alias/bindings de JavaScript en general**.
+
+**Backslash en src/main.js**
+- Línea 371, columna 624 (posición informada 15973): backslash literal seguido de `n` en posición de código ejecutable.
+- `node --check` falló por sintaxis inválida; el mismo defecto ya estaba en la base original.
+- La regla del lexer se mantiene. `src/main.js` está fuera de `productRoots` y fuera del parche P01-G. Repararlo requiere decisión separada del dueño; no tocarlo como parte de esta tarea.
+
+**Grafo**
+- `process.mainModule.require("./x")` se representa como arista literal `["./x"]`.
+- Formas no literales focalizadas (optional call, `.call`, computed require) se rechazan.
+- `obj.require("./missing")` puede producir arista espuria; fail-closed, pero falso positivo UNRESOLVED.
+
+### 4. Estado de pruebas — no exagerar
+
+Claude reportó:
+- Test individual del guard en scratchpad v3: `TEST_EXIT=0`, PASS.
+- 34 sondeos: 33 iguales; el cambio restante (`global.eval`) es intencional.
+- Barrido de 50 archivos de producto: 0 marcados.
+- Evasión `global[...]` demostrada en Node y rechazada por v3.
+- Pruebas focalizadas de propagación y arista literal ejecutadas.
+
+No ejecutado:
+- `npm test` completo.
+- CI exact-SHA.
+- Verificación independiente de que el archivo temporal v3 todavía existe y coincide byte a byte con los hashes reportados.
+
+Por tanto: **no declarar suite completa, CI-VERIFIED, P01-G cerrado ni M0 cerrado**.
+
+### 5. Bloqueos y residuales que siguen abiertos
+
+- `obj.require("./missing")`: UNRESOLVED; falso positivo fail-closed de `specifiers()`.
+- R1: `(await import('node:process')).default[k]`: UNRESOLVED.
+- R2: alias `this`: UNRESOLVED.
+- R3: acceso computado sobre objeto no marcado: UNRESOLVED; limitación de análisis léxico/nombre, no de binding.
+- R4: `createRequire` desde namespace `node:module`: UNRESOLVED.
+- `window`, `self`, `this` como raíces de evaluadores: BLOCKED / requiere decisión de contrato.
+- `.constructor`, `module.constructor._load`, `process.binding`, `process.dlopen`, `process.getBuiltinModule`, `vm`: BLOCKED / fuera de alcance.
+- `child_process`: BLOCKED para endurecimiento genérico porque existe uso legítimo en `scripts/nexo.mjs`; requiere política allowlist separada.
+- `src/main.js`: defecto preexistente fuera de P01-G, decisión independiente.
+
+No ampliar M0 ni incorporar estos mecanismos por iniciativa propia. Mantener UNKNOWN-STOP/fail-closed donde corresponda.
+
+### 6. Decisión y límites de autorización
+
+- Commit `1115722`: REJECT como implementación candidata original.
+- Parche consolidado v3: CANDIDATE / APPROVE WITH CONDITIONS, solo para revisión humana posterior.
+- P01-G: OPEN.
+- NCS M0: INCOMPLETE.
+- `authorization: NOT_EVALUATED`; efectos protegidos STOP.
+- **Autorización para escribir código: NO CONCEDIDA.**
+- No crear rama de corrección, no copiar v3 al árbol de trabajo, no modificar tests/runtime, no commit de código, no push de código, no PR, no tocar workflows ni `main`.
+- La escritura documental de este checkpoint sí está dentro de la autorización expresa del usuario para preservar continuidad.
+
+### 7. Instrucciones al siguiente chat — secuencia obligatoria
+
+1. Leer `NEXO_NCS/STATUS.md`, este handoff y el informe completo `P01G_CLAUDE_FINAL_REVIEW_ADJUDICATION_2026-12-19.md`.
+2. Confirmar los blobs/HEAD remotos antes de afirmar el estado actual del repositorio.
+3. **No repetir** la revisión de Claude, reconciliación `34b4705/9deb79f`, sondeos ya ejecutados, demostración Node de `global[...]`, localización del backslash ni prueba de `process.mainModule.require("./x")`, salvo que exista un delta verificable.
+4. No suponer que el scratchpad de Claude sobrevive. Recuperar artefacto o reconstruir desde el diff preservado solo si el usuario autoriza esa tarea; verificar hash antes de usarlo.
+5. Antes de cualquier aplicación futura, obtener decisión explícita sobre R1–R4 y `specifiers()`; luego, solo con autorización, hacer validación limpia e informar por separado test individual, `npm test` y CI exact-SHA.
+6. Mantener como única frontera activa el trabajo M0 autorizado. No pasar a M1 ni a expansión de superficie.
+
+**Regla de continuidad:** conservar la cadena de evidencia y no rehacer trabajo ya verificado. La prioridad es reproducibilidad exacta y seguridad; nunca convertir un PASS focalizado en aprobación global.
