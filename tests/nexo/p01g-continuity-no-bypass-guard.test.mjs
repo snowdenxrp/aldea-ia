@@ -323,10 +323,8 @@ function hasComputedLoader(source) {
     if (t.value === "module" && tokens[i + 1]?.value !== ".") return true;
     if (t.value === "globalThis" && tokens[i + 1]?.value !== ".") return true;
     if (t.value === "process" && (
-      tokens[i + 1]?.value === "[" ||
-      tokens[i + 1]?.value === "?" ||
-      (tokens[i + 1]?.value === "." &&
-        tokens[i + 2]?.value === "mainModule" &&
+      tokens[i + 1]?.value !== "." ||
+      (tokens[i + 2]?.value === "mainModule" &&
         (tokens[i + 3]?.value === "[" || tokens[i + 3]?.value === "?"))
     )) return true;
   }
@@ -521,8 +519,8 @@ assert.equal(hasComputedLoader('const root = globalThis; root.require("./private
   "a globalThis alias must fail closed");
 assert.equal(hasComputedLoader('process["mainModule"]["require"]("./private.mjs")'), true,
   "computed process.mainModule access must fail closed");
-assert.equal(hasComputedLoader('const proc = process; proc.mainModule.require("./private.mjs")'), false,
-  "ordinary process aliases are outside this loader rule unless a computed loader path is used");
+assert.equal(hasComputedLoader('const proc = process; proc.mainModule.require("./private.mjs")'), true,
+  "a process object alias must fail closed because it can expose mainModule loaders");
 assert.equal(hasComputedLoader('object.eval("not a global evaluator")'), false,
   "ordinary object methods named eval must not be treated as global eval");
 assert.equal(hasComputedLoader('module.require("./literal-private.mjs")'), false,
