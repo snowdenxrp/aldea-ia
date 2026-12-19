@@ -280,13 +280,53 @@ function specifiers(source) {
 
 function hasComputedLoader(source) {
   const tokens = tokenize(source);
+  const isProperty = index =>
+    tokens[index - 1]?.value === "." ||
+    (tokens[index - 1]?.value === "?" && tokens[index - 2]?.value === ".");
+  const isLiteralCall = index =>
+    tokens[index + 1]?.value === "(" &&
+    tokens[index + 2]?.type === "string" &&
+    tokens[index + 3]?.value === ")";
+
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i];
     if (t.type !== "id") continue;
-    if (t.value === "createRequire" && tokens[i + 1]?.value === "(") return true;
-    if ((t.value === "import" || t.value === "require") && tokens[i + 1]?.value === "(") {
-      if (!(tokens[i + 2]?.type === "string" && tokens[i + 3]?.value === ")")) return true;
+
+    // A loader factory, dynamic-code evaluator, or Function constructor is
+    // outside the statically enumerable module graph. Reject even a reference
+    // that could be aliased and invoked later.
+    if (t.value === "createRequire" || t.value === "eval" || t.value === "Function") {
+      if (!isProperty(i) || tokens[i - 2]?.value === "globalThis") return true;
     }
+
+    if (t.value === "import") {
+      if (tokens[i + 1]?.value === "(" && !isLiteralCall(i)) return true;
+      continue;
+    }
+
+    if (t.value === "require") {
+      // Literal direct calls are represented by specifiers(). A bare reference
+      // may be aliased (const load = require; load(...)) and must fail closed.
+      if (tokens[i + 1]?.value === "(") {
+        if (!isLiteralCall(i)) return true;
+      } else if (!isProperty(i)) {
+        return true;
+      } else if (tokens[i + 1]?.value !== "(") {
+        // module.require passed around as a function is also an opaque loader.
+        return true;
+      }
+    }
+
+    // Computed access through known loader-bearing globals is not statically
+    // enumerable, including concatenated keys such as ["req" + "uire"].
+    if (
+      (t.value === "module" && tokens[i + 1]?.value === "[") ||
+      (t.value === "globalThis" && tokens[i + 1]?.value === "[") ||
+      (t.value === "process" &&
+        tokens[i + 1]?.value === "." &&
+        tokens[i + 2]?.value === "mainModule" &&
+        tokens[i + 3]?.value === "[")
+    ) return true;
   }
   return false;
 }
@@ -453,6 +493,26 @@ assert.equal(hasComputedLoader('module.require(target)'), true,
   "computed module.require calls must fail closed");
 assert.equal(hasComputedLoader('process.mainModule.require(target)'), true,
   "computed process.mainModule.require calls must fail closed");
+assert.equal(hasComputedLoader('module["require"]("./private.mjs")'), true,
+  "computed module.require access must fail closed even with a literal argument");
+assert.equal(hasComputedLoader('module["req" + "uire"]("./private.mjs")'), true,
+  "concatenated computed module loader keys must fail closed");
+assert.equal(hasComputedLoader('const loader = require; loader("./private.mjs")'), true,
+  "a bare require reference that can be aliased must fail closed");
+assert.equal(hasComputedLoader('const loader = module.require; loader("./private.mjs")'), true,
+  "a module.require reference that can be aliased must fail closed");
+assert.equal(hasComputedLoader('eval("import(\'./private.mjs\')")'), true,
+  "eval-based module loading must fail closed");
+assert.equal(hasComputedLoader('new Function("return import(\'./private.mjs\')")()'), true,
+  "Function-constructor module loading must fail closed");
+assert.equal(hasComputedLoader('globalThis["req" + "uire"]("./private.mjs")'), true,
+  "computed globalThis loader access must fail closed");
+assert.equal(hasComputedLoader('process.mainModule["require"]("./private.mjs")'), true,
+  "computed process.mainModule loader access must fail closed");
+assert.equal(hasComputedLoader('module.require("./literal-private.mjs")'), false,
+  "literal module.require calls remain statically enumerable");
+assert.deepEqual(specifiers('module.require("./literal-private.mjs")'), ["./literal-private.mjs"],
+  "literal module.require calls must remain represented in the import graph");
 const commentedLiteralLoaders = [
   'import /* gap */ ("./a.mjs")',
   'import // gap\n ("./b.mjs")',
