@@ -5807,3 +5807,19 @@ Este handoff consolida la evidencia reciente, los SHA/blob, la procedencia Qwen,
 **Gates sin cambio:** P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
 
 El nuevo handoff se crea como checkpoint documental. No autoriza cambios de código, tests, workflows, dispositivo, R1/Termux, stores ni efectos protegidos.
+
+
+## DELTA — P01-G STATIC REVIEW: INDIRECT/DYNAMIC LOADER COVERAGE GAP (2026-12-19)
+
+**Informe preservado:** `NEXO_NCS/RESEARCH/P01G_DYNAMIC_LOADER_COVERAGE_REVIEW_2026-12-19.md`.
+
+- Revisión estática del guard candidato: `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`, blob `9deb79f49ba9cb6950c7a544406342b530cb9fd3`, código/tests SHA `50005dff076a56edb4a92fdf3233b2ba8341d954`.
+- Finding: `hasComputedLoader` solo reconoce `createRequire(`, `import(` y `require(` directos; `specifiers` tampoco modela cargadores ocultos dentro de cadenas ni aliasados. Formas como `module["require"](...)`, `const loader = require; loader(...)`, `eval("import(...)")` y `new Function("return import(...)")()` no quedan representadas por el análisis estático actual.
+- Clasificación: brecha de cobertura estática confirmada por inspección del flujo del scanner; HIGH / bloquea aceptación si el contrato P01-G exige excluir toda carga dinámica no representada. No demuestra que esos patrones existan en el árbol de producto ni que haya ocurrido un bypass real.
+- La cobertura de loaders dinámicos ya está marcada UNKNOWN en P09; este finding no debe contarse como un nuevo incidente P09. Se necesita adjudicar expresamente si estas formas están dentro del contrato P01-G.
+- Corrección propuesta, no implementada: política fail-closed para cargadores computados/aliasados/dinámicos; fixtures negativos para los casos indicados; no prometer cobertura de alias arbitrarios mediante scanner léxico sin análisis de bindings/AST.
+- Alcance de esta sesión: lectura remota y razonamiento estático únicamente. No se ejecutaron Node, guard, `npm test` ni CI. No se modificó código/tests/workflows ni ramas protegidas.
+
+**Disposición:** P01-G OPEN; candidato UNVERIFIED. El finding debe resolverse o excluirse explícitamente mediante adjudicación de alcance antes de aceptar el guard. Se requiere revisión independiente del diff exacto y validación ejecutable en Codespace/CI después de cualquier cambio.
+
+**Gates sin promoción:** P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
