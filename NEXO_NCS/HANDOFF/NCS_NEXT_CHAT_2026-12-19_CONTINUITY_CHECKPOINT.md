@@ -157,12 +157,12 @@ Claude cerró su respuesta de revisión focalizada con **APPROVE WITH CONDITIONS
 - 34 sondeos: 33 coinciden; `global.eval` se rechaza intencionalmente.
 - Barrido de 50 archivos: 0 marcados.
 - SHA-256 temporal v3: `af1bca7341e3d0fafdd6bf156627cb6b245562e931ffe11d436116e60d1b2bcf`; blob Git temporal reportado: `86c7ad3078da32b11191db804997a51760c8e6ab`. No está demostrado que el artefacto exista en GitHub.
-- `npm test): NO EJECUTADO. CI exact-SHA: NO VERIFICADA.
+- `npm test`: NO EJECUTADO. CI exact-SHA: NO VERIFICADA.
 - No hubo cambios de código, tests, workflows, ramas ni commits de implementación durante la revisión reportada.
 
 ### Estado y siguiente paso
 P01-G OPEN; M0 INCOMPLETE; commit `1115722` REJECT; v3 candidata, no aplicada; autorización de código NO CONCEDIDA. Solo se autorizó la preservación documental.
 
-Antes de cualquier aplicación: decidir/documentar R1–R4 y el falso positivo de `specifiers()`; ejecutar `npm test) completo en limpio; CI exact-SHA mediante ruta ya autorizada; decisión separada para `src/main.js). No crear rama de corrección ni commit de código todavía.
+Antes de cualquier aplicación: decidir/documentar R1–R4 y el falso positivo de `specifiers()`; ejecutar `npm test` completo en limpio; CI exact-SHA mediante ruta ya autorizada; decisión separada para `src/main.js`. No crear rama de corrección ni commit de código todavía.
 
 **No repetir:** reconciliación de blobs `34b4705` / `9deb79f`, los sondeos ya reportados, la demostración Node de la evasión `global[...]`, la localización del backslash ni la prueba literal de `process.mainModule.require("./x")`, salvo que aparezca un delta verificable o se autorice una validación nueva.
