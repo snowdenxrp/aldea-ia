@@ -1,3 +1,18 @@
+## DELTA — COORDINACIÓN CONTROLADA DE IAs EXTERNAS (2026-12-18)
+
+Plan detallado: `NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEWS/COORDINATION/NCS_M0_EXTERNAL_AI_WORK_ALLOCATION_2026-12-18.md`.
+
+- Qwen: revisión independiente/read-only del oráculo Chronicle corregido; no ejecutar pruebas ni repetir D1/D2.
+- DeepSeek: buscar únicamente delta adversarial nuevo para P07-C B2/B3; no repetir la arquitectura ni hallazgos anteriores. Sin SHA/blob nuevo: NO DELTA — NO REOPEN.
+- Snow: única ejecución directa del test Chronicle ya asignada; resultado pendiente. No duplicar.
+- Gemini: no repetir D2/P03/P04/P05 ya cubiertos.
+
+Estas asignaciones no autorizan implementación ni amplían permisos. IAs externas = evaluadores, no autoridad de proyecto. Ningún gate cambia por asignar trabajo. M0 INCOMPLETE; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
+
+Handoff: `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-12-18_CHRONICLE_ORACLE_ADJUDICATION.md`.
+
+---
+
 ## DELTA DE AUTORIZACIÓN — RAW-2 / NO DUPLICAR DOCUMENTOS (2026-12-06)
 
 **Corrección de precedencia (2026-12-07):** esta entrada conserva la autorización documental RAW-2 y sus límites, pero sus frases históricas que clasifican P08 como OPEN/LAYOUT UNSELECTED quedan supersedidas por la ratificación P08 ya registrada en este STATUS y en el handoff canónico. P08 está DECIDED/RATIFIED — IMPLEMENTATION PENDING. El mapping lógico root→Continuity/Chronicle está ratificado; el path físico de producción y la implementación del resolver siguen pendientes. RAW-2 (`NEXO_STATE_PATH` / world-state) es una decisión de contrato separada y no se resuelve por la ratificación P08.
