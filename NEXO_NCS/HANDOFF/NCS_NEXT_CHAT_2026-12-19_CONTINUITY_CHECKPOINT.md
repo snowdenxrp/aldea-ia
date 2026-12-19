@@ -132,3 +132,37 @@ Owner authorization: explicitly granted to incorporate a fail-closed policy for 
 Obtain Claude's independent adversarial review of that exact diff. Then, in an isolated runtime with the exact branch tree, run node --check, focused guard, npm test, and a base-vs-candidate fixture regression. Obtain exact-SHA CI only through an already authorized route. Do not change workflow triggers, main, PRs, R1/Termux, device, stores, or protected effects.
 
 All other M0 gates remain unchanged: P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
+
+
+---
+
+## DELTA POST-CHECKPOINT — P01-G CLAUDE FINAL REVIEW / V3 CANDIDATE (2026-12-19)
+
+Informe canónico:
+`NEXO_NCS/RESEARCH/P01G_CLAUDE_FINAL_REVIEW_ADJUDICATION_2026-12-19.md`.
+
+Claude cerró su respuesta de revisión focalizada con **APPROVE WITH CONDITIONS**, solo como candidato a revisión humana. No se autorizó aplicar v3.
+
+### Resultado que debe heredarse
+- Base verificada según Claude: commit `1115722a64763d839bab1e8477fae4a639d715ef`, guard blob `34b4705e52f020ab88898d1d3d91e29cc98ab07d`; base original `50005dff076a56edb4a92fdf3233b2ba8341d954`, blob `9deb79f49ba9cb6950c7a544406342b530cb9fd3`. La diferencia es entre snapshots, no una discrepancia pendiente.
+- Falso positivo `...process.env`: RESOLVED en variante/v3 con ajuste de `isProperty()`; `f(...process)` sigue rechazado.
+- Evasión real demostrada: `global["process"]["mainModule"]["require"]("./private.cjs")` cargó módulo en Node, mientras el escáner original no la veía. v3 incluye `global` como raíz y trata claves computadas sensibles; Claude reporta la evasión detectada/rechazada.
+- Backslash de `src/main.js` línea 371: código ejecutable inválido preexistente; rechazo del lexer legítimo. No modificar ese archivo dentro de P01-G.
+- `process.mainModule.require("./x")`: arista literal `["./x"]`; formas no literales focalizadas se rechazan.
+- `obj.require("./missing")`: falso positivo fail-closed de `specifiers()`, UNRESOLVED.
+- R1–R4: UNRESOLVED. `window/self/this`, constructor/reflexión/VM y `child_process`: BLOCKED / fuera de alcance.
+
+### Evidencia reportada y límites
+- Test individual guard v3 en scratchpad: PASS reportado (`TEST_EXIT=0`).
+- 34 sondeos: 33 coinciden; `global.eval` se rechaza intencionalmente.
+- Barrido de 50 archivos: 0 marcados.
+- SHA-256 temporal v3: `af1bca7341e3d0fafdd6bf156627cb6b245562e931ffe11d436116e60d1b2bcf`; blob Git temporal reportado: `86c7ad3078da32b11191db804997a51760c8e6ab`. No está demostrado que el artefacto exista en GitHub.
+- `npm test): NO EJECUTADO. CI exact-SHA: NO VERIFICADA.
+- No hubo cambios de código, tests, workflows, ramas ni commits de implementación durante la revisión reportada.
+
+### Estado y siguiente paso
+P01-G OPEN; M0 INCOMPLETE; commit `1115722` REJECT; v3 candidata, no aplicada; autorización de código NO CONCEDIDA. Solo se autorizó la preservación documental.
+
+Antes de cualquier aplicación: decidir/documentar R1–R4 y el falso positivo de `specifiers()`; ejecutar `npm test) completo en limpio; CI exact-SHA mediante ruta ya autorizada; decisión separada para `src/main.js). No crear rama de corrección ni commit de código todavía.
+
+**No repetir:** reconciliación de blobs `34b4705` / `9deb79f`, los sondeos ya reportados, la demostración Node de la evasión `global[...]`, la localización del backslash ni la prueba literal de `process.mainModule.require("./x")`, salvo que aparezca un delta verificable o se autorice una validación nueva.
