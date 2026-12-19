@@ -5873,7 +5873,7 @@ Claude emitió **APPROVE WITH CONDITIONS** únicamente para que el parche v3 pas
 - 34 sondeos: 33 coinciden; cambio intencional `global.eval`.
 - Barrido de 50 archivos: 0 marcados.
 - Evasión global demostrada en Node y detectada por v3, según informe.
-- `npm test) completo: NO EJECUTADO.
+- `npm test` completo: NO EJECUTADO.
 - CI exact-SHA: NO VERIFICADA.
 - Artefacto v3 temporal reportado: SHA-256 `af1bca7341e3d0fafdd6bf156627cb6b245562e931ffe11d436116e60d1b2bcf`; blob Git `86c7ad3078da32b11191db804997a51760c8e6ab`. No afirmar que ese blob está publicado en esta rama.
 
@@ -5885,4 +5885,4 @@ Claude emitió **APPROVE WITH CONDITIONS** únicamente para que el parche v3 pas
 - Autorización de código: NO CONCEDIDA.
 - Esta actualización es documental y no cambia runtime, tests, workflows, branches protegidas, CI, R1/Termux, dispositivo ni stores.
 
-**Siguiente frontera:** antes de autorizar cualquier aplicación, resolver/documentar R1–R4 y el falso positivo de `specifiers()`, ejecutar `npm test) completo en limpio y obtener CI exact-SHA por ruta ya autorizada. La corrección de `src/main.js` requiere decisión independiente. No crear aún rama de corrección ni commit de código.
+**Siguiente frontera:** antes de autorizar cualquier aplicación, resolver/documentar R1–R4 y el falso positivo de `specifiers()`, ejecutar `npm test` completo en limpio y obtener CI exact-SHA por ruta ya autorizada. La corrección de `src/main.js` requiere decisión independiente. No crear aún rama de corrección ni commit de código.
