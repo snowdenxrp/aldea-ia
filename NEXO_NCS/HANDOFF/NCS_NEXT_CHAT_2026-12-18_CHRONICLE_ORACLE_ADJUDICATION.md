@@ -91,3 +91,18 @@ Se creó el plan acotado de asignación en `NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEW
 
 Las instrucciones son de investigación, no de implementación. Las IAs externas no tienen autoridad de proyecto ni permiso para cambiar ramas, código, CI, dispositivo, R1/Termux o stores. Ningún gate cambia por asignar trabajo. M0 permanece INCOMPLETE, con `authorization: NOT_EVALUATED`, protected effects STOP y UNKNOWN-STOP.
 
+
+## 9. Qwen — revisión inicialmente bloqueada y paquete verificado (2026-12-18)
+
+Qwen informó correctamente que no tenía acceso al repositorio y se detuvo sin emitir un juicio técnico. Su estado fue `AUDITORÍA BLOQUEADA — OBJETO DE REVISIÓN NO DISPONIBLE`; no constituye PASS, FAIL ni hallazgo sobre el test.
+
+El propietario recuperó el objeto directamente de GitHub y verificó:
+- Rama `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`, HEAD de referencia `063016411fe233f30892577b28fb886a10669efa`.
+- `tests/nexo/chronicle-store.test.mjs`: blob `cef642f262b4456f2a3c39626781ba359c611650`, coincide con el objetivo.
+- Handoff: blob `f166b377a94e8ec086bdabdb8f0200e2b0585064`.
+- `src/nexo/core/chronicle-store.mjs`: blob `59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a`; `loadCurrent()` llama a `readDocument(fsModule, filePath)` (líneas 234–237).
+
+Se creó el paquete de revisión con el extracto literal del test líneas 595–655, el contrato relevante, la implementación de lectura persistida y las anclas:
+`NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEWS/COORDINATION/QWEN_CHRONICLE_REVIEW_PACKET_2026-12-18.md`.
+
+Aclaración para la revisión: el uso de `[].includes(value)` con un array literal de dos códigos exactos es una comprobación de pertenencia a conjunto cerrado; no debe considerarse un ensanchamiento por sí mismo. La conclusión de Qwen sigue pendiente. No se ejecutó el test ni cambió su estado `IMPLEMENTED / NOT TEST-VERIFIED`. No hay promoción de gates; M0 permanece INCOMPLETE.
