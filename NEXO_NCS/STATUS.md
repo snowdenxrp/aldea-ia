@@ -5823,3 +5823,20 @@ El nuevo handoff se crea como checkpoint documental. No autoriza cambios de cód
 **Disposición:** P01-G OPEN; candidato UNVERIFIED. El finding debe resolverse o excluirse explícitamente mediante adjudicación de alcance antes de aceptar el guard. Se requiere revisión independiente del diff exacto y validación ejecutable en Codespace/CI después de cualquier cambio.
 
 **Gates sin promoción:** P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+
+## DELTA — P01-G FAIL-CLOSED INDIRECT LOADER CANDIDATE IMPLEMENTED (2026-12-19)
+
+Owner authorization received for a bounded fail-closed policy covering indirect/dynamic loader forms. Implementation published only in the isolated candidate branch.
+
+- Branch: ncs-m0-p01g-regex-context-fix-candidate-2026-12-12
+- Code commit: 1115722a64763d839bab1e8477fae4a639d715ef
+- Guard path: tests/nexo/p01g-continuity-no-bypass-guard.test.mjs
+- Current guard blob: 34b4705e52f020ab88898d1d3d91e29cc98ab07d
+- Added rejection for aliasable bare references to require/createRequire/eval/Function, computed module/globalThis/process.mainModule access, optional-chain computed access, and module/globalThis/process object aliases. Direct literal require/import calls remain represented as graph edges. Added targeted fixtures and a positive literal module.require edge fixture.
+- GitHub read-back is required and was subsequently checked; no runtime execution is implied by publication.
+- No node --check, guard execution, npm test, base-vs-candidate regression, or CI has run against this candidate. Status is CODE-PUBLISHED / NOT TEST-VERIFIED.
+- Residual limit: lexical scanning does not prove absence of every arbitrary alias, reflective path, VM API, or code-generation wrapper. Do not claim complete dynamic-loader coverage. Any unresolved mechanism remains UNKNOWN/fail-closed; if broader coverage is required, evaluate AST/binding-aware analysis separately.
+- Claude review requested as the next independent gate on exact diff base 50005dff076a56edb4a92fdf3233b2ba8341d954 → 1115722a64763d839bab1e8477fae4a639d715ef, guard blob 34b4705e52f020ab88898d1d3d91e29cc98ab07d. No review received yet.
+
+**Disposition:** P01-G OPEN; candidate NOT TEST-VERIFIED. Next action: independent exact-diff review, followed by isolated node --check, focused guard, npm test, base-vs-candidate regression and authorized exact-SHA CI. Do not alter workflow triggers, main, PRs or protected environments.
