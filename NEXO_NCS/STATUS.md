@@ -5726,3 +5726,42 @@ Registro detallado: `NEXO_NCS/RESEARCH/CHRONICLE_D2/2026-12-18/VALIDACION_DIRECT
 **No promoción de gates:** P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
 
 **No repetición:** no repetir esta ejecución, D1 ni D2 mientras los blobs/condiciones relevantes no cambien. CI exact-SHA y `npm test` no se ejecutaron.
+
+
+---
+
+## DELTA — DEEPSEEK P07-C B2/B3 INCREMENTAL REVIEW: NO DELTA (2026-12-19)
+
+DeepSeek entregó una revisión adversarial incremental basada exclusivamente en la evidencia suministrada; no tuvo acceso al repositorio y no ejecutó código, tests, syscalls ni experimentos.
+
+Informe preservado:
+`NEXO_NCS/RESEARCH/CHRONICLE_D2/2026-12-19/DEEPSEEK_P07C_NO_DELTA_ADJUDICATION_2026-12-19.md`
+- Commit de creación: `97b1c53600e0cbf09c8d63622b602b49214ab570`.
+- Blob confirmado por read-back: `73ea3d10494f25588c59c3698b4649df7cee7807`.
+
+### Resultado
+
+**NO DELTA — NO REOPEN.**
+
+No se aportó caller, transición, superficie, dependencia, prueba, SHA ni blob nuevo que altere las conclusiones anteriores. La confianza es alta respecto de la evidencia suministrada y media-baja respecto de una afirmación global de ausencia fuera de ella, porque el revisor no tuvo acceso al repositorio.
+
+### B2 / O4
+
+Sin impacto. No se demuestra vinculación APP-OWNER, identidad exacta del objeto, rol/lifecycle, observabilidad en el seam destructivo ni oráculo que distinga original y sustituto en el instante de `rm`. La comparación previa de token/path/serialización no satisface por sí sola esta obligación.
+
+### B3 / O1, O2, O5
+
+Sin impacto. El `lockReleaseFailures` Set es local al proceso y no constituye estado durable. Edad, PID, proceso terminado o lock ausente no prueban compromiso durable previo de non-AVAILABLE, supervivencia a crash ni descubrimiento independiente. No se identificó mecanismo implementado que satisfaga B3.
+
+No se demostró una ruta concreta de readmisión automática; tampoco debe afirmarse una sin evidencia.
+
+### Evidencia mínima pendiente
+
+- B2: APP-OWNER, identidad exacta, rol/lifecycle y observabilidad/oráculo en el seam destructivo real.
+- B3: compromiso durable previo, supervivencia a terminación/crash, lectura independiente, STOP/UNKNOWN ante ausencia/corrupción/sustitución/lectura incierta, no recreación silenciosa de AVAILABLE y restauración solo por reclasificación manual O6.
+
+### Límites y estado
+
+El resultado es negativo y acotado a la evidencia suministrada; no demuestra ausencia global en el repositorio. No autoriza selección de mecanismo ni implementación. No repetir D1/D2 ni la matriz O1–O9 por este resultado.
+
+Gates sin cambio: P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
