@@ -233,3 +233,23 @@ Each negative ordinary-property fixture must prove both absence of a graph edge 
 ### 8. Readiness gate
 
 The specification is implementation-ready only when the exact token sequences for ordinary dot, optional chain, computed bracket, call opener, argument, and closing delimiter are mapped against the actual tokenizer output; all existing alias fixtures are accounted for; and every matrix row has an unambiguous expected result. After that, implementation still requires explicit authorization, followed by focused tests, full relevant test suite, exact-SHA CI, and independent review. Until those occur: P01-G OPEN; M0 INCOMPLETE.
+
+
+## Exact tokenizer representation and confirmed consumer disagreement
+
+A second static pass over the exact published guard blob `34b4705e52f020ab88898d1d3d91e29cc98ab07d` confirms the token-level details that the future classifier must use:
+
+- The tokenizer emits punctuation one character at a time. Optional chaining `?.` is therefore two punctuation tokens: `?` followed by `.`; computed access uses `[` and `]`; calls use `(` and `)`.
+- Whitespace and comments are discarded as trivia. A block comment containing a line terminator sets `lineBreakBefore` for the next emitted token. A line comment also leaves a line-break boundary. The classifier can use adjacent token indices for member chains, but must not treat source offsets as contiguous.
+- Identifier tokens carry exact identifier spelling; strings, regex literals, and template raw segments have distinct token types. Template substitutions are recursively emitted as executable tokens.
+- The existing `hasComputedLoader()` local `isProperty` recognizes both `.` and the token triple `?`, `.`, identifier. This is a useful existing primitive, but it is not sufficient by itself to validate a complete root chain.
+
+The exact current consumer mismatch is now explicit:
+1. `specifiers()` does not test whether `require` is a property before recording a literal `require(...)` edge. It therefore records an edge for `obj.require("./x")`, and likewise for the exact-root/prefixed ambiguity.
+2. `specifiers()` does not test whether `import` is a property before recording a literal dynamic-call edge. It can record an edge for `obj.import("./x")` and `obj?.import("./x")`. Its special-case for a following dot only handles `import.meta` by syntax shape, not general member context.
+3. `hasComputedLoader()` treats any `require(target)` as computed even when `require` is a property on an ordinary receiver; this can reject `obj.require(target)`.
+4. `hasComputedLoader()` treats any `import(target)` as computed even when `import` is a property on an ordinary receiver; this can reject `obj.import(target)` and `obj?.import(target)`.
+5. Its `require` reference branch rejects property references broadly, so `obj.require` can be rejected even though it is not an exact-root loader reference.
+6. The token scan sees `module` and `process` occurrences by spelling without validating the left edge of their chains. Therefore exact-root and prefixed-suffix cases must be classified separately; a suffix match is insufficient.
+
+This confirms that the minimal fix cannot be a one-line `isProperty` check in only one consumer. The same root-aware classifier must be used by both consumers, and the test matrix must assert their joint behavior.
