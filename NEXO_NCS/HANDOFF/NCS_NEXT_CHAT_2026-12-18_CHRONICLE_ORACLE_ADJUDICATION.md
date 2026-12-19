@@ -79,3 +79,15 @@ El propietario autorizó expresamente implementar la corrección mínima del or�
 No se modificó runtime, `package.json`, workflows, `main`, PR #110/#111, R1/Termux, dispositivo ni stores reales. Snow sigue siendo evaluador externo sin autoridad de proyecto. P01-G permanece OPEN / CANDIDATE UNVERIFIED y NCS M0 permanece INCOMPLETE; ningún gate se promueve.
 
 **Siguiente acción única:** solicitar autorización específica para ejecutar la validación acotada del test Chronicle modificado (sin repetir D1/D2 ni ejecutar la suite completa salvo autorización separada).
+
+
+## 8. Delta — coordinación de IAs externas (2026-12-18)
+
+Se creó el plan acotado de asignación en `NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEWS/COORDINATION/NCS_M0_EXTERNAL_AI_WORK_ALLOCATION_2026-12-18.md`. Asignaciones propuestas:
+- Qwen: revisión independiente, read-only, del oráculo Chronicle corregido (test blob `cef642f262b4456f2a3c39626781ba359c611650`); no ejecutar tests ni repetir D1/D2.
+- DeepSeek: búsqueda exclusivamente de delta adversarial nuevo para P07-C B2/B3; no rehacer arquitectura de filesystem ni repetir hallazgos anteriores. Si no hay evidencia nueva ligada a SHA/blob: `NO DELTA — NO REOPEN`.
+- Snow: ya tiene la única ejecución directa del test Chronicle; resultado pendiente. No duplicar esa ejecución.
+- Gemini: no repetir D2/P03/P04/P05 ya cubiertos.
+
+Las instrucciones son de investigación, no de implementación. Las IAs externas no tienen autoridad de proyecto ni permiso para cambiar ramas, código, CI, dispositivo, R1/Termux o stores. Ningún gate cambia por asignar trabajo. M0 permanece INCOMPLETE, con `authorization: NOT_EVALUATED`, protected effects STOP y UNKNOWN-STOP.
+
