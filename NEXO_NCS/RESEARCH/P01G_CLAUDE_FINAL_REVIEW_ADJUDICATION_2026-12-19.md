@@ -231,7 +231,7 @@ Estas son observaciones del clon de Claude, no una verificación del estado de l
 1. Verificar que el archivo final coincida con SHA-256 `af1bca7341e3d0fafdd6bf156627cb6b245562e931ffe11d436116e60d1b2bcf`.
 2. Crear una rama desde `1115722a64763d839bab1e8477fae4a639d715ef`.
 3. Copiar el archivo final a `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs` y comparar con el parche.
-4. Ejecutar el test individual, después `npm test) completo y reportar resultados reales.
+4. Ejecutar el test individual, después `npm test` completo y reportar resultados reales.
 5. Antes de commit, decidir R1–R4 y el falso positivo de `specifiers()`; documentarlos en el contrato.
 6. Si en el futuro se autoriza un commit de implementación, Claude propuso el mensaje:
    `P01-G: harden process/global loader detection and align spread classification`
@@ -247,7 +247,7 @@ Ninguna de estas instrucciones constituye autorización actual.
 **Dictamen conservado:** APPROVE WITH CONDITIONS para que v3 pase a una fase posterior de revisión humana y autorización; NO APLICAR.
 
 Condiciones previas a cualquier autorización de incorporación:
-- ejecutar `npm test) completo en un entorno limpio y registrar resultado real;
+- ejecutar `npm test` completo en un entorno limpio y registrar resultado real;
 - decidir y documentar expresamente R1–R4;
 - decidir y documentar el falso positivo de `specifiers()`;
 - resolver por separado el defecto preexistente de `src/main.js`, sin incorporarlo automáticamente a P01-G;
@@ -258,7 +258,7 @@ Condiciones previas a cualquier autorización de incorporación:
 - Commit `1115722`: REJECT como candidato de implementación original.
 - Parche consolidado v3: candidato en revisión; no incorporado.
 - Test individual scratchpad: PASS reportado.
-- `npm test): no ejecutado.
+- `npm test`: no ejecutado.
 - CI exact-SHA: no verificada.
 - P01-G: OPEN.
 - M0: INCOMPLETE.
