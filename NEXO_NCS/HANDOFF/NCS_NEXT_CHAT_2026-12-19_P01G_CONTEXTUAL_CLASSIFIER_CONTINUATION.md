@@ -1,0 +1,130 @@
+# P01-G contextual classifier continuation — 2026-12-19
+
+## Purpose and authority boundary
+
+This document preserves the read-only continuation of the P01-G review. It records the exact remote anchor, the corrected defect classification, and the acceptance contract for a future minimal patch.
+
+**No implementation change is authorized by this document.** No runtime, test, workflow, branch topology, protected object, P07-C, Lúmina, M1, STEP 7, or device changes are authorized. This checkpoint is documentation only. P01-G remains OPEN; M0 remains INCOMPLETE.
+
+## Remote anchor verified before this checkpoint
+
+- Repository: `snowdenxrp/aldea-ia`
+- Branch: `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`
+- Branch HEAD before this documentation commit: `513c2e9886366ee57dfcb664d5c7255bff4efa01`
+- The branch endpoint was read directly; HEAD's parent is `7e65235d9cbc8af8272fbb6268f2707ed0490c24`.
+- Published guard path: `tests/nexo/p01g-continuity-no-bypass-guard.test.mjs`
+- Published guard blob read in this session: `34b4705e52f020ab88898d1d3d91e29cc98ab07d`
+- The fetched function bodies for `specifiers()` and `hasComputedLoader()` were from that published guard blob.
+- The Claude v3 proposal remains unincorporated. Its reported SHA-256 is `af1bca7341e3d0fafdd6bf156627cb6b245562e931ffe11d436116e60d1b2bcf`; its reported Git blob is `86c7ad3078da32b11191db804997a51760c8e6ab`. These are reported artifact identities, not proof that the temporary file is available or committed.
+
+## Corrected technical findings
+
+### Published guard (blob 34b4705...)
+
+1. `specifiers()` scans identifier tokens named `require` and `import` and records literal-call arguments without consistently checking whether the identifier is a property name. Thus ordinary methods such as `obj.require("./x")` and `obj.import("./x")` can create spurious graph edges.
+2. `hasComputedLoader()` treats `require(target)` and `import(target)` as opaque/computed loaders, but does not consistently distinguish ordinary object methods from loader roots. Therefore `obj.require(target)` and `obj.import(target)` can be false-positive rejections.
+3. The published guard permits ordinary property access `obj.process.env` because the `process` token is followed by a dot; it rejects `obj.process()` because that token is followed by a call rather than a dot. Do not conflate these two cases.
+4. `module.require("./literal-private.mjs")` is explicitly expected to be statically enumerable in the published tests.
+5. The published guard's process-root check is nominal and does not validate that a `process.mainModule.require` chain is rooted directly at the identifier `process`. A prefixed chain such as `foo.process.mainModule.require("./x")` can be misclassified by the loose identifier scan.
+6. These are static code-reading findings against the published blob; no new runtime test or exploit execution was performed in this continuation.
+
+### Claude v3 proposal (not incorporated)
+
+1. v3's `specifiers()` is unchanged, so the ordinary-method false graph edges remain.
+2. v3 adds `global` to sensitive roots and addresses the demonstrated `global["process"]["mainModule"]["require"](...)` bypass. That prior demonstration is already documented and must not be repeated without new evidence.
+3. v3 improves property/spread discrimination for `module` and `globalThis`.
+4. v3's process handling is broader/inconsistent: it can reject property occurrences such as `obj.process.env` merely because `process` is a property. This is a precision defect, not evidence that the ordinary property is a loader.
+5. The v3 ordinary-method graph issue and its process-property precision issue are distinct from the original demonstrated global-computed-root bypass.
+
+## Required shared classification contract
+
+The future minimal correction should make `specifiers()` and `hasComputedLoader()` consume the same contextual classification result. It must not be a universal JavaScript parser and must not weaken existing fail-closed handling for recognized sensitive roots.
+
+### Recognized static loader forms
+
+- Bare direct CommonJS call: `require(...)`
+- Bare dynamic import operator: `import(...)`
+- Exact root chain: `module.require(...)`
+- Exact root chain: `process.mainModule.require(...)`
+
+The root must be the actual identifier at the beginning of the chain, not a property embedded in a longer chain. For example, `foo.module.require(...)` and `foo.process.mainModule.require(...)` are not equivalent to the recognized root chains.
+
+### Classification outcomes
+
+- Recognized loader + one complete literal argument: record exactly one graph edge.
+- Recognized loader + computed/non-literal argument: reject fail-closed; do not add a guessed edge.
+- Ordinary property method such as `obj.require(...)`, `obj.import(...)`, `obj.process(...)`, `obj.module(...)`, or `obj.globalThis(...)`: neither create a loader edge nor trigger a loader rejection solely because of the property name.
+- A property access that is not a call must not be reinterpreted as a loader call.
+- Preserve independent sensitive-root checks for aliases, computed access, dynamic evaluators, loader factories, and the previously demonstrated global-root pattern.
+- Static `import ... from` and `export ... from` declarations retain their existing separate handling.
+
+### Optional chaining and computed intermediates
+
+Do not silently normalize optional-chain or computed-intermediate forms into one of the exact recognized chains. They need explicit fail-closed behavior where they touch a recognized sensitive root or loader member. Ordinary unrelated object methods remain ordinary methods.
+
+Acceptance fixtures must distinguish at least:
+- `module?.require("./x")`
+- `module?.["require"]("./x")`
+- `process?.mainModule.require("./x")`
+- `process["mainModule"]["require"]("./x")`
+- `foo.module.require("./x")`
+- `foo.process.mainModule.require("./x")`
+
+No blanket rule should reject every optional-chain property in the source; rejection must be tied to the recognized sensitive-root context.
+
+## Acceptance matrix for the minimal future patch
+
+| Input class | Expected graph behavior | Expected loader decision |
+|---|---|---|
+| `require("./x")` | one edge | allow |
+| `import("./x")` | one edge | allow |
+| `module.require("./x")` | one edge | allow |
+| `process.mainModule.require("./x")` | one edge | allow |
+| `require(target)` | no edge | reject |
+| `import(target)` | no edge | reject |
+| `module.require(target)` | no edge | reject |
+| `process.mainModule.require(target)` | no edge | reject |
+| `obj.require("./x")` | no edge | do not reject solely by name |
+| `obj.import("./x")` | no edge | do not reject solely by name |
+| `obj.require(target)` | no edge | do not reject solely by name |
+| `obj.import(target)` | no edge | do not reject solely by name |
+| `obj.process()` | no edge | do not reject solely by name |
+| `obj.process.env` | no edge | do not reject solely by name |
+| `obj.module()` / `obj.globalThis()` | no edge | do not reject solely by name |
+| `foo.module.require("./x")` | no root edge | not accepted as exact module root |
+| `foo.process.mainModule.require("./x")` | no root edge | not accepted as exact process root |
+| recognized root with optional/computed intermediate | no guessed edge | explicit fail-closed |
+| bare/computed aliases of sensitive roots | no guessed edge | preserve existing fail-closed controls |
+
+Regression fixtures must also retain comments, line breaks, template interpolations, nested templates, regex/division contexts, spread, static import/export, `eval`, `Function`, and `createRequire` coverage. Do not alter the latter controls without a separate demonstrated counterexample.
+
+## Out-of-scope / unresolved
+
+- R1–R4 remain unresolved limitations, not solved.
+- `window`, `self`, and `this` as evaluator roots remain contract decisions.
+- `.constructor`, `module.constructor._load`, `process.binding`, `process.dlopen`, `process.getBuiltinModule`, and `vm` remain outside the current bounded contract.
+- `child_process` requires a separate allowlist decision because legitimate use exists in `scripts/nexo.mjs`.
+- Do not widen P01-G into a general-purpose JavaScript parser or static analyzer.
+
+## Work not to repeat without a verified delta
+
+- Reconciliation of the historical guard blobs `34b4705...` and `9deb79f...`.
+- The demonstrated `global["process"]["mainModule"]["require"]` bypass.
+- Spread-tokenizer analysis and existing literal `process.mainModule.require("./x")` fixture.
+- Claude's independent v3 review and previously reported probe results.
+- The unrelated pre-existing `src/main.js` backslash-n syntax issue.
+- Do not claim full test-suite execution, exact-SHA CI verification, P01-G closure, or M0 closure.
+
+## Next permitted action
+
+Continue read-only specification work and verify any new claim against the exact published guard blob or the preserved v3 diff. Once the acceptance contract is stable, prepare a minimal proposed delta for review. Any implementation, test modification, branch creation, commit/push of code, workflow change, or CI run requires separate explicit authorization.
+
+## Status
+
+- P01-G: OPEN.
+- M0: INCOMPLETE.
+- P07-C: UNKNOWN/BLOCKING.
+- P05: OPEN (P05-C policy ratified; no closure).
+- P09: OPEN/UNKNOWN.
+- O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending.
+- This checkpoint records analysis only; it is not implementation or validation evidence.
