@@ -5765,3 +5765,27 @@ No se demostró una ruta concreta de readmisión automática; tampoco debe afirm
 El resultado es negativo y acotado a la evidencia suministrada; no demuestra ausencia global en el repositorio. No autoriza selección de mecanismo ni implementación. No repetir D1/D2 ni la matriz O1–O9 por este resultado.
 
 Gates sin cambio: P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+
+## DELTA — QWEN CHRONICLE ORACLE: SIN HALLAZGO CON RECONCILIACIÓN DE PROCEDENCIA (2026-12-19)
+
+Dictamen preservado:
+`NEXO_NCS/RESEARCH/CHRONICLE_D2/2026-12-19/QWEN_CHRONICLE_ORACLE_ADJUDICATION_2026-12-19.md`
+- Commit de creación: `14e56b93ebb97b005f72f802d08e4ff713a3e2d9`.
+- El dictamen identifica el test `tests/nexo/chronicle-store.test.mjs`, blob `cef642f262b4456f2a3c39626781ba359c611650`, snapshot `53a145c8fac2771deb0358f71be83570c902940e` y commit de implementación `f7f7fbb8deab5a38dfcdbc83cc2ca56482f7be61`.
+
+### Reconciliación de procedencia y anclas
+
+Qwen confirma que sí realizó revisión estática efectiva del material literal aportado (incluido el bloque 595–655 y el contrato), pero **no leyó ni verificó independientemente el blob en GitHub**. El vínculo entre extractos y blob fue atestación del solicitante; corregir cualquier afirmación de que Qwen verificó directamente el hash.
+
+El análisis del lado del test se transfiere por identidad del blob del test. Las premisas del lado de implementación no se transfieren al commit `f7f7fbb8…`, porque no se aportaron blobs de fuente correspondientes. En particular, los límites `chronicleEntryBytes = 262144` y `chronicleDocumentBytes = 33554432` proceden de un blob previo de `resource-limits.mjs` que no fue reatestiguado bajo ese commit. La revisión también identifica extractos omitidos que fueron tomados del material numerado previo por identidad de blob.
+
+### Resultado acotado
+
+**SIN HALLAZGO** contra la lógica del oráculo del test blob `cef642f…` y el contrato F.1–F.5. Qwen considera demostradas P1, P2, P4 y P5; P3 queda condicionada a la atestación de que `readDocument` relee el archivo persistido. No demuestra defectos en el bloque examinado.
+
+Persisten límites/riesgos no demostrados: vínculo de las fuentes de implementación al commit `f7f7fbb…`, emisión runtime del código de timeout, semántica de replay/deduplicación, solapamiento real del lock, integridad de las 126 entradas base, cola catch/finally posterior al extracto, y otros puntos R1–R8. El dictamen no es PASS global, no valida implementación ni CI y no cierra P01-G, P07-C ni M0.
+
+Qwen no ejecutó código/tests ni modificó archivos. No repetir D1/D2 ni la ejecución directa del test sin delta de blob/condiciones. La ejecución única reportada por Snow en SHA `53a145c8…` permanece como evidencia separada y acotada; no equivale a CI exact-SHA.
+
+Gates sin cambio: P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
