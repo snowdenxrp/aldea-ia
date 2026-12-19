@@ -106,3 +106,28 @@ Se creó el paquete de revisión con el extracto literal del test líneas 595–
 `NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEWS/COORDINATION/QWEN_CHRONICLE_REVIEW_PACKET_2026-12-18.md`.
 
 Aclaración para la revisión: el uso de `[].includes(value)` con un array literal de dos códigos exactos es una comprobación de pertenencia a conjunto cerrado; no debe considerarse un ensanchamiento por sí mismo. La conclusión de Qwen sigue pendiente. No se ejecutó el test ni cambió su estado `IMPLEMENTED / NOT TEST-VERIFIED`. No hay promoción de gates; M0 permanece INCOMPLETE.
+
+
+## 10. Snow — ejecución directa del test Chronicle (2026-12-18)
+
+Snow reportó una única ejecución directa del test corregido, con anclas exactas:
+
+- Rama: `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`.
+- HEAD remoto y checkout desechable: `53a145c8fac2771deb0358f71be83570c902940e`.
+- Test `tests/nexo/chronicle-store.test.mjs`, blob `cef642f262b4456f2a3c39626781ba359c611650`.
+- Clon desechable en `/tmp`, Node.js `v24.22.1`; sin instalación de dependencias ni modificaciones.
+- Único comando: `node tests/nexo/chronicle-store.test.mjs`.
+- Una ejecución; duración aproximada 3,1 s; exit code `0`.
+- Salida completa: `Nexo Chronicle store contract tests passed`.
+
+No ejecutó `npm test), D1, D2 ni otros experimentos; no cambió ramas/commits, no tocó R1/Termux/dispositivo ni stores reales. No hubo CI.
+
+**Adjudicación:** test directo **PASS reportado / EXECUTION VERIFIED** únicamente para el SHA, blob, comando y entorno indicados. Es evidencia reportada por Snow; no se eleva a CI exact-SHA ni a suite completa. El blob del test fue recuperado y verificado por read-back desde GitHub en esta sesión.
+
+Registro detallado: `NEXO_NCS/RESEARCH/CHRONICLE_D2/2026-12-18/VALIDACION_DIRECTA_ORACULO_CHRONICLE_2026-12-18.md`.
+
+Qwen permanece como auditoría estática `SIN HALLAZGO` del fragmento 595–655, con P3 condicionada a `readDocument()` y límites R1–R8; la ejecución no convierte su dictamen en PASS global ni demuestra por sí sola el mecanismo interno del lock.
+
+**Estado sin promoción:** P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+**No repetir:** no volver a ejecutar este test, D1 o D2 mientras el blob y las condiciones relevantes permanezcan iguales. No duplicar con otro agente. CI exact-SHA y `npm test` no fueron ejecutados.
