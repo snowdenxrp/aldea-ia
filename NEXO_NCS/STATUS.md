@@ -5709,3 +5709,20 @@ El test ahora exige exactamente un append concurrente `committed` y uno `blocked
 **Sin cambios:** runtime, package scripts, workflows, `main`, PR #110/#111, R1/Termux, dispositivo y stores reales. Snow sigue siendo evaluador externo, no autoridad. P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; gates sin promoción; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
 
 **Siguiente acción única:** obtener autorización específica para ejecutar la validación acotada del test Chronicle modificado; no lanzar la suite completa por inferencia.
+
+
+## DELTA — EJECUCIÓN DIRECTA DEL TEST CHRONICLE (2026-12-18)
+
+Snow reportó una única ejecución del test corregido con HEAD remoto/checkout exacto `53a145c8fac2771deb0358f71be83570c902940e`, rama `ncs-m0-p01g-regex-context-fix-candidate-2026-12-12`, archivo `tests/nexo/chronicle-store.test.mjs`, blob `cef642f262b4456f2a3c39626781ba359c611650`. Entorno: clon desechable en `/tmp`, Node.js `v24.22.1`, sin instalar dependencias ni modificar archivos.
+
+Comando único: `node tests/nexo/chronicle-store.test.mjs`; una ejecución; ~3,1 s; exit code `0`; salida completa: `Nexo Chronicle store contract tests passed`.
+
+No se ejecutó `npm test), D1, D2 ni otros experimentos; no hubo cambios de rama/commits, ni contacto con R1/Termux/dispositivo o stores reales; no se ejecutó CI. La evidencia de ejecución se atribuye al informe de Snow. El blob del test fue recuperado por read-back de GitHub en esta sesión.
+
+**Adjudicación:** test directo **PASS reportado / EXECUTION VERIFIED** solo para SHA/blob/comando/entorno indicados. No es CI exact-SHA, no valida la suite completa y no demuestra por sí solo el mecanismo interno del lock. La auditoría estática Qwen sigue siendo `SIN HALLAZGO` en el alcance 595–655, con sus límites expresos; no se convierte en PASS global.
+
+Registro detallado: `NEXO_NCS/RESEARCH/CHRONICLE_D2/2026-12-18/VALIDACION_DIRECTA_ORACULO_CHRONICLE_2026-12-18.md`. Handoff actualizado: `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-12-18_CHRONICLE_ORACLE_ADJUDICATION.md`.
+
+**No promoción de gates:** P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+**No repetición:** no repetir esta ejecución, D1 ni D2 mientras los blobs/condiciones relevantes no cambien. CI exact-SHA y `npm test` no se ejecutaron.
