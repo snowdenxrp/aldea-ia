@@ -62,3 +62,20 @@ Snow es un agente externo/evaluador. Sus informes, instrucciones y recomendacion
 - **NCS M0 INCOMPLETE.**
 
 No se ha implementado el diff conceptual ni se ha autorizado modificar Chronicle/tests. Próxima decisión requerida: el propietario debe autorizar expresamente una modificación mínima del oráculo, una investigación separada, o dejarlo en pausa. Hasta entonces, solo documentación/preservación dentro de alcance.
+
+
+## 7. Delta posterior — corrección mínima del oráculo autorizada (2026-12-18)
+
+El propietario autorizó expresamente implementar la corrección mínima del oráculo Chronicle. Se modificó únicamente `tests/nexo/chronicle-store.test.mjs`:
+
+- Commit de implementación: `f7f7fbb8deab5a38dfcdbc83cc2ca56482f7be61`.
+- Blob anterior: `8e182932ae98ad40c3655f6be3bf5e0585bfac26`; blob nuevo: `cef642f262b4456f2a3c39626781ba359c611650`.
+- El resultado concurrente bloqueado acepta exclusivamente `NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED` o `NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT`; se siguen exigiendo exactamente un `committed` y un `blocked`.
+- La identidad de la operación comprometida se toma del resultado, y el documento persistido debe contener exactamente esa operación concurrente (una sola de las dos), con revisión 127 y 127 entradas.
+- El reintento secuencial de la operación no persistida sigue exigiendo `NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED` y bytes idénticos antes/después.
+
+**Límites de validación:** el cambio fue recuperado de GitHub y su diff remoto inspeccionado. No se ejecutaron tests, scripts, `node --check`, `npm test` ni CI en este paso. D1/D2 no se repitieron. La corrección está IMPLEMENTED / NOT TEST-VERIFIED; no declarar PASS ni atribuirla retrospectivamente al fallo histórico de `npm test`.
+
+No se modificó runtime, `package.json`, workflows, `main`, PR #110/#111, R1/Termux, dispositivo ni stores reales. Snow sigue siendo evaluador externo sin autoridad de proyecto. P01-G permanece OPEN / CANDIDATE UNVERIFIED y NCS M0 permanece INCOMPLETE; ningún gate se promueve.
+
+**Siguiente acción única:** solicitar autorización específica para ejecutar la validación acotada del test Chronicle modificado (sin repetir D1/D2 ni ejecutar la suite completa salvo autorización separada).
