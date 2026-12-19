@@ -1,3 +1,15 @@
+
+## DELTA — RECUPERACIÓN DE ACCESO PARA REVISIÓN QWEN (2026-12-18)
+
+Qwen se detuvo correctamente al no poder acceder al repositorio; no emitió juicio sobre el test. Se recuperó desde GitHub y verificó el blob esperado del test Chronicle: `cef642f262b4456f2a3c39626781ba359c611650`, en HEAD de referencia `063016411fe233f30892577b28fb886a10669efa`. Se preparó un paquete de revisión con extracto literal líneas 595–655, contrato del handoff y verificación de que `loadCurrent()` lee desde archivo:
+`NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEWS/COORDINATION/QWEN_CHRONICLE_REVIEW_PACKET_2026-12-18.md`.
+
+La revisión Qwen sigue PENDIENTE. No se ejecutó el test ni se cambió su estado: IMPLEMENTED / NOT TEST-VERIFIED. M0 sigue INCOMPLETE; ningún gate se promueve.
+
+Handoff: `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-12-18_CHRONICLE_ORACLE_ADJUDICATION.md`.
+
+---
+
 ## DELTA — COORDINACIÓN CONTROLADA DE IAs EXTERNAS (2026-12-18)
 
 Plan detallado: `NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEWS/COORDINATION/NCS_M0_EXTERNAL_AI_WORK_ALLOCATION_2026-12-18.md`.
