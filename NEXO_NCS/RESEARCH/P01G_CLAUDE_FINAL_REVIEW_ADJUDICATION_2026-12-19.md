@@ -266,3 +266,175 @@ Condiciones previas a cualquier autorización de incorporación:
 - Autorización documental: concedida para preservar este informe y actualizar STATUS/handoff.
 
 **Regla de continuidad:** no crear todavía rama de corrección ni commit de código. La prioridad es resolver los residuales y validar el candidato de forma reproducible, no conseguir únicamente que pase el test.
+
+
+## APÉNDICE A — DIFF V3 COMPLETO REPORTADO POR CLAUDE (NO APLICADO)
+
+El siguiente diff se conserva como evidencia documental exactamente en la forma entregada en la revisión. No es un cambio aplicado al repositorio.
+
+```diff
+--- a/tests/nexo/p01g-continuity-no-bypass-guard.test.mjs
++++ b/tests/nexo/p01g-continuity-no-bypass-guard.test.mjs
+@@ -211,6 +211,7 @@
+         push("id", source.slice(start, i), start, i);
+         continue;
+       }
++      if (c === "\\") throw new Error("unsupported backslash outside literals in product source");
+       push("punct", c, i, i + 1);
+       i++;
+     }
+@@ -280,53 +281,105 @@
+ 
+ function hasComputedLoader(source) {
+   const tokens = tokenize(source);
+-  const isProperty = index =>
+-    tokens[index - 1]?.value === "." ||
+-    (tokens[index - 1]?.value === "?" && tokens[index - 2]?.value === ".");
+-  const isLiteralCall = index =>
+-    tokens[index + 1]?.value === "(" &&
+-    tokens[index + 2]?.type === "string" &&
+-    tokens[index + 3]?.value === ")";
++  const v = i => tokens[i]?.value;
++  // A spread "..." is three "." tokens: it is not a member access.
++  const isProperty = index => (v(index - 1) === "." && v(index - 2) !== ".") || (v(index - 1) === "?" && v(index - 2) === ".");
++  const isLiteralCall = index => v(index + 1) === "(" && tokens[index + 2]?.type === "string" && v(index + 3) === ")";
++  const CONTROL = new Set(["if", "while", "for", "with", "switch", "catch"]);
++  // "global" is a Node alias of globalThis and must be a root.
++  const ROOTS = new Set(["process", "module", "globalThis", "global"]);
++  const SENSITIVE_KEYS = new Set(["mainModule", "require", "eval", "Function", "createRequire"]);
++
++  // Name-based taint: roots plus identifiers assigned from a root. Conservative
++  // over-approximation; it is not binding resolution.
++  const tainted = new Set(ROOTS);
++  for (let i = 0; i < tokens.length; i++) {
++    if (tokens[i].type === "id" && v(i + 1) === "=" && tokens[i + 2]?.type === "id" && ROOTS.has(v(i + 2))) {
++      tainted.add(tokens[i].value);
++    }
++  }
++
++  // Bare `process` is accepted only as a default parameter value:
++  // `function f(argv, io = process) {}` or `(io = process) => {}`.
++  const isDefaultParamValue = i => {
++    if (v(i - 1) !== "=" || tokens[i - 2]?.type !== "id") return false;
++    if (v(i + 1) !== ")" && v(i + 1) !== ",") return false;
++    let depth = 0, open = -1;
++    for (let j = i - 1; j >= 0; j--) {
++      if (v(j) === ")") depth++;
++      else if (v(j) === "(") { if (depth === 0) { open = j; break; } depth--; }
++    }
++    if (open < 0) return false;
++    let close = -1; depth = 0;
++    for (let j = open; j < tokens.length; j++) {
++      if (v(j) === "(") depth++;
++      else if (v(j) === ")") { depth--; if (depth === 0) { close = j; break; } }
++    }
++    if (close < 0) return false;
++    const arrow = v(close + 1) === "=" && v(close + 2) === ">";
++    if (v(close + 1) !== "{" && !arrow) return false;
++    return !(tokens[open - 1]?.type === "id" && CONTROL.has(v(open - 1)));
++  };
+ 
+   for (let i = 0; i < tokens.length; i++) {
+     const t = tokens[i];
++
++    // Computed member access on a loader-bearing root or alias: root[ ... ].
++    if (t.type === "punct" && t.value === "[" && tokens[i - 1]?.type === "id" &&
++        tainted.has(v(i - 1)) && !isProperty(i - 1)) {
++      const key = tokens[i + 1];
++      if (key?.type === "string" && v(i + 2) === "]") {
++        // A string key naming a root or sensitive member yields a loader-bearing value.
++        if (SENSITIVE_KEYS.has(key.value) || ROOTS.has(key.value)) return true;
++        continue;
++      }
++      return true; // non-literal computed key on a root or alias: STOP
++    }
++
++    // A literal loader call's result is an opaque object: a computed access on it
++    // (require("node:process")[k]) must fail closed like any other computed root.
++    if (t.type === "punct" && t.value === "[" && (v(i - 1) === ")" || v(i - 1) === "?") &&
++        (v(i - 1) === ")" ? i - 1 : i - 2) >= 0) {
++      const close = v(i - 1) === ")" ? i - 1 : i - 2;
++      if (v(close) === ")" && v(close - 2) === "(" && ["require", "import"].includes(v(close - 3)) &&
++          !isProperty(close - 3)) return true;
++    }
++
+     if (t.type !== "id") continue;
++    const isProp = isProperty(i);
+ 
+-    // A loader factory, dynamic-code evaluator, or Function constructor is
+-    // outside the statically enumerable module graph. Reject even a reference
+-    // that could be aliased and invoked later.
+     if (t.value === "createRequire" || t.value === "eval" || t.value === "Function") {
+-      if (!isProperty(i) || tokens[i - 2]?.value === "globalThis") return true;
++      if (!isProp || v(i - 2) === "globalThis" || v(i - 2) === "global") return true;
+     }
+ 
+     if (t.value === "import") {
+-      if (tokens[i + 1]?.value === "(" && !isLiteralCall(i)) return true;
++      if (v(i + 1) === "(" && !isLiteralCall(i)) return true;
+       continue;
+     }
+ 
+     if (t.value === "require") {
+-      // Literal direct calls are represented by specifiers(). A bare reference
+-      // may be aliased (const load = require; load(...)) and must fail closed.
+-      if (tokens[i + 1]?.value === "(") {
+-        if (!isLiteralCall(i)) return true;
+-      } else if (!isProperty(i)) {
+-        return true;
+-      } else if (tokens[i + 1]?.value !== "(") {
+-        // module.require passed around as a function is also an opaque loader.
+-        return true;
+-      }
++      if (v(i + 1) !== "(" || !isLiteralCall(i)) return true;
+     }
+ 
+-    // Aliasing loader-bearing globals makes subsequent uses opaque. Keep
+-    // ordinary module.foo / globalThis.foo / process.foo member access, but
+-    // reject bare aliases, optional-chain roots, and computed member access.
+-    if (t.value === "module" && tokens[i + 1]?.value !== ".") return true;
+-    if (t.value === "globalThis" && tokens[i + 1]?.value !== ".") return true;
+-    if (t.value === "process" && (
+-      tokens[i + 1]?.value !== "." ||
+-      (tokens[i + 2]?.value === "mainModule" &&
+-        (tokens[i + 3]?.value === "[" || tokens[i + 3]?.value === "?"))
+-    )) return true;
++    if (t.value === "mainModule") {
++      // Only the literal form process.mainModule.require("...") is representable.
++      const literal = isProp && v(i - 2) === "process" && !isProperty(i - 2) &&
++        v(i + 1) === "." && v(i + 2) === "require" && isLiteralCall(i + 2);
++      if (!literal) return true;
++      continue;
++    }
++
++    if (t.value === "process") {
++      if (isProp) return true;
++      if (v(i + 1) === "." ) continue;
++      if (!isDefaultParamValue(i)) return true;
++      continue;
++    }
++
++    if (t.value === "module" || t.value === "globalThis" || t.value === "global") {
++      if (isProp) continue;
++      if (v(i + 1) !== ".") return true;
++    }
+   }
+   return false;
+ }
+@@ -527,6 +580,13 @@
+   "literal module.require calls remain statically enumerable");
+ assert.deepEqual(specifiers('module.require("./literal-private.mjs")'), ["./literal-private.mjs"],
+   "literal module.require calls must remain represented in the import graph");
++// P01-G consolidated correction v3: spread is not a member access; "global" is a globalThis alias;
++// computed keys on roots and tainted aliases; computed access on literal loader results.
++const processCorrectionPositive = ["const p = process; p.mainModule.require(t)","const p = process; p.mainModule.require('./x')","f(process)","process['mainModule'].require(t)","const p = process; p['mainModule']","const p = process; p['main' + 'Module']","process?.mainModule.require(t)","process.mainModule?.require('./x')","process.mainModule[k].require(t)","process.mainModule.require(t)","function g(io = process) { io.mainModule.require(t) }","function g(io = process) { io[k] }","function g(io = process) { io['mainModule'] }","f(...process)","const a = [process];","if (process) x();","process /*x*/ .mainModule.require(t)","require('node:process')[k]","module.require(target)","module['require']('./x')","const mod = module; mod.require('./x')","const root = globalThis; root.require(t)","module?.['require']('./x')","eval('x')","new Function('return 1')","globalThis.eval('x')","require(target)","import(target)","const r = require; r('./x')","global['process']['mainModule']['require']('./x')","global['process']","const g = global; g['process']","x = {...global}","global","global.eval('x')","f(...module)","f(...globalThis)","f(...eval)","f(...process.mainModule.require(t))"];
++const processCorrectionNegative = ["async function f(argv, io = process) {}","const f = (io = process) => io.argv;","process.exitCode = await run(process.argv.slice(2));","const e = process.env.HOME;","const v = process.env[k];","process.mainModule.require('./x')","module.require('./literal-private.mjs')","object.eval('not a global evaluator')","import('./x.mjs')","require('./x.cjs')","const e = {...process.env}","const e = [...process.env]","f(...process.mainModule.require('./x'))"];
++for (const source of processCorrectionPositive) assert.equal(hasComputedLoader(source), true, "P01-G fixture must fail closed: " + source);
++for (const source of processCorrectionNegative) assert.equal(hasComputedLoader(source), false, "P01-G fixture must stay statically enumerable: " + source);
++assert.throws(() => hasComputedLoader(String.raw`\u0065val("import('./x.mjs')")`), /unsupported backslash outside literals/, "unicode-escaped identifiers must be rejected at the lexer");
+ const commentedLiteralLoaders = [
+   'import /* gap */ ("./a.mjs")',
+   'import // gap\\n ("./b.mjs")',
+```
+
+**Nota de fidelidad:** el bloque conserva el contenido del diff presentado en la conversación. El SHA-256/blob del archivo temporal se registran en el cuerpo principal. El artefacto no se instala ni se trata como fuente de código vigente.
