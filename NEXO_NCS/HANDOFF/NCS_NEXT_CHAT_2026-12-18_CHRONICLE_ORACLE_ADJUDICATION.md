@@ -155,3 +155,23 @@ La confianza es alta solo respecto de la evidencia suministrada y media-baja par
 **Evidencia mínima pendiente:** para B2, observabilidad real del seam destructivo y vínculo APP-OWNER/identidad/rol/lifecycle; para B3, compromiso durable previo, supervivencia a crash, observación independiente, STOP/UNKNOWN ante estados inciertos, prohibición de recreación silenciosa de AVAILABLE y restauración manual O6.
 
 No reabrir ni repetir D1/D2/O1–O9 por este resultado. No seleccionar mecanismo ni implementar. Gates sin cambio: P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+
+## 12. Qwen — adjudicación final del oráculo y corrección de procedencia (2026-12-19)
+
+Dictamen completo: `NEXO_NCS/RESEARCH/CHRONICLE_D2/2026-12-19/QWEN_CHRONICLE_ORACLE_ADJUDICATION_2026-12-19.md`.
+
+- Test: `tests/nexo/chronicle-store.test.mjs`, blob `cef642f262b4456f2a3c39626781ba359c611650`.
+- Snapshot: `53a145c8fac2771deb0358f71be83570c902940e`.
+- Commit de implementación: `f7f7fbb8deab5a38dfcdbc83cc2ca56482f7be61`.
+- Resultado literal: **SIN HALLAZGO**, solo para el oráculo del test contra F.1–F.5. No es PASS global.
+
+**Corrección de procedencia:** Qwen sí hizo revisión estática efectiva de fragmentos literales entregados, pero no verificó independientemente el blob en GitHub. La correspondencia entre material y blob fue atestada por el propietario. No afirmar que Qwen leyó o verificó directamente el hash.
+
+**Deriva de anclas:** el razonamiento del test se transfiere por identidad del blob del test; las premisas de implementación no se transfieren al commit `f7f7fbb…` porque no se aportaron blobs de fuente. Los límites de Chronicle usados en la aritmética procedían de un blob anterior de `resource-limits.mjs` no reatestiguado bajo ese commit.
+
+P1/P2/P4/P5 se consideran demostradas por Qwen; P3 queda bajo atestación de que `readDocument` relee desde disco. No se demostraron defectos del bloque. Persisten límites: implementación no anclada al commit nuevo, emisión runtime del código timeout, replay/deduplicación, solapamiento real del lock, integridad de entradas base, cola catch/finally fuera del extracto y otros riesgos R1–R8.
+
+Qwen no ejecutó código/tests ni modificó archivos. No repetir D1/D2 ni la ejecución directa del test mientras no cambien blobs/condiciones. La ejecución reportada por Snow sigue siendo independiente y limitada al SHA/entorno declarados; no es CI exact-SHA.
+
+Gates sin cambio: P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
