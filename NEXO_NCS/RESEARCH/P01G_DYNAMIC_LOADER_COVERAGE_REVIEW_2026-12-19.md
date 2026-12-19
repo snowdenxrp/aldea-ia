@@ -89,3 +89,27 @@ Agregar además controles positivos para las formas literales admitidas, y fixtu
 ## Siguiente paso
 
 Adjudicar el contrato de cobertura (si P01-G debe fallar cerrado ante estas formas) y luego implementar únicamente la detección acordada en la rama candidata. Tras el cambio: read-back del blob, revisión independiente del diff exacto, node --check, guard, npm test, comparación contra guard base y CI exact-SHA por una ruta autorizada. Hasta entonces: **P01-G OPEN / CANDIDATE UNVERIFIED**.
+
+
+## ADDENDUM — BOUNDED FAIL-CLOSED IMPLEMENTATION (2026-12-19)
+
+Owner authorization: explicit approval to incorporate a fail-closed policy for indirect/dynamic loaders into P01-G and prepare bounded fixtures/correction.
+
+### Implementation candidate
+- File changed: tests/nexo/p01g-continuity-no-bypass-guard.test.mjs.
+- Implementation commit: 1115722a64763d839bab1e8477fae4a639d715ef.
+- Current guard blob: 34b4705e52f020ab88898d1d3d91e29cc98ab07d.
+- The candidate now rejects bare/aliasable references to require, createRequire, eval and Function; computed access through module/globalThis; computed or aliased process roots; and computed process.mainModule access. Direct literal import()/require() calls remain represented by specifiers().
+- Added fixtures for module["require"], concatenated keys, bare require alias, module.require alias, eval string execution, Function constructor, globalThis computed access, process.mainModule computed access, optional-chain computed access, module/globalThis/process aliases, and preserved literal module.require edges. A control fixture ensures an ordinary object.eval method is not mistaken for the global evaluator.
+
+### Verification boundary
+- GitHub read-back confirmed the new blob and commit; this proves publication only.
+- No Node syntax check, guard execution, npm test, base-vs-candidate regression execution, or CI has run against this candidate.
+- This implementation is therefore CODE-PUBLISHED / NOT TEST-VERIFIED. Do not call it PASS or CI-VERIFIED.
+- The policy remains deliberately conservative. A lexical scanner cannot prove the absence of every arbitrary alias, reflective access, VM execution path, or code-generation wrapper. Such unresolved forms remain UNKNOWN and must not be silently treated as safe. If the P01-G contract demands complete alias resolution, an AST/binding-aware analysis is required and must be separately assessed before adding dependencies.
+
+### Required independent review packet for Claude
+Review only the exact guard diff from base SHA 50005dff076a56edb4a92fdf3233b2ba8341d954 to implementation commit 1115722a64763d839bab1e8477fae4a639d715ef, with guard blob 34b4705e52f020ab88898d1d3d91e29cc98ab07d. Do not modify files or push commits. Inspect false negatives, false positives, lexical/property context, optional chaining, aliases, eval/Function, module.require/process.mainModule/globalThis paths, and whether each new fixture actually exercises the intended branch. Identify any valid product source construct likely to be rejected. State precisely what cannot be proven by this scanner. Return findings with file/line, minimal counterexample, severity, and proposed bounded remediation. Do not claim execution or CI unless independently performed at this exact SHA.
+
+### Disposition
+P01-G remains OPEN / candidate NOT TEST-VERIFIED. Next: independent review of exact diff, then execute node --check, focused guard, full npm test, and base-vs-candidate regression in an isolated runtime. Obtain exact-SHA CI through an already authorized route; do not change workflow triggers or protected branches.
