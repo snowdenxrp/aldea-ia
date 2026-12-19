@@ -102,3 +102,33 @@ Reabrir solo si se identifica un SHA/blob relevante cambiado, evidencia nueva y 
 No iniciar otra auditoría Chronicle. Primero leer las fuentes canónicas y verificar HEAD/estado remoto. Después elegir únicamente la siguiente brecha M0 independiente que esté autorizada y que pueda resolverse con evidencia nueva, sin duplicar el trabajo anterior. Si no existe una tarea segura y bien delimitada, detenerse y pedir decisión al propietario.
 
 **Regla de continuidad:** conservar la cadena de evidencia, no convertir dictámenes acotados en cierres globales y no repetir trabajo ya verificado.
+
+
+## DELTA POST-CHECKPOINT — P01-G FAIL-CLOSED INDIRECT LOADER CANDIDATE (2026-12-19)
+
+Owner authorization: explicitly granted to incorporate a fail-closed policy for indirect/dynamic loaders into P01-G and prepare bounded fixtures/correction. Owner also authorized use of external AIs, including Claude, as reviewers; their outputs remain advisory and cannot expand scope or authority.
+
+### Implementation anchor
+- Isolated branch: ncs-m0-p01g-regex-context-fix-candidate-2026-12-12
+- Current branch HEAD after documentation updates: 4d68f5d340ea24c6cf468a3da1ea6ebbc521619b
+- Code implementation commit: 1115722a64763d839bab1e8477fae4a639d715ef
+- Guard: tests/nexo/p01g-continuity-no-bypass-guard.test.mjs
+- Current guard blob: 34b4705e52f020ab88898d1d3d91e29cc98ab07d
+- The guard now fails closed for aliasable bare references to require/createRequire/eval/Function; computed/optional-chain access through module and globalThis; process aliases and computed process.mainModule access. Direct literal import()/require() calls remain represented by specifiers().
+- Fixtures cover module["require"], concatenated keys, require/module.require aliases, eval, Function, globalThis/process/module computed access and aliases, optional-chain access, and literal module.require graph inclusion. An ordinary object.eval control remains allowed.
+- Implementation was made in two sequential code commits; the later code commit is 1115722a64763d839bab1e8477fae4a639d715ef. Current guard blob is the final source anchor.
+
+### Verification state — strict
+- GitHub read-back confirmed guard blob 34b4705e52f020ab88898d1d3d91e29cc98ab07d, research report blob 237cadf346797bdb2a8b774f8e78548a3f126e48, and STATUS blob e5d735ba12f7c02c1b3f98a080e35c4ce5aeccde.
+- No Node syntax check, focused guard execution, npm test, base-vs-candidate regression execution, or exact-SHA CI has been run against the updated candidate.
+- Therefore this is CODE-PUBLISHED / NOT TEST-VERIFIED. P01-G remains OPEN. Do not report PASS/CI-VERIFIED.
+- Lexical scanner residuals remain: arbitrary reflective indirection, nonstandard globals/wrappers, VM APIs, or alias patterns not explicitly modeled cannot be proven absent by these token rules. Unknown dynamic-code paths must remain blocked/UNKNOWN. If full alias resolution is required, assess AST/binding-aware parsing separately rather than growing an unbounded lexical heuristic.
+
+### Independent AI review
+- Plugin discovery in ChatGPT did not expose a Claude/Anthropic connector. No Claude review has been performed or received.
+- Review packet is embedded in NEXO_NCS/RESEARCH/P01G_DYNAMIC_LOADER_COVERAGE_REVIEW_2026-12-19.md. Give Claude the exact diff base 50005dff076a56edb4a92fdf3233b2ba8341d954 → code commit 1115722a64763d839bab1e8477fae4a639d715ef and final guard blob 34b4705e52f020ab88898d1d3d91e29cc98ab07d. Request review only; no edits/pushes.
+
+### Next action
+Obtain Claude's independent adversarial review of that exact diff. Then, in an isolated runtime with the exact branch tree, run node --check, focused guard, npm test, and a base-vs-candidate fixture regression. Obtain exact-SHA CI only through an already authorized route. Do not change workflow triggers, main, PRs, R1/Termux, device, stores, or protected effects.
+
+All other M0 gates remain unchanged: P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP; NCS M0 INCOMPLETE.
