@@ -128,3 +128,29 @@ Continue read-only specification work and verify any new claim against the exact
 - P09: OPEN/UNKNOWN.
 - O7 active; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 implementation pending.
 - This checkpoint records analysis only; it is not implementation or validation evidence.
+
+
+## Additional correction: loader references and alias preservation
+
+A shared classifier must distinguish a call from a loader reference that can escape and be invoked later. The ordinary-method exemption must not accidentally weaken the existing alias defense.
+
+Required contextual outcomes:
+
+- Bare `require` used as a value (not a property) remains opaque and fail-closed.
+- Exact-root `module.require` used as a value (not called immediately) remains opaque and fail-closed; the existing fixture `const loader = module.require; loader("./private.mjs")` must continue to reject.
+- Exact-root `process.mainModule.require` used as a value must likewise be treated as an escaping sensitive loader reference and fail closed.
+- `obj.require` or `obj.import` used as an ordinary object member/method must not be rejected solely by spelling.
+- A property named `require` on an unrelated receiver must not be upgraded to a sensitive loader merely because the property is passed around.
+- Bare `module`, `globalThis`, and `process` alias protections remain independent of the method-name classifier. Do not weaken their existing fail-closed behavior.
+
+A useful internal classification vocabulary for the future implementation (conceptual, not code authorized for application):
+
+1. `ROOT_LOADER_LITERAL_CALL`
+2. `ROOT_LOADER_COMPUTED_CALL`
+3. `ROOT_LOADER_ESCAPING_REFERENCE`
+4. `ORDINARY_PROPERTY_CALL`
+5. `ORDINARY_PROPERTY_REFERENCE`
+6. `SENSITIVE_ROOT_ALIAS_OR_COMPUTED_ACCESS`
+7. `NOT_A_LOADER`
+
+Both graph extraction and rejection logic should consume the same classification result. The graph extractor records only `ROOT_LOADER_LITERAL_CALL`; the rejection logic rejects `ROOT_LOADER_COMPUTED_CALL`, `ROOT_LOADER_ESCAPING_REFERENCE`, and `SENSITIVE_ROOT_ALIAS_OR_COMPUTED_ACCESS`. Ordinary property outcomes must neither add edges nor cause rejection. This vocabulary is a design aid; final names and exact token boundaries remain subject to static review and regression fixtures.
