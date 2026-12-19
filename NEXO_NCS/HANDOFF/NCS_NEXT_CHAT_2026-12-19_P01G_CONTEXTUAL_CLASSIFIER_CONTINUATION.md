@@ -154,3 +154,82 @@ A useful internal classification vocabulary for the future implementation (conce
 7. `NOT_A_LOADER`
 
 Both graph extraction and rejection logic should consume the same classification result. The graph extractor records only `ROOT_LOADER_LITERAL_CALL`; the rejection logic rejects `ROOT_LOADER_COMPUTED_CALL`, `ROOT_LOADER_ESCAPING_REFERENCE`, and `SENSITIVE_ROOT_ALIAS_OR_COMPUTED_ACCESS`. Ordinary property outcomes must neither add edges nor cause rejection. This vocabulary is a design aid; final names and exact token boundaries remain subject to static review and regression fixtures.
+
+
+## Token-level decision procedure — tightened review draft
+
+This section turns the shared classification contract into a bounded procedure. It is still a design specification, not an implementation or authorization to alter the guard.
+
+### 1. Establish token context before classifying names
+
+For each identifier token at index `i`, first determine whether it is:
+- a bare identifier (not preceded by `.` or the token pair `?.`);
+- a property key/member name (preceded by `.` or `?.`);
+- inside executable code (including template substitutions), rather than template raw text, comments, strings, or regex literals.
+
+The scanner must use the tokenizer's token boundaries and trivia metadata; it must not reconstruct source with regexes or search raw substrings. Comments and line breaks are trivia for member-chain adjacency, but line-break metadata must remain available where JavaScript grammar makes it relevant.
+
+### 2. Recognize only complete root chains
+
+A candidate root chain is recognized from its left edge, not from a matching suffix:
+- `require`: bare identifier, followed immediately in token sequence by `(`.
+- `import`: bare identifier, followed by `(`, and not `import.meta`; static import declarations are handled by the separate static-from path.
+- `module.require`: bare `module`, then ordinary dot, then identifier `require`.
+- `process.mainModule.require`: bare `process`, then ordinary dot + `mainModule`, then ordinary dot + `require`.
+
+A candidate is not an exact root if its left edge is itself a property/member access, e.g. `foo.module.require` or `foo.process.mainModule.require`. Never classify by finding `module.require` or `process.mainModule.require` as a suffix.
+
+### 3. Distinguish invocation from reference escape
+
+After recognizing the complete loader expression:
+- If the next token is `(`, classify the expression as a call. A single string token followed by the matching immediate `)` is a literal call; all other argument shapes are computed/non-literal and fail closed.
+- If the expression is not immediately called, classify it as an escaping loader reference and fail closed. This preserves `const loader = require`, `const loader = module.require`, and `const loader = process.mainModule.require`.
+- A property expression whose receiver is not an exact sensitive root, such as `obj.require`, remains an ordinary property reference/call and is not rejected solely by spelling.
+
+The current bounded grammar does not prove arbitrary alias flow. It must preserve the existing explicit bare-root and exact-root reference protections without claiming to resolve general JavaScript bindings.
+
+### 4. Handle computed and optional access at the root boundary
+
+When a bare sensitive root is followed by a computed member access or optional-chain boundary in a loader-bearing path, do not reinterpret it as an ordinary method and do not guess a graph edge. Classify it as sensitive-root computed/optional access and fail closed. Required examples include:
+- `module["require"](...)`, `module?.require(...)`, `module?.["require"](...)`;
+- `process["mainModule"].require(...)`, `process?.mainModule.require(...)`, `process.mainModule["require"](...)`;
+- `global["process"]["mainModule"]["require"](...)` as an already-demonstrated regression that must remain rejected.
+
+Do not broaden this into a blanket rejection of optional chaining on unrelated receivers. `obj?.require(...)` and `obj?.import(...)` remain ordinary property operations unless another independently recognized sensitive root is present.
+
+For a computed/optional chain that touches a sensitive root but cannot be parsed unambiguously by the bounded token grammar, fail closed. Never convert it into a literal edge.
+
+### 5. Keep dynamic import separate from property names and static declarations
+
+- Bare `import("./x")` is a dynamic-import operator and may contribute a literal edge.
+- `obj.import("./x")` and `obj?.import("./x")` are ordinary method calls: no edge and no loader rejection solely by name.
+- `import.meta` is not a loader call.
+- Static `import ... from "./x"` and `export ... from "./x"` remain on their existing declaration scanner path. The dynamic-call classifier must not consume or reinterpret those declarations.
+- A bare dynamic `import(target)` is a computed loader and fails closed; a property call `obj.import(target)` does not.
+
+### 6. Single-source classification invariant
+
+The implementation, if separately authorized, should produce one classification result per relevant token position and have both consumers use it:
+- graph extraction records only `ROOT_LOADER_LITERAL_CALL`;
+- rejection logic rejects `ROOT_LOADER_COMPUTED_CALL`, `ROOT_LOADER_ESCAPING_REFERENCE`, and `SENSITIVE_ROOT_ALIAS_OR_COMPUTED_ACCESS`;
+- `ORDINARY_PROPERTY_CALL`, `ORDINARY_PROPERTY_REFERENCE`, and `NOT_A_LOADER` create no graph edge and no loader rejection.
+
+No independent name-only scan may remain in either consumer, because that would recreate the current disagreement between graph extraction and rejection.
+
+### 7. Minimum fixture matrix before calling the correction implementation-ready
+
+The future tests must assert both `specifiers(source)` and `hasComputedLoader(source)` for each applicable case, not just one side:
+- bare literal/computed `require` and `import`;
+- exact-root literal/computed `module.require` and `process.mainModule.require`;
+- bare and exact-root escaping references, including later alias invocation;
+- ordinary `obj.require`, `obj.import`, `obj.process`, `obj.module`, `obj.globalThis` as calls, references, literal arguments, and computed arguments;
+- prefixed suffixes `foo.module.require` and `foo.process.mainModule.require`;
+- optional/computed variants on both sensitive roots and unrelated receivers;
+- static import/export-from, `import.meta`, comments, newlines, template substitutions/nesting, spread, and the existing regex/division adversarial fixtures;
+- existing `eval`, `Function`, `createRequire`, `global` computed-root, and bare-root alias regressions unchanged.
+
+Each negative ordinary-property fixture must prove both absence of a graph edge and absence of a loader rejection. Each sensitive-root fixture must prove the expected fail-closed result. A test that checks only one consumer is insufficient.
+
+### 8. Readiness gate
+
+The specification is implementation-ready only when the exact token sequences for ordinary dot, optional chain, computed bracket, call opener, argument, and closing delimiter are mapped against the actual tokenizer output; all existing alias fixtures are accounted for; and every matrix row has an unambiguous expected result. After that, implementation still requires explicit authorization, followed by focused tests, full relevant test suite, exact-SHA CI, and independent review. Until those occur: P01-G OPEN; M0 INCOMPLETE.
