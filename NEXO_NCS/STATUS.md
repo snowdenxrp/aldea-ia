@@ -5789,3 +5789,21 @@ Persisten límites/riesgos no demostrados: vínculo de las fuentes de implementa
 Qwen no ejecutó código/tests ni modificó archivos. No repetir D1/D2 ni la ejecución directa del test sin delta de blob/condiciones. La ejecución única reportada por Snow en SHA `53a145c8…` permanece como evidencia separada y acotada; no equivale a CI exact-SHA.
 
 Gates sin cambio: P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+
+## PRECEDENCIA ACTUAL — CHECKPOINT DE CONTINUIDAD PARA SIGUIENTE CHAT (2026-12-19)
+
+Handoff canónico nuevo: `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-12-19_CONTINUITY_CHECKPOINT.md`.
+
+Este handoff consolida la evidencia reciente, los SHA/blob, la procedencia Qwen, la ejecución directa reportada por Snow, el NO DELTA de DeepSeek, los gates vigentes, las brechas B2/B3 y una lista explícita de NO REPETIR. El siguiente chat debe leer STATUS → MASTER/README + directiva → CORE/README → OPERATIONS/NON_REPETITION_PROTOCOL → este handoff → BUILD/tarea autorizada.
+
+**No repetir:** D1/D2 Chronicle; ejecución directa del test blob `cef642f…`; revisión Qwen SIN HALLAZGO del mismo blob; adjudicación DeepSeek NO DELTA B2/B3; matriz O1–O9 y familias de mecanismos ya cubiertas; pruebas existentes de lock mientras blobs permanezcan idénticos; CI #4641 como si cerrara B2/B3; read-back documental sin discrepancia concreta.
+
+**Última evidencia:**
+- Qwen reportó revisión estática efectiva de extractos aportados, no verificación independiente del hash. Dictamen SIN HALLAZGO solo del oráculo del test; análisis de implementación no transferible al commit `f7f7fbb…` sin blobs fuente.
+- Snow reportó una única ejecución directa del test Chronicle exit 0 en SHA `53a145c8fac2771deb0358f71be83570c902940e` y blob `cef642f262b4456f2a3c39626781ba359c611650`; no es CI exact-SHA.
+- DeepSeek: `NO DELTA — NO REOPEN` para B2/B3 sobre el material suministrado.
+
+**Gates sin cambio:** P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; O7 UNKNOWN/OPEN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+El nuevo handoff se crea como checkpoint documental. No autoriza cambios de código, tests, workflows, dispositivo, R1/Termux, stores ni efectos protegidos.
