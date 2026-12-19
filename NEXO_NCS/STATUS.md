@@ -5665,3 +5665,20 @@ Estado sin cambio: P01-G OPEN / CANDIDATE UNVERIFIED; P05 OPEN; P07-C UNKNOWN/BL
 
 
 **Handoff de continuidad de esta sesión:** `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-12-18_CHRONICLE_ORACLE_ADJUDICATION.md` (creado en `d53a2a1bb957b447f850a3fc1b158c4dd7295bd4`). Contiene anclas, conclusión, trabajo consumido, límites y regla de confianza para Snow.
+
+
+---
+
+## DELTA — IMPLEMENTACIÓN MÍNIMA DEL ORÁCULO CHRONICLE (2026-12-18)
+
+**Autorización:** el propietario autorizó expresamente el cambio mínimo del oráculo concurrente.
+
+**Cambio único:** `tests/nexo/chronicle-store.test.mjs`, commit `f7f7fbb8deab5a38dfcdbc83cc2ca56482f7be61`, blob `cef642f262b4456f2a3c39626781ba359c611650` (reemplaza `8e182932ae98ad40c3655f6be3bf5e0585bfac26`).
+
+El test ahora exige exactamente un append concurrente `committed` y uno `blocked`; el bloqueo concurrente acepta exclusivamente los códigos contractuales `NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED` o `NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT`. Verifica que solo la operación identificada como comprometida esté persistida, manteniendo revisión 127 y 127 entradas. Después reintenta secuencialmente la operación no persistida y exige `NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED`, además de bytes idénticos antes/después.
+
+**Validación:** read-back remoto y diff inspeccionados. No se ejecutaron tests, scripts, `node --check`, `npm test` ni CI. Estado: IMPLEMENTED / NOT TEST-VERIFIED. No repetir D1/D2.
+
+**Sin cambios:** runtime, package scripts, workflows, `main`, PR #110/#111, R1/Termux, dispositivo y stores reales. Snow sigue siendo evaluador externo, no autoridad. P01-G OPEN / CANDIDATE UNVERIFIED; P07-C UNKNOWN/BLOCKING; P05 OPEN; P09 OPEN/UNKNOWN; gates sin promoción; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP; **NCS M0 INCOMPLETE**.
+
+**Siguiente acción única:** obtener autorización específica para ejecutar la validación acotada del test Chronicle modificado; no lanzar la suite completa por inferencia.
