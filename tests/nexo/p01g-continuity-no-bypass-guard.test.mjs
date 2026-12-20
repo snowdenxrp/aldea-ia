@@ -242,6 +242,30 @@ assert.deepEqual(specifiers(regexFixture), [],
   "regex literal contents must not create module specifiers");
 assert.equal(hasComputedLoader(regexFixture), false,
   "regex literal contents must not create computed-loader detections");
+function isPropertyToken(tokens, index) {
+  return tokens[index - 1]?.value === "." ||
+    (tokens[index - 1]?.value === "?" && tokens[index - 2]?.value === ".");
+}
+
+function isExactRootRequire(tokens, index) {
+  if (tokens[index]?.value !== "require" || !isPropertyToken(tokens,index)) return false;
+  // Exact root: module.require(...)
+  if (index >= 2 && tokens[index - 1]?.value === "." &&
+      tokens[index - 2]?.value === "module" &&
+      !isPropertyToken(tokens,index - 2)) return true;
+  // Exact root: process.mainModule.require(...)
+  if (index >= 4 && tokens[index - 1]?.value === "." &&
+      tokens[index - 2]?.value === "mainModule" &&
+      tokens[index - 3]?.value === "." &&
+      tokens[index - 4]?.value === "process" &&
+      !isPropertyToken(tokens,index - 4)) return true;
+  return false;
+}
+
+function isRootLoaderIdentifier(tokens, index) {
+  return !isPropertyToken(tokens,index) || isExactRootRequire(tokens,index);
+}
+
 function specifiers(source) {
   const tokens = tokenize(source);
   const out = new Set();
@@ -260,6 +284,7 @@ function specifiers(source) {
     const t = tokens[i];
     if (t.type !== "id") continue;
     if (t.value === "import") {
+      if (isPropertyToken(tokens,i)) continue;
       const next = tokens[i + 1];
       if (next?.value === ".") continue; // import.meta
       if (next?.value === "(") {
@@ -271,7 +296,8 @@ function specifiers(source) {
       }
     } else if (t.value === "export") {
       addStaticFrom(i + 1);
-    } else if (t.value === "require" && tokens[i + 1]?.value === "(") {
+    } else if (t.value === "require" && isRootLoaderIdentifier(tokens,i) &&
+      tokens[i + 1]?.value === "(") {
       if (tokens[i + 2]?.type === "string" && tokens[i + 3]?.value === ")") out.add(tokens[i + 2].value);
     }
   }
@@ -280,9 +306,7 @@ function specifiers(source) {
 
 function hasComputedLoader(source) {
   const tokens = tokenize(source);
-  const isProperty = index =>
-    tokens[index - 1]?.value === "." ||
-    (tokens[index - 1]?.value === "?" && tokens[index - 2]?.value === ".");
+  const isProperty = index => isPropertyToken(tokens,index);
   const isLiteralCall = index =>
     tokens[index + 1]?.value === "(" &&
     tokens[index + 2]?.type === "string" &&
@@ -300,35 +324,74 @@ function hasComputedLoader(source) {
     }
 
     if (t.value === "import") {
+      if (isProperty(i)) continue;
       if (tokens[i + 1]?.value === "(" && !isLiteralCall(i)) return true;
       continue;
     }
 
     if (t.value === "require") {
-      // Literal direct calls are represented by specifiers(). A bare reference
-      // may be aliased (const load = require; load(...)) and must fail closed.
+      // Only the bare loader and complete, exact-root loader chains are
+      // sensitive. Ordinary receiver methods (obj.require) are not loaders.
+      if (!isRootLoaderIdentifier(tokens,i)) continue;
       if (tokens[i + 1]?.value === "(") {
         if (!isLiteralCall(i)) return true;
-      } else if (!isProperty(i)) {
-        return true;
-      } else if (tokens[i + 1]?.value !== "(") {
-        // module.require passed around as a function is also an opaque loader.
+      } else {
+        // A bare or exact-root loader reference can escape and be aliased.
         return true;
       }
     }
 
-    // Aliasing loader-bearing globals makes subsequent uses opaque. Keep
-    // ordinary module.foo / globalThis.foo / process.foo member access, but
-    // reject bare aliases, optional-chain roots, and computed member access.
-    if (t.value === "module" && tokens[i + 1]?.value !== ".") return true;
-    if (t.value === "globalThis" && tokens[i + 1]?.value !== ".") return true;
-    if (t.value === "process" && (
+    // Root-alias protections apply only when the root identifier is bare.
+    // A property named module/process/globalThis on another receiver is an
+    // ordinary object member and must not be promoted to a sensitive root.
+    if (t.value === "module" && !isProperty(i) && tokens[i + 1]?.value !== ".") return true;
+    if (t.value === "globalThis" && !isProperty(i) && tokens[i + 1]?.value !== ".") return true;
+    if (t.value === "process" && !isProperty(i) && (
       tokens[i + 1]?.value !== "." ||
       (tokens[i + 2]?.value === "mainModule" &&
         (tokens[i + 3]?.value === "[" || tokens[i + 3]?.value === "?"))
     )) return true;
   }
   return false;
+}
+
+// Contextual loader regression matrix: both graph extraction and rejection
+// must agree on the complete receiver chain, not identifier spelling alone.
+const contextualLoaderCases = [
+  ["require('./x')", ["./x"], false],
+  ["require(target)", [], true],
+  ["import('./x')", ["./x"], false],
+  ["import(target)", [], true],
+  ["module.require('./x')", ["./x"], false],
+  ["module.require(target)", [], true],
+  ["process.mainModule.require('./x')", ["./x"], false],
+  ["process.mainModule.require(target)", [], true],
+  ["const x = require", [], true],
+  ["const x = module.require", [], true],
+  ["const x = process.mainModule.require", [], true],
+  ["obj.require('./x')", [], false],
+  ["obj.require(target)", [], false],
+  ["obj.import('./x')", [], false],
+  ["obj.import(target)", [], false],
+  ["obj?.require('./x')", [], false],
+  ["obj?.import(target)", [], false],
+  ["obj.process()", [], false],
+  ["obj.module.foo", [], false],
+  ["foo.module.require('./x')", [], false],
+  ["foo.process.mainModule.require('./x')", [], false],
+  ["foo.module.require(target)", [], false],
+  ["foo.process.mainModule.require(target)", [], false],
+  ["module['require']('./x')", [], true],
+  ["module?.require('./x')", [], true],
+  ["process.mainModule['require']('./x')", [], true],
+  ["process?.mainModule.require('./x')", [], true],
+  ["import.meta", [], false],
+  ["import a from './x'", ["./x"], false],
+  ["export { a } from './x'", ["./x"], false]
+];
+for (const [source, expectedEdges, expectedReject] of contextualLoaderCases) {
+  assert.deepEqual(specifiers(source), expectedEdges, "specifier classification: " + source);
+  assert.equal(hasComputedLoader(source), expectedReject, "loader rejection classification: " + source);
 }
 
 // R1-R4 — adversarial regex/division contexts must preserve loader visibility.
