@@ -253,3 +253,67 @@ The exact current consumer mismatch is now explicit:
 6. The token scan sees `module` and `process` occurrences by spelling without validating the left edge of their chains. Therefore exact-root and prefixed-suffix cases must be classified separately; a suffix match is insufficient.
 
 This confirms that the minimal fix cannot be a one-line `isProperty` check in only one consumer. The same root-aware classifier must be used by both consumers, and the test matrix must assert their joint behavior.
+
+
+## Regression matrix — exact expected outcomes
+
+The following matrix is derived from the current published function bodies and is the minimum joint contract for the correction. “Edge” means the exact literal specifier appears in `specifiers(source)`; “Reject” means `hasComputedLoader(source)` returns true.
+
+| Source | Expected edge | Expected reject | Classification |
+|---|---:|---:|---|
+| `require("./x")` | yes | no | bare root literal call |
+| `require(target)` | no | yes | bare root computed call |
+| `import("./x")` | yes | no | dynamic import literal call |
+| `import(target)` | no | yes | dynamic import computed call |
+| `module.require("./x")` | yes | no | exact module-root literal call |
+| `module.require(target)` | no | yes | exact module-root computed call |
+| `process.mainModule.require("./x")` | yes | no | exact process-root literal call |
+| `process.mainModule.require(target)` | no | yes | exact process-root computed call |
+| `const x = require` | no | yes | bare loader escaping reference |
+| `const x = module.require` | no | yes | exact-root loader escaping reference |
+| `const x = process.mainModule.require` | no | yes | exact-root loader escaping reference |
+| `obj.require("./x")` | no | no | ordinary property literal call |
+| `obj.require(target)` | no | no | ordinary property computed-argument call |
+| `obj.import("./x")` | no | no | ordinary property literal call |
+| `obj.import(target)` | no | no | ordinary property computed-argument call |
+| `obj?.require("./x")` | no | no | optional ordinary property call |
+| `obj?.import(target)` | no | no | optional ordinary property call |
+| `obj.process()` | no | no | ordinary property call |
+| `obj.module.foo` | no | no | ordinary property chain |
+| `foo.module.require("./x")` | no | no | prefixed suffix, not exact root |
+| `foo.process.mainModule.require("./x")` | no | no | prefixed suffix, not exact root |
+| `foo.module.require(target)` | no | no | ordinary prefixed property call |
+| `foo.process.mainModule.require(target)` | no | no | ordinary prefixed property call |
+| `module["require"]("./x")` | no | yes | computed sensitive-root access |
+| `module?.require("./x")` | no | yes | optional sensitive-root access |
+| `process.mainModule["require"]("./x")` | no | yes | computed sensitive-root access |
+| `process?.mainModule.require("./x")` | no | yes | optional sensitive-root access |
+| `import.meta` | no | no | import meta, not loader |
+| `import a from "./x"` | yes | no | static import declaration |
+| `export { a } from "./x"` | yes | no | static re-export declaration |
+
+### Important nuance: references vs call receivers
+
+A token classifier must not treat every occurrence of a sensitive spelling as equivalent:
+- The property token in `obj.require` is not a reference to the host loader.
+- The root expression in `module.require` is the host loader and must remain opaque if it escapes without an immediate call.
+- The bare `require` identifier is itself an escaping loader reference when not a property name.
+- A property call on an unrelated receiver stays ordinary even when its argument is a nonliteral expression.
+- A suffix such as `foo.module.require` is not promoted to an exact root merely because its final tokens match.
+
+### Classification precedence
+
+For each candidate, apply the following precedence to avoid overlapping rules:
+1. Exclude non-code token contexts (comments, strings, regex, template raw text).
+2. Determine whether the candidate token is a property name; if so, do not classify it as a bare `require` or `import` operator.
+3. If the candidate is a root name (`module`, `process`, `globalThis`, `global`), establish whether it is itself bare or a property of another receiver before applying existing root-alias/computed-root safeguards.
+4. Match the entire allowed loader chain from its left edge. Do not match suffixes.
+5. Distinguish immediate call from escaping reference.
+6. For calls, distinguish one decoded string literal argument from all other expressions.
+7. Feed the same classification to graph extraction and rejection logic.
+
+The matrix intentionally does not claim that every JavaScript alias is resolved. Existing fail-closed handling for bare roots and exact-root escaping references remains the contract. Any extension to binding-aware alias analysis is a separate scope decision.
+
+### Existing-test coverage gap confirmed
+
+The published test file has explicit coverage for literal and computed bare/exact-root loaders, aliases, comments, optional computed access, and an ordinary `object.eval()` method. It does not contain direct `obj.require()` / `obj.import()` fixtures or prefixed suffix fixtures. Those omissions explain why the current consumer disagreement can persist without an existing assertion failing. This is a test-coverage finding, not evidence that a new test run was performed.
