@@ -104,7 +104,7 @@ Las pruebas actuales cubren fallo transitorio, `released_after_retry` y fallo pe
 - Secuencia: A posee el lock; el primer `rm` inyectado elimina físicamente el directorio de A y luego devuelve `EACCES`; antes de propagar el error, el actor B crea el mismo directorio y publica un `owner.json` con token distinto; el catch de A reintenta `rm(lockPath)` sin revalidar; el lock de B desaparece.
 - Resultado observado: `released_after_retry` con `initialCode: EACCES`; el directorio del propietario B ya no existe. El harness terminó con `REPRODUCED`.
 
-**Límite de evidencia:** el harness fue source-equivalent, no importó ni ejecutó `createNexoContinuityStoreInternal()`. Por tanto, reproduce la vulnerabilidad del bloque de release bajo la intercalación especificada, pero todavía no es una prueba de integración del store ni una ejecución del test oficial del repositorio. No se modificó ningún archivo de código ni de tests en este checkpoint.
+**Límite de evidencia:** el harness fue source-equivalent, no importó ni ejecutó `createNexoContinuityStoreInternal()`. Por tanto, reproduce la vulnerabilidad del bloque de release bajo la intercalación especificada, pero todavía no es una prueba de integración del store ni una ejecución del test oficial del repositorio. No se modificó código de producción ni los tests existentes de `tests/nexo/**`. Se añadió un probe test-only aislado fuera de los globs de workflows: `scratch/ncs/b2-lock-release-successor-race.test.mjs`, blob `28db08b32fd8529bb48c492e0140895fb608199d`. El probe importa el módulo interno real, usa dos instancias del store y orquesta la sucesión mediante `fsModule`; todavía NO se ha ejecutado.
 
 ### Prueba de integración pendiente — única siguiente acción
 
@@ -127,3 +127,17 @@ Ejecutar un test focalizado contra `createNexoContinuityStoreInternal()` mediant
 - **B2/O4: UNKNOWN / BLOCKING. B3/O1/O2/O5: GAP / UNKNOWN. B2+B3: UNKNOWN / BLOCKING. M0: INCOMPLETE.**
 - No cambiar semántica de `ENOENT`, no corregir producción y no promover gates a partir de este resultado.
 
+
+
+### 19.1 Probe de integración real preparado, pendiente de ejecución
+
+- Archivo: `scratch/ncs/b2-lock-release-successor-race.test.mjs`.
+- Blob remoto: `28db08b32fd8529bb48c492e0140895fb608199d`.
+- Commit que lo añadió: `d0ab61a5a5f3d4b0613c2709117f3b49e256d9f6`.
+- Importa `createNexoContinuityStoreInternal()` real desde `src/nexo/core/continuity-store-internal.mjs`.
+- A y B usan instancias separadas del store. El wrapper de A elimina físicamente su lock y después lanza `EACCES`; B adquiere el mismo path con el store real y pausa su release; A reintenta; el test observa si el lock de B sigue presente antes de reanudar B.
+- Comando focalizado: `node scratch/ncs/b2-lock-release-successor-race.test.mjs`.
+- Oráculo: el lock de B debe seguir presente. En el snapshot actual se espera que la aserción falle si la carrera está activa.
+- El archivo está bajo `scratch/ncs/`, fuera de los paths de los workflows revisados, para no disparar automáticamente suites más amplias que el test autorizado.
+
+**Estado:** PROBE PREPARADO / NO EJECUTADO. La única ejecución completada sigue siendo el harness source-equivalent descrito en §19. No afirmar integración reproducida hasta ejecutar el comando anterior en un runner con el checkout exacto. No ejecutar `npm test` ni CI como sustituto de este test focalizado.
