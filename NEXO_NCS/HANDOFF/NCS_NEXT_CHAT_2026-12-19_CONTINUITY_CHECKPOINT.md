@@ -296,7 +296,7 @@ No ampliar M0 ni incorporar estos mecanismos por iniciativa propia. Mantener UNK
 ### Resultado preciso
 Un harness local source-equivalent (Node v22.16.0, filesystem temporal real, `fsModule` inyectado) reprodujo el interleaving: A elimina su lock en el primer rm y devuelve EACCES; B adquiere el mismo nombre con otro token; el segundo rm de A elimina el lock de B. Resultado observado: `released_after_retry`, y lock sucesor ausente.
 
-**Límite:** no se importó ni ejecutó el módulo real `createNexoContinuityStoreInternal()`. La integración real sigue PENDIENTE. No se cambió código ni tests, no se ejecutó `npm test` ni CI. Tampoco se lanzó un workflow existente porque ejecutaría una batería mayor que el único test autorizado.
+**Límite:** no se importó ni ejecutó el módulo real `createNexoContinuityStoreInternal()`. La integración real sigue PENDIENTE. No se cambió código de producción ni tests existentes de `tests/nexo/**`; se añadió el probe aislado `scratch/ncs/b2-lock-release-successor-race.test.mjs` (blob `28db08b32fd8529bb48c492e0140895fb608199d`) que importa el módulo interno real. El probe está PREPARADO, pero NO EJECUTADO. No se ejecutó `npm test` ni CI. Tampoco se lanzó un workflow existente porque ejecutaría una batería mayor que el único test autorizado.
 
 ### Siguiente acción única
 Ejecutar el test de integración focalizado descrito en BUILD §19 contra el módulo real. Debe usar dos instancias de store: A con wrapper que elimina el lock de A y luego lanza EACCES; B con wrapper que pausa su release después de adquirir el lock sucesor; el oráculo comprueba que el lock de B sigue presente antes de reanudar B.
@@ -312,3 +312,13 @@ No repetir el harness source-equivalent: ya está ejecutado y registrado. No cor
 - M0: **INCOMPLETE**.
 - `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
 
+
+
+### 8.1 Probe de integración real disponible
+- Archivo: `scratch/ncs/b2-lock-release-successor-race.test.mjs`.
+- Blob: `28db08b32fd8529bb48c492e0140895fb608199d`.
+- Commit: `d0ab61a5a5f3d4b0613c2709117f3b49e256d9f6`.
+- Comando exacto: `node scratch/ncs/b2-lock-release-successor-race.test.mjs`.
+- El probe usa el módulo real `createNexoContinuityStoreInternal()`, no una copia de release. A y B son dos stores reales con wrappers de filesystem inyectado para pausar B en su release y provocar el reintento de A.
+- Debe ejecutarse de forma aislada desde el checkout de la rama de evidencia. Resultado esperado contra el blob actual: FAIL en la aserción que exige que el lock sucesor de B permanezca presente. No convertir el resultado esperado en resultado observado.
+- Se colocó bajo `scratch/ncs/` para no activar workflows que ejecutarían baterías más amplias. No mover a `tests/nexo/` ni cambiar workflows/package scripts sin autorización separada.
