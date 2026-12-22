@@ -595,3 +595,89 @@ Una decisión puede conceder D0 sin D1/D2. D1 no concede D2. Si los campos neces
 - authorization: NOT_EVALUATED; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
 
 No se ejecutaron código, tests, CI, syscalls, Termux/POCO, bootstrap, cleanup, readmisión ni escrituras sobre objetos del producto. No se seleccionó arquitectura ni se creó un registro ficticio.
+
+
+## 18. DELTA — AUDITORÍA CRUZADA ANTIGRAVITY / CLAUDE Y CARRERA DE REINTENTO DE RELEASE (2026-12-22)
+
+**Clasificación:** evidencia documental de análisis externo recibido en conversación; lectura estática parcial de Claude; hipótesis de defecto pendiente de reproducción. No es prueba de ejecución ni decisión de arquitectura.
+
+### 18.1 Procedencia y límites de los informes
+
+- El informe de Antigravity fue aportado por el propietario en la conversación anterior. Claude indicó que no venía en el adjunto recibido y que no lo localizó en las ramas consultadas; no revisó el historial. Por ello, Claude **NO AUDITÓ el informe de Antigravity**. Su veredicto sobre ese informe es NO EVALUABLE, no rechazo técnico.
+- Claude sí adelantó una lectura estática parcial de documentos/código. Declaró expresamente que no ejecutó pruebas y que no revisó todo el código ni todos los documentos.
+- No atribuir a Claude verificación experimental, auditoría exhaustiva ni validación de la conclusión de Antigravity.
+- Antigravity tampoco tuvo acceso al repositorio en su encargo; sus aportaciones son propuestas/análisis técnicos, no evidencia de estado del código.
+
+### 18.2 Contenido reutilizable de Antigravity (no ratificado ni demostrado)
+
+1. **B2 — identidad y TOCTOU:** separar binding de ruta, identidad de la instancia de objeto y binding de contenido/capacidad. Un path no es identidad de objeto; un fd abierto fija el objeto abierto pero no garantiza que el nombre siga apuntando a él; tokens/hash pueden clonarse; st_dev/st_ino pueden reutilizarse; unlink con fd aún abierto puede producir split-brain/unlinked-lockfile.
+2. **Candidatos Linux:** dirfd/openat/openat2, RESOLVE_BENEATH/RESOLVE_NO_SYMLINKS, operaciones fd-based, fstat, pidfd, i_generation, STATX_MNT_ID_UNIQUE y SCM_RIGHTS. Son piezas con garantías distintas, no una solución demostrada. STATX_MNT_ID_UNIQUE identifica mount, no generación de inode; i_generation depende del filesystem; no asumir disponibilidad en el kernel Android 6.6 del target.
+3. **B2 — prueba adversarial:** harness determinista de sustitución entre check/use con barreras/ptrace y casos symlink, RENAME_EXCHANGE, unlink/reuso de inode, token clonado y sustitución de directorio; capturar syscall/errno/objeto afectado. No confundir detección con prevención/serialización.
+4. **B3 — estado durable:** WAL/registro con epoch monotónico y checksum, escritura staging → fsync(file) → renameat → fsync(dirfd), lectura por observador independiente, crash cutpoints y replay de imágenes con dm-log-writes/replay-log. Es propuesta de diseño/experimento; no está seleccionada ni implementada.
+5. **Crash vs power-loss:** SIGKILL no demuestra corte eléctrico; dm-log-writes/replay-log no demuestra que el hardware real respete FLUSH/FUA. Epoch solo sirve como fencing si el límite que ejecuta el efecto valida el epoch de forma atómica.
+6. **Acoplamiento:** mantener veredictos diferenciados PASS(B2), PASS(B3), PASS(B2+B3); los fallos pueden encadenarse, especialmente si la ausencia del lock se interpreta como disponibilidad.
+
+### 18.3 Resultado de Claude — lectura estática parcial
+
+Claude reportó haber observado:
+- En la rama `b2-chronicle-lock-release-race`, commit `72fb60e`, la semántica `ENOENT → not_owned`.
+- En `active-closure`, commit `ae6f52a`, y `contextual-loader`, commit `0052524`, release también devolvía `not_owned` sin distinguir UNKNOWN.
+- En `src/nexo` de `contextual-loader` no encontró llamadas a fsync.
+- El informe GM02 fechado 2026-12-18 ya trata identidad de objeto, ausencia de estado durable y una carrera de reintento de release. Debe compararse con la evidencia exacta de su rama/commit; no volver a descubrirlo ni asumir que el code search del default branch cubre todas las ramas.
+- La captura R1 ya registrada para el POCO informa kernel Android 6.6.118 y f2fs con `fsync_mode=nobarrier` y `barrier`. Esto no permite por sí solo afirmar ni negar que fsync de directorio compense el modo; reconciliar con §14 y la documentación/semántica exacta del kernel/vendor antes de formular un claim.
+
+Estos puntos son observaciones atribuidas a Claude y a los refs que citó. No están re-verificados en esta delta contra el HEAD actual de cada rama.
+
+### 18.4 Hallazgo prioritario: posible carrera en el reintento de release
+
+**Hipótesis de Claude (NO REPRODUCIDA):**
+
+1. A intenta liberar su lock.
+2. El primer `rm` elimina el lock de A, pero la llamada retorna error.
+3. B adquiere un nuevo lock en la misma ubicación.
+4. A ejecuta un segundo `rm` recursivo sin revalidar el token/propietario.
+5. El segundo intento de A podría borrar el lock sucesor que pertenece a B.
+
+Claude predice estáticamente FAIL para esta secuencia. Esto **no es un FAIL confirmado**: no se ejecutó el test ni se demostró que la secuencia sea alcanzable en el código del HEAD vigente.
+
+**Prueba propuesta por Claude, todavía pendiente:**
+- Test aislado con `fsModule` inyectado.
+- El primer `rm` libera el lock A y devuelve error.
+- Antes del retry de A, B adquiere realmente el lock sucesor en la misma ubicación.
+- A ejecuta el retry.
+- **Oráculo:** el lock/token del propietario B debe permanecer intacto; A no puede eliminar, modificar ni apropiarse del lock de B.
+- Registrar orden real de llamadas, identidad/token de A y B, resultado de cada operación y estado final del lock.
+- Las pruebas `released_after_retry` que Claude revisó no colocaban un sucesor real; GM02 ya había propuesto la carrera, pero Claude no la ejecutó.
+
+**Alcance de un resultado:** un fallo reproducido demostraría un defecto de lógica de release en el seam probado. No demostraría por sí solo explotación en POCO, cierre completo de B2, B3 ni B2+B3.
+
+### 18.5 Reconciliaciones obligatorias antes de probar
+
+- **No alterar ENOENT por inferencia.** La semántica documentada en los refs revisados varía. Reconciliar la rama/commit que gobierna el trabajo actual con la decisión ratificada y distinguir el registro del propietario del estado durable de disponibilidad, si esa distinción existe. No cambiar el contrato silenciosamente.
+- **nlink:** la regla propietaria ya registrada establece que cualquier modificación de nlink del objeto protegido cuenta como afectación, aunque sea reversible. `st_nlink >= 1` no basta para autorizar cleanup ni neutraliza la regla.
+- **fd/path:** fstat(fd) frente a fstatat(dirfd,name) detecta ciertos cambios observables, pero no elimina una carrera posterior entre la última comparación y la operación por nombre. La operación debe quedar ligada al fd o existir serialización completa y demostrada en el seam real.
+- **R-OBJ/R-NAME/APP-OWNER:** no reducir identidad a path, inode tuple, token, hash o PID. Conservar la atribución del objeto y del nombre, lifecycle y actor.
+- **B3/WAL:** fsync(file)+rename+fsync(dirfd) es una secuencia candidata, no garantía universal ni mecanismo aprobado. Ausencia/ENOENT/corrupción/ilegibilidad/sustitución no pueden producir disponibilidad ni autocreación.
+- **Fencing:** un epoch persistido sin validación atómica por el ejecutor del efecto no impide que un propietario antiguo actúe.
+- **B3-PROC vs B5-POWER:** process-crash, crash-consistency y pérdida física de energía son claims distintos; no transferir resultados entre ellos.
+
+### 18.6 Siguiente acción única y no repetición
+
+**Siguiente acción:** verificar en modo solo lectura la rama y commit exactos que gobiernan el código actual de `continuity-store`; leer la función completa de release/retry y las pruebas `released_after_retry`, y cotejarlas con GM02. Solo si la carrera sigue sin estar cubierta, preparar/solicitar autorización para ejecutar el test aislado con sucesor real descrito en §18.4. No modificar `src`, Core, contratos, workflows ni configuración como parte de esa comprobación.
+
+No repetir:
+- la investigación general de openat2/dirfd/fd, locks, WAL ni familias de almacenamiento ya descrita en §§8–17;
+- el fingerprint del POCO ni la captura f2fs/Android 6.6 ya registrada;
+- el inventario O7/P09, la matriz de oráculos ni los análisis R1/E2/E3;
+- la propuesta GM02 de la misma carrera: localizarla y reutilizarla;
+- afirmar que Claude auditó Antigravity, que el retry ya falló o que B2/B3 están cerrados.
+
+### 18.7 Estado conservador
+
+- B2/O4: UNKNOWN / BLOCKING.
+- B3/O1/O2/O5: GAP / UNKNOWN.
+- B2+B3: UNKNOWN / BLOCKING.
+- P05: OPEN; P07-C: UNKNOWN / BLOCKING; O7/P09: UNKNOWN / OPEN; B5/O8: GAP / UNKNOWN; E2/E3: PARTIAL.
+- Mecanismo B2/B3 seleccionado: NINGUNO.
+- `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
+- No se ejecutaron tests, CI, syscalls, Termux/POCO, bootstrap, cleanup, readmisión ni efectos protegidos. No hay PASS/FAIL experimental ni CI-VERIFIED derivado de estos informes.
