@@ -722,3 +722,37 @@ Así, no afirmar que un `rm` real normalmente elimina el lock y luego devuelve e
 4. No modificar `src`, Core, contratos, workflows ni configuración. No ejecutar Termux/POCO, syscalls, CI, bootstrap, cleanup ni efectos protegidos.
 
 **Estado:** defecto de flujo de control ya documentado; cobertura del sucesor ausente en los tests consultados; manifestación R1 UNKNOWN; ningún PASS/FAIL experimental nuevo. B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; B2+B3 UNKNOWN/BLOCKING; M0 INCOMPLETE; `authorization: NOT_EVALUATED`; protected effects STOP.
+
+
+### 18.9 DISEÑO PREVIO DEL TEST HARNESS-ONLY — SUCESOR B ENTRE RELEASE Y RETRY (2026-12-22)
+
+**Estado:** diseño documental; NO implementado, NO ejecutado, pendiente de autorización específica.
+
+#### Seam de prueba disponible en el snapshot contextual-loader
+
+- `tests/nexo/continuity-store.test.mjs` importa `createNexoContinuityStoreForTest` desde `tests/nexo/support/continuity-test-support.mjs`.
+- El helper de soporte (blob `b329cea29b63e8642a9d6b58aa29a248fd7af5ff`) exporta `createNexoContinuityStoreInternal` como acceso exclusivo de tests.
+- La facade productiva `src/nexo/core/continuity-store.mjs` (blob `4a32531175ca42ea2bc34513d7be0fce640abd8c`) rechaza `fsModule` como opción. No debilitar esa frontera ni añadir inyección al API productivo.
+- El harness debe usar exclusivamente el soporte interno existente y un directorio temporal aislado.
+
+#### Secuencia adversarial determinista que debe modelarse
+
+1. Crear el store A con `fsModule` instrumentado y llamar a una operación que alcance su release normal (por ejemplo, initialize de un fixture temporal).
+2. En la primera llamada instrumentada a `rm(lockPath)`, simular explícitamente un **removedor externo** usando el filesystem real no instrumentado: retirar el lock A y crear en el mismo path un directorio lock sucesor B con `owner.json` válido y token único B.
+3. Después de esa intercalación, devolver a A un error inyectado (p. ej. `EACCES`) para que el flujo entre en el retry.
+4. Dejar que la segunda llamada de A a `rm(lockPath)` se dirija al filesystem real.
+5. Observar el path y el owner record después del retry.
+
+La secuencia debe registrar separadamente la acción del actor externo y las llamadas de A. No describirla como si el filesystem real normalmente borrara un directorio y luego devolviera error; la intercalación es una condición adversarial controlada que representa el caso de sustitución/removedor externo identificado por GM02.
+
+#### Oráculo y clasificación
+
+- **Oráculo de seguridad:** el lock B y su token deben permanecer intactos después de que A complete su intento de release. Si desaparecen o cambian, el test demuestra que el retry por nombre puede afectar al sucesor bajo la intercalación modelada.
+- Registrar: token A, token B, orden de eventos, número de llamadas `rm`, errores, contenido final de `owner.json` y existencia del directorio.
+- Si B sobrevive, el resultado solo cubre esa secuencia concreta; no demuestra identidad universal ni cierra B2.
+- Si B desaparece, el resultado es un FAIL del oráculo de harness bajo la intercalación explícita; no demuestra por sí solo que la intercalación sea alcanzable en R1 ni explotación en el POCO.
+- No inferir B2 PASS/FAIL global, B3 ni B2+B3 de este test unitario.
+
+#### Autorización y límites
+
+No implementar el test, no editar tests, no ejecutar Node/npm/CI ni alterar código. La preparación documental no concede permiso de ejecución. Antes de ejecutarlo se requiere autorización explícita del propietario para el test aislado, indicando el snapshot/branch exacto. No requiere ni debe tocar Termux/POCO, objetos reales, bootstrap, cleanup operacional, readmisión ni efectos protegidos.

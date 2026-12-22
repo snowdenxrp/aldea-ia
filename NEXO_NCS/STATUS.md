@@ -1,3 +1,13 @@
+## DELTA — DISEÑO PREVIO DEL TEST DE SUCESOR B, SIN EJECUCIÓN (2026-12-22)
+
+BUILD §18.9 y HANDOFF §9.24 definen el harness-only pendiente. El snapshot contextual-loader ya tiene un seam de test interno (`continuity-test-support.mjs`, blob `b329cea29b63e8642a9d6b58aa29a248fd7af5ff)); la facade productiva rechaza `fsModule`, y esa frontera debe conservarse.
+
+El escenario modela explícitamente un removedor externo que sustituye el lock A por B antes de que A reintente `rm(lockPath)`. Oráculo: B/token B permanece intacto. Es una intercalación de harness, no una afirmación de comportamiento normal de fs.rm ni de alcanzabilidad en R1.
+
+**No implementado ni ejecutado.** Requiere autorización específica antes de editar tests o ejecutar Node/npm/CI. Sin cambios de código/Core/POCO ni promoción de gates. B2/O4 UNKNOWN/BLOCKING; B3 GAP/UNKNOWN; B2+B3 UNKNOWN/BLOCKING; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.
+
+---
+
 ## DELTA PRIORITARIA — REVERIFICACIÓN READ-ONLY DE CONTINUITY-STORE RELEASE/RETRY (2026-12-22)
 
 Detalle canónico: BUILD §18.8; recuperación: HANDOFF §9.23.

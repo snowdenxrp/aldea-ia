@@ -439,3 +439,12 @@ Fuente canónica: BUILD §18.8. Esta sección registra la relectura read-only pa
 **Siguiente acción única:** preparar el diseño del test harness-only que controle explícitamente la intercalación/removedor externo y compruebe que B sobrevive al retry de A. No ejecutarlo hasta autorización específica. No modificar código/Core ni operar el POCO. Reutilizar estos blobs y GM02; no repetir la lectura estática.
 
 **Estado sin cambio:** B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; B2+B3 UNKNOWN/BLOCKING; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP. No tests/CI ejecutados.
+
+
+### 9.24 Diseño previo del test harness-only de sucesor B (2026-12-22)
+
+Fuente canónica: BUILD §18.9. El seam de test ya existe en el snapshot contextual-loader: `tests/nexo/support/continuity-test-support.mjs` blob `b329cea29b63e8642a9d6b58aa29a248fd7af5ff` exporta el store interno solo para tests; la facade productiva rechaza `fsModule`. No ampliar la API pública.
+
+Diseño pendiente: A inicia release; la primera llamada instrumentada a `rm(lockPath)` simula un removedor externo que elimina A y crea lock B con token único; luego devuelve error a A; el retry de A se deja operar sobre el filesystem real. Oráculo: el lock/token de B debe permanecer intacto. Registrar actor externo y llamadas de A por separado. Esto modela explícitamente la condición GM02; no implica que fs.rm real normalmente elimine y luego falle.
+
+**No implementado ni ejecutado.** Requiere autorización específica antes de modificar tests o ejecutar Node/npm/CI. No tocar producción, Core, workflows ni POCO. Gates sin cambio; M0 INCOMPLETE.
