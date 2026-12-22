@@ -1,3 +1,17 @@
+## DELTA MÁS RECIENTE — B2 RELEASE RETRY PUEDE BORRAR LOCK SUCESOR (2026-12-22)
+
+Se verificó el snapshot `ncs-m0-p01g-contextual-loader-classifier-2026-12-19` / `00525243e01bf0c82bc8b42b6441caee6faba8ef`. En `continuity-store-internal.mjs` blob `129ece5a2cd3d7cbe05e6cdac1dc7be653eb46d7`, `release()` comprueba el token antes del primer `rm`, pero el segundo `rm` del catch no revalida. El test existente blob `5c622a3c3bd95ba996b57e7ee7037f43e33f06da` cubre retry sin propietario sucesor real.
+
+Un harness local source-equivalent (Node v22.16.0, filesystem temporal real y `fsModule` inyectado) reprodujo: A elimina su lock y reporta EACCES; B adquiere el mismo nombre con token distinto; el retry de A elimina el lock de B. **REPRODUCIDO en harness source-equivalent; integración contra el módulo real NO EJECUTADA.** No se modificó código/tests ni se ejecutó suite/CI. Detalles, anclas y límites: `NEXO_NCS/BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md` §19 y handoff `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-12-19_CONTINUITY_CHECKPOINT.md` §8.
+
+Rama documental creada desde el snapshot exacto: `ncs-m0-b2-lock-release-race-reproduction-2026-12-22`. Commits documentales: BUILD `f259db7aea04f47a4c4472894a4f1c833bbc9e4e`; HANDOFF `a41c3a9b46c90c454cc32b40f9375d146f2dff20`. STATUS se actualizará en este checkpoint y se verificará el HEAD remoto al terminar.
+
+**Siguiente acción única:** ejecutar el test de integración focalizado contra `createNexoContinuityStoreInternal()`, con A y B como instancias reales, wrappers de `fsModule` y el oráculo de que el lock sucesor B permanece intacto. No repetir el harness source-equivalent. No modificar `src/`, workflows, package scripts, Core, stores reales ni dispositivo; no lanzar una batería de tests fuera del alcance autorizado.
+
+Gates sin cambio: **B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; B2+B3 UNKNOWN/BLOCKING; M0 INCOMPLETE**. `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
+
+---
+
 
 ## DELTA — RECUPERACIÓN DE ACCESO PARA REVISIÓN QWEN (2026-12-18)
 
