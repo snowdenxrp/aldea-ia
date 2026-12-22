@@ -283,3 +283,32 @@ No ampliar M0 ni incorporar estos mecanismos por iniciativa propia. Mantener UNK
 6. Mantener como única frontera activa el trabajo M0 autorizado. No pasar a M1 ni a expansión de superficie.
 
 **Regla de continuidad:** conservar la cadena de evidencia y no rehacer trabajo ya verificado. La prioridad es reproducibilidad exacta y seguridad; nunca convertir un PASS focalizado en aprobación global.
+
+
+## 8. Delta posterior — NCS-B2-RELEASE-RETRY-SUCCESSOR-RACE-01 (2026-12-22)
+
+### Evidencia nueva preservada
+- Rama de evidencia: `ncs-m0-b2-lock-release-race-reproduction-2026-12-22`, creada desde el snapshot exacto `00525243e01bf0c82bc8b42b6441caee6faba8ef`.
+- BUILD: `NEXO_NCS/BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md`, sección 19.
+- Código examinado: `continuity-store-internal.mjs` blob `129ece5a2cd3d7cbe05e6cdac1dc7be653eb46d7`; release lines 67–92.
+- Test existente: `continuity-store.test.mjs` blob `5c622a3c3bd95ba996b57e7ee7037f43e33f06da`; cleanup retry lines 406–501.
+
+### Resultado preciso
+Un harness local source-equivalent (Node v22.16.0, filesystem temporal real, `fsModule` inyectado) reprodujo el interleaving: A elimina su lock en el primer rm y devuelve EACCES; B adquiere el mismo nombre con otro token; el segundo rm de A elimina el lock de B. Resultado observado: `released_after_retry`, y lock sucesor ausente.
+
+**Límite:** no se importó ni ejecutó el módulo real `createNexoContinuityStoreInternal()`. La integración real sigue PENDIENTE. No se cambió código ni tests, no se ejecutó `npm test` ni CI. Tampoco se lanzó un workflow existente porque ejecutaría una batería mayor que el único test autorizado.
+
+### Siguiente acción única
+Ejecutar el test de integración focalizado descrito en BUILD §19 contra el módulo real. Debe usar dos instancias de store: A con wrapper que elimina el lock de A y luego lanza EACCES; B con wrapper que pausa su release después de adquirir el lock sucesor; el oráculo comprueba que el lock de B sigue presente antes de reanudar B.
+
+No repetir el harness source-equivalent: ya está ejecutado y registrado. No corregir `src/`, no modificar workflows/package scripts, no tocar Core, stores reales ni dispositivo. No usar el workflow existente si implica ejecutar pruebas adicionales fuera del alcance autorizado.
+
+### Estado
+- Carrera de control de flujo: **REPRODUCIDA en harness source-equivalent**.
+- Integración del store real: **NO EJECUTADA**.
+- B2/O4: **UNKNOWN / BLOCKING**.
+- B3/O1/O2/O5: **GAP / UNKNOWN**.
+- B2+B3: **UNKNOWN / BLOCKING**.
+- M0: **INCOMPLETE**.
+- `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
+
