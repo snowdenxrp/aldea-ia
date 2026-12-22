@@ -1,3 +1,17 @@
+## DELTA PRIORITARIA — REVERIFICACIÓN READ-ONLY DE CONTINUITY-STORE RELEASE/RETRY (2026-12-22)
+
+Detalle canónico: BUILD §18.8; recuperación: HANDOFF §9.23.
+
+Se releyeron los blobs de Continuity y sus tests en `active-closure` @ `cff80bb`, `contextual-loader` @ `0052524` y `b2-chronicle-lock-release-race` @ `72fb60e`. En los tres, el segundo `rm(lockPath)` sigue sin revalidar owner/token. Los tests `released_after_retry` consultados inyectan EACCES antes de borrar el lock y después eliminan el lock original; no crean un sucesor B ni prueban que sobreviva.
+
+**Precisión GM02:** un primer rm que falla sin liberar el nombre no permite automáticamente que B adquiera el lock; la sustitución requiere liberación parcial, removedor externo, intercalación o sustitución previa. R1 sigue UNKNOWN. No atribuir al fs real un comportamiento de “elimina y luego devuelve error” como si fuera normal.
+
+**Siguiente acción única:** diseñar, sin ejecutar, un test harness-only que controle explícitamente la intercalación/removedor externo y tenga como oráculo que el lock/token de B sobrevive al retry de A. Solicitar/confirmar autorización específica antes de ejecutarlo. No modificar src/Core/workflows ni operar POCO.
+
+Sin tests/CI ni cambios de código. B2/O4 UNKNOWN/BLOCKING; B3 GAP/UNKNOWN; B2+B3 UNKNOWN/BLOCKING; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.
+
+---
+
 ## DELTA PRIORITARIA — CONTINUIDAD AUDITORÍA ANTIGRAVITY / CLAUDE B2-B3 (2026-12-22)
 
 Detalle canónico: [BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md, §18](BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md); recuperación: [HANDOFF/NCS_NEXT_CHAT_2026-11-07_M0_CONTINUITY_CORRECTED.md, §9.22](HANDOFF/NCS_NEXT_CHAT_2026-11-07_M0_CONTINUITY_CORRECTED.md).

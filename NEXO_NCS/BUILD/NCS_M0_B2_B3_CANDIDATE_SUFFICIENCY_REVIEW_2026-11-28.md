@@ -681,3 +681,44 @@ No repetir:
 - Mecanismo B2/B3 seleccionado: NINGUNO.
 - `authorization: NOT_EVALUATED`; commissioning/protected effects STOP; NCS M0 INCOMPLETE.
 - No se ejecutaron tests, CI, syscalls, Termux/POCO, bootstrap, cleanup, readmisión ni efectos protegidos. No hay PASS/FAIL experimental ni CI-VERIFIED derivado de estos informes.
+
+
+### 18.8 REVERIFICACIÓN READ-ONLY DE CONTINUITY-STORE Y ALCANCE REAL DE LA RETRY RACE (2026-12-22)
+
+**Clasificación:** relectura estática de blobs remotos en ramas identificadas; sin ejecución. Esta sección refina §18.4 con la precisión causal de GM02 y registra exactamente qué cubren las pruebas existentes.
+
+#### Snapshots y blobs consultados
+
+| Rama / ref | Código Continuity | Test |
+|---|---|---|
+| `ncs-m0-active-closure-2026-11-28` @ `cff80bb783a23090d34c22dba358ce8e44ba24f0` | `src/nexo/core/continuity-store.mjs` blob `c1eb81bf74d2df576079b3269ac4db22d87fe7b6` | `tests/nexo/continuity-store.test.mjs` blob `1219b88a78d4c2994e004566905a778ad3b67183` |
+| `ncs-m0-p01g-contextual-loader-classifier-2026-12-19` @ `00525243e01bf0c82bc8b42b6441caee6faba8ef` | facade blob `4a32531175ca42ea2bc34513d7be0fce640abd8c`; internal implementation `continuity-store-internal.mjs` blob `129ece5a2cd3d7cbe05e6cdac1dc7be653eb46d7` | test blob `5c622a3c3bd95ba996b57e7ee7037f43e33f06da` |
+| `ncs-m0-b2-chronicle-lock-release-race-2026-11-29` @ `72fb60e375969f8c3a9ddb2e2fae5cfde85fb6c1` | internal implementation blob `c13cfc2b14d46880307b73179bac9f9134dae894` | test blob `b434443a3ff970e100273ddfa6f5fabc0c1fbe4f` |
+
+En los tres snapshots consultados, la ruta de release lee/compara el token una vez y luego llama a `rm(lockPath, { recursive: true, force: true })`. Si esa llamada rechaza, el segundo intento vuelve a llamar `rm` sobre el mismo nombre sin volver a leer el owner/token ni vincular la eliminación a la identidad del objeto. En `contextual-loader`, el código fue separado entre facade pública e implementación interna y la lectura del owner distingue `not_owned`/ `unknown`; esa mejora no cambia la ausencia de revalidación antes del segundo `rm`.
+
+#### Qué cubren realmente las pruebas existentes
+
+En los tests consultados, el helper `makeLockReleaseFailureStore` intercepta el primer `rm` del lock y lanza `EACCES` **antes de delegar en el filesystem real**. El segundo intento delega en `fs.rm` y elimina el lock original. Las aserciones verifican `released_after_retry`, persistencia y desaparición del path. No se crea un propietario B, no hay lock sucesor real y no se comprueba que un sucesor sobreviva.
+
+Por tanto, las pruebas existentes caracterizan el retry transitorio y la separación persistencia/release; no cubren el oráculo de identidad del sucesor B. Esto concuerda con GM02, adjudicación blob `d8d94eafcefa56598b391b9445a14a9a04343fa2`.
+
+#### Precisión causal obligatoria de GM02
+
+GM02 §2 establece límites que corrigen la formulación simplificada de §18.4:
+
+- Con `force:true`, la mera ausencia del lock no provoca por sí sola el error que activa el retry en el filesystem real.
+- Un primer `rm` que falla sin liberar el nombre no permite automáticamente que B adquiera ese nombre.
+- La destrucción de un sucesor requiere una condición adicional: liberación parcial seguida de error, intervención de un removedor externo, intercalación durante esa ventana o sustitución previa.
+- La manifestación/explotabilidad en R1 sigue UNKNOWN; no está reproducida.
+
+Así, no afirmar que un `rm` real normalmente elimina el lock y luego devuelve error. La prueba adversarial, si se autoriza, debe declarar y controlar explícitamente la condición que libera/reemplaza el nombre entre el fallo inicial y el segundo cleanup. Un harness con actor externo/intercalación demuestra el comportamiento del seam bajo esa condición; por sí solo no demuestra que esa condición ocurra en R1 ni que el actor esté dentro del perímetro garantizado.
+
+#### Próximo paso y límites
+
+1. La relectura estática está completada; no repetirla mientras los blobs anteriores no cambien.
+2. El gap de prueba está identificado: no existe en los tests consultados un sucesor B real ni un oráculo de preservación del token de B.
+3. **No ejecutar aún.** Preparar únicamente el diseño del test harness-only con intercalación/removedor externo explícito y oráculo de preservación de B. Solicitar/confirmar autorización específica antes de ejecutar.
+4. No modificar `src`, Core, contratos, workflows ni configuración. No ejecutar Termux/POCO, syscalls, CI, bootstrap, cleanup ni efectos protegidos.
+
+**Estado:** defecto de flujo de control ya documentado; cobertura del sucesor ausente en los tests consultados; manifestación R1 UNKNOWN; ningún PASS/FAIL experimental nuevo. B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; B2+B3 UNKNOWN/BLOCKING; M0 INCOMPLETE; `authorization: NOT_EVALUATED`; protected effects STOP.

@@ -421,3 +421,21 @@ Fuente canónica de detalle: `BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_20
 **Siguiente acción única:** lectura solo-lectura de rama/commit actual de continuity-store, función release/retry y pruebas existentes; cotejar GM02 y comprobar si ya cubre sucesor real. Solo si no está cubierta, solicitar/confirmar autorización antes de ejecutar el test aislado. No modificar src/Core/workflows ni hacer operaciones POCO.
 
 **Estado sin promoción:** B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; B2+B3 UNKNOWN/BLOCKING; P05 OPEN; P07-C UNKNOWN/BLOCKING; O7/P09 UNKNOWN/OPEN; B5/O8 GAP/UNKNOWN; E2/E3 PARTIAL; authorization NOT_EVALUATED; protected effects STOP; M0 INCOMPLETE. Ningún test ejecutado; ningún PASS/FAIL experimental; ningún CI-VERIFIED.
+
+
+### 9.23 Relectura exacta de Continuity release/retry y límite de la prueba existente (2026-12-22)
+
+Fuente canónica: BUILD §18.8. Esta sección registra la relectura read-only para que el siguiente chat no vuelva a inspeccionar los mismos blobs.
+
+**Refs verificados:**
+- Rama activa documental `ncs-m0-active-closure-2026-11-28` @ `cff80bb783a23090d34c22dba358ce8e44ba24f0`: Continuity source blob `c1eb81bf74d2df576079b3269ac4db22d87fe7b6`; test blob `1219b88a78d4c2994e004566905a778ad3b67183`.
+- Rama contextual loader `ncs-m0-p01g-contextual-loader-classifier-2026-12-19` @ `00525243e01bf0c82bc8b42b6441caee6faba8ef`: facade blob `4a32531175ca42ea2bc34513d7be0fce640abd8c`; internal blob `129ece5a2cd3d7cbe05e6cdac1dc7be653eb46d7`; test blob `5c622a3c3bd95ba996b57e7ee7037f43e33f06da`.
+- Rama de corrección Chronicle `ncs-m0-b2-chronicle-lock-release-race-2026-11-29` @ `72fb60e375969f8c3a9ddb2e2fae5cfde85fb6c1`: internal Continuity blob `c13cfc2b14d46880307b73179bac9f9134dae894`; test blob `b434443a3ff970e100273ddfa6f5fabc0c1fbe4f`.
+
+**Conclusión estática:** en los tres snapshots el segundo `rm(lockPath, recursive:true, force:true)` no revalida el token/owner. En el test `released_after_retry`, el primer `rm` inyectado falla antes de tocar el filesystem; el segundo elimina el lock original. No se crea sucesor B ni se prueba su preservación.
+
+**Precisión GM02 (blob `d8d94eafcefa56598b391b9445a14a9a04343fa2`):** ausencia con `force:true` no dispara por sí sola el retry; un primer rm que falla sin liberar el nombre no deja que B adquiera automáticamente. Hace falta una condición explícita de liberación parcial, removedor externo, intercalación o sustitución previa. La manifestación R1 sigue UNKNOWN. No describir el escenario como comportamiento normal de `fs.rm`.
+
+**Siguiente acción única:** preparar el diseño del test harness-only que controle explícitamente la intercalación/removedor externo y compruebe que B sobrevive al retry de A. No ejecutarlo hasta autorización específica. No modificar código/Core ni operar el POCO. Reutilizar estos blobs y GM02; no repetir la lectura estática.
+
+**Estado sin cambio:** B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; B2+B3 UNKNOWN/BLOCKING; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP. No tests/CI ejecutados.
