@@ -90,7 +90,7 @@ try {
   assert.equal(successorLockPresentAfterA, true,
     "A must not delete B's successor lock after an ambiguous rm error");
 
-  console.log("PASS: successor lock remained intact across A's retry.");
+  console.log("PASS: successor lock remained intact after A's ambiguous release failure.");
 } finally {
   unblockBRelease();
   if (bInitializePromise) await bInitializePromise.catch(() => {});
