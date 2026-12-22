@@ -6,7 +6,7 @@ Un harness local source-equivalent (Node v22.16.0, filesystem temporal real y `f
 
 Rama documental creada desde el snapshot exacto: `ncs-m0-b2-lock-release-race-reproduction-2026-12-22`. Commits documentales: BUILD `f259db7aea04f47a4c4472894a4f1c833bbc9e4e`; HANDOFF `a41c3a9b46c90c454cc32b40f9375d146f2dff20`. STATUS se actualizará en este checkpoint y se verificará el HEAD remoto al terminar.
 
-**Siguiente acción única:** ejecutar el test de integración focalizado contra `createNexoContinuityStoreInternal()`, con A y B como instancias reales, wrappers de `fsModule` y el oráculo de que el lock sucesor B permanece intacto. No repetir el harness source-equivalent. No modificar `src/`, workflows, package scripts, Core, stores reales ni dispositivo; no lanzar una batería de tests fuera del alcance autorizado.
+**Siguiente acción única:** ejecutar `node scratch/ncs/b2-lock-release-successor-race.test.mjs` desde el checkout de esta rama. Probe remoto blob `28db08b32fd8529bb48c492e0140895fb608199d`, commit de creación `d0ab61a5a5f3d4b0613c2709117f3b49e256d9f6`. Usa `createNexoContinuityStoreInternal()` real con A y B como instancias separadas y el oráculo de que el lock sucesor B permanece intacto. Está PREPARADO / NO EJECUTADO. No repetir el harness source-equivalent. No modificar `src/`, workflows, package scripts, Core, stores reales ni dispositivo; no lanzar una batería de tests fuera del alcance autorizado.
 
 Gates sin cambio: **B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; B2+B3 UNKNOWN/BLOCKING; M0 INCOMPLETE**. `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
 
