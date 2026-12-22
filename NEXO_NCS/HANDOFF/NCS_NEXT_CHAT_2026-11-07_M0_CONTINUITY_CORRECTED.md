@@ -398,3 +398,26 @@ BUILD §17 añade una ficha NO RATIFICADA para evitar confundir tres niveles: D0
 La ficha no elige DB/marker/SQLite ni otro mecanismo, no fija root/target, no concede permisos y no cambia el contrato. Invariantes: normal read/verify-only; falta/corrupción/ilegibilidad/sustitución => UNKNOWN/BLOCKED; no autocreación; O6 manual; B3-PROC distinto de B5-POWER. No se ejecutaron código/tests/CI/Termux/POCO/syscalls/bootstrap/cleanup/readmission ni escrituras de producto.
 
 **Siguiente acción única:** revisión explícita del propietario de BUILD §17. Hasta entonces no implementar ni preprovisionar B3; avanzar solo por otros gaps M0 con evidencia y autoridad existentes. Gates sin cambio; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.
+
+
+### 9.22 Auditoría cruzada Antigravity / Claude y posible carrera de release — 2026-12-22
+
+Fuente canónica de detalle: `BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md`, §18. Esta entrada es el resumen de recuperación; leer §18 antes de continuar.
+
+**Procedencia:** Antigravity entregó propuestas sobre B2 (identidad ruta/objeto/contenido, fd/dirfd/openat2, TOCTOU determinista) y B3 (WAL, epoch, fsync(file), rename, fsync(dirfd), observador independiente y replay de crash images). Claude NO AUDITÓ ese informe: dijo que no venía en el adjunto ni lo localizó en las ramas consultadas y no revisó el historial. Claude hizo solo lectura estática parcial y no ejecutó pruebas. No atribuirle verificación del informe Antigravity.
+
+**Hallazgo prioritario pendiente:** Claude detectó una posible carrera en el retry de release: A ejecuta primer rm, libera su lock pero recibe error; B adquiere un lock sucesor; A ejecuta un segundo rm recursivo sin revalidar token y podría borrar el lock de B. Es una predicción estática, NO REPRODUCIDA. Claude observó que las pruebas `released_after_retry` revisadas no colocaban un sucesor real y que GM02 (2026-12-18) ya propuso la carrera sin ejecutarla.
+
+**Refs que Claude reportó (no re-verificados contra HEAD actual):**
+- `b2-chronicle-lock-release-race` @ `72fb60e`: ENOENT → not_owned.
+- `active-closure` @ `ae6f52a` y `contextual-loader` @ `0052524`: release devuelve not_owned sin distinguir UNKNOWN.
+- En `src/nexo` de `0052524`, Claude no encontró llamadas fsync.
+- GM02 18-dic: identidad de objeto, ausencia de estado durable y carrera de retry.
+
+**Test propuesto (no ejecutar todavía):** test aislado con `fsModule` inyectado: primer rm elimina lock A y retorna error; B adquiere un lock sucesor real en la misma ubicación; A reintenta. Oráculo: el lock de B debe permanecer intacto. Registrar orden, tokens/identidad, llamadas y estado final. Un FAIL reproducido demuestra defecto del seam probado, no explotación en POCO ni cierre B2/B3.
+
+**Reconciliaciones antes de probar:** no cambiar ENOENT semantics sin reconciliar contrato y rama autoritativa; separar owner-record de availability-record si aplica. Respetar la regla ratificada: cualquier cambio de nlink del objeto protegido es afectación, aunque reversible. fstat/fstatat no elimina una carrera posterior; token/hash/PID/inode tuple no bastan como APP-OWNER. WAL/fsync/rename sigue siendo candidato, no implementación ni garantía universal. Epoch solo hace fencing con validación atómica en el límite del efecto. B3-PROC ≠ B5-POWER. La captura POCO Android 6.6/f2fs con fsync_mode=nobarrier ya está registrada: no repetir fingerprint ni inferir por sí sola el resultado físico de fsync.
+
+**Siguiente acción única:** lectura solo-lectura de rama/commit actual de continuity-store, función release/retry y pruebas existentes; cotejar GM02 y comprobar si ya cubre sucesor real. Solo si no está cubierta, solicitar/confirmar autorización antes de ejecutar el test aislado. No modificar src/Core/workflows ni hacer operaciones POCO.
+
+**Estado sin promoción:** B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; B2+B3 UNKNOWN/BLOCKING; P05 OPEN; P07-C UNKNOWN/BLOCKING; O7/P09 UNKNOWN/OPEN; B5/O8 GAP/UNKNOWN; E2/E3 PARTIAL; authorization NOT_EVALUATED; protected effects STOP; M0 INCOMPLETE. Ningún test ejecutado; ningún PASS/FAIL experimental; ningún CI-VERIFIED.
