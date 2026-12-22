@@ -72,23 +72,15 @@ async function acquireLock(fsModule, filePath, deadlineAt, timeoutCode) {
           lockReleaseFailures.delete(lockPath);
           return { status: "released" };
         } catch (firstError) {
-          // A transient cleanup failure must not erase the already-determined
-          // persistence result. Retry cleanup once, and expose the recovery.
-          try {
-            await fsModule.rm(lockPath, { recursive: true, force: true });
-            lockReleaseFailures.delete(lockPath);
-            return {
-              status: "released_after_retry",
-              initialCode: firstError?.code ?? "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED"
-            };
-          } catch (secondError) {
-            lockReleaseFailures.add(lockPath);
-            return {
-              status: "failed",
-              code: secondError?.code ?? "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED",
-              initialCode: firstError?.code ?? "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED"
-            };
-          }
+          // rm may have removed this lock before reporting an error. The path
+          // may now belong to a successor, so never retry a destructive removal.
+          // Preserve the failure and require explicit recovery if our lock remains.
+          lockReleaseFailures.add(lockPath);
+          return {
+            status: "failed",
+            code: firstError?.code ?? "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED",
+            initialCode: firstError?.code ?? "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED"
+          };
         }
       };
       if (nexoLockDeadlineExpired(deadlineAt)) {
@@ -481,7 +473,6 @@ export function createNexoContinuityStoreInternal(options = {}) {
         lockRelease
       };
     }
-    if (lockRelease?.status === "released_after_retry") return { ...result, lockRelease };
     return result;
   }
 
@@ -572,7 +563,6 @@ export function createNexoContinuityStoreInternal(options = {}) {
         lockRelease
       };
     }
-    if (lockRelease?.status === "released_after_retry") return { ...result, lockRelease };
     return result;
   }
 

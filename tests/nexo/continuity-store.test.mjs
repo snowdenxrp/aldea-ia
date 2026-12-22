@@ -428,21 +428,29 @@ await fs.mkdir(releaseInitializeDir);
 const releaseInitializePath = path.join(releaseInitializeDir, "continuity.json");
 const releaseInitializeStore = await makeLockReleaseFailureStore(releaseInitializePath);
 const releaseInitializeResult = await releaseInitializeStore.initialize(emptySnapshot);
-assert.equal(releaseInitializeResult.status, "committed");
-assert.deepEqual(releaseInitializeResult.lockRelease, {
-  status: "released_after_retry",
-  initialCode: "EACCES"
-}, "transient cleanup failure must be visible without replacing the persistence outcome");
-await assert.rejects(
+assert.deepEqual(releaseInitializeResult, {
+  status: "failed",
+  code: "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED",
+  persistenceStatus: "committed",
+  storeRevision: 0,
+  lockRelease: { status: "failed", code: "EACCES", initialCode: "EACCES" }
+}, "an ambiguous lock-removal error must fail closed instead of retrying by pathname");
+await assert.doesNotReject(
   () => fs.access(releaseInitializePath + ".lock"),
-  error => error?.code === "ENOENT",
-  "one retry releases the lock after a transient cleanup failure"
+  "an unresolved release leaves the lock for explicit recovery"
 );
-assert.equal(
-  (await createNexoContinuityStore({ filePath: releaseInitializePath }).loadCurrent()).storeRevision,
-  0,
-  "independent read proves initialize persisted before lock cleanup failed"
-);
+const releaseInitializeObserved = JSON.parse(await fs.readFile(releaseInitializePath, "utf8"));
+assert.equal(releaseInitializeObserved.storeRevision, 0);
+assert.deepEqual(releaseInitializeObserved.snapshot, emptySnapshot);
+assert.deepEqual(await releaseInitializeStore.commitIfCurrent(0, candidateA), {
+  status: "failed",
+  code: "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED",
+  phase: "lock_acquisition",
+  writeStarted: false
+}, "the same process must fail closed while the unresolved lock remains");
+await fs.rm(releaseInitializePath + ".lock", { recursive: true, force: true });
+assert.equal((await createNexoContinuityStore({ filePath: releaseInitializePath }).loadCurrent()).storeRevision, 0);
+
 const releaseCommitDir = path.join(directory, "lock-release-commit");
 await fs.mkdir(releaseCommitDir);
 const releaseCommitPath = path.join(releaseCommitDir, "continuity.json");
@@ -450,20 +458,24 @@ const releaseCommitBase = createNexoContinuityStore({ filePath: releaseCommitPat
 assert.equal((await releaseCommitBase.initialize(emptySnapshot)).status, "committed");
 const releaseCommitStore = await makeLockReleaseFailureStore(releaseCommitPath);
 const releaseCommitResult = await releaseCommitStore.commitIfCurrent(0, candidateA);
-assert.equal(releaseCommitResult.status, "committed");
-assert.deepEqual(releaseCommitResult.lockRelease, {
-  status: "released_after_retry",
-  initialCode: "EACCES"
-}, "conditional commit must preserve its persisted result and disclose recovered cleanup");
-const releaseCommitObserved = await createNexoContinuityStore({ filePath: releaseCommitPath }).loadCurrent();
-assert.equal(releaseCommitObserved.storeRevision, 1,
-  "independent read proves conditional commit persisted before lock cleanup failed");
-assert.deepEqual(releaseCommitObserved.snapshot, candidateA);
-await assert.rejects(
+assert.deepEqual(releaseCommitResult, {
+  status: "failed",
+  code: "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED",
+  persistenceStatus: "committed",
+  storeRevision: 1,
+  lockRelease: { status: "failed", code: "EACCES", initialCode: "EACCES" }
+}, "conditional commit must preserve confirmed persistence while blocking handoff");
+await assert.doesNotReject(
   () => fs.access(releaseCommitPath + ".lock"),
-  error => error?.code === "ENOENT",
-  "one retry removes the lock after a transient cleanup failure"
+  "ambiguous conditional-commit cleanup leaves the lock for explicit recovery"
 );
+const releaseCommitObserved = JSON.parse(await fs.readFile(releaseCommitPath, "utf8"));
+assert.equal(releaseCommitObserved.storeRevision, 1);
+assert.deepEqual(releaseCommitObserved.snapshot, candidateA);
+await fs.rm(releaseCommitPath + ".lock", { recursive: true, force: true });
+const releaseCommitReloaded = await createNexoContinuityStore({ filePath: releaseCommitPath }).loadCurrent();
+assert.equal(releaseCommitReloaded.storeRevision, 1);
+assert.deepEqual(releaseCommitReloaded.snapshot, candidateA);
 
 const persistentReleaseDir = path.join(directory, "lock-release-persistent-failure");
 await fs.mkdir(persistentReleaseDir);
@@ -475,29 +487,17 @@ assert.deepEqual(persistentReleaseResult, {
   code: "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED",
   persistenceStatus: "committed",
   storeRevision: 0,
-  lockRelease: {
-    status: "failed",
-    code: "EACCES",
-    initialCode: "EACCES"
-  }
+  lockRelease: { status: "failed", code: "EACCES", initialCode: "EACCES" }
 }, "persistent cleanup failure must expose persisted state but block successful handoff");
 const persistentReleaseObserved = JSON.parse(await fs.readFile(persistentReleasePath, "utf8"));
-assert.equal(persistentReleaseObserved.storeRevision, 0,
-  "out-of-band test observation confirms canonical persistence while the unresolved lock blocks store readers");
-await assert.doesNotReject(
-  () => fs.access(persistentReleasePath + ".lock"),
-  "persistent cleanup failure leaves a lock requiring explicit recovery"
-);
-assert.deepEqual(
-  await persistentReleaseStore.commitIfCurrent(0, candidateA),
-  {
-    status: "failed",
-    code: "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED",
-    phase: "lock_acquisition",
-    writeStarted: false
-  },
-  "the same process must return a structured fail-closed result instead of waiting behind a lock it failed to release"
-);
+assert.equal(persistentReleaseObserved.storeRevision, 0);
+await assert.doesNotReject(() => fs.access(persistentReleasePath + ".lock"));
+assert.deepEqual(await persistentReleaseStore.commitIfCurrent(0, candidateA), {
+  status: "failed",
+  code: "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED",
+  phase: "lock_acquisition",
+  writeStarted: false
+}, "same-process access remains fail-closed until explicit recovery");
 await fs.rm(persistentReleasePath + ".lock", { recursive: true, force: true });
 
 

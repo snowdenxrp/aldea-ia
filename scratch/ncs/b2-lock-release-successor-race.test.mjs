@@ -65,12 +65,18 @@ const storeA = createNexoContinuityStoreInternal({ filePath, fsModule: fsForA })
 
 try {
   const aResult = await storeA.initialize(emptySnapshot);
-  assert.equal(aResult.status, "committed");
-  assert.equal(aResult.lockRelease?.status, "released_after_retry");
-  assert.equal(aResult.lockRelease?.initialCode, "EACCES");
+  assert.deepEqual(aResult, {
+    status: "failed",
+    code: "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED",
+    persistenceStatus: "committed",
+    storeRevision: 0,
+    lockRelease: { status: "failed", code: "EACCES", initialCode: "EACCES" }
+  }, "A must report ambiguous release as failed without retrying against the lock pathname");
 
-  // Observe the successor lock before allowing B's own release to proceed.
-  const successorLockPresentAfterARetry = await fs.access(lockPath)
+  // A's failed release must leave B's successor owner intact.
+  const successorOwnerAfterA = JSON.parse(await fs.readFile(ownerPath, "utf8"));
+  assert.equal(successorOwnerAfterA.token, observedSuccessorToken);
+  const successorLockPresentAfterA = await fs.access(lockPath)
     .then(() => true)
     .catch(error => {
       if (error?.code === "ENOENT") return false;
@@ -80,13 +86,9 @@ try {
   unblockBRelease();
   const bResult = await bInitializePromise;
   assert.equal(bResult.status, "conflict");
-  assert.equal(observedSuccessorToken !== null, true, "B must have published its owner token before A retries");
-
-  assert.equal(
-    successorLockPresentAfterARetry,
-    true,
-    "A's retry must not delete the successor lock acquired by B"
-  );
+  assert.notEqual(observedSuccessorToken, null, "B must publish its owner token before A's release returns");
+  assert.equal(successorLockPresentAfterA, true,
+    "A must not delete B's successor lock after an ambiguous rm error");
 
   console.log("PASS: successor lock remained intact across A's retry.");
 } finally {
