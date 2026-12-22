@@ -76,3 +76,54 @@ No se escoge una base de datos ni se autoriza un formato de estado. La composici
 ## 7. No ejecución
 
 No se modificó código, tests, workflows, configuración, PR #110/#111, Termux/POCO ni stores. No se ejecutaron tests, CI, syscalls, benchmark ni experimento filesystem. Esta evaluación no declara PASS, PASS_GATE, CI-VERIFIED, ESTABLISHED ni cierre de M0.
+
+
+## 19. NCS-B2-RELEASE-RETRY-SUCCESSOR-RACE-01 — reproducción mínima del control de release (2026-12-22)
+
+**Clasificación:** ABIERTO — defecto de flujo de control REPRODUCIDO en harness source-equivalent; integración contra el módulo real PENDIENTE. No es cierre de B2.
+
+### Snapshot y anclas exactas
+
+- Snapshot solicitado y verificado: rama `ncs-m0-p01g-contextual-loader-classifier-2026-12-19`, SHA `00525243e01bf0c82bc8b42b6441caee6faba8ef`.
+- Se creó esta rama documental desde ese SHA: `ncs-m0-b2-lock-release-race-reproduction-2026-12-22`.
+- `src/nexo/core/continuity-store-internal.mjs`, blob `129ece5a2cd3d7cbe05e6cdac1dc7be653eb46d7`; función `acquireLock()`, especialmente el cierre `release` (líneas 67–92).
+- `tests/nexo/continuity-store.test.mjs`, blob `5c622a3c3bd95ba996b57e7ee7037f43e33f06da`; bloque de cleanup retry (líneas 406–501).
+- `tests/nexo/support/continuity-test-support.mjs`, blob `b329cea29b63e8642a9d6b58aa29a248fd7af5ff`; expone la primitiva interna solo al ámbito de pruebas.
+- `src/nexo/core/continuity-store.mjs`, blob `4a32531175ca42ea2bc34513d7be0fce640abd8c`; la fachada pública no expone `fsModule`. La inyección debe permanecer en el helper interno de test.
+
+### Hallazgo de fuente
+
+`release()` lee `owner.json` y compara el token antes del primer `fsModule.rm(lockPath, { recursive: true, force: true })`. Si ese primer `rm` lanza, el catch ejecuta un segundo `rm` sobre el mismo nombre sin volver a leer ni comparar el token. El nombre puede haber sido adquirido entretanto por un propietario sucesor.
+
+Las pruebas actuales cubren fallo transitorio, `released_after_retry` y fallo persistente, pero no introducen un propietario B real entre el primer y segundo intento. La cobertura previa no demuestra que el sucesor permanezca intacto.
+
+### Reproducción ejecutada
+
+- Entorno de reproducción local: Node `v22.16.0`; filesystem real de un directorio temporal local.
+- Se ejecutó un harness aislado que copia literalmente el control de flujo de release de las líneas 67–92 y usa un `fsModule` inyectado.
+- Secuencia: A posee el lock; el primer `rm` inyectado elimina físicamente el directorio de A y luego devuelve `EACCES`; antes de propagar el error, el actor B crea el mismo directorio y publica un `owner.json` con token distinto; el catch de A reintenta `rm(lockPath)` sin revalidar; el lock de B desaparece.
+- Resultado observado: `released_after_retry` con `initialCode: EACCES`; el directorio del propietario B ya no existe. El harness terminó con `REPRODUCED`.
+
+**Límite de evidencia:** el harness fue source-equivalent, no importó ni ejecutó `createNexoContinuityStoreInternal()`. Por tanto, reproduce la vulnerabilidad del bloque de release bajo la intercalación especificada, pero todavía no es una prueba de integración del store ni una ejecución del test oficial del repositorio. No se modificó ningún archivo de código ni de tests en este checkpoint.
+
+### Prueba de integración pendiente — única siguiente acción
+
+Ejecutar un test focalizado contra `createNexoContinuityStoreInternal()` mediante el helper de test:
+1. A inicia `initialize()` con `fsModule` inyectado.
+2. El wrapper de A ejecuta el primer `fs.rm` real sobre el lock de A y después inicia B.
+3. B usa una segunda instancia real del store con filesystem real y adquiere el mismo nombre; su wrapper de release pausa antes de su propio `rm`.
+4. El wrapper de A devuelve `EACCES`; A entra al segundo `rm`.
+5. Antes de liberar el wrapper de B, comprobar que el lock de B sigue presente y que su token no cambió.
+6. Reanudar el release de B y limpiar exclusivamente el directorio temporal de la prueba.
+
+**Oráculo:** el lock de B debe permanecer intacto tras el reintento de A. La predicción contra el snapshot actual es FAIL, pero no se declara fallo de integración hasta ejecutar este test contra el módulo real.
+
+### Restricciones y estado
+
+- No se modificó `src/`, tests, workflows, package scripts, Core, stores reales ni dispositivo.
+- No se ejecutó `npm test`, CI ni el test de integración; el entorno de esta sesión no pudo clonar el repo (resolución DNS de GitHub no disponible) y no había runner remoto aislado accesible.
+- No se disparó un workflow existente porque sus jobs ejecutarían una batería mayor que el único test autorizado.
+- Este resultado no demuestra B3, ni durabilidad, ni ocurrencia en R1/POCO.
+- **B2/O4: UNKNOWN / BLOCKING. B3/O1/O2/O5: GAP / UNKNOWN. B2+B3: UNKNOWN / BLOCKING. M0: INCOMPLETE.**
+- No cambiar semántica de `ENOENT`, no corregir producción y no promover gates a partir de este resultado.
+
