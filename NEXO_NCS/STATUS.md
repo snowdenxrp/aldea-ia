@@ -1,3 +1,15 @@
+## DELTA PRIORITARIA — CONTINUIDAD AUDITORÍA ANTIGRAVITY / CLAUDE B2-B3 (2026-12-22)
+
+Detalle canónico: [BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md, §18](BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md); recuperación: [HANDOFF/NCS_NEXT_CHAT_2026-11-07_M0_CONTINUITY_CORRECTED.md, §9.22](HANDOFF/NCS_NEXT_CHAT_2026-11-07_M0_CONTINUITY_CORRECTED.md).
+
+Claude NO AUDITÓ Antigravity porque el informe no venía en su adjunto ni fue localizado en las ramas consultadas (no revisó historial). Su lectura estática parcial sí identifica una posible carrera: primer rm libera lock A pero retorna error; B adquiere lock sucesor; A reintenta rm sin revalidar token y podría borrar el lock de B. Predicción estática, NO REPRODUCIDA. GM02 (2026-12-18) ya propuso la carrera; no repetirla ni asumir que el test actual incluye sucesor real.
+
+**Siguiente acción única:** lectura solo-lectura de rama/commit actual de continuity-store, release/retry y pruebas `released_after_retry`; cotejar GM02. Si no hay sucesor real en la prueba, solicitar/confirmar autorización antes de ejecutar el test aislado con `fsModule` inyectado y sucesor B real. No modificar código/Core ni ejecutar operaciones POCO.
+
+No cambiar ENOENT semantics sin reconciliar contrato y rama autoritativa. Respetar regla nlink ratificada; fd/path comparison no elimina carrera posterior; WAL/fsync/epoch son candidatos, no garantías implementadas. B2/O4 UNKNOWN/BLOCKING; B3 GAP/UNKNOWN; B2+B3 UNKNOWN/BLOCKING; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP. No tests/CI ejecutados ni gates promovidos.
+
+---
+
 ## DELTA PRIORITARIA — PROPUESTA DOCUMENTAL DE DECISIÓN B3 (2026-12-05)
 
 Se añadió §17 a [BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md](BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md): ficha de decisión del propietario que separa D0 (revisión documental), D1 (implementación de diseño seleccionado) y D2 (preprovisión operacional real). Los permisos no se heredan entre niveles; campos sin completar o ambiguos implican NO AUTORIZADO/UNKNOWN-STOP. No se seleccionó mecanismo, objeto, root, target, actor ni ventana.
