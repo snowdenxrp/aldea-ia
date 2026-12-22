@@ -53,11 +53,16 @@ try {
     fsModule: fsWithOwnerReadSwap
   });
   const result = await storeA.initialize(emptySnapshot);
+  const successorOwner = await fs.readFile(ownerPath, "utf8")
+    .then(JSON.parse)
+    .catch(error => {
+      if (error?.code === "ENOENT") return null;
+      throw error;
+    });
+  assert.equal(successorOwner?.token, successorToken,
+    "A must not remove B's successor lock after the owner-token read and before rm");
   assert.equal(result.status, "failed",
     "A must not report successful handoff after its observed lock owner was replaced");
-  const successorOwner = JSON.parse(await fs.readFile(ownerPath, "utf8"));
-  assert.equal(successorOwner.token, successorToken,
-    "A must not remove B's successor lock after the owner-token read and before rm");
   console.log("PASS: successor lock survived replacement between owner read and release.");
 } finally {
   await fs.rm(directory, { recursive: true, force: true });
