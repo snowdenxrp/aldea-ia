@@ -322,3 +322,77 @@ No repetir el harness source-equivalent: ya está ejecutado y registrado. No cor
 - El probe usa el módulo real `createNexoContinuityStoreInternal()`, no una copia de release. A y B son dos stores reales con wrappers de filesystem inyectado para pausar B en su release y provocar el reintento de A.
 - Debe ejecutarse de forma aislada desde el checkout de la rama de evidencia. Resultado esperado contra el blob actual: FAIL en la aserción que exige que el lock sucesor de B permanezca presente. No convertir el resultado esperado en resultado observado.
 - Se colocó bajo `scratch/ncs/` para no activar workflows que ejecutarían baterías más amplias. No mover a `tests/nexo/` ni cambiar workflows/package scripts sin autorización separada.
+
+
+## 9. Checkpoint de continuidad — segunda carrera B2 reproducida en módulo real (2026-12-25)
+
+### Estado autoritativo al entregar
+
+- Rama de trabajo/evidencia: ncs-m0-b2-lock-release-race-reproduction-2026-12-22.
+- HEAD de referencia del probe ejecutado: 05b0d4ec7c0d0244fc4ebd125fa8f74622d65e3d.
+- BUILD canónico actualizado: NEXO_NCS/BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md, §19.2.
+- Commit de actualización del BUILD: aa696ac715deaa43d208cc21b3417df688eb36b9.
+- Probe de segunda carrera: scratch/ncs/b2-lock-release-predelete-swap.test.mjs.
+- Commit de creación del probe: ec618b6a24ccc14e381e3422e8b6b9defa652b0c.
+- Commit de ajuste de aserciones: 05b0d4ec7c0d0244fc4ebd125fa8f74622d65e3d.
+- Código examinado: src/nexo/core/continuity-store-internal.mjs, blob 129ece5a2cd3d7cbe05e6cdac1dc7be653eb46d7.
+- Suite focal existente: tests/nexo/continuity-store.test.mjs, blob 5c622a3c3bd95ba996b57e7ee7037f43e33f06da.
+
+### Resultados observados (no mezclar snapshots)
+
+**Checkout aa7c81a1... antes del pull:**
+- node scratch/ncs/b2-lock-release-successor-race.test.mjs → PASS.
+- node tests/nexo/continuity-store.test.mjs → OK.
+- git status --short → ?? package-lock.json (untracked; no tocar).
+- Estos resultados pertenecen al checkout previo, no deben presentarse como ejecuciones exact-SHA sobre 05b0d4ec.
+
+**Fast-forward del usuario:**
+- git pull --ff-only origin ncs-m0-b2-lock-release-race-reproduction-2026-12-22
+- Actualización aa7c81a1..05b0d4ec; se añadió solo el probe scratch de pre-delete swap.
+
+**Checkout 05b0d4ec... después del pull:**
+- node scratch/ncs/b2-lock-release-predelete-swap.test.mjs → AssertionError esperado del probe: actual undefined, expected B-successor-token, línea 62.
+- Entorno: Codespaces, Node v24.22.2.
+- Interpretación: el owner de B desapareció después de que A leyó/validó el token y antes de que A ejecute su primer rm por lockPath. La prueba usa createNexoContinuityStoreInternal() real y filesystem temporal/inyección de fsModule.
+- El FAIL es el resultado diagnóstico esperado que demuestra la brecha; no es una regresión accidental de la suite principal ni evidencia de que el arreglo ya exista.
+
+### Dos carreras B2 distintas — no confundir
+
+1. §19/§19.1: A realiza un primer rm que elimina su lock y después devuelve error ambiguo; B crea el lock sucesor; el retry/segundo rm de A borra B. El probe scratch correspondiente y la suite principal pasaron en aa7c81a1 antes del pull, pero eso solo cubre esa intercalación.
+2. §19.2: A lee y valida owner A; el directorio se sustituye por owner B antes del primer rm; A borra B por nombre de ruta. Esta segunda carrera se reprodujo en el módulo real y el probe falló en la aserción que exige que B sobreviva.
+
+La corrección anterior (eliminar el segundo borrado destructivo tras error ambiguo) no resuelve la segunda carrera. No concluir que B2 está arreglado porque el probe anterior y la suite principal pasan.
+
+### Diagnóstico reutilizable
+
+La validación de token y el borrado por ruta no son atómicos ni están vinculados a una identidad estable del objeto. No es aceptable añadir otra lectura de token seguida de rm: conserva la ventana TOCTOU. No inferir que rename/rmdir/stat/fstat/inode checks o fencing token de aplicación resuelven compare-and-delete por sí solos.
+
+La matriz de mecanismos y límites ya existe en BUILD §4–6 y no debe rehacerse:
+- dirfd/openat2: candidato de resolución, sujeto a disponibilidad/binding real.
+- flock/fcntl/OFD: candidatos de admisión viva, no cuarentena ni fencing universal.
+- almacén transaccional independiente: candidato para estado durable BLOCKED.
+- Ningún mecanismo está seleccionado.
+
+En la conversación del 25-12 se mencionó flock sobre archivo persistente como hipótesis de investigación, no decisión. Node core no ofrece API flock portable directa; hay que evaluar helper/proceso nativo, semántica del filesystem R1 y resistencia al reemplazo del archivo. El usuario todavía no ejecuta en Termux command -v flock ni flock --version. No instalar paquetes ni tocar el dispositivo.
+
+### Instrucciones obligatorias para el siguiente chat
+
+1. Leer NEXO_NCS/STATUS.md, seguir la navegación canónica indicada allí, leer este handoff y luego BUILD §4–6 y §19–19.2. Respetar OPERATIONS/NON_REPETITION_PROTOCOL.md.
+2. Revalidar HEAD remoto y blobs relevantes antes de cualquier conclusión. No asumir que 05b0d4ec sigue siendo HEAD si la rama avanzó.
+3. No repetir el harness source-equivalent §19.
+4. No repetir b2-lock-release-successor-race.test.mjs ni tests/nexo/continuity-store.test.mjs mientras no cambien los blobs/implementación que motivaron sus resultados.
+5. No repetir b2-lock-release-predelete-swap.test.mjs mientras implementación y blob sigan iguales; ya reprodujo el defecto en el módulo real.
+6. No corregir src/, mover probes a tests/nexo/, tocar workflows/package scripts/Core/stores reales/R1/Termux ni promover B2/B3. El alcance inmediato es investigación read-only y diseño verificable de primitiva; cualquier implementación requiere autorización específica y revisión independiente.
+7. Si el propietario decide comprobar el entorno R1, solicitar como única acción de terminal: command -v flock; flock --version. No instalar util-linux ni ningún paquete sin decisión explícita. La presencia del binario no prueba la seguridad del protocolo.
+8. Antes de proponer un candidato, demostrar formalmente qué objeto/descriptor queda bloqueado, quién puede reemplazar nombres, cuándo se libera el lock, qué pasa con crash/SIGKILL, procesos vivos suspendidos, Android/Termux y filesystem objetivo; separar admisión viva de estado durable BLOCKED/fencing.
+9. No ejecutar npm test ni workflows amplios como sustituto de la prueba focalizada; no hay CI exact-SHA acreditada para el probe 05b0d4ec.
+10. Conservar el archivo local no rastreado package-lock.json: último estado conocido antes del pull fue ?? package-lock.json. El usuario no mostró un status posterior. No agregar, borrar ni modificarlo.
+
+### Estado que no debe promoverse
+
+- B2/O4: UNKNOWN / BLOCKING.
+- B3/O1/O2/O5: GAP / UNKNOWN.
+- B2+B3 y P07-C: UNKNOWN / BLOCKING.
+- P05: OPEN; P09/O7: OPEN/UNKNOWN; M0: INCOMPLETE.
+- authorization: NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.
+- No hay mecanismo seleccionado; no hay permiso inferido para implementar uno.
