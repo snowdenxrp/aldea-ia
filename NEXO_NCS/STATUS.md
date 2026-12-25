@@ -1,3 +1,26 @@
+## DELTA MÁS RECIENTE — B2 SEGUNDA CARRERA TOCTOU REPRODUCIDA EN MÓDULO REAL (2026-12-25)
+
+**Estado:** B2/O4 UNKNOWN/BLOCKING; M0 INCOMPLETE. No declarar corrección ni cierre.
+
+En la rama de evidencia ncs-m0-b2-lock-release-race-reproduction-2026-12-22, el propietario ejecutó el probe focalizado `scratch/ncs/b2-lock-release-predelete-swap.test.mjs` sobre HEAD `05b0d4ec7c0d0244fc4ebd125fa8f74622d65e3d`, Codespaces / Node v24.22.2. El test terminó con AssertionError en línea 62: `actual: undefined`, `expected: 'B-successor-token'`. El módulo real leyó/validó el owner de A; el wrapper sustituyó el directorio por el lock de B antes del primer `rm(lockPath)`; A eliminó por nombre de ruta el lock sucesor. **Segunda carrera TOCTOU reproducida contra createNexoContinuityStoreInternal() real con filesystem temporal/inyección de fsModule.** No demuestra alcanzabilidad en R1/Termux ni B3/durabilidad.
+
+Esta carrera es distinta de §19/§19.1 del BUILD: allí el primer rm ambiguo de A precede a la adquisición de B y el segundo rm de A borra al sucesor. La prueba anterior `b2-lock-release-successor-race.test.mjs` y `tests/nexo/continuity-store.test.mjs` pasaron en el checkout previo `aa7c81a1...`; no atribuir esas ejecuciones al SHA `05b0d4ec...`. El pull fue fast-forward `aa7c81a1..05b0d4ec`, añadió solo el probe nuevo. No se ejecutó npm test ni CI; no declarar CI-VERIFIED.
+
+**Artefactos actualizados en esta rama:**
+- BUILD `NEXO_NCS/BUILD/NCS_M0_B2_B3_CANDIDATE_SUFFICIENCY_REVIEW_2026-11-28.md`, §19.2, commit documental `aa696ac715deaa43d208cc21b3417df688eb36b9`.
+- HANDOFF `NEXO_NCS/HANDOFF/NCS_NEXT_CHAT_2026-12-19_CONTINUITY_CHECKPOINT.md`, §9, commit documental `d76a4c55199c5ad3f0069d4a615caee1ca1e9213`.
+- Probe creado en `ec618b6a24ccc14e381e3422e8b6b9defa652b0c`, assertion order ajustado en `05b0d4ec7c0d0244fc4ebd125fa8f74622d65e3d`.
+
+**No repetición / siguiente frontera:** reutilizar BUILD §4–6 y §19–19.2; no repetir harness source-equivalent, probe de retry, suite principal ni probe pre-delete-swap mientras blobs/implementación no cambien. No usar doble token-check + rm. No hay mecanismo seleccionado: dirfd/openat2, flock/fcntl/OFD y estado durable transaccional siguen siendo familias candidatas con límites documentados, no soluciones aprobadas. En conversación se propuso solo investigar flock sobre archivo persistente; el usuario aún no ejecuta `command -v flock; flock --version` en Termux. No instalar paquetes ni tocar R1/dispositivo. Cualquier implementación exige decisión/autorización específica y revisión independiente.
+
+Último estado conocido de worktree antes del pull: `?? package-lock.json`; no se mostró status posterior. No borrar/agregar/modificarlo.
+
+**Gates:** B2/O4 UNKNOWN/BLOCKING; B3/O1/O2/O5 GAP/UNKNOWN; B2+B3 y P07-C UNKNOWN/BLOCKING; P05 OPEN; P09/O7 OPEN/UNKNOWN; M0 INCOMPLETE. `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
+
+**Punto de entrada del siguiente chat:** leer STATUS → MASTER/README + directiva → CORE/README → este handoff → BUILD §4–6 y §19–19.2; confirmar HEAD remoto antes de actuar. No crear otro informe para esta misma causa.
+
+---
+
 ## DELTA MÁS RECIENTE — B2 RELEASE RETRY PUEDE BORRAR LOCK SUCESOR (2026-12-22)
 
 Se verificó el snapshot `ncs-m0-p01g-contextual-loader-classifier-2026-12-19` / `00525243e01bf0c82bc8b42b6441caee6faba8ef`. En `continuity-store-internal.mjs` blob `129ece5a2cd3d7cbe05e6cdac1dc7be653eb46d7`, `release()` comprueba el token antes del primer `rm`, pero el segundo `rm` del catch no revalida. El test existente blob `5c622a3c3bd95ba996b57e7ee7037f43e33f06da` cubre retry sin propietario sucesor real.
