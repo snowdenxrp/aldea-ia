@@ -141,3 +141,77 @@ Ejecutar un test focalizado contra `createNexoContinuityStoreInternal()` mediant
 - El archivo está bajo `scratch/ncs/`, fuera de los paths de los workflows revisados, para no disparar automáticamente suites más amplias que el test autorizado.
 
 **Estado:** PROBE PREPARADO / NO EJECUTADO. La única ejecución completada sigue siendo el harness source-equivalent descrito en §19. No afirmar integración reproducida hasta ejecutar el comando anterior en un runner con el checkout exacto. No ejecutar `npm test` ni CI como sustituto de este test focalizado.
+
+
+## 19.2 NCS-B2-PREDELETE-SUCCESSOR-SWAP-01 — segunda carrera TOCTOU reproducida contra el módulo real (2026-12-25)
+
+**Clasificación:** ABIERTO / DEFECTO REPRODUCIDO EN PRUEBA FOCALIZADA CONTRA EL MÓDULO REAL. B2/O4 permanece UNKNOWN/BLOCKING. No es cierre de B2 ni prueba de explotación en R1/Termux.
+
+### Snapshot y artefactos exactos
+
+- Rama: ncs-m0-b2-lock-release-race-reproduction-2026-12-22.
+- HEAD de evidencia del probe: 05b0d4ec7c0d0244fc4ebd125fa8f74622d65e3d.
+- Commit que creó el probe: ec618b6a24ccc14e381e3422e8b6b9defa652b0c.
+- Commit que ajustó el orden de aserciones: 05b0d4ec7c0d0244fc4ebd125fa8f74622d65e3d.
+- Probe: scratch/ncs/b2-lock-release-predelete-swap.test.mjs.
+- Implementación bajo prueba: src/nexo/core/continuity-store-internal.mjs, blob previamente identificado 129ece5a2cd3d7cbe05e6cdac1dc7be653eb46d7.
+- Suite existente: tests/nexo/continuity-store.test.mjs, blob 5c622a3c3bd95ba996b57e7ee7037f43e33f06da.
+- Probe anterior: scratch/ncs/b2-lock-release-successor-race.test.mjs; prueba la carrera posterior al primer rm ambiguo, distinta de esta sustitución anterior al primer rm.
+
+### Procedimiento ejecutado por el propietario en Codespaces
+
+1. Antes del pull, en checkout aa7c81a1...:
+   - node scratch/ncs/b2-lock-release-successor-race.test.mjs → PASS: successor lock remained intact after A's ambiguous release failure.
+   - node tests/nexo/continuity-store.test.mjs → OK: independent file boundary, strict load, conditional commit and stale-writer conflict.
+   - git status --short → solo ?? package-lock.json.
+2. Sin limpiar ni modificar el archivo no rastreado, se ejecutó:
+   - git pull --ff-only origin ncs-m0-b2-lock-release-race-reproduction-2026-12-22
+   - Resultado: fast-forward aa7c81a1..05b0d4ec; se incorporó únicamente scratch/ncs/b2-lock-release-predelete-swap.test.mjs (69 líneas).
+3. Después del pull:
+   - node scratch/ncs/b2-lock-release-predelete-swap.test.mjs
+   - Resultado: FAIL esperado del probe diagnóstico en la primera aserción: actual: undefined, expected: 'B-successor-token', archivo línea 62.
+   - Node v24.22.2.
+   - Node termina con AssertionError: el token del sucesor B ya no está presente al inspeccionar owner.json.
+
+### Intercalación que se reproduce
+
+- A adquiere el lock y lee/valida el token de su owner.json.
+- El wrapper de filesystem intercepta el cierre del handle usado para leer el owner.
+- En ese punto, antes de que A llegue a su primer fs.rm(lockPath, { recursive: true, force: true }), el actor de prueba sustituye el directorio de lock y publica owner.json con token B-successor-token.
+- A continúa y elimina por nombre de ruta el directorio que ahora contiene el owner de B.
+- La lectura posterior del owner de B obtiene ENOENT; el probe transforma ese caso en null, por lo que la aserción observa undefined y falla frente al token esperado.
+
+**Conclusión probatoria:** el módulo real permite que el release de A elimine el lock sucesor B cuando el directorio se sustituye después de la lectura/validación del token y antes del primer rm. Es una carrera distinta de la registrada en §19/§19.1, donde A realiza un primer rm ambiguo y el segundo rm elimina al sucesor. La corrección previa que suprimió el segundo borrado no resuelve esta ventana anterior al primer borrado.
+
+### Interpretación y límites
+
+- La prueba demuestra la intercalación controlada usando el módulo interno real y filesystem temporal inyectado en Codespaces.
+- No demuestra que un actor no confiable pueda sustituir el lock en todos los modelos de amenaza ni que el escenario ocurra en R1/Termux. La alcanzabilidad depende de quién puede modificar el directorio de lock y de las garantías del perímetro filesystem.
+- No demuestra B3, durabilidad de BLOCKED, crash consistency, power-loss safety ni fencing.
+- No se cambió código de producción, tests bajo tests/nexo/**, workflows, package scripts, Core, stores reales ni dispositivo.
+- No se ejecutó npm test, CI ni una batería amplia.
+- No se declara CI-VERIFIED para 05b0d4ec...; la ausencia de un run/estado CI asociado no debe convertirse en PASS.
+- El probe anterior y la suite principal pasaron en el checkout anterior aa7c81a1..., antes del fast-forward que añadió el nuevo scratch probe. No atribuir esos resultados al SHA 05b0d4ec... como ejecución exact-SHA.
+- El usuario informó que, tras el pull, no volvió a mostrar git status; el último estado conocido antes del pull era ?? package-lock.json. No borrar, agregar ni modificar ese archivo por iniciativa propia.
+
+### Hipótesis técnica: no seleccionar mecanismo todavía
+
+La causa estructural es que el flujo hace una validación por contenido (token leído) y después una operación destructiva por nombre de ruta. Esas dos operaciones no están ligadas atómicamente a la misma identidad de objeto. Una segunda lectura del token seguida de otro rm mantiene una ventana TOCTOU y NO es solución aceptable. Tampoco asumir que rename, rmdir, inode checks, stat/fstat o un fencing token de aplicación proporcionan por sí solos compare-and-delete.
+
+La evaluación previa de familias de mecanismos está en las secciones anteriores de este BUILD: dirfd/openat2 como candidato de resolución; flock/fcntl/OFD como candidatos de admisión viva, no cuarentena/fencing universal; almacenamiento transaccional separado como posible estado durable BLOCKED. No hay mecanismo seleccionado. No contradecir ni repetir esa matriz.
+
+En la conversación del 2026-12-25 se identificó flock sobre archivo persistente como línea de investigación, no como solución aprobada. Node core no ofrece una API flock portable directa; se requiere evaluar cómo invocarlo (helper/proceso nativo), semántica del filesystem real y reemplazo del archivo. El usuario aún NO ha ejecutado en Termux: command -v flock; flock --version. No instalar paquetes, no tocar el dispositivo ni asumir que la disponibilidad del binario basta para probar el contrato.
+
+### Estado y próxima continuidad
+
+- B2/O4: UNKNOWN / BLOCKING.
+- B3/O1/O2/O5: GAP / UNKNOWN.
+- B2+B3: UNKNOWN / BLOCKING.
+- P07-C: UNKNOWN / BLOCKING.
+- M0: INCOMPLETE.
+- authorization: NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.
+- No corregir src/ ni promover gates a partir de este hallazgo. El permiso previo de trabajo M0 no autoriza seleccionar o implementar una primitiva nueva sin reconciliar el contrato y obtener autorización específica aplicable.
+
+**Siguiente acción única sugerida:** continuar la investigación read-only de la primitiva de lock y del modelo de amenaza, reutilizando las secciones previas de este BUILD. Si se decide comprobar el entorno R1, pedir únicamente la salida de command -v flock; flock --version en Termux; no instalar nada. Antes de cualquier cambio de runtime, documentar una operación que vincule exclusión, identidad estable y liberación sin borrado por nombre, y someterla a revisión independiente.
+
+**No repetir:** no volver a ejecutar el harness source-equivalent de §19; no repetir el probe b2-lock-release-successor-race.test.mjs ni la suite principal mientras sus blobs no cambien; no volver a ejecutar el probe pre-delete-swap salvo cambio de implementación o de blob; no rehacer la intercalación ya reproducida. La siguiente prueba debe verificar una solución candidata nueva, no redescubrir estos dos defectos.
