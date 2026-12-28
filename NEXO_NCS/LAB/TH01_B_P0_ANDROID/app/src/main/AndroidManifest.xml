@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.nexo.lab.th01p0">
+
+    <!-- Source-only candidate; packaged values must be independently verified. -->
+    <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36" />
+
+    <application
+        android:label="NCS LAB P0 - SOLO FIXTURE"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/lab_data_extraction_rules"
+        android:debuggable="false"
+        android:usesCleartextTraffic="false"
+        android:directBootAware="false"
+        android:allowTaskReparenting="false"
+        android:taskAffinity="">
+        <!-- Launcher only. Intents never seed or advance the fixture. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:allowTaskReparenting="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
