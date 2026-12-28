@@ -500,3 +500,113 @@ Límite: el sucesor B se fabrica directamente con `mkdir/writeFile`; no lo adqui
 | B2-R1 | No hay retry en blob 440870f5; no extrapolar a otros blobs |
 
 **Gates sin promoción:** B2/O4 UNKNOWN/BLOCKING; P07-C UNKNOWN/BLOCKING; B3 y sus obligaciones continúan sin demostración suficiente; M0 INCOMPLETE; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
+
+
+---
+
+## 10. CONTINUACIÓN DE AUDITORÍA — INTEGRIDAD DEL ENVELOPE, JOURNAL Y AUTORIDAD DE COMMIT (2026-12-28)
+
+**Procedencia y alcance.** Esta sección conserva el avance de la segunda intervención de Claude, que se detuvo por límite de uso. Separa expresamente: (a) afirmaciones del primer informe Claude recibido con código; (b) matriz provisional de su segunda respuesta, emitida cuando Claude solo tenía nombres/rutas y hashes, no los archivos completos; y (c) contraste estático independiente realizado desde esta rama por ChatGPT. No convertir la matriz provisional en una auditoría de código ejecutada por Claude.
+
+### 10.1 Pregunta adversarial
+
+¿Puede un proceso hostil con capacidad de escritura sobre el mismo archivo de continuidad —por ejemplo, otro proceso bajo el mismo UID— falsificar o retirar datos del envelope/journal y conseguir que Core derive y publique un nuevo estado como si esos datos fueran auténticos? ¿Qué garantía real ofrecen `storeRevision`, el lock cooperativo, el esquema y el runtime owner-backed?
+
+La pregunta incluye:
+- autenticidad/integridad del envelope y de `effectJournal` / `doNotRepeat`;
+- publicación por `commitIfCurrent()` cuando el contenido cambia pero la revisión numérica se conserva;
+- recuperación después de un corte con entrada `PREPARED`;
+- efecto ejecutado seguido de pérdida/falsificación del registro terminal;
+- borrado selectivo, envelope vacío o truncamiento/evicción del journal;
+- límites de la autoridad de Core, launcher y procesos con el mismo UID.
+
+### 10.2 Primer informe Claude — hallazgos comunicados, aún condicionados
+
+Claude comunicó los siguientes escenarios a partir del código que recibió:
+
+- **W-N1 — envelope sin autenticidad criptográfica:** el envelope tiene estructura/schema, `schemaVersion`, `storeRevision` y `snapshot`, pero no se observó MAC/firma. La validación estructural no demuestra quién produjo el contenido. Un escritor del archivo podría intentar vaciar o falsificar `effectJournal` y `doNotRepeat`; falta confirmar consumidores e invariantes de extremo a extremo.
+- **W-N2 — comparación solo por revisión:** `commitIfCurrent` compara la revisión numérica, no una huella autenticada del contenido. La secuencia de sustitución del contenido conservando la revisión requiere probar el caller y la derivación del candidato.
+- **W-N3 — sustitución de Core/launcher:** condicional a que el mismo UID tenga permiso de escritura sobre la ubicación real del código/dependencias/launcher. No se aportó evidencia de permisos físicos R1 para afirmar alcanzabilidad.
+- **W-N4 — denegación de servicio fail-closed:** un `owner.json` malformado puede producir `LOCK_STATE_UNKNOWN`; una revisión agotada puede producir `REVISION_EXHAUSTED`. Es una superficie de disponibilidad, no prueba de toma de autoridad.
+- **W-N5 — señales/procesos:** SIGSTOP/SIGCONT podría ampliar ventanas temporales si los permisos del entorno lo permiten. No se probó en R1/Termux.
+
+Claude indicó que un broker ejecutado bajo el mismo UID no crea por sí solo una frontera de autoridad. Un UID Android distinto puede impedir escrituras directas desde Termux, pero no basta si el proceso Termux aún puede pedir al broker que actúe; el broker tendría que imponer autoridad/política independiente y confirmación/capacidad propia.
+
+### 10.3 Matriz provisional de la segunda respuesta de Claude
+
+**Advertencia de procedencia:** Claude declaró que los archivos no habían llegado a su conversación; solo tenía nombres y hashes. La siguiente matriz es provisional y no debe citarse como verificación de los archivos fuente.
+
+| Escenario | Matriz provisional Claude | Qué falta para adjudicar |
+|---|---|---|
+| A. Corte después de PREPARED y recuperación/reinicio | UNKNOWN | Código real de recovery, persistencia y política de reconciliación; test de crash/restart ligado a SHA |
+| B. Efecto ejecutado, luego journal falsificado/retirado y replan | UNKNOWN | Trazar `replanPersistedNexoMission`, `executeNexoStepWithContinuityOwner`, adaptador real y persistencia terminal |
+| C. Contenido distinto con el mismo `storeRevision` | CONFIRMED en el código que Claude dijo haber visto | Aún debe fijarse el alcance exacto de la conclusión al blob y demostrar si un actor hostil puede escribir el archivo en R1 |
+| D. Core carga contenido falsificado y publica revisión r+1 | CONDITIONAL | Demostrar capacidad de escritura del atacante, caller que deriva candidato de la lectura y ausencia de ancla independiente |
+| E. Envelope/journal vacío, truncado o borrado selectivamente | CONFIRMED solo para aceptación estructural de un snapshot totalmente vacío, según Claude; borrado selectivo UNKNOWN | Revisar invariantes cruzadas, historial de efectos y límites/evicción en el adaptador actual |
+
+Claude observó que un hash sin secreto no evita manipulación por un escritor del archivo; una MAC/firma solo ayuda si la clave está fuera del alcance del atacante. La protección anti-rollback también requiere un ancla independiente. Se propusieron pruebas T1–T8, pero no se ejecutaron.
+
+### 10.4 Contraste estático independiente de fuentes recuperadas en esta rama
+
+Fuentes inspeccionadas en la rama `ncs-m0-claude-adversarial-audit-2026-12-28`:
+
+| Archivo | Blob SHA |
+|---|---|
+| `src/nexo/core/continuity-store-internal.mjs` | `440870f546b2ce8e4c497b348945ca3b71253872` |
+| `src/nexo/core/continuity-snapshot.mjs` | `56cbd1753f1fa3fb67c3592e5a5664b58d96c4c3` |
+| `src/nexo/core/continuity-contract.mjs` | `6ea25fa828ca7ceb9c82984e2a7e768888b2cd8a` |
+| `src/nexo/runtime.js` | `30095725e6676fb3dddfd510fbf1915c22694c50` |
+| `src/nexo/core/owner-backed-runtime.mjs` | `a7a014489209273ce78d0103afa785728d4c467c` |
+
+Hallazgos estáticos delimitados a esos blobs:
+
+1. **La revisión no es fencing ni autoridad global.** El propio contrato/documentación de `continuity-store-internal.mjs` limita `storeRevision` a coordinar escritores locales cooperativos; no lo presenta como autoridad, fencing global, protección anti-rollback ni verdad de efectos externos. El path de almacenamiento se considera configuración confiable y se advierte que el caller debe impedir que procesos no confiables manipulen stores/locks.
+2. **El schema no autentica.** `continuity-contract.mjs` declara que la validación estructural no establece autenticidad, autoridad, frescura, procedencia ni verdad de efectos externos. No se encontró MAC/firma en los blobs revisados.
+3. **La publicación compara revisión, no contenido autenticado.** En el blob inspeccionado, `commitIfCurrent()` usa la revisión como precondición; no se observó una huella autenticada ni una autoridad/fencing token externo. Esto respalda la limitación de diseño, pero no demuestra por sí solo que un atacante R1 pueda escribir el path ni que todo caller acepte contenido falsificado.
+4. **El snapshot contiene `effectJournal` y `doNotRepeat`.** La validación estructural admite la forma de snapshot; una lista vacía no aporta por sí sola prueba de completitud histórica. La eliminación selectiva y sus efectos sobre invariantes/callers siguen sin adjudicar.
+5. **El replan runtime tiene barreras explícitas.** `replanPersistedNexoMission()` bloquea la replanificación sucesora si encuentra entradas `prepared` sin resolver y también bloquea estados `settled_observed` / `reconciled_observed` que aún requieren verificación de objetivo. Si la entrada desaparece, esa barrera concreta podría no activarse; el efecto real depende del origen del journal y de la ruta de ejecución.
+6. **La ruta owner-backed revisada restringe las acciones.** `executeNexoStepWithContinuityOwnerInternal()` bloquea acciones de reparación antes de PREPARED/dispatch por falta de contrato de settlement; además, las acciones distintas de `chronicle_append` devuelven `NEXO_CANONICAL_RUNTIME_ACTION_NOT_ENABLED` con `dispatchAttempted: false`. Para Chronicle, entradas existentes ambiguas o `prepared` se reconcilian o quedan UNKNOWN/bloqueadas; no se debe extrapolar esta ruta a adaptadores no inspeccionados.
+7. **No se identificó todavía el adaptador completo de efectos ni su ruta de persistencia terminal.** Tampoco se verificó el recorrido completo desde una mutación hostil del archivo hasta un efecto protegido ejecutado. La afirmación de que vaciar el journal permite repetir un efecto permanece NO DEMOSTRADA.
+
+### 10.5 Evidencia histórica que no debe mezclarse con el snapshot actual
+
+Una búsqueda anterior encontró documentación/prototipos donde `src/assistants/memory.js` recortaba arrays (`attempts.slice(-100)`, `doNotRepeat.slice(-100)`, `executions.slice(-200)`, `effectJournal.slice(-200)`) y expedientes antiguos describían posible evicción de entradas PREPARED/UNKNOWN. Esa evidencia corresponde a material histórico y **no se ha confirmado contra el adaptador y snapshot actual de esta rama**. No usarla como hallazgo actual hasta recuperar el archivo exacto, su blob y el caller vigente.
+
+### 10.6 Estado de adjudicación consolidado
+
+| ID | Conclusión reutilizable | Estado |
+|---|---|---|
+| C — mismo revision / distinto contenido | El store revisado no autentica el contenido y usa revisión numérica como precondición; el escenario de manipulación exige capacidad de escritura sobre el path | LIMITACIÓN DE DISEÑO CONFIRMADA; ALCANZABILIDAD ADVERSARIAL CONDICIONAL |
+| A — PREPARED crash/restart | No se ha trazado todavía toda la recuperación y sus pruebas en el snapshot aplicable | UNKNOWN |
+| B — efecto aplicado + journal falsificado/retirado + replan | Owner-backed Chronicle tiene barreras, pero falta adaptador completo y ruta de extremo a extremo | UNKNOWN / NO DEMOSTRADO |
+| D — Core confirma contenido falsificado como r+1 | Depende de escritura atacante, caller y derivación del candidato; no hay ancla independiente observada en estos blobs | CONDITIONAL |
+| E — journal vacío/truncado/evicción | Snapshot vacío estructuralmente válido no demuestra que una historia válida pueda borrarse selectivamente ni que el runtime ejecute un efecto | PARCIAL / SELECTIVE UNKNOWN |
+| N3 — sustitución de Core/launcher | Depende de permisos reales sobre código, dependencias y launcher | CONDITIONAL / R1 UNKNOWN |
+| N4 — DoS por estado malformado/revisión agotada | Rutas fail-closed identificadas por Claude; no equivalen a escalada de autoridad | PLAUSIBLE; ejecución no verificada |
+| N5 — señales y ampliación de carreras | Depende de permisos/proceso/SELinux del entorno | UNKNOWN EN R1 |
+
+### 10.7 Siguiente frontera de investigación — sin ejecución autorizada
+
+Una única línea de continuación: identificar por búsqueda de referencias el **adaptador de efectos vigente** y sus pruebas en el mismo snapshot; recuperar blobs completos y trazar:
+- quién lee y escribe `effectJournal`;
+- dónde se persiste PREPARED y dónde se persiste el resultado terminal;
+- qué ocurre si el efecto se aplica pero falla la escritura terminal;
+- qué fuente usa `replanPersistedNexoMission()`;
+- si existen registros externos/no-evictables o un ancla independiente;
+- qué invariantes detectan eliminación selectiva, truncamiento o restauración de envelope antiguo.
+
+Después, entregar a Claude los archivos completos (no solo nombres/hashes) para revisión independiente. Claude no hereda el acceso de GitHub de esta conversación; los archivos deben adjuntarse en su propia sesión. No repetir los cinco archivos ya recuperados salvo que sus blobs cambien.
+
+**No ejecutar** pruebas T1–T8, comandos de dispositivo, experimentos de filesystem ni cambios de código en esta continuación sin autorización específica.
+
+### 10.8 Disposición
+
+- Esta sección es un checkpoint documental de trabajo parcialmente completado.
+- No se ha demostrado compromiso efectivo de un efecto protegido mediante falsificación del journal.
+- No se ha demostrado resistencia adversarial frente a un escritor con el mismo UID.
+- No se selecciona MAC, firma, broker, UID separado, fencing ni otro mecanismo; cualquier diseño requiere análisis de amenaza y decisión separada.
+- No se ejecutaron pruebas, CI ni experimentos R1 durante esta continuación.
+- No se modificó runtime, tests, workflows, stores, launcher ni dispositivo.
+- Ningún gate se promueve.
+
+**Gates:** M0 INCOMPLETE; B2/O4 UNKNOWN/BLOCKING; P07-C UNKNOWN/BLOCKING; B3 sin demostración suficiente; P05 OPEN; P09 OPEN/UNKNOWN; O7 active/UNKNOWN según STATUS; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 pendiente de implementación; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
