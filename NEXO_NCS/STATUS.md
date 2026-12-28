@@ -5951,3 +5951,19 @@ Claude emitió **APPROVE WITH CONDITIONS** únicamente para que el parche v3 pas
 - Esta actualización es documental y no cambia runtime, tests, workflows, branches protegidas, CI, R1/Termux, dispositivo ni stores.
 
 **Siguiente frontera:** antes de autorizar cualquier aplicación, resolver/documentar R1–R4 y el falso positivo de `specifiers()`, ejecutar `npm test` completo en limpio y obtener CI exact-SHA por ruta ya autorizada. La corrección de `src/main.js` requiere decisión independiente. No crear aún rama de corrección ni commit de código.
+
+
+## DELTA — ADJUDICACIÓN ESTÁTICA B2 / CLAUDE (2026-12-28)
+
+Se actualizó el expediente existente `NEXO_NCS/BUILD/NCS_M0_CLAUDE_ADVERSARIAL_CLOSURE_AUDIT_2026-12-28.md` con §9, contraste de fuente para B2-N1/R2/N3/N5 y adjudicación de la objeción sobre el probe predelete-swap.
+
+- Commit documental: `5e6efd617962fb82993e424e4a736878360ee00f`.
+- Nuevo blob del informe: `55ed9c651f21d8c8725cafcab422f2b7fa7e7242`.
+- Fuente inspeccionada: continuity-store blob `440870f546b2ce8e4c497b348945ca3b71253872`; resource-limits blob `98355d5dc8298695233495d4bab2264b3eeba7b3`.
+- Probe predelete-swap blob `3352e08e5d7f2e70a2988f6cc33dacbd24b1d325`; probe successor-race blob `264e695ad7dda5ed4a47ebac9c15fc26e062040d`.
+
+La objeción de Claude sobre métodos faltantes en el descriptor queda refutada para estos blobs: el lector usa `open/read/close`, que el wrapper implementa. El probe coloca correctamente la sustitución entre lectura de owner A y el primer rm; sin embargo, fabrica el sucesor y ejercita `initialize()`, no `commitIfCurrent()`. Su resultado esperado se deriva estáticamente; NO fue ejecutado en esta sesión.
+
+Se registran B2-N1 como condicional con falta de fencing en publicación, B2-N3 como plausible/condicional y B2-N5 como condicional. No se promovió ningún gate. No se ejecutaron pruebas ni CI y no se modificó código/runtime.
+
+**Gates:** B2/O4 UNKNOWN/BLOCKING; P07-C UNKNOWN/BLOCKING; B3 sin demostración suficiente; M0 INCOMPLETE; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
