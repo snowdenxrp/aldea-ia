@@ -1,6 +1,6 @@
 # LAB-TH-P0 — A0 Android source-only prototype
 
-> **Checkpoint de revisión §17 — CHANGES REQUESTED.** La fuente congelada `070e1cee2f71f313b76322bd35ac2bb347916896` presenta dos blockers previos a build: P0-R1 (AOSP Android16 QPR2 crea no_backup en modo 0771 en su camino de creación, incompatible con el guard estricto actual) y P0-R2 (pérdida parcial del evento más proceso nuevo puede permitir repetir transición bajo condición). No demostrado en POCO ni por T0. Propuestas de corrección aún no autorizadas. P0-R3: testigo de intento independiente sigue UNKNOWN. No compilar, instalar ni ejecutar esta revisión fuente; ver expediente §17.
+> **Checkpoint §18 — SOURCE CORRECTION CANDIDATE, NOT BUILT / NOT RUN.** El propietario autorizó sólo R1/R2; parche fuente desde `9d8db008550f5ac2f07c91d442bc71eceeec3447` para recinto 0700 propio y capacidad efímera de avance en el proceso de seed confirmado. §17 preserva el contraejemplo de los blobs previos. P0-R3 testigo independiente sigue UNKNOWN/BLOCKING. No compilar, instalar ni ejecutar; no PASS por diff.
 
 **Experimental only. NOT NCS Core, MED, SUP, M1, authorization, commissioning,
 recovery, or protected effects. Do not install or run.**
@@ -26,9 +26,15 @@ device inspection, backup/restore, or execution is authorized by this checkpoint
   confirmation is only a laboratory operator action, not owner authentication.
   Obscured touches are filtered; this is not protection against accessibility,
   automation, instrumentation, privileged inputs or all UI attacks.
-- Two fixed private fixture filenames inside Android's credential-protected
-  `Context.getNoBackupFilesDir()`. No actual NCS path, imported snapshot,
-  arbitrary path, reset, replacement or cleanup. No raw marker in UI or logs.
+- Two fixed fixture filenames inside child `lab_p0_fixture_v1` (mode 0700),
+  under the Android-managed credential-protected `Context.getNoBackupFilesDir()`.
+  Observe never creates the child; explicit seed alone calls mkdir(0700) once.
+  Parent checks permit the AOSP 0771 parent or stricter subset with owner rwx,
+  no owner/type mismatch and group-write condition on A0 effective GID; actual
+  T0 group/MAC isolation is UNKNOWN. Parent identity omits nlink because
+  mkdir changes it; child identity remains separate. Existing empty child or
+  old direct-layout seed/event metadata stops; no import, chmod, reset,
+  replacement, cleanup, arbitrary path or actual NCS path. No raw marker in UI/logs.
 - Records use bounded canonical ASCII. A random fixture ID and private marker
   are generated only during the explicit seed action. Event binds to the exact
   seed SHA-256. Digests are observational, not signatures, freshness or an
@@ -36,13 +42,19 @@ device inspection, backup/restore, or execution is authorized by this checkpoint
   fresh readback; a write failure is not retried or cleaned up. Read checks
   include regular type, ownership, link count, mode, descriptor/path identity
   and size. No directory fsync or cross-process locking is implemented.
+- A private volatile advance permit is established only after successful seed
+  creation/readback by that same process. It binds the exact observation,
+  is consumed before any advance I/O and cleared on stop; readback after
+  restart, refresh or intent never recreates it. The UI and store require it.
+  Persisted LAB_SEEDED without this permit is observation-only. O0 must record
+  an intended act before confirming and never retry an ambiguous window.
 - The app compares successive observations in its single process, latches
   unexpected change or ambiguous I/O and shows LAB_INVALID. A0 displays the
   tuple read from persistence and only public run/fixture identifiers, object
   metadata and digests. O0 must compare against an independently held baseline.
   A0 self-reported package/UID and state are not independent evidence of T0's
   actions or of the platform. No raw canary is displayed.
-- Complete app data loss plus process death can appear LAB_EMPTY. Explicit
+- Complete loss of the lab child plus process death can appear LAB_EMPTY. Explicit
   seeding remains available for a separately identified new lab window only;
   O0 must stop if a run already existed. No anti-rollback, power-loss
   guarantee, cross-process fencing, recovery or automatic readmission claim.
@@ -50,9 +62,9 @@ device inspection, backup/restore, or execution is authorized by this checkpoint
   UID, descriptor-relative race proof or a guarantee about parent aliases.
 - Source manifest disallows backup and configures cloud/D2D exclusions. It
   cannot prove manufacturer transfer/restore behavior or actual APK settings.
-  No device has been inspected. Strict private root/mode checks may reject a
-  legitimate platform configuration; rejection must remain UNKNOWN until
-  understood, not be weakened to obtain a PASS.
+  No device has been inspected. The parent and strict 0700 child/mode checks
+  may reject a legitimate platform configuration; rejection must remain UNKNOWN
+  until understood, not be weakened to obtain a PASS.
 
 ## Source review boundary
 
@@ -60,7 +72,7 @@ device inspection, backup/restore, or execution is authorized by this checkpoint
 |---|---|
 | `app/src/main/AndroidManifest.xml` | Candidate package, one launcher, no requested permissions, no shared UID, no debug/backup |
 | `app/src/main/res/xml/lab_data_extraction_rules.xml` | Cloud and device-transfer exclusions, source only |
-| `app/src/main/java/org/nexo/lab/th01p0/FixtureStore.java` | Synthetic record parse, exclusive create, readback, sticky lab stop |
+| `app/src/main/java/org/nexo/lab/th01p0/FixtureStore.java` | Explicit child create, synthetic record parse, exclusive create, readback, one-shot volatile permit, sticky lab stop |
 | `app/src/main/java/org/nexo/lab/th01p0/MainActivity.java` | Observation-only lifecycle, explicit confirmed local actions, metadata display |
 
 This is a source prototype, not a standalone buildable project at this step.
@@ -75,7 +87,7 @@ separate design and review.
 
 ## Next step
 
-Independent **source review first**. If accepted and separately authorized,
+Independent **patched source review and O0 evidence design first**. If accepted and separately authorized,
 design an isolated, inspectable build recipe with exact SDK/toolchain,
 artifact provenance, signing custody outside T0, and no workflow or NCS
 integration. Before build/install, establish the evidence method for

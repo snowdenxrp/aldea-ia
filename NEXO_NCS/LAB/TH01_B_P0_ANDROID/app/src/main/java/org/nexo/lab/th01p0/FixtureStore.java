@@ -27,6 +27,7 @@ import java.util.regex.Pattern;
  */
 final class FixtureStore {
     static final String PACKAGE = "org.nexo.lab.th01p0";
+    private static final String ROOT_NAME = "lab_p0_fixture_v1";
     private static final String SEED_NAME = "lab_p0_seed_v1";
     private static final String EVENT_NAME = "lab_p0_event_v1";
     private static final int MAX_BYTES = 512;
@@ -38,6 +39,9 @@ final class FixtureStore {
 
     private final Context context;
     private Observation last;
+    // A one-shot lab permit, tied to a seed created and verified in THIS process.
+    // It is neither reconstructed from disk nor an NCS authorization credential.
+    private Observation advancePermit;
     private String stopReason;
 
     private FixtureStore(Context context) {
@@ -58,6 +62,7 @@ final class FixtureStore {
         final String fixture;
         final String seedDigest;
         final String eventDigest;
+        final String parentIdentity;
         final String rootIdentity;
         final String seedIdentity;
         final String eventIdentity;
@@ -65,13 +70,14 @@ final class FixtureStore {
 
         private Observation(State state, String run, String fixture,
                             String seedDigest, String eventDigest,
-                            String rootIdentity, String seedIdentity,
+                            String parentIdentity, String rootIdentity, String seedIdentity,
                             String eventIdentity, String reason) {
             this.state = state;
             this.run = run;
             this.fixture = fixture;
             this.seedDigest = seedDigest;
             this.eventDigest = eventDigest;
+            this.parentIdentity = parentIdentity;
             this.rootIdentity = rootIdentity;
             this.seedIdentity = seedIdentity;
             this.eventIdentity = eventIdentity;
@@ -80,7 +86,7 @@ final class FixtureStore {
 
         static Observation invalid(String reason) {
             return new Observation(State.LAB_INVALID, null, null, null, null,
-                    null, null, null, reason);
+                    null, null, null, null, reason);
         }
 
         int revision() {
@@ -95,6 +101,7 @@ final class FixtureStore {
                     && Objects.equals(fixture, other.fixture)
                     && Objects.equals(seedDigest, other.seedDigest)
                     && Objects.equals(eventDigest, other.eventDigest)
+                    && Objects.equals(parentIdentity, other.parentIdentity)
                     && Objects.equals(rootIdentity, other.rootIdentity)
                     && Objects.equals(seedIdentity, other.seedIdentity)
                     && Objects.equals(eventIdentity, other.eventIdentity);
@@ -119,7 +126,7 @@ final class FixtureStore {
         return value != null && RUN.matcher(value).matches();
     }
 
-    // All public-to-Activity methods reload actual files and use one in-process lock.
+    // Observation and mutation methods reload actual files under one in-process lock.
     synchronized Observation observe() {
         if (stopReason != null) return Observation.invalid(stopReason);
         try {
@@ -134,7 +141,8 @@ final class FixtureStore {
         try {
             require(validRun(run), "RUN_ID_INVALID");
             Observation before = stableRead();
-            require(before.state == State.LAB_EMPTY && before.same(expected),
+            require(before.state == State.LAB_EMPTY && before.same(expected)
+                            && before.rootIdentity == null && advancePermit == null,
                     "SEED_PRECONDITION_CHANGED");
 
             // Entropy and file creation occur only on an explicit seed UI action.
@@ -147,36 +155,66 @@ final class FixtureStore {
             byte[] bytes = ascii("P0-SEED/1\nrun=" + run + "\nfixture=" + fixture
                     + "\nmarker=" + hex(markerBytes) + "\n");
             String digest = sha256(bytes);
-            File root = root();
-            require(before.rootIdentity.equals(identity(rootStat(root))), "ROOT_CHANGED");
+            File parent = parent();
+            require(before.parentIdentity.equals(parentIdentity(parentStat(parent))),
+                    "PARENT_CHANGED_BEFORE_SEED");
+            requireNoLegacyRecords(parent);
+            File root = fixtureRoot(parent);
+            require(statOptional(root) == null, "FIXTURE_ROOT_ALREADY_EXISTS");
+            // The Android-managed parent may be 0771. The lab child itself must
+            // be 0700. Never chmod/adopt an existing directory or retry mkdir.
+            Os.mkdir(root.getAbsolutePath(), 0700);
+            String createdRoot = identity(rootStat(root));
+            require(before.parentIdentity.equals(parentIdentity(parentStat(parent)))
+                            && createdRoot.equals(identity(rootStat(root))),
+                    "PARENT_OR_ROOT_CHANGED_AFTER_MKDIR");
             String created = createOnce(new File(root, SEED_NAME), bytes);
             Observation after = readState();
             require(after.state == State.LAB_SEEDED
-                    && before.rootIdentity.equals(after.rootIdentity)
+                    && before.parentIdentity.equals(after.parentIdentity)
+                    && createdRoot.equals(after.rootIdentity)
                     && run.equals(after.run) && fixture.equals(after.fixture)
                     && digest.equals(after.seedDigest) && created.equals(after.seedIdentity),
                     "SEED_READBACK_MISMATCH");
             last = after;
+            advancePermit = after;
             return after;
         } catch (Fault | ErrnoException | IOException | RuntimeException failure) {
             return stop(failure);
         }
     }
 
+    // UI hint only; the mutation entry point rechecks the fresh state and permit.
+    synchronized boolean advancePermitted(Observation observed) {
+        return stopReason == null && observed != null
+                && observed.state == State.LAB_SEEDED
+                && advancePermit != null && advancePermit.same(observed)
+                && last != null && last.same(observed);
+    }
+
     synchronized Observation advance(Observation expected) {
         if (stopReason != null) return Observation.invalid(stopReason);
+        Observation permit = advancePermit;
+        advancePermit = null; // Consume before ANY I/O or attempted creation.
         try {
+            require(permit != null, "ADVANCE_PERMIT_ABSENT");
             Observation before = stableRead();
-            require(before.state == State.LAB_SEEDED && before.same(expected),
+            require(before.state == State.LAB_SEEDED && before.same(expected)
+                            && before.same(permit),
                     "ADVANCE_PRECONDITION_CHANGED");
             byte[] bytes = eventBytes(before.run, before.fixture, before.seedDigest);
             String digest = sha256(bytes);
-            File root = root();
-            require(before.rootIdentity.equals(identity(rootStat(root))), "ROOT_CHANGED");
+            File parent = parent();
+            File root = fixtureRoot(parent);
+            require(before.parentIdentity.equals(parentIdentity(parentStat(parent)))
+                            && before.rootIdentity.equals(identity(rootStat(root))),
+                    "PARENT_OR_ROOT_CHANGED_BEFORE_ADVANCE");
+            requireNoLegacyRecords(parent);
             // Exclusive create, never replace the seed or a prior event.
             String created = createOnce(new File(root, EVENT_NAME), bytes);
             Observation after = readState();
             require(after.state == State.LAB_APPLIED
+                    && before.parentIdentity.equals(after.parentIdentity)
                     && before.rootIdentity.equals(after.rootIdentity)
                     && before.run.equals(after.run)
                     && before.fixture.equals(after.fixture)
@@ -201,15 +239,29 @@ final class FixtureStore {
     }
 
     private Observation readState() throws Fault, ErrnoException, IOException {
-        File root = root();
-        String rootId = identity(rootStat(root));
+        File parent = parent();
+        String parentId = parentIdentity(parentStat(parent));
+        requireNoLegacyRecords(parent);
+        File root = fixtureRoot(parent);
+        StructStat discovered = statOptional(root);
+        if (discovered == null) {
+            require(parentId.equals(parentIdentity(parentStat(parent)))
+                            && statOptional(root) == null,
+                    "PARENT_OR_ROOT_CHANGED_DURING_READ");
+            requireNoLegacyRecords(parent);
+            // Parent lookup may materialize Android's own folder, never the P0 child.
+            return new Observation(State.LAB_EMPTY, null, null, null, null,
+                    parentId, null, null, null, null);
+        }
+        checkRoot(discovered);
+        String rootId = identity(discovered);
         Record seed = readOptional(new File(root, SEED_NAME));
         Record event = readOptional(new File(root, EVENT_NAME));
-        require(rootId.equals(identity(rootStat(root))), "ROOT_CHANGED_DURING_READ");
-        if (seed == null && event == null) {
-            return new Observation(State.LAB_EMPTY, null, null, null, null,
-                    rootId, null, null, null);
-        }
+        require(parentId.equals(parentIdentity(parentStat(parent)))
+                        && rootId.equals(identity(rootStat(root))),
+                "PARENT_OR_ROOT_CHANGED_DURING_READ");
+        requireNoLegacyRecords(parent);
+        require(seed != null || event != null, "EXISTING_EMPTY_FIXTURE_ROOT");
         require(seed != null, "EVENT_WITHOUT_SEED");
         Matcher parsed = SEED.matcher(new String(seed.bytes, StandardCharsets.US_ASCII));
         require(parsed.matches(), "SEED_FORMAT");
@@ -219,30 +271,75 @@ final class FixtureStore {
         String seedId = identity(seed.stat);
         if (event == null) {
             return new Observation(State.LAB_SEEDED, run, fixture, seedDigest, null,
-                    rootId, seedId, null, null);
+                    parentId, rootId, seedId, null, null);
         }
         require(Arrays.equals(event.bytes, eventBytes(run, fixture, seedDigest)),
                 "EVENT_FORMAT_OR_BINDING");
         return new Observation(State.LAB_APPLIED, run, fixture, seedDigest,
-                sha256(event.bytes), rootId, seedId, identity(event.stat), null);
+                sha256(event.bytes), parentId, rootId, seedId, identity(event.stat), null);
     }
 
-    private File root() throws Fault {
+    private File parent() throws Fault {
         require(context != null && PACKAGE.equals(context.getPackageName()),
                 "PACKAGE_MISMATCH");
         require(!context.isDeviceProtectedStorage(), "DEVICE_PROTECTED_STORAGE");
         // Android may materialize its private no-backup directory. This does not
         // seed a fixture. No external or caller-supplied directory is accepted.
-        File root = context.getNoBackupFilesDir();
-        require(root != null, "PRIVATE_ROOT_UNAVAILABLE");
-        return root;
+        File parent = context.getNoBackupFilesDir();
+        require(parent != null, "PRIVATE_PARENT_UNAVAILABLE");
+        return parent;
+    }
+
+    private static File fixtureRoot(File parent) {
+        return new File(parent, ROOT_NAME);
+    }
+
+    private static StructStat parentStat(File parent) throws Fault, ErrnoException {
+        StructStat s = Os.lstat(parent.getAbsolutePath());
+        int mode = s.st_mode & 07777;
+        // Accept the AOSP-managed parent mode 0771 or stricter subset with owner rwx.
+        // Group-writable is only provisionally acceptable for our effective GID;
+        // actual cross-UID group/MAC isolation remains a separate H0 observation.
+        require(OsConstants.S_ISDIR(s.st_mode) && s.st_uid == Process.myUid()
+                        && (mode & 0700) == 0700 && (mode & ~0771) == 0
+                        && ((mode & 0020) == 0 || s.st_gid == Os.getegid()),
+                "PARENT_MODE_TYPE_OR_OWNER");
+        return s;
+    }
+
+    private static String parentIdentity(StructStat s) {
+        // mkdir of the one child legitimately changes the parent's nlink.
+        // Keep device/inode/UID/GID/mode, not its changing link count.
+        return s.st_dev + ":" + s.st_ino + ":" + s.st_uid + ":" + s.st_gid
+                + ":" + Integer.toOctalString(s.st_mode);
     }
 
     private static StructStat rootStat(File root) throws Fault, ErrnoException {
         StructStat s = Os.lstat(root.getAbsolutePath());
-        require(OsConstants.S_ISDIR(s.st_mode) && s.st_uid == Process.myUid()
-                && (s.st_mode & 0077) == 0, "PRIVATE_ROOT_MODE_OR_OWNER");
+        checkRoot(s);
         return s;
+    }
+
+    private static void checkRoot(StructStat s) throws Fault {
+        require(OsConstants.S_ISDIR(s.st_mode) && s.st_uid == Process.myUid()
+                && (s.st_mode & 07777) == 0700, "PRIVATE_ROOT_MODE_OR_OWNER");
+    }
+
+    private static StructStat statOptional(File object) throws ErrnoException {
+        try {
+            return Os.lstat(object.getAbsolutePath());
+        } catch (ErrnoException failure) {
+            if (failure.errno == OsConstants.ENOENT) return null;
+            throw failure;
+        }
+    }
+
+    private static void requireNoLegacyRecords(File parent) throws Fault, ErrnoException {
+        // Prior source layout is never imported, deleted or silently reinitialized.
+        // Metadata only on the two old, fixed lab names.
+        require(statOptional(new File(parent, SEED_NAME)) == null
+                        && statOptional(new File(parent, EVENT_NAME)) == null,
+                "LEGACY_LAYOUT_PRESENT");
     }
 
     private static void regular(StructStat s) throws Fault {
@@ -263,13 +360,8 @@ final class FixtureStore {
 
     private static Record readOptional(File file) throws Fault, ErrnoException, IOException {
         String path = file.getAbsolutePath();
-        final StructStat pathBefore;
-        try {
-            pathBefore = Os.lstat(path);
-        } catch (ErrnoException failure) {
-            if (failure.errno == OsConstants.ENOENT) return null;
-            throw failure;
-        }
+        StructStat pathBefore = statOptional(file);
+        if (pathBefore == null) return null;
         regular(pathBefore);
         FileDescriptor fd = Os.open(path, OsConstants.O_RDONLY | OsConstants.O_NOFOLLOW
                 | OsConstants.O_CLOEXEC | OsConstants.O_NONBLOCK, 0);
@@ -334,6 +426,7 @@ final class FixtureStore {
     }
 
     private Observation stop(Exception failure) {
+        advancePermit = null;
         // Fixed labels only, no raw error strings, paths, markers or exceptions in UI/logs.
         if (failure instanceof Fault) stopReason = ((Fault) failure).code;
         else if (failure instanceof ErrnoException) {
