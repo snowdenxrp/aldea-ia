@@ -5967,3 +5967,26 @@ La objeción de Claude sobre métodos faltantes en el descriptor queda refutada 
 Se registran B2-N1 como condicional con falta de fencing en publicación, B2-N3 como plausible/condicional y B2-N5 como condicional. No se promovió ningún gate. No se ejecutaron pruebas ni CI y no se modificó código/runtime.
 
 **Gates:** B2/O4 UNKNOWN/BLOCKING; P07-C UNKNOWN/BLOCKING; B3 sin demostración suficiente; M0 INCOMPLETE; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
+
+
+## DELTA — CONTINUACIÓN CLAUDE: ENVELOPE / JOURNAL / AUTORIDAD DE COMMIT (2026-12-28)
+
+Se archivó el avance adicional de la auditoría adversarial Claude en el expediente existente:
+`NEXO_NCS/BUILD/NCS_M0_CLAUDE_ADVERSARIAL_CLOSURE_AUDIT_2026-12-28.md`, §10.
+
+**Checkpoint documental:** se conserva la matriz provisional A–E de la segunda respuesta Claude, separada de la revisión estática independiente de los blobs fuente. Claude se detuvo por límite de uso y no recibió los cinco archivos completos en su propia conversación; no atribuirle como auditoría de código la adjudicación independiente de §10.4.
+
+**Fuentes recuperadas en esta rama:**
+- `continuity-store-internal.mjs` blob `440870f546b2ce8e4c497b348945ca3b71253872`
+- `continuity-snapshot.mjs` blob `56cbd1753f1fa3fb67c3592e5a5664b58d96c4c3`
+- `continuity-contract.mjs` blob `6ea25fa828ca7ceb9c82984e2a7e768888b2cd8a`
+- `runtime.js` blob `30095725e6676fb3dddfd510fbf1915c22694c50`
+- `owner-backed-runtime.mjs` blob `a7a014489209273ce78d0103afa785728d4c467c`
+
+**Conclusiones delimitadas:** el store limita revision a coordinación cooperativa y el contrato/schema no autentica contenido; `commitIfCurrent` no usa una huella autenticada. La ruta owner-backed revisada bloquea acciones distintas de `chronicle_append` y aplica reconciliación/bloqueos a entradas Chronicle existentes. No está demostrado que la falsificación o eliminación del journal permita ejecutar un efecto protegido. Faltan el adaptador de efectos vigente, su persistencia terminal y pruebas de extremo a extremo.
+
+**Siguiente acción:** localizar y verificar el adaptador y sus tests por blob en el mismo snapshot; después adjuntar los archivos completos a Claude para revisión independiente. No repetir los cinco archivos si sus blobs no cambian.
+
+No se ejecutaron tests, CI ni experimentos R1; no se modificaron runtime/tests/workflows/stores/dispositivo; no se seleccionó mecanismo ni se promovió gate.
+
+**Estado preservado:** M0 INCOMPLETE; B2/O4 UNKNOWN/BLOCKING; P07-C UNKNOWN/BLOCKING; B3 sin demostración suficiente; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
