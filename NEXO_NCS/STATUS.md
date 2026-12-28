@@ -1,3 +1,16 @@
+## DELTA — PAQUETE DE FUENTE PARA REVISIÓN CLAUDE B2-N1 / B2-R2 (2026-12-28)
+
+Se preparó un paquete de revisión consultiva, con extractos literales y blobs del snapshot, en:
+`NEXO_NCS/RESEARCH/NCS_M0_CLAUDE_B2_N1_SOURCE_REVIEW_PACKET_2026-12-28.md`.
+
+Commit de creación del paquete: `f23f921652a24ba0fee3c6e91e4005565406ea3b`.
+El paquete incorpora fuente actual `continuity-store-internal.mjs` blob `440870f546b2ce8e4c497b348945ca3b71253872`, probe pre-delete-swap blob `3352e08e5d7f2e70a2988f6cc33dacbd24b1d325`, probe retry-successor blob `264e695ad7dda5ed4a47ebac9c15fc26e062040d` y extracto de suite blob `83793b4f86db9ec070d6d2669032bed25f80216a`.
+
+**Pregunta prioritaria:** B2-N1 — posible commit por titular A desplazado después de que B adquiera y comitee. Pregunta secundaria: B2-R2 — sustitución entre lectura de owner y primer rm. El paquete pide separar detección posterior de prevención, y no confundir la carrera del retry con pre-delete-swap.
+
+**Estado:** paquete documental preparado; revisión Claude pendiente; no se ejecutó ningún test al prepararlo. No se modificó runtime, test, workflow, store ni dispositivo. No se promueve ningún gate. M0 INCOMPLETE; B2/O4 UNKNOWN/BLOCKING; P07-C UNKNOWN/BLOCKING; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.
+
+---
 ## DELTA — AUDITORÍA ADVERSARIAL CLAUDE M0 ARCHIVADA (2026-12-28)
 
 Se archivó el informe adversarial externo recibido el 2026-12-28 en:
