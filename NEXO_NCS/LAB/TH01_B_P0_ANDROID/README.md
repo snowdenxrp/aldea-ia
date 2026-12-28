@@ -1,5 +1,7 @@
 # LAB-TH-P0 — A0 Android source-only prototype
 
+> **Checkpoint de revisión §17 — CHANGES REQUESTED.** La fuente congelada `070e1cee2f71f313b76322bd35ac2bb347916896` presenta dos blockers previos a build: P0-R1 (AOSP Android16 QPR2 crea no_backup en modo 0771 en su camino de creación, incompatible con el guard estricto actual) y P0-R2 (pérdida parcial del evento más proceso nuevo puede permitir repetir transición bajo condición). No demostrado en POCO ni por T0. Propuestas de corrección aún no autorizadas. P0-R3: testigo de intento independiente sigue UNKNOWN. No compilar, instalar ni ejecutar esta revisión fuente; ver expediente §17.
+
 **Experimental only. NOT NCS Core, MED, SUP, M1, authorization, commissioning,
 recovery, or protected effects. Do not install or run.**
 
