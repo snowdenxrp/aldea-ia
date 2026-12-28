@@ -1,3 +1,11 @@
+## DELTA — FRONTERA DE AMENAZA R1 / UID TERMUX Y DECISIÓN TH-01 (2026-12-28)
+
+Se reconcilió §12 de `NEXO_NCS/BUILD/NCS_M0_CLAUDE_ADVERSARIAL_CLOSURE_AUDIT_2026-12-28.md` contra R1, A-01/A-04/A-06/A-08, D-RB ratificadas, P07 V2.3, P08/P09, G-08 y captura R1 histórica, sin merge ni reejecución. Anclas: rama arquitectura HEAD `3875ca36c8b7cfd8a26db393c2c6297b1f0e3fbc`, rama captura R1 HEAD `1ec3928b47dc4af5535343052239fa6d10c51b88`. Archivo R1 conocido y checkout tenían históricamente propietario Termux; no demuestra capacidad efectiva de todo adversario ni ataque real. A-08 A excluye hostiles mismo UID en R1 histórico; investigar no revoca la ratificación. Diferenciar T-TERMUX del UID de la autoridad T-MED y del compromiso OS/global. Se formularon F-TH-01…08 como obligaciones de evaluación propuestas, sin mecanismo elegido. Documentación primaria Android respalda evaluar frontera local e IPC; no prueba POCO ni selecciona app/llave. **TH-01 PENDING OWNER DECISION**: A conservar claim restringido, B exigir resistencia T-TERMUX (recomendación consultiva), C exigir T-MED más fuerte. No confundir TH-01 B con A-08 B histórica ni inferir ratificación. A-08 A sigue aplicable hasta decisión expresa.
+
+**Sin promoción:** M0 INCOMPLETE; P05 OPEN; B2/O4 y P07-C UNKNOWN/BLOCKING; B3 sin demostración suficiente; P08 RATIFIED/IMPLEMENTATION PENDING; P09/O7 OPEN/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP. Sólo documentación autorizada, no implementación, pruebas, CI, dispositivo, main, REC, ancla ni rollback.
+
+---
+
 ## DELTA — MATRIZ A–E CHRONICLE, W-N6 Y CI HISTÓRICO (2026-12-28)
 
 Checkpoint de análisis estático incorporado por autorización explícita del propietario, limitada a documentación en la rama `ncs-m0-claude-adversarial-audit-2026-12-28`. Expediente `NEXO_NCS/BUILD/NCS_M0_CLAUDE_ADVERSARIAL_CLOSURE_AUDIT_2026-12-28.md`, §11; base inspeccionada `1f7bc8e41e96632f8639208e189f35bfb933c020`.

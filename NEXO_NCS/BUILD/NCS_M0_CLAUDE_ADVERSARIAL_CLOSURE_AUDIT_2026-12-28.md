@@ -736,3 +736,99 @@ No se ejecutó ninguna de esas pruebas en esta continuación. El CI histórico d
 **M0 INCOMPLETE; P05 OPEN; B2/O4 UNKNOWN/BLOCKING; B3 sin demostración suficiente; P07-C UNKNOWN/BLOCKING; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; P09/O7 OPEN/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL. Authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.** No promoción, no elección de mecanismo, no implementación.
 
 El resultado de hoy reduce el conjunto de incógnitas de la auditoría; no demuestra resistencia a un escritor hostil del mismo UID ni un compromiso efectivo de efectos protegidos.
+
+---
+
+## 12. FRONTERA DE AMENAZA Y AUTORIDAD — DELTA R1 / ACTOR HOSTIL UID TERMUX (2026-12-28)
+
+**Clasificación:** reconciliación normativa y análisis documental de factibilidad. No selección de mecanismo, implementación, prueba ni promoción de gates. Continúa §11 a partir del HEAD documental a5988e4d45a1fc5eacfa3368c74e94d71bb62097. Las ramas históricas se consultaron en solo lectura, sin merge. Autorización documental exclusivamente.
+
+### 12.1. Precedencia: investigar una amenaza no equivale a ratificar una ampliación del claim
+
+- R1 fue aceptado el 2026-11-02: Android sandbox, HOME privado Termux, ejecución manual foreground, propietario único lanzador manual durante la ventana; excluye OS/root comprometido y procesos maliciosos del mismo UID. Fuente: rama ncs-m0-architecture-research-2026-11-10, HEAD 3875ca36c8b7cfd8a26db393c2c6297b1f0e3fbc, archivo NCS_M0_P05_P07_ACA1_RATIFIED_DECISIONS_COMPATIBILITY_DELTA_2026-11-10.md blob 41f37000d0baa41edb2c647bf4f668aa38648507, líneas 134–148. Reconciliación documental, no prueba de exclusión efectiva.
+- **A-08 A RATIFICADA** conserva R1/claim restringido y D-RB-04 A ratificado pero no satisfecho; A-01 A RATIFICADA designa MED+SUP conceptual, MED único escritor mediado, clientes sin acceso directo a RES, SUP manual/foreground sólo del grupo cooperativo, IPC Unix, RAW fuera del claim. A-06/P07-A A, A-04 A conservan identidad y atestación externa del propietario. Fuente: NCS_M0_MINIMUM_SAFE_CLOSURE_PLAN_2026-11-10.md, blob 4bd82da146779a4507a71b047afde8442340f23d, líneas 6–13 y 20–21, mismo HEAD arquitectura. No demuestra que MED sea frontera independiente frente a un UID hostil.
+- El propietario aceptó investigar procesos no cooperativos del mismo UID el 28-dic. Esto no revoca automáticamente A-08 A ni autoriza rediseño. «Continúa sin límites» y autorización documental no amplían permisos. La ampliación de la meta de cierre requiere disposición expresa.
+- P08/P09 decididos el 09-nov: STATUS actual anterior a este delta (blob 339c56b234b3f4cc62aed8da20ec05ea88ceff5d, líneas 631–649) prevalece sobre documentos del 07-nov: una única root lógica con Continuity y Chronicle; no rutas independientes/fallback; init Chronicle separado de append; universo repositorio/package, entrypoints, procesos hijos, workflows, launchers declarados. P08 implementación pendiente, P09 cobertura UNKNOWN. El adversario de entorno no se transforma en caller legítimo: se debe demostrar exclusión de su autoridad o tratamiento de entrada no confiable.
+- P07 V2.3 clasifica actor B antes de caso (COVERED, RAW, PRIVILEGED, UNCLASSIFIABLE; NOT_PRESENT si no interviene); UID, instalación, nombre o repo no bastan para COVERED; detección/retención no equivalen a prevención. Fuente NCS_M0_P07_V22_V23_FINAL_RATIFICATION_REVIEW_2026-11-27.md blob a209d58d12376f53226c6fc3c371da61d5513e47. No reabrir ratificación.
+- Bajo claim restringido siguen abiertos B2/B3/P05/P07-C/P09; exclusiones no son evidencia de imposibilidad de adversario, ni permiten trasladar un PASS débil al claim fuerte.
+
+### 12.2. Evidencia de entorno ya disponible — no repetir captura R1
+
+Rama ncs-m0-raw1-r1-environment-capture-2026-11-29, HEAD 1ec3928b47dc4af5535343052239fa6d10c51b88, NEXO_NCS/BUILD/NCS_M0_R1_ENVIRONMENT_CAPTURE_AUTHORIZATION_CHECKPOINT_2026-11-29.md, blob 6f78dd88169958c55a7cc572ca609d6c31e89ce7.
+
+- Líneas 170–193: archivo Continuity conocido y candidato RAW-1 eran objetos distintos (misma device identity, distintos inodos, nlink=1, sin symlinks reportados); ambos con propietario/grupo Termux y modo 0600. No prueba alias invocación-bound ni escritura hostil.
+- Líneas 211–241: HOME y checkout reportados modo 0700 bajo mismo UID Termux; /data F2FS rw, sin mount independiente para HOME/repo; SELinux contexto app no privilegiada. Evidencia positiva de colocación histórica bajo mismo propietario, no de permisos efectivos de todo futuro adversario ni de configuración actual.
+- Líneas 276–287: captura NO prueba seguridad de syscalls, durabilidad, exclusión, aislamiento de namespaces ni operación segura. Líneas 351–383: pre-entrypoint preflight no ejecutado por guards de branch/worktree; RAW-1 invocation-bound permanece UNKNOWN en esa fuente histórica.
+- Si un proceso hostil comparte identidad y contexto efectivo de las escrituras autorizadas, permisos de propietario y paths separados por sí solos no lo distinguen. No afirmar que cualquier proceso mismo UID siempre tenga todas las capacidades: restricciones MAC, contextos y configuración pueden limitarlo. No se observó ataque, modificación o acceso no autorizado real en POCO. La topología actual y manifestación concreta siguen UNKNOWN.
+
+### 12.3. Distinción de adversarios — no desplazar la amenaza al cambiar frontera
+
+| Actor | Alcance | Consecuencia |
+|---|---|---|
+| T-COVERED | Caller declarado y efectivamente sometido a admisión, incluidos fallos cooperativos | P05/P07/P09 siguen aplicables: allowlist no demuestra enforcement. |
+| T-TERMUX | Proceso hostil que comparte UID de Termux y, donde se pruebe, contexto efectivo para acceder a recursos Termux | Estudiado en §10–11. Compartir UID no concede autoridad; si controla datos/código/requests, evaluar autenticidad, frescura y publicación. |
+| T-MED | Proceso hostil que comparte la identidad **y capacidades efectivas** de la autoridad que decide/aplica la escritura | Adversario más fuerte y no necesariamente T-TERMUX si se cambia frontera. Sólo queda cubierto si una garantía distingue capacidades incluso con UID compartido. |
+| T-OS / restore global | Compromiso kernel/OS/root o restauración íntegra de dominios relevantes | Fuera de R1 histórico. D-RB-01 moratoria íntegra; restore conocido/sospechado STOP; no garantía de detección global no declarada sin ancla independiente. |
+
+**Invariante:** una afirmación de resistencia same-UID debe nombrar de qué UID y qué recursos controla el adversario. Mover MED fuera de Termux podría aislar T-TERMUX; no demuestra resistencia a T-MED. Si el actor controla las capacidades del propio enforcement, nombres de procesos, archivos o APIs no son separación efectiva.
+
+### 12.4. Límite lógico — argumento condicional, no explotación
+
+Una transición depende de evidencia V visible al verificador, su código y la autoridad que efectivamente publica. En historia H1 legítima existe admisión, PREPARED, efecto y settlement auténticos. En historia H2 no auténtica, si el adversario controla todo V de modo que el verificador observa los mismos valores de H1, y no existe ningún dato/decisión independiente fuera de su control, H1 y H2 son indistinguibles para éste. Si acepta H1 por esos valores, no puede rechazar H2 exclusivamente por ellos. Rechazar ambos preserva STOP pero no demuestra operación positiva. Si el actor asimismo controla el verificador o puede publicar por fuera de él, una comprobación local no es una frontera de enforcement.
+
+Esto vincula W-N6, C y D: ni añadir revisión/hash recalculable ni una relectura de origen también manipulable prueba autenticidad. Una MAC/firma aporta sólo las garantías de su clave, política de uso y verificador independiente; firmar datos suministrados por un cliente no demuestra causalidad/frescura. No se concluye que T-TERMUX ya controle todo lo anterior en R1 ni que toda tecnología de aislamiento sea inviable. Es deducción condicionada por capacidad efectiva, no procedimiento de manipulación.
+
+### 12.5. Filtrado por propiedades — no mecanismo elegido
+
+| Familia | Valor respecto de T-TERMUX | Límite |
+|---|---|---|
+| Locks, revisiones, guards de imports/launchers, checksum, doble archivo bajo misma identidad efectiva | Útiles para bugs y disciplina de callers en R1 restringido; NO demuestran por sí solos exclusión del escritor equivalente | Comprobaciones siguen necesarias en actores cubiertos. Detección no equivale a prevención; no cerrar B2/B3 por política de exclusión. |
+| MED/SUP en proceso distinto pero misma frontera de capacidad | Conserva A-01 conceptual | El nombre de otro proceso no distingue escritura directa. Un mediador que acepte solicitudes arbitrarias por UID puede ejercer su autoridad para un actor no autorizado. |
+| Frontera local de plataforma diferente de Termux, p. ej. identidad Android distinta y código/datos que Termux no pueda alterar bajo premisas de plataforma | Candidata para excluir T-TERMUX sin Internet ni equipo adicional en operación local | NO seleccionada ni demostrada: instalación, separación efectiva, lifecycle, todas las entradas/IPC, política de autoridad y validación, rutas directas/alternas, pérdida/restauración, continuidad y disponibilidad deben evaluarse; no cubre automáticamente T-MED o T-OS. |
+| Clave no exportable / hardware / prueba del propietario | Puede aportar raíz de confianza para propiedad precisa si uso y verificación quedan fuera del actor y ligados a identidad, operación y frescura | No equivale a autoridad exclusiva de commit, verdad del efecto, anti-rollback de todos los datos ni atestación específica REC. No activar hardware, commissioning ni ancla. |
+| Registro externo D-RB-09 A | Evidencia documental del incidente si se demuestra separación/custodia | No es ancla D-RB-04, monotonía ni dependencia para operación local. G-08 A seleccionó patrón privado; no escribir atestaciones o datos sensibles en repo público. Existencia posterior de un registro reportada, no verificada en esta lectura. |
+| Ancla monotónica D-RB-04 A | Requisito ratificado para frescura/rollback si existe y se verifica antes de admisión | NO SATISFECHA en claim restringido histórico; no reabrir A-07 ni adoptar tecnología por inferencia. A-08 A no la revocó; T-TERMUX no incorpora automáticamente detección RB-3/RB-4 ni levanta D-RB-01. |
+
+Respaldo primario de plataforma consultado (no observación de producto):
+- AOSP [Application Sandbox](https://source.android.com/docs/security/app-sandbox) y [Android 16 CDD](https://source.android.com/docs/compatibility/16/android-16-cdd): aislamiento kernel-level por identidad de app; CDD contempla apps construidas para compartir UID.
+- Android Developers [Android Keystore](https://developer.android.com/privacy-and-security/keystore): no exportabilidad de clave no impide necesariamente que proceso comprometido la use; las restricciones de uso requieren política y enforcement.
+- Android Developers [Service manifest](https://developer.android.com/guide/topics/manifest/service-element) y [Security checklist](https://developer.android.com/privacy-and-security/security-tips): controles de exportación/permisos de entrada, validación y protección de IPC; un servicio no exportado puede ser accesible al mismo UID.
+
+Son propiedades/controles para evaluar, no prueba de configuración/compatibilidad POCO ni de que se haya implementado una app. No se adopta Binder, TEE, StrongBox, FIDO2, nuevo launcher o migración.
+
+Trazabilidad anterior: T02 ancla blob bd8f0aee2406f7cfc7af731d6c9fb6a03aa6d16b §3–6 (su A-08 pendiente se supersede por plan mínimo ratificado); A-04 brief 0cd7dc5460f08f213f49439e1d65fbfc68eb0762 §5 ratificada; G-08 brief 4a9062e06784313ecc0b5ad2888f56937555b5e3 §9 patrón A ratificado, materialización/verificación pendiente en esa fuente; todos bajo HEAD arquitectura 3875ca36… . No repetir T02/ACA-1 ni D-RB-01…09.
+
+### 12.6. Obligaciones finitas de aceptación para un claim T-TERMUX
+
+F-TH son obligaciones propuestas para evaluación documental, **no gates nuevos oficiales, resultados ejecutados ni autorización de crear/ejecutar harness**. Reusar criterios ya ratificados donde cubran este mismo predicado.
+
+| ID | Criterio falsable y evidencia independiente requerida | Vínculos |
+|---|---|---|
+| F-TH-01 Inventario | Identidades/capacidades, código decisor/aplicador, entradas, datos, trust residual y entorno. No clasificar ruta desconocida COVERED o excluida por inferencia. | P09/O7/E2/E3/O8 |
+| F-TH-02 Exclusión de autoridad | Actor hostil no publica cambios confiables fuera del mediador ni sustituye código/configuración de sus decisiones; demostrar desde frontera independiente del cliente, no sólo guard de imports. | P01-G/P09/O7/E2/E3 |
+| F-TH-03 Admisión antes de I/O e identidad | Solicitud ambigua/no autorizada o identidad/ruta no demostrada no lee/escribe estado protegido ni crea instancia. Root lógica no prueba exclusividad. | P01/P03/P04/P07-A/P08/P09 |
+| F-TH-04 Publicación y cleanup | Titular desplazado/admisión vencida no confirma publicación; autoridad unida a transición efectiva o demostrar imposibilidad de desplazamiento. Cleanup sólo afecta objeto adquirido, no sucesor. | B2/O4/P07-C |
+| F-TH-05 Continuidad de bloqueo | Crash/pérdida de dueño/ausencia/ilegible/sustitución/conflicto no produce readmisión implícita ni primera creación que sustituya historial. Sólo AVAILABLE explícito auténtico permite admisión; salida por O6 conforme política. | B3/P05-C/O1/O2/O5/O6/P01-G/P08 |
+| F-TH-06 Correspondencia de efecto | Forma de lineage/settlement/outcome no implica autenticidad; evidencia relevante ligada a identidad, fuente protegida y admisión, preservando reconciliación sin redispatch. Incierto => UNKNOWN-STOP. | W-N6, B/D/E, P05, P07-C/O9 |
+| F-TH-07 Recuperación/anti-rollback por alcance | Separar sustitución dentro de T-TERMUX de restore global/OS. Sin REC operacional, rollback ni rebootstrap; futura atestación A-04/A-06 y registro externo no reemplazan ancla o predicados restantes. | P05-C/O6, D-RB-01…09 |
+| F-TH-08 Autonomía/evidencia | Garantía local del actor definido sin dependencia IA/cloud/cuenta externa; evidencia ligada a runtime/entorno exactos y oráculos negativos/positivos de fixtures autorizados. Indisponibilidad conserva STOP; no disponibilidad garantizada frente a DoS. | O8/O9/E2/E3, visión Nexo |
+
+Secuencia: fijar actor/frontera → evaluar viabilidad sin alterar R1 → autorización separada antes de diseño, revisión, implementación, ejecución de pruebas. Reutilizar B2/B3/P08/P09/Chronicle; no trasladar PASS cooperativo. Aislar al actor hostil no corrige automáticamente los fallos de lock/crash/readmission dentro del dominio legítimo. P01-G puede avanzar por autorización específica sin atribuirle exclusión de escritor arbitrario.
+
+### 12.7. Decisión TH-01 — objetivo de evidencia, no mecanismo
+
+| Opción | Objetivo | Consecuencia |
+|---|---|---|
+| TH-01 A | Conservar R1 restringido ratificado; T-TERMUX investigación aparte | No afirmar mismo UID seguro; ningún gate actual se rebaja. |
+| TH-01 B | Exigir resistencia a T-TERMUX, evaluar frontera independiente local/offline. Excluir todavía compromiso OS/root o del propio dominio autoridad fuera de Termux | Ampliación concreta frente R1; reconciliar expresamente A-08 A y A-01 antes de elegir diseño. No implica A-08 B histórica en bloque, ancla realizada, rollback o autoridad operacional. |
+| TH-01 C | Exigir resistencia incluso a T-MED con capacidades efectivas del autorizador | Modelo más fuerte que exige distinguir capacidades o una raíz en dominio diferente; viabilidad teléfono actual UNKNOWN. Mover MED no basta. |
+
+**Recomendación técnica:** TH-01 B, alineada con seguro primero y operación local sin afirmar seguridad same-UID bajo R1 antiguo. No es selección de una arquitectura. La factibilidad efectiva depende de plataforma/configuración y prueba. No se garantiza realizable.
+
+**TH-01 PENDING OWNER DECISION.** Se presentó al propietario una pregunta explícita de alcance A/B/C. La recomendación B es consultiva; no se ha recibido aún una selección de alcance en el momento de esta publicación. A-08 A y R1 permanecen como decisiones históricas aplicables. La autorización previa se limita a documentación.
+
+### 12.8. Disposición y continuidad
+
+Mantener las ratificaciones previas salvo delta de alcance expresamente ratificado. No elegir arquitectura, path físico, IPC, ancla, nuevo launcher, llave, migración. No se ejecutó NCS, tests, CI, probes, dispositivo ni efectos protegidos. Documentación Android respalda factibilidad, no observación R1. No repetir ACA-1, T02, D-RB, P07 V2.3, captura R1, §§10–11 ni comparaciones de familias anteriores. Si cambia objetivo, sólo investigar los nuevos predicados de §12.6 y verificar su consistencia con decisiones ya ratificadas.
+
+**Gates sin cambio:** M0 INCOMPLETE; P05 OPEN; B2/O4 y P07-C UNKNOWN/BLOCKING; B3 sin demostración suficiente; P08 DECIDED/RATIFIED IMPLEMENTATION PENDING; P09/O7 OPEN/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.
