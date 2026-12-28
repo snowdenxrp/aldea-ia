@@ -408,3 +408,9 @@ Leer primero el STATUS de la rama `ncs-m0-claude-adversarial-audit-2026-12-28` y
 ## 11. Checkpoint — alcance de amenaza T-TERMUX vs T-MED (2026-12-28)
 
 Leer `NEXO_NCS/BUILD/NCS_M0_CLAUDE_ADVERSARIAL_CLOSURE_AUDIT_2026-12-28.md` §12 y delta correspondiente de STATUS. Se verificaron ratificaciones A-01/A-08/A-06/A-04, D-RB, P08/P09 y evidencia R1 histórica desde ramas con HEAD fijado. No reabrir ni repetir auditoría §10–11, ACA-1, T02, captura R1 o B2. R1 histórico excluye malicioso de mismo UID y conserva A-08 A; la investigación de la amenaza no altera esa decisión. TH-01 pendiente: A conservar R1, B exigir T-TERMUX y evaluar frontera local/offline (recomendación consultiva), C exigir T-MED más fuerte. F-TH-01…08 son obligaciones propuestas y no gates oficiales. Siguiente acción: registrar disposición explícita del propietario y sólo entonces evaluar viabilidad de frontera bajo alcance elegido, sin seleccionar mecanismo por inferencia. Autorización exclusivamente documental en rama auditoría; M0 INCOMPLETE y protected effects STOP.
+
+---
+
+## 12. Decisión TH-01 B ratificada — continuidad (2026-12-28)
+
+El propietario ratificó B («De acuerdo avanzamos con B»); leer primero expediente NCS_M0_CLAUDE_ADVERSARIAL_CLOSURE_AUDIT_2026-12-28.md §13, §12.6 y STATUS. Objetivo de cierre M0 incluye T-TERMUX y evaluación de frontera independiente local/offline. No ratificar T-MED, OS/root, A-08 B completa ni mecanismo; no código, ejecución, dispositivo, gates, main, REC, ancla, rollback ni efectos protegidos. Conservar R1 histórico y ratificaciones previas en sus límites; no repetir auditorías o captura. Siguiente: investigación documental de viabilidad de frontera y oráculos F-TH-01…08, M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP.
