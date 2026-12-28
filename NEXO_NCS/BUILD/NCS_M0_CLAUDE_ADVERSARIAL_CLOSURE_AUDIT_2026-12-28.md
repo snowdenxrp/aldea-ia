@@ -844,3 +844,97 @@ Mantener las ratificaciones previas salvo delta de alcance expresamente ratifica
 **Siguiente trabajo autorizado:** investigación documental de viabilidad y criterios F-TH-01…08 (§12.6), sin cambios de código, pruebas, CI, main, dispositivo, stores, gates, launcher, claves, migración, commissioning/REC ni efectos protegidos. No seleccionar tecnología/arquitectura definitiva por inferencia. No repetir §10–12, D-RB, ACA-1, T02, captura R1 ni pruebas históricas. Elaborar delta verificable de una frontera local independiente y su interfaz de autoridad, diferenciando desacoplamiento de Termux, exclusividad de escritura, identidad de código/datos/commit, y validación de entradas no confiables.
 
 **Estado:** TH-01 B DECIDED / RATIFICADA — VIABILIDAD Y EVIDENCIA TÉCNICA PENDING. M0 INCOMPLETE; P05 OPEN; B2/O4 y P07-C UNKNOWN/BLOCKING; B3 sin demostración suficiente; P08 RATIFIED/IMPLEMENTATION PENDING; P09/O7 OPEN/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP. Ningún gate promovido.
+
+---
+
+## 14. FACTIBILIDAD TH-01 B — DELTA HOST ANDROID INDEPENDIENTE (2026-12-28)
+
+**Clasificación:** investigación documental y lectura estática acotada; candidato a estudiar, no diseño aprobado, selección de runtime, implementación, prueba ni cierre. Base exacta `e637796afc4d58bad3d30eba72f4dc03cfc1c25d` (TH-01 B ratificada en §13), rama `ncs-m0-claude-adversarial-audit-2026-12-28`. Ningún dispositivo consultado o alterado, ninguna dependencia descargada, código/test/workflow ejecutado o modificado. Los criterios F-TH de §12.6 siguen siendo propuestas, no gates oficiales.
+
+### 14.1. Reutilización de investigación y artefactos previos
+
+Recuperados por blob en la base exacta, sin repetir la evaluación de familias de motores de octubre:
+
+| Evidencia existente | Blob Git | Disposición |
+|---|---|---|
+| `NEXO_NCS/BUILD/STEP_7_ANDROID_CORE_HOST_RUNTIME_FEASIBILITY_GATE_2026-10-14.md` | `d0b5833c5e75f239ac291161d5b9369333fe9b8c` | Core JS sigue fuente semántica; host Android no demostrado; Javet Node ya era candidato de investigación, no seleccionado; no reescritura Kotlin sin paridad. |
+| `NEXO_NCS/BUILD/STEP_7_ANDROID_LOCAL_TARGET_CANDIDATE_DECISION_2026-10-13.md` | `01ee4568f8276c9b352aee2cbc12ca5826b9c4f3` | Android candidato de ingeniería local; no commissioning. |
+| `NEXO_NCS/M1_ANDROID/README.md` | `70cf0abc5b8902035da7ed67de823ba39c03937b` | M1 interfaz/inferencia textual no autoritativa; sin import Node ni persistencia de historia; no convertirlo en autoridad por reutilización del proyecto. |
+| `NEXO_NCS/M1_ANDROID/app/src/main/AndroidManifest.xml` | `b4bc8281df05460724d775b8a97da924c6a4ea0d` | Manifest fuente sin INTERNET, allowBackup false, reglas de extracción, MainActivity launcher exportada. No es manifest de APK instalado. |
+| `NEXO_NCS/M1_ANDROID/app/build.gradle.kts` | `5b9006127bfb890431a0cc8cb3e7abd489ad0fdf` | Paquete org.nexo.m1, SDK 36/min 33, llama-lib/Kotlin; sin Javet. No demuestra host del Core. |
+| `NEXO_NCS/M1_ANDROID/app/src/main/res/xml/data_extraction_rules.xml` | `224515d8b15faaaff5fbe052391b855b0429ceb2` | Reglas cloud/D2D de exclusión; no prueban comportamiento HyperOS ni detección restore global. |
+| `.github/workflows/nexo-m1-android-build.yml` | `b21eb080d9024c7cf580b7f06729bbe65a89cb59` | Receta de build M1 con Gradle 8.14.3, SDK36, NDK29, APK debug, checks del paquete y SHA256; no prueba artefacto instalado o release confiable. No ejecutar/alterar/reutilizar como build de autoridad. |
+
+**Delta:** el objetivo de TH-01 B exige una separación de capacidades frente a Termux que la factibilidad de un host JavaScript por sí sola no satisface. Una aplicación titular separada es una hipótesis concreta para evaluar; M1 puede seguir siendo inferencia no confiable (también su código nativo/modelos), y no debe integrar un Core autoritativo por defecto. No se aprueba combinar los dominios ni mover M1, y no se amplía M0 a efectos protegidos.
+
+### 14.2. Perfil de dependencias del Core vigente (nuevo, acotado)
+
+Se siguieron import/re-export estáticos relativos transitivamente por lectura de fuente desde estas cinco raíces: `src/nexo/application/chronicle-append.mjs`, `src/nexo/application/continuity-queries.mjs`, `src/nexo/application/mission-request-preview.mjs`, `src/nexo/core/continuity-bootstrap-contract.mjs`, `src/nexo/core/continuity-bootstrap-internal.mjs`. **24 módulos únicos**, seis especificadores externos Node nativos, cero relativos sin resolver en esta búsqueda, cero llamadas dinámicas import/require detectadas léxicamente en esos archivos. Método: inventario textual de importaciones/reexportaciones; no AST completo, no cierre universal de dependencias, no prueba P09/P01-G ni garantía contra carga dinámica/evasión. Las raíces bootstrap se incluyen únicamente para medir compatibilidad, no para habilitar sus entradas.
+
+| Archivo (raíz del repo) | Blob Git | Importación Node externa detectada |
+|---|---|---|
+| `src/nexo/application/chronicle-append.mjs` | `898c5af1e93734666e2924a675503739ed17e9bf` | — |
+| `src/nexo/application/continuity-queries.mjs` | `e1915e94e53e71d37a37952fead37ba62bdae79a` | — |
+| `src/nexo/application/mission-request-preview.mjs` | `4e317b646d0c7b7403acfb63732dec8c3fe7778b` | — |
+| `src/nexo/core/continuity-bootstrap-contract.mjs` | `84f357f8b91642b3ac09b8cc5c0137e0a915c2d7` | `node:fs/promises`, `node:path` |
+| `src/nexo/core/continuity-bootstrap-internal.mjs` | `e23a6d001d79faef4d32ceff90e520788ed9d8af` | — |
+| `src/nexo/core/continuity-service.mjs` | `8dbb81a21139bff03b8887ae9686d19b690deb04` | — |
+| `src/nexo/core/continuity-store.mjs` | `4a32531175ca42ea2bc34513d7be0fce640abd8c` | — |
+| `src/nexo/core/chronicle-store.mjs` | `59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a` | `node:fs/promises`, `node:path` |
+| `src/nexo/adapters/chronicle-effect.mjs` | `6daf742eb0048724557151a728bf807613a854e9` | — |
+| `src/nexo/effect-adapter.js` | `e9d1c6983f33df2deeba4c0abb4ad929cb89cf81` | — |
+| `src/nexo/core/owner-backed-runtime.mjs` | `a7a014489209273ce78d0103afa785728d4c467c` | — |
+| `src/nexo/core/lock-deadline.mjs` | `60f80eeb5f213fff539f5e4224a387898899d668` | `node:perf_hooks` |
+| `src/nexo/core/resource-limits.mjs` | `98355d5dc8298695233495d4bab2264b3eeba7b3` | `node:fs/promises` |
+| `src/nexo/core/continuity-operations.mjs` | `cc295e3bf9fe1c0c4ae7e0de172d0d22e8d9b3c5` | `node:util` |
+| `src/nexo/core/mission-admission-contract.mjs` | `d4ddd88c6c59827e944f8811d00e52cea336f0c1` | `node:buffer` |
+| `src/nexo/core/contracts.mjs` | `47a60aa0414e0282ade8e39b7544745678dfb135` | — |
+| `src/nexo/core/continuity-store-internal.mjs` | `440870f546b2ce8e4c497b348945ca3b71253872` | `node:fs/promises`, `node:fs`, `node:path` |
+| `src/nexo/core/continuity-snapshot.mjs` | `56cbd1753f1fa3fb67c3592e5a5664b58d96c4c3` | — |
+| `src/nexo/core/continuity-owner.mjs` | `6d1fa37745ca57e5ab5093b9cdcabf1ff5495261` | `node:util` |
+| `src/nexo/adapters/chronicle-observation.mjs` | `82c7531fcb143f38a5f121ffcc5b5ab44a9d419f` | — |
+| `src/shared/effect-adapter.mjs` | `fd9dbbb55a5be8fff389f5e9f645920967e10415` | `node:util` |
+| `src/nexo/core/chronicle-settlement-contract.mjs` | `4d04930cbf67b5943916cc497dd44b14c87e27bd` | — |
+| `src/nexo/core/continuity-data-guard.mjs` | `1aaca792c710be1f66021c1384510eb621d09401` | — |
+| `src/nexo/core/continuity-contract.mjs` | `6ea25fa828ca7ceb9c82984e2a7e768888b2cd8a` | `node:util` |
+
+Los imports no son toda la compatibilidad: se observan `process.pid`, `process.kill(pid, 0)`, identificadores de lock con `Math.random`, `Buffer` global, `structuredClone`, timers/Promise, performance, validación de objetos y semántica fs (incluidas publicación/rename, cleanup y errores). No es evidencia de PID como autoridad ni readmisión legal. Son dependencias de comportamiento, además de nombres de API. Un motor JS desnudo no proporciona esos builtins/semánticas por importar los mismos archivos; no crear shims que simulen éxito de FS o alteren B2/B3. El runtime Termux observado en R1 era Node 26.4.0 y hay evidencia histórica de pruebas en Node 24, no equivalentes a Node embebido Android.
+
+La documentación actual del candidato ya conocido Javet 6.0.5 informa Node 26.14.0, V8 15.9.128.65 y modo Node con artefacto Android `com.caoccao.javet:javet-node-android:6.0.5` arm64/x86_64. Documenta opciones de resolución de módulos/cwd/modo ESM que requieren contraste con el Core exacto. **No es una recomendación de instalación ni pin aprobado:** no se verificó artefacto, dependencias transitivas, disponibilidad en el POCO, proceso de build, autenticidad, paridad, recursos ni ejecución offline. V8 sandbox aparece deshabilitado en Android y Node mode; Node permissions restringe código confiable pero no garantiza aislamiento de código malicioso. El candidato nunca debe ejecutar JavaScript de Termux como confiable. No reabrir comparación de motores de octubre sin evidencia que invalide el candidato líder.
+
+Fuentes primarias consultadas el 28-dic-2026:
+- [Javet 6.0.5, versión/runtime/plataforma](https://www.caoccao.com/Javet/), [instalación](https://www.caoccao.com/Javet/tutorial/basic/installation.html), [modularización](https://www.caoccao.com/Javet/reference/resource_management/modularization.html), [build/sandbox](https://www.caoccao.com/Javet/development/build.html).
+- [Node.js Permissions](https://nodejs.org/download/docs/latest/api/permissions.html).
+- [AOSP Application Sandbox](https://source.android.com/docs/security/app-sandbox); [Android almacenamiento privado](https://developer.android.com/training/data-storage/app-specific); [exportación de servicios](https://developer.android.com/guide/topics/manifest/service-element); [debuggable](https://developer.android.com/privacy-and-security/risks/android-debuggable); [firma de apps](https://developer.android.com/studio/publish/app-signing); [auto backup](https://developer.android.com/identity/data/autobackup). El almacenamiento privado y UID independiente son controles de plataforma (bajo premisas OS íntegro), no prueba de instancia. allowBackup=false por sí solo no impide D2D en todos los fabricantes Android 12+. Firma de APK protege identidad de actualización bajo sus premisas, no sustituye acreditación del propietario ni integridad/frescura de estado.
+
+### 14.3. Corte mínimo de capacidades que habría que demostrar (modelo abstracto, no diseño seleccionado)
+
+**Dominio T:** Termux/checkout/CLI/procesos con su UID; solicitudes, datos y cualquier resultado que proceda de ellos son no confiables. M1/inferencia también fuera de la autoridad. No inferir confianza por UID del cliente, objeto JSON válido, salida de IA, firma de bytes suministrados por el cliente o código compilado en checkout no verificado.
+
+**Dominio A candidato:** frontera local protegida distinta de T, que contiene *código decisor confiable, resolución de identidad/root lógica, validación/admisión, fuente de evidencia relevante, estado PREPARED/lineage/settlement/outcome y publicación/recuperación efectiva* de lo que se pretenda confiar. Sólo el rol autorizado MED decide/aplica transiciones conforme A-01; SUP conserva rol manual, no segunda autoridad. Necesita reconciliación formal A-01 (MED/SUP cooperativos e IPC Unix histórico) antes de aprobar implementación: ninguna interfaz concreta queda ratificada aquí. Una app que sólo reciba/guarde snapshots arbitrarios de Termux, o que firme afirmaciones/observaciones arbitrarias, falla el corte incluso si sus archivos son privados; reproducir W-N6/C/D en otra ubicación no resuelve el problema. Tampoco basta aislar almacenamiento si código/config/loader permanecen mutables desde T.
+
+**Invariante propuesto:** T puede emitir entradas no confiables o afectar disponibilidad, pero no producir por sí solo una transición aceptada fuera de A ni conseguir que A acepte una transición sin demostrar premisas propias de autorización, identidad, causalidad y frescura. No admitir rutas arbitrarias, snapshots cliente, carga de módulos/JS, eval, interfaces JNI/Java/host callable genéricas o acceso a raíz confiable desde T. Mantener mínimo de interfaz y validación incluso si la app se inicia por actividad exportada. No hay autorización para APIs reales, mover estado histórico, configurar IPC, exponer bootstrap, ni habilitar una operación de Nexo.
+
+**Límite:** separar identidades no hace imposible un race entre actores legítimos dentro de A, ni prueba persistencia después de crash, lock ownership, identidad de objeto, cobertura completa de rutas o readmisión. A-04/A-06/P05-C/P07-C/P08/P09 permanecen. T-MED fuera del objetivo TH-01 B no permite introducir ejecutables/modelos no confiables en A y entonces invocar exclusión. SO/root/restore global permanecen fuera de claim; restore conocido/sospechado STOP.
+
+No usar estado anterior de Termux como nueva fuente auténtica por copia, reinit o simple importación. El origen inexistente, no autenticado, ilegible, sustitución/conflicto o falta de historial no pasan a AVAILABLE. No elegir path físico de P08, ancla D-RB-04 ni método de migración. Un fixture sintético aislado sin datos reales es otra instancia de investigación, **no ceremonia de inicialización/recovery NCS**.
+
+### 14.4. Orden de evidencia mínimo propuesto; detener al primer UNKNOWN
+
+Son hitos investigativos, no autorización para diseñar/crear/instalar/ejecutar nada. Cada etapa posterior requiere alcance expreso y evidencia de la anterior. Usar fixtures desechables sin acceso a NEXO real, efectos protegidos, NCS store, llaves o datos personales. No sustituir pruebas P05/P07/P08/P09.
+
+| Etapa | Pregunta falsable / evidencia observable | STOP si | F-TH |
+|---|---|---|---|
+| H0 inventario | Identidad y árbol exacto del Core/host y de sus dependencias, versión candidata, ABI, superficies de entrada, confianza de build/instalación/actualización y configuración del dispositivo; identificar conciliación A-01. | El mediador importa código/config/paths mutables desde T, la fuente de verdad sigue en T o scope desconocido. | 01,02,03 |
+| H1 paridad acotada | Contraste de referencia del Core JS sin reescritura contra host candidato: ESM y builtins detectados, descriptor/clone, Buffer, temporización, errores, FS/lock y publicación; trazabilidad SHA/runtime. Reutilizar pruebas existentes pertinentes sólo con autorización y fixture aislado. Separar resultados host de escritorio vs Android real. | API no disponible, diferencia semántica no explicada, shim que oculta error, prueba no independiente o versión no identificada. | 01,04,05,08 |
+| H2 empaquetado | Inspeccionar artefacto exacto, identidad de app/UID distinto, no shared UID, código empaquetado/autenticado, no carga desde Termux, release no debuggable, permisos mínimos sin red, internal storage, exportación de componentes y reglas backup; inventariar dependencias nativas y entradas. | Identidad/capacidad no distinguida, ruta de actualización/IPC sin control, acceso de cliente a datos/código autoridad, artefacto sin procedencia. | 01,02,03,08 |
+| H3 aislamiento R1 ampliado | En futuro entorno aprobado del POCO, prueba de mínima app **no operativa**, sin API general de escritura a terceros; con datos sintéticos, transición local controlada positiva y observador independiente de rechazo a lectura/escritura/publicación/sustitución y solicitudes inválidas desde UID Termux; comprobar reinicio sin readmisión implícita, sin depender de red. Hacer constar límites del observador. | El actor altera marcador/estado/código confiable, consigue transición no admitida, resultado ambiguo, pérdida de datos permite AVAILABLE automático, u oráculo no independiente. | 02,03,05,08 |
+| H4 evidencia NCS integrada | Sólo tras decisión posterior: demostrar propiedades B2/O4 y B3/P05-C, identidad root/objetos P08/P07, P09/E2/E3/O8, autenticidad de lineage/settlement O9, fallos/restore y política O6 contra actores aplicables. | Cualquier UNKNOWN-STOP, falta de predicado o cambio no aprobado; ninguna promoción por PASS de H1/H2/H3. | 01–08 |
+
+H0–H3 pueden determinar que el candidato no es viable. Un experimento positivo de UID/fixture distinguiría una sola capacidad bajo esa configuración, **no** demostraría A-01 realizado, port completo, resistencia a T-MED, anti-rollback, disponibilidad, autorización, ni cierre. En eventual experimentación offline, CI puede ser herramienta de ingeniería/build, no dependencia necesaria en operación; tampoco su éxito sustituye observación plataforma o firma verificable. No iniciar CI, build, instalación, transferencia ni uso de clave por este documento.
+
+### 14.5. Resultado / siguiente decisión
+
+Factibilidad documental: **CANDIDATE / UNPROVEN**. Ya existe investigación reutilizable de host Node Android; se acotó la superficie nueva de compatibilidad del Core y el corte de autoridad que el objetivo B exige. No afirmar que Javet sea compatible, que el teléfono esté aislado, que se haya escogido app separada, o que el proyecto M1 sea el nuevo mediador. La siguiente autorización recomendable es **diseñar documentalmente una prueba mínima no operativa**, en particular H0 y criterios H1–H3, sin crear código/harness/CI, sin usar el dispositivo. Antes de autorizar implementación/evaluación, presentar ese resultado y conciliación A-01, límites exactos y plan de verificación. Una decisión de diseño no equivale a selección/commissioning. No repetir §10–13, investigación octubre, captura R1, ni recálculo del grafo mientras sus cinco raíces y blobs permanezcan iguales.
+
+**Estado:** TH-01 B RATIFICADA; frontera efectiva, host, paridad e integración UNKNOWN; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP; P05 OPEN; B2/O4 y P07-C UNKNOWN/BLOCKING; B3 sin evidencia suficiente; P08 RATIFIED/IMPLEMENTATION PENDING; P09/O7 OPEN/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL. Ningún gate promovido.
