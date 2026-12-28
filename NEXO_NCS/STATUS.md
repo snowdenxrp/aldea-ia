@@ -1,3 +1,18 @@
+## DELTA — AUDITORÍA ADVERSARIAL CLAUDE M0 ARCHIVADA (2026-12-28)
+
+Se archivó el informe adversarial externo recibido el 2026-12-28 en:
+`NEXO_NCS/BUILD/NCS_M0_CLAUDE_ADVERSARIAL_CLOSURE_AUDIT_2026-12-28.md`.
+
+Rama documental: `ncs-m0-claude-adversarial-audit-2026-12-28`.
+Commit de archivo: `de0e16facfdf091d44bed58f4bf0de3b716451a0`.
+Blob del informe verificado: `c276131a21db743cde75f77d88395650cb34093e`.
+
+El informe es consultivo: Claude no inspeccionó GitHub ni ejecutó pruebas. No se promovió ningún gate ni se autorizó implementación. Se registran como principales hallazgos condicionales B2-N1 (titular desplazado que aún podría hacer commit), B3-N1 (ceremonia de primera creación como posible readmisión), y los restantes escenarios B2/B3/P05/P07/P01-G/P09/O7/O8/O9/E2/E3/P08 descritos en el expediente. El documento conserva las discrepancias de clasificación y registra la duplicación editorial del material recibido.
+
+No se modificaron runtime, tests, workflows, stores ni dispositivo. M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP. La rama documental se mantiene aislada; no se hizo merge.
+
+---
+
 ## DELTA MÁS RECIENTE — B2 SEGUNDA CARRERA TOCTOU REPRODUCIDA EN MÓDULO REAL (2026-12-25)
 
 **Estado:** B2/O4 UNKNOWN/BLOCKING; M0 INCOMPLETE. No declarar corrección ni cierre.
