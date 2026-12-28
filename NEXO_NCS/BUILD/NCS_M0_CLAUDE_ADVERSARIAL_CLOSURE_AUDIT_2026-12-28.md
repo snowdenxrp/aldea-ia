@@ -428,3 +428,75 @@ El informe recibido contiene duplicación literal de las secciones Investigació
 - protected effects STOP.
 - UNKNOWN-STOP.
 - No se modificó runtime, tests, workflows, stores ni dispositivo.
+
+
+---
+
+## 9. ADJUDICACIÓN ESTÁTICA DEL CONTRASTE B2 — 2026-12-28
+
+**Procedencia:** revisión independiente de la fuente publicada en la misma rama documental, sin ejecución de pruebas. Este apartado complementa el informe externo; no altera ni reescribe sus clasificaciones originales.
+
+### Snapshot y anclas verificadas
+
+- Rama: `ncs-m0-claude-adversarial-audit-2026-12-28`.
+- HEAD remoto previo a esta actualización: `e0f45b9d4971054fdaac24e27d13daafcccc1c50`.
+- `src/nexo/core/continuity-store-internal.mjs`: blob `440870f546b2ce8e4c497b348945ca3b71253872`.
+- `src/nexo/core/resource-limits.mjs`: blob `98355d5dc8298695233495d4bab2264b3eeba7b3`.
+- `scratch/ncs/b2-lock-release-predelete-swap.test.mjs`: blob `3352e08e5d7f2e70a2988f6cc33dacbd24b1d325`.
+- `scratch/ncs/b2-lock-release-successor-race.test.mjs`: blob `264e695ad7dda5ed4a47ebac9c15fc26e062040d`.
+
+Los blobs del paquete de revisión coinciden con los blobs recuperados en esta rama. No se mezclan aquí los hallazgos históricos del blob `129ece5a` con el snapshot `440870f5`.
+
+### Adjudicación del probe predelete-swap
+
+La objeción de que el wrapper no implementa la interfaz del descriptor no se sostiene para el código inspeccionado:
+
+- `readUtf8FileBounded()` llama a `fsModule.open()`, después a `handle.read()` y finalmente a `handle.close()`.
+- El wrapper del probe implementa precisamente `read` y `close` para el descriptor de `owner.json`.
+- `readLockOwner()` devuelve el owner leído antes de que el wrapper sustituya el directorio en `close()`.
+- Después, `release()` compara el token ya leído y ejecuta `rm(lockPath)` por nombre de ruta. No vuelve a vincular esa eliminación a la identidad del directorio que se leyó.
+
+Por tanto, la objeción concreta de método faltante queda **REFUTADA para estos blobs**. La intercalación que el probe intenta inyectar sí está correctamente situada entre la lectura del token A y el primer `rm`.
+
+Límite: el sucesor B se fabrica directamente con `mkdir/writeFile`; no lo adquiere una segunda instancia real del store. El probe ejercita `initialize()`, no `commitIfCurrent()`. En el código inspeccionado, la consecuencia esperada es que A elimine el lock sucesor y devuelva liberación exitosa; las aserciones del probe deberían fallar. **Esto es predicción estática, no resultado ejecutado.**
+
+### Hallazgos de fuente adicionales
+
+**B2-N1 — commit del titular desplazado**
+- `commitIfCurrent()` adquiere lock, lee envelope, compara revisión y llama a `writeEnvelope()`.
+- `writeEnvelope(fsModule, filePath, envelope)` no recibe token ni identidad del lock.
+- Publica mediante temporal estable y `rename(tempPath, filePath)`; no vuelve a comprobar la revisión/autoridad inmediatamente antes de publicar.
+- La comprobación del resultado de release ocurre después de la escritura.
+- Clasificación: **CONDITIONAL** para la intercalación A/B, porque todavía debe demostrarse una ruta/actor que retire un lock vivo. La falta de fencing/validación en la publicación es literal en este blob. Un error posterior de release no previene una publicación ya visible.
+
+**B2-N3 — creación del directorio y publicación del owner**
+- `acquireLock()` separa `mkdir(lockPath)` y `writeFile(owner.json)`.
+- Si un actor externo sustituye el directorio entre ambas operaciones, la escritura por ruta puede alcanzar el sucesor.
+- No se demuestra que un actor productivo real ejecute esa sustitución.
+- Clasificación: **PLAUSIBLE / CONDITIONAL**, no incidente reproducido.
+
+**B2-N5 — limpieza tras fallo de owner.json**
+- Si falla `writeFile(owner.json)`, el catch ejecuta `rm(lockPath, { recursive: true, force: true })` por ruta, sin comprobar otra vez la identidad del directorio.
+- Si un actor sustituyera el lock antes de esa limpieza, el sucesor podría ser eliminado.
+- Clasificación: **CONDITIONAL**; falta demostrar alcanzabilidad del intercalado.
+
+### Cobertura y límites
+
+- El probe `b2-lock-release-successor-race` cubre el escenario de retry posterior a un primer rm ambiguo y usa dos stores, pero no sustituye el probe pre-delete-swap.
+- El test cooperativo `Promise.all` no prueba seguridad frente a un actor que retire/reemplace el lock.
+- No se ejecutó Node, ningún probe, suite, CI ni prueba en R1/Termux.
+- No se modificó código, tests, workflows, stores, dispositivo ni ramas protegidas.
+- No se selecciona mecanismo de fencing ni se propone implementación aprobada.
+
+### Estado de adjudicación
+
+| Asunto | Estado tras revisión estática |
+|---|---|
+| B2-N1 | Condicional; falta prueba adversarial A/B contra store real |
+| B2-R2 | Ventana check-then-act confirmada en fuente; probe no ejecutado en esta sesión |
+| Duda de interfaz del descriptor en predelete-swap | Refutada para blobs 3352e08 / 98355d5 |
+| B2-N3 | Plausible/condicional; falta demostrar actor sustituto |
+| B2-N5 | Condicional; falta demostrar actor sustituto |
+| B2-R1 | No hay retry en blob 440870f5; no extrapolar a otros blobs |
+
+**Gates sin promoción:** B2/O4 UNKNOWN/BLOCKING; P07-C UNKNOWN/BLOCKING; B3 y sus obligaciones continúan sin demostración suficiente; M0 INCOMPLETE; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
