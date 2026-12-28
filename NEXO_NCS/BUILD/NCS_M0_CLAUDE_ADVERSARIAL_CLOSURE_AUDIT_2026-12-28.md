@@ -1,0 +1,430 @@
+# NCS M0 — Auditoría adversarial de cierre
+**Fecha del informe recibido:** 28 dic 2026 · **Autor indicado:** @Kevin  
+**Tipo:** auditoría externa consultiva; análisis documental; sin acceso al repositorio ni ejecución de pruebas.
+
+## Procedencia, límites y autoridad
+
+Este expediente archiva la auditoría adversarial entregada en la conversación el 28-12-2026. El auditor declara que utilizó únicamente el documento de misión, no inspeccionó el repositorio y no ejecutó pruebas. Por tanto, los hallazgos son hipótesis y juicios consultivos sujetos a verificación. No constituyen evidencia de ejecución, aprobación arquitectónica ni autorización de implementación.
+
+No cambia ningún gate ni estado de autorización. M0 permanece INCOMPLETE; protected effects permanece STOP; authorization permanece NOT_EVALUATED; UNKNOWN-STOP se conserva.
+
+**Base de publicación:** rama de evidencia ncs-m0-b2-lock-release-race-reproduction-2026-12-22. HEAD remoto verificado antes de crear esta rama: 70f7757c5167e095690abaf321bf80dbac337f03. El STATUS de esa rama conserva la evidencia histórica del probe pre-delete-swap ejecutado sobre 05b0d4ec7c0d0244fc4ebd125fa8f74622d65e3d. No atribuir el resultado de ese probe al HEAD actual sin verificar historial y blobs.
+
+**Alcance:** documentación únicamente. No se modificó código, tests, workflows, stores, dispositivo ni ramas existentes. Este expediente se publicó en una rama documental aislada creada desde el HEAD remoto verificado.
+
+---
+
+## 1. Veredicto ejecutivo
+
+M0 no puede cerrarse. El hallazgo más grave nuevo es estructural: corregir el release no impide que un titular desplazado siga haciendo commit. Además, la ceremonia de primera creación podría servir como readmisión encubierta. Ambos son condicionales y requieren código fuente para confirmarse.
+
+La auditoría no aporta ningún CONFIRMED nuevo. Los dos confirmados son repeticiones con alcance limitado. Las afirmaciones sobre semántica POSIX o Node son conocimiento general y deben verificarse en el filesystem y la versión objetivo.
+
+### Clasificación utilizada
+
+- CONFIRMED: la evidencia suministrada lo demuestra, dentro de sus límites.
+- CONDITIONAL: ocurre si se cumple una precondición concreta aún no verificada.
+- PLAUSIBLE: mecanismo coherente, sin evidencia sobre Nexo.
+- NOT DEMONSTRATED / REFUTED: sin demostración, o afirmación falsa según la evidencia.
+
+“Nuevo” significa ausente del resumen de auditorías recibido, no necesariamente nuevo respecto de todo el repositorio.
+
+### Cinco riesgos más graves
+
+| # | Riesgo | Hallazgo | Estado | Daño posible |
+|---|---|---|---|---|
+| 1 | Titular desplazado sigue haciendo commit | B2-N1 | CONDITIONAL | Dos escritores, estado sobrescrito |
+| 2 | Release elimina el lock sucesor | B2-R2 | CONFIRMED con inyección | Exclusión mutua rota |
+| 3 | Primera creación readmite tras perder BLOCKED | B3-N1 | CONDITIONAL | Cuarentena borrada |
+| 4 | Restauración de un AVAILABLE antiguo y válido | B3-N2 | PLAUSIBLE | Repetición de efectos |
+| 5 | Dos rutas al mismo objeto, dos coordinaciones | C-N1 | CONDITIONAL | BLOCKED ignorado |
+
+El orden refleja juicio sobre gravedad y dificultad de detección, no probabilidad medida.
+
+---
+
+## 2. Investigación B2 — lock, release y commit
+
+La auditoría sostiene que POSIX no ofrece, hasta donde sabe el auditor, una operación “borra por nombre solo si sigue siendo este objeto”. Un check-then-act por ruta queda abierto si otro actor puede reasignar el nombre entre ambos pasos.
+
+### Hallazgos documentados/repetidos
+
+**B2-R1 — release retry successor race**
+- A posee el lock; el primer rm elimina el lock de A y devuelve EACCES; B adquiere el mismo nombre con otro token; A reintenta y elimina el lock de B.
+- Gate: B2/O4, P07-C.
+- Respaldo: harness source-equivalent.
+- Falta: reproducción R1 contra store real, actor productivo capaz de sustituir y alcanzabilidad en R1/Termux.
+- Clasificación: CONFIRMED, con esos límites.
+- Oráculo: token e identidad del lock B deben permanecer intactos.
+- Novedad: repetición.
+
+**B2-R2 — pre-delete successor swap**
+- A valida el token; B sustituye el directorio antes del primer rm; A elimina por nombre el lock sucesor.
+- Gate: B2/O4, P07-C.
+- Respaldo: store real con fsModule inyectado, blob 129ece5a.
+- Falta: actor productivo que sustituya y alcanzabilidad R1/Termux.
+- Clasificación: CONFIRMED, con esos límites.
+- Oráculo: token e identidad de B sobreviven a la intercalación.
+- Novedad: repetición.
+
+**B2-F1 — quitar el segundo rm no cierra B2**
+- La corrección elimina el reintento, pero deja la secuencia R2, que afecta al sucesor con el primer rm.
+- Clasificación: REFUTED como afirmación de suficiencia.
+- Oráculo: ejecutar el probe R2 sobre la corrección.
+- Novedad: repetición/deducción de B2-02.
+
+### Hallazgos condicionales/nuevos
+
+**B2-N1 — el titular desplazado conserva capacidad de commit**
+- Secuencia: A adquiere y prepara candidato; el lock de A es retirado/sustituido; B adquiere, lee y hace commit; A pasa su validación previa y hace commit; se pierde el cambio de B.
+- Gates: B2, O9, B3.
+- Invariante: CONDITIONAL COMMIT solo bajo autoridad vigente en el punto del efecto.
+- Precondiciones: un actor puede retirar lock vivo y el commit no está ligado atómicamente a esa autoridad. Revalidar token justo antes del commit no basta si queda una ventana.
+- Falta: código de commit, condición de revisión/identidad y lista de rutas que retiran locks.
+- Clasificación: CONDITIONAL.
+- Oráculo: pausar A tras validación final, sustituir lock, completar B, reanudar A; falla si A escribe.
+- Novedad: nuevo respecto del resumen recibido.
+
+**B2-N2 — release parcial**
+- A borra owner.json y falla/muere antes de borrar el directorio; queda lock sin dueño que puede bloquear para siempre, tratarse como libre o recibir publicación encima.
+- Gates: B2, P07-C, B3.
+- Invariante: UNKNOWN-STOP; residuo sin atribución nunca se trata como libre.
+- Precondición: release no atómico.
+- Falta: primitivas exactas de adquisición/release.
+- Clasificación: CONDITIONAL.
+- Oráculo: matar proceso entre cada operación; ningún competidor adquiere sin reconciliación.
+- Novedad: nuevo.
+
+**B2-N3 — publicación incompleta del lock**
+- A crea nombre y pausa; un tercero retira directorio “huérfano”; B crea el suyo; A escribe owner.json por ruta dentro del lock de B.
+- Gate: B2.
+- Invariante: nombre e identidad del dueño se publican como unidad.
+- Precondiciones: creación y escritura separadas, más retirada de locks incompletos.
+- Respaldo: ninguno sobre secuencia de adquisición.
+- Falta: fuente de adquisición.
+- Clasificación: PLAUSIBLE.
+- Oráculo: hook entre ambos pasos; B nunca debe acabar con token A.
+- Novedad: nuevo.
+
+**B2-N4 — renombrar y verificar después afecta al sucesor**
+- Un patrón candidato mueve lock a nombre único para verificarlo antes de borrar; B ocupa nombre; A renombra lock de B; A detecta que no es suyo e intenta restaurar; C pudo adquirir entretanto.
+- Gate: P07-C.
+- Invariante: todo desplazamiento del nombre protegido cuenta como afectación.
+- Precondición: nombre reasignable durante release.
+- Falta: confirmar si alguna propuesta usa ese patrón.
+- Clasificación: CONDITIONAL.
+- Oráculo: observar nombre desde otro proceso durante release de un sucesor.
+- Novedad: nueva objeción a soluciones candidatas.
+
+**Consecuencia B2:** demostrar una de dos propiedades: que el nombre no puede reasignarse mientras un titular anterior pueda actuar, o que quedan excluidos todos los actores capaces de reasignarlo. El auditor no propone mecanismo.
+
+---
+
+## 3. Investigación B3 — crash, estado durable y readmisión
+
+Matriz de ambigüedades por punto de caída:
+
+| Caída después de | Ambigüedad | Exigencia al reiniciar | Kernel/energía añaden |
+|---|---|---|---|
+| PROPOSAL | ¿Hubo intención? | Ningún efecto | Propuesta perdida |
+| CLAIM | Claim huérfano | No liberar por PID o edad | Claim ausente aunque se creyó escrito |
+| AUTHORITY | Autoridad consumida o no | No reutilizarla | Consumo revertido |
+| ISOLATION | ¿Estado no-AVAILABLE persistido? | STOP | Registro perdido o anterior |
+| CANDIDATE | Temporal parcial | Conservar si no es atribuible | Archivo vacío o truncado |
+| FINAL VALIDATION | Validación caducada | Revalidar todo | Igual |
+| COMMIT | Hecho o no | Determinar sin repetir | Cambio de nombre no persistido |
+| OUTCOME | Efecto sin resultado | UNKNOWN, sin reintento | Resultado perdido |
+| RECONCILIATION | Readmisión a medias | Seguir BLOCKED | BLOCKED revertido o AVAILABLE antiguo |
+
+SIGKILL solo prueba columna de proceso. Kernel crash y pérdida de energía requieren evidencia de flush de archivo/directorio en dispositivo (B5).
+
+**B3-N1 — ceremonia de primera creación como readmisión**
+- BLOCKED se pierde/corrompe; apertura ordinaria falla; operador ejecuta ceremonia CLI; se crea AVAILABLE y un efecto incierto podría repetirse.
+- Gates: B3, P01-G, O6.
+- Invariante: ausencia de evidencia no es autorización.
+- Precondición: ceremonia no distingue “nunca inicializado” de “estado perdido”.
+- Falta: condiciones verificadas por ceremonia.
+- Clasificación: CONDITIONAL.
+- Oráculo: inicializar, bloquear, eliminar registro y repetir ceremonia; debe negarse.
+- Novedad: nueva.
+
+**B3-N2 — retroceso a estado válido anterior**
+- AVAILABLE r1 → BLOCKED r2 → efecto → restauración de copia o pérdida de sustitución por corte → lector ve r1 válido y admite.
+- Gates: B3, B5, O8.
+- Invariante: admisión no retrocede.
+- Precondición: no existe referencia de monotonía fuera de lo que retrocede.
+- Falta: formato de registro y anclas de revisión.
+- Clasificación: PLAUSIBLE.
+- Oráculo: restaurar r1 tras r2; apertura debe dar STOP.
+- Novedad: nueva.
+
+**B3-N3 — BLOCKED visible pero no durable antes del efecto**
+- Escribir BLOCKED, sustituir nombre, lanzar efecto externo, corte y reinicio con AVAILABLE anterior aunque el efecto ya ocurrió.
+- Gates: B3, B5.
+- Invariante: estado no-AVAILABLE persistido antes de cualquier efecto.
+- Precondición: sin flush demostrado de datos y directorio.
+- Falta: secuencia de escritura y modelo de fallos aceptado.
+- Clasificación: NOT DEMONSTRATED.
+- Oráculo: inyección de fallos de almacenamiento, no SIGKILL.
+- Novedad: repetición de obligaciones B3/B5.
+
+---
+
+## 4. Investigación P05/P07 — atribución y cleanup
+
+**P-N1 — atribuir contenedor/hoja no atribuye ruta**
+- Cleanup recursivo o sustitución de directorio antecesor: A atribuye directorio; aparece hijo ajeno o cambia antecesor; A borra por ruta; cae objeto no atribuido.
+- Gates: P07-C, P05.
+- Invariante: cleanup solo con atribución del objeto efectivo.
+- Precondición: namespace escribible por otro actor y borrado recursivo/resolución de ruta por paso.
+- Falta: cada llamada de borrado y permisos de antecesores.
+- Clasificación: CONDITIONAL.
+- Oráculo: insertar centinela o sustituir padre tras validación; centinela sobrevive.
+- Novedad: extiende límites conocidos de symlinks al recorrido y antecesores.
+
+**P-N2 — nlink afectado al limpiar temporales**
+- Hard link entre temporal y objeto protegido; cleanup desenlaza temporal y cambia nlink del protegido.
+- Gate: P07-C.
+- Invariante: todo cambio de nlink cuenta como afectación.
+- Precondición: filesystem admite hard links y actor puede crearlos.
+- Falta: soporte/permisos de hard links en target.
+- Clasificación: CONDITIONAL.
+- Oráculo: comparar nlink protegido antes/después.
+- Novedad: aplicación de hallazgos previos, no nueva. C3/G2 no se reabren.
+
+**P-N3 — residuos no atribuibles tras reiniciar**
+- A muere y deja lock/temporal; B no puede atribuir por PID, edad o token; conserva; nombre queda ocupado; intervención manual sin control de identidad retira lock vivo y provoca B2-N1.
+- Gates: P05, P07-C, O6.
+- Invariante: recuperación no crea la carrera que cleanup evita.
+- Precondición: existe/surgirá vía de desbloqueo manual.
+- Falta: procedimiento de intervención del propietario.
+- Clasificación: CONDITIONAL.
+- Oráculo: ensayar procedimiento con titular vivo pausado; debe negarse.
+- Novedad: nueva interacción.
+
+---
+
+## 5. Investigación P01-G/P09/O7 — actores y bypass
+
+| Superficie | Capacidad estática | Uso runtime observado | Exclusión demostrada |
+|---|---|---|---|
+| RAW-1 (assistants.mjs) | Sí | No consta en material | No |
+| RAW-2 (persistState) | Sí | No consta | No |
+| Chronicle | Sí | No consta | No |
+| Loaders/consumidores externos | UNKNOWN | UNKNOWN | No |
+
+**G-N1 — ceremonia “confirmada” satisfacible por automatización**
+- Proceso hijo/workflow aporta flag, variable o stdin y ejecuta primera creación sin decisión humana.
+- Gates: P01-G, P09.
+- Precondición: confirmación reproducible por programa.
+- Falta: forma exacta de confirmación.
+- Clasificación: CONDITIONAL.
+- Oráculo: invocar sin terminal interactiva y con entrada prefabricada; debe negarse.
+- Novedad: nueva.
+
+**G-N2 — load-only al abrir, creación posterior**
+- Store abre y carga estado; archivo desaparece; commit/otra operación trata ausencia como vacío y escribe uno nuevo.
+- Gates: P01-G, B3.
+- Invariante: ENOENT no concede autoridad en ninguna etapa de vida del store.
+- Falta: rutas de lectura y commit.
+- Clasificación: PLAUSIBLE.
+- Oráculo: abrir, borrar estado, ejecutar cada operación; todas dan STOP.
+- Novedad: nueva.
+
+**G-N3 — código inyectado antes del grafo declarado**
+- NODE_OPTIONS, --require, --import, node -e o import() calculado cargan código fuera del grafo; launcher hereda entorno y código escribe/envuelve fs.
+- Gates: P09, E2.
+- Precondición: entorno/argumentos no saneados.
+- Falta: launcher, argv y entorno efectivos.
+- Clasificación: CONDITIONAL.
+- Oráculo: lanzar con precarga centinela; arranque debe rechazarla o registrarla.
+- Novedad: concreta UNKNOWN de loaders y lo une a E2.
+
+**G-N4 — import profundo del módulo interno**
+- Consumidor importa continuity-store-internal.mjs por ruta directa y usa fábrica interna evitando ceremonia.
+- Gate: P01-G.
+- Precondición: ruta importable y consumidor fuera del guard.
+- Falta: package.json exports y reglas del guard.
+- Clasificación: CONDITIONAL.
+- Oráculo: importar desde fuera del package y entrypoint nuevo; ambos fallan o son detectados.
+- Novedad: nuevo respecto a consumidor externo.
+
+---
+
+## 6. Investigación O8/O9/E2/E3
+
+**O-N1 — archivo observado no es código en ejecución**
+- Proceso carga módulos; checkout cambia; SHA de disco se calcula y se atribuye al proceso.
+- Gates: O8, E2/E3.
+- Invariante: evidencia identifica objeto que produce efecto.
+- Falta: método de captura R1.
+- Clasificación: PLAUSIBLE.
+- Oráculo: cambiar archivo tras arranque; evidencia identifica lo cargado o queda inválida.
+- Novedad: nueva.
+
+**O-N2 — fallo de release tras commit interpretado como fallo de negocio**
+- Commit correcto; release EACCES; operación lanza error; caller reintenta; efecto duplicado.
+- Gate: O9.
+- Invariante: resultado de negocio, release y readmisión separados.
+- Precondición: canal único de error y reintento sin idempotencia.
+- Falta: contrato de errores y callers.
+- Clasificación: CONDITIONAL.
+- Oráculo: inyectar fallo release tras commit; exactamente un efecto y resultado consultable.
+- Novedad: nueva secuencia concreta.
+
+**O-N3 — autorización manual aplicada a otro estado**
+- Propietario revisa S1; cambia a S2 o se sustituye objeto; aplica autorización; S2 queda readmitido. Variante: autorización reutilizada.
+- Gates: O6, O9, O8.
+- Invariante: autoridad no se amplía a estados no revisados.
+- Precondición: autorización no ligada a identidad/revisión o no es de un solo uso.
+- Falta: formato de autorización de readmisión.
+- Clasificación: CONDITIONAL.
+- Oráculo: cambiar estado entre revisión y aplicación; debe rechazarse.
+- Novedad: nueva.
+
+Un fingerprint igual en dos instantes tampoco prueba continuidad: pudo existir sustitución y regreso entre ambos.
+
+---
+
+## 7. Investigación de composición
+
+| Pregunta | Respuesta del auditor |
+|---|---|
+| ¿Lock correcto con writer que no lo respeta? | Posible si RAW-1/RAW-2 alcanzan el objeto; CONDITIONAL (conocido) |
+| ¿BLOCKED sobre objeto distinto del protegido? | C-N1 |
+| ¿Otra ruta de inicialización pese a P01-G? | G-N2 y G-N4 |
+| ¿Una lectura cambia namespace? | Sí según auditoría previa; C-N2 |
+| ¿Recuperar un componente invalida al otro? | C-N3 |
+| ¿Política ratificada y camino que evade? | C-N4 |
+
+**C-N1 — coordinación dividida por alias de root**
+- Dos roots/rutas llegan al mismo objeto físico. A usa ruta 1 y marca BLOCKED; B usa ruta 2, obtiene otro lock/registro y escribe el mismo objeto.
+- Gates: P08, B2, B3.
+- Precondición: symlinks, montajes o configuración permiten alias y lock/registro derivan de ruta.
+- Falta: resolver y derivación de nombres.
+- Clasificación: CONDITIONAL.
+- Oráculo: abrir mismo destino por dos rutas; segunda comparte lock/estado o da STOP.
+- Novedad: distinta de RAW-1; ambos escritores respetan protocolo.
+
+**C-N2 — observador altera evidencia de reconciliación**
+- Crash deja residuo; consulta de diagnóstico adquiere locks o limpia temporales; reconciliación ya no puede saber si hubo commit.
+- Gates: O9, O8, P07-C.
+- Falta: qué modifica cada lectura.
+- Clasificación: CONDITIONAL.
+- Oráculo: inventario namespace antes/después de cada consulta.
+- Novedad: repetición con consecuencia distinta.
+
+**C-N3 — Continuity y Chronicle recuperan por separado**
+- Commit Continuity; crash antes de Chronicle; se restaura/readmite uno y el otro contradice o repite efecto.
+- Gates: P08, B3, O9.
+- Precondición: operación toca ambos.
+- Falta: existencia y orden de operación compartida.
+- Clasificación: PLAUSIBLE.
+- Oráculo: crash entre ambas escrituras; reinicio en STOP.
+- Novedad: nueva.
+
+**C-N4 — release actual contradice regla ratificada**
+- Repite B2-R2: sustitución de nombre y borrado del sucesor.
+- Gate: P07-C, B2.
+- Clasificación inconsistente dentro del informe: en una aparición figura CONDITIONAL y en otra CONFIRMED para blob 129ece5a con inyección.
+- Falta: confirmar que ese blob sigue siendo el vigente.
+- Oráculo: probe R2 en HEAD candidato a cierre.
+- Novedad: repetición; ratificación no equivale a implementación.
+
+### Repetición literal dentro del informe recibido
+
+El material original vuelve a incluir íntegramente “Investigación 5: O8/O9/E2/E3” y “Investigación 6: composición”, con O-N1 a O-N3 y C-N1 a C-N4 repetidos. Se conserva la constancia de esa duplicación; el resumen de arriba consolida el contenido sin tratar las repeticiones como hallazgos adicionales.
+
+---
+
+## 8. Dependencias, raíces comunes y evidencia mínima
+
+### Lo que impide cerrar M0
+
+1. B2 y P07-C dependen de quién puede reasignar un nombre protegido.
+2. B3 depende del modelo de fallos (proceso, kernel, energía) y formato durable.
+3. P01-G, P09 y O7 dependen del universo de actores.
+4. P08 debe resolver identidad física antes de afirmar un solo lock por objeto.
+5. O8, O9 y E2/E3 dependen de evidencia R1 ligada a build concreto.
+
+### Requisitos con raíz común
+
+| Requisitos | Dependencia común oculta |
+|---|---|
+| P07-C, B2/O4, R-NAME de O8 | Identidad de objeto y nombre hasta el efecto |
+| P01-G, P09, O7, exclusión en E2/E3 | Conjunto cerrado de actores que pueden escribir |
+| B3, O6, O9, apertura load-only | Distinguir nunca creado, perdido y actual |
+| P05, cleanup, reconciliación | Atribución que sobreviva a muerte del proceso |
+
+Una prueba no debe contarse dos veces. Si la raíz es falsa, fallan todos los gates de su fila.
+
+### Ataques sin cobertura en el resumen previo
+
+B2-N1, N2, N3, N4; B3-N1, N2; P-N3; G-N1, N2, G-N4; O-N1, N2, N3; C-N1, C-N3.
+
+### Evidencia mínima por gate
+
+Toda evidencia debe citar SHA, blob, entorno y límites. Reunirla permite evaluar el cierre; no lo concede.
+
+| Gate | Evidencia mínima |
+|---|---|
+| B2/O4 | Modelo de actores y pruebas de intercalación en store real: release, adquisición parcial y commit del titular desplazado |
+| B3/O1/O2/O5 | Matriz de caídas con lector independiente; STOP ante ausencia, corrupción, ilegibilidad, sustitución y retroceso |
+| B5/POWER | Inyección de fallos de almacenamiento o exclusión explícita del alcance por propietario |
+| P05 | Publicación inicial decidida; residuos conservados tras caída en cada paso |
+| P07-C | Para cada borrado/rename: prueba de atribución del objeto efectivo, o conservación |
+| P01-G | Guard probado con casos negativos; ceremonia que niega automatización y estado perdido |
+| P09/O7 | Inventario de escritores con capacidad, uso y exclusión por separado; loaders externos tratados |
+| P08 | Resolver implementado y prueba de alias |
+| O8 | Vínculo entre objeto, SHA cargado y ventana |
+| O9 | Contrato que separa resultado, release y readmisión, con fallos inyectados |
+| E2/E3 | Ejecución observada del launcher NCS en R1, con identidad, entorno de hijos y control de escritores |
+
+---
+
+## 9. Preguntas al propietario y material solicitado
+
+### Decisiones pendientes
+
+1. ¿El modelo de amenaza M0 incluye actores no cooperativos con el mismo usuario del sistema? ¿Incluye intervención manual?
+2. ¿Puede retirarse un lock vivo? Si sí, ¿qué invalida al titular anterior?
+3. ¿Qué modelo de fallos exige M0: proceso, kernel o energía?
+4. Si el estado se perdió, ¿quién puede recrearlo y cómo se distingue de primera inicialización?
+5. ¿La autorización O6 debe ligarse a revisión concreta y usarse una sola vez?
+6. ¿Los consumidores externos quedan prohibidos, fuera de alcance o bloquean P09?
+
+### Material solicitado por el auditor
+
+| Archivo/artefacto | Fragmento | Motivo |
+|---|---|---|
+| continuity-store-internal.mjs (blob 129ece5a) | createNexoContinuityStoreInternal completo: adquisición, release, lectura, commit | B2-N1 a N3, G-N2, O-N2 |
+| b2-lock-release-predelete-swap.test.mjs | Archivo completo | Alcance de la inyección |
+| Ceremonia CLI (ruta no suministrada) | Confirmación y precondiciones | B3-N1, G-N1 |
+| package.json y guard arquitectónico | exports y reglas | G-N4, G-N3 |
+| assistants.mjs y persistState (archivo no suministrado) | Escrituras y origen de rutas | Alcance sobre objetos protegidos |
+| Contrato P08 | Mapping roots y nombres de lock | C-N1, C-N3 |
+| Launcher NCS | argv y entorno de hijos | E2, G-N3 |
+
+El auditor indica que con el primer archivo podría reclasificar la mayor parte de los hallazgos B2.
+
+---
+
+## 10. Adjudicación y continuidad — no ejecutado
+
+Siguiente paso documental recomendado: recuperar desde GitHub, sin modificar código, los artefactos solicitados, empezando por el archivo completo continuity-store-internal.mjs y el probe b2-lock-release-predelete-swap.test.mjs. Verificar sus blobs y el HEAD actual antes de entregarlos a Claude. Después adjudicar cada hallazgo como CONFIRMED, CONDITIONAL, PLAUSIBLE, REFUTED o NOT DEMONSTRATED.
+
+No ejecutar cambios ni pruebas adicionales sin autorización específica.
+
+### Nota de integridad editorial
+
+El informe recibido contiene duplicación literal de las secciones Investigación 5 e Investigación 6. Este expediente consolida su contenido en una sola presentación y registra la duplicación. También conserva explícitamente la discrepancia de clasificación C-N4: CONDITIONAL en una aparición y CONFIRMED para blob 129ece5a con inyección en otra. No se resolvió editorialmente; requiere adjudicación contra el artefacto y SHA aplicable.
+
+### Estado final
+
+- Auditoría archivada; consultiva y no autoritativa.
+- Ningún gate promovido.
+- M0 INCOMPLETE.
+- authorization NOT_EVALUATED.
+- protected effects STOP.
+- UNKNOWN-STOP.
+- No se modificó runtime, tests, workflows, stores ni dispositivo.
