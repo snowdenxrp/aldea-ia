@@ -610,3 +610,129 @@ Después, entregar a Claude los archivos completos (no solo nombres/hashes) para
 - Ningún gate se promueve.
 
 **Gates:** M0 INCOMPLETE; B2/O4 UNKNOWN/BLOCKING; P07-C UNKNOWN/BLOCKING; B3 sin demostración suficiente; P05 OPEN; P09 OPEN/UNKNOWN; O7 active/UNKNOWN según STATUS; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; P08 pendiente de implementación; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
+
+---
+
+## 11. CONTINUACIÓN — TRAZADO CHRONICLE, ADJUDICACIÓN A–E Y CI HISTÓRICO (2026-12-28)
+
+**Incorporación documental autorizada por el propietario:** el propietario seleccionó «Sí, autorizo solo documentación» ante la pregunta de preservar el checkpoint anterior y nuevos avances exclusivamente en esta rama, con verificación remota. El análisis original se conservó primero en un checkpoint independiente (SHA-256 local `a9936e27c0de062c5d0d5dfe50d32a81753dfd7ce68127592afe1ba93ef3ca70`), sin modificar GitHub. Esta sección incorpora ese delta. No se autorizaron cambios de código, pruebas, workflows, gates ni main.
+
+### 11.1. Identidad y límites
+
+- Repo: [snowdenxrp/aldea-ia](https://github.com/snowdenxrp/aldea-ia).
+- Rama de trabajo de solo lectura: [ncs-m0-claude-adversarial-audit-2026-12-28](https://github.com/snowdenxrp/aldea-ia/tree/ncs-m0-claude-adversarial-audit-2026-12-28).
+- HEAD remoto de referencia leído y re-verificado al final: [1f7bc8e41e96632f8639208e189f35bfb933c020](https://github.com/snowdenxrp/aldea-ia/commit/1f7bc8e41e96632f8639208e189f35bfb933c020); tree del commit `6ad72d31123f1bcacdd5d9618f01284464ede431`.
+- Expediente anterior §10, blob `f2d852a422e184cfcc1aaa59fccdc4bf97e91a15`. Continuación directa de §10.7, no una nueva auditoría de los cinco archivos ya recuperados.
+- La inclusión de un proceso hostil del mismo UID en la investigación cambia la suficiencia de las garantías cooperativas; no demuestra por sí sola permisos físicos ni actuaciones de un proceso hostil en R1. Es un cambio de alcance de amenaza respecto del supuesto histórico cooperativo; no se concede autoridad a ese actor.
+- Sólo lectura de código/documentación y evidencia histórica en GitHub. No se ejecutaron módulos NCS, tests, CI, probes R1/Termux o efectos. Durante el análisis original no se modificaron ramas, archivos remotos, código, STATUS, gates ni workflows; la incorporación posterior se limita a documentación autorizada. La petición de avanzar no suprime la restricción específica de solo lectura.
+
+### 11.2. Reconciliación de ramas: impedir una promoción por evidencia cruzada
+
+| Rama | HEAD remoto leído | Alcance |
+|---|---|---|
+| Auditoría 28-dic | `1f7bc8e41e96632f8639208e189f35bfb933c020` | Base exacta de esta lectura. |
+| Clasificador contextual 19-dic | `00525243e01bf0c82bc8b42b6441caee6faba8ef` | Ancestro de la auditoría; ésta está 24 commits por delante. Guard de la auditoría y de esta rama idénticos: `6a1db4bc4f37c14ffab68baa0ca0c8174f081e9c`. |
+| Candidato regex 12-dic | `edca73ecb2273adfec8694c25d8650252c32cb06` | Base del clasificador contextual, dos commits antes de éste. |
+| Rama template interpolation 05-dic | `d73bbfcb84fdc2fe7810cb3894b080d7ced54c9d` | Rama paralela. Evidencia local de 90 comandos de npm test de la intervención anterior sobre el código `60d820c66d4ed3268acd6d0f43fb76b7fc96c375`, guard `ba50dafde2be332289ab24bfaa6b9df39a4562d5`; snapshot local selectivo de 244 archivos, Node v24, no CI ni R1. |
+
+La comparación GitHub de la rama antigua con la auditoría dio ancestro común `75803abc002ec38ace73f584fad0d6b75e2257ab`, 93 commits del lado auditoría y 4 del lado antiguo. **No trasladar** el PASS local ni declarar clasificación contextual verificada por ese resultado. Los CI históricos #4636/#4641 siguen limitados a sus árboles; no se repitieron. Las primeras consultas de status y workflow runs fallaron por discrepancia de argumentos del conector; se recuperó la evidencia por GET alternativo del API GitHub, sin activar acciones. P01-G no se cierra.
+
+#### 11.2.1 Evidencia CI recuperada y continuidad del candidato B2
+
+En el SHA exacto del clasificador `00525243e01bf0c82bc8b42b6441caee6faba8ef` se verificaron tres workflows `completed/success` y sus pasos con conclusión success:
+
+- [Run 50574467181](https://github.com/snowdenxrp/aldea-ia/actions/runs/50574467181): bounded mission admission and restart continuity; diez comandos, incluidos effect-adapter, restart-reconstruction, continuity-contract, continuity-store, Chronicle store y Chronicle runtime.
+- [Run 50574467054](https://github.com/snowdenxrp/aldea-ia/actions/runs/50574467054): outcome classification, restart reconstruction, protected transition.
+- [Run 50574467052](https://github.com/snowdenxrp/aldea-ia/actions/runs/50574467052): final semantic validator.
+
+Ninguno de los pasos recuperados ejecutó el guard P01-G ni `npm test` completo. En el SHA de auditoría actual la consulta por head_sha devolvió cero workflows; ambos combined statuses devolvieron `pending` con cero status entries (no interpretar como un workflow en ejecución). **No se puede promover CI exact-SHA del candidato actual.** Sin embargo, los tests del clasificador sobre la cadena cooperativa tienen evidencia de ejecución histórica, no sólo de existencia.
+
+La comparación independiente de los árboles completos, no truncados, entre el clasificador y la auditoría confirmó sólo dos diferencias en `src/`, `scripts/`, `tests/`, package y workflows: `src/nexo/core/continuity-store-internal.mjs` (129ece5a… → 440870f5…) y `tests/nexo/continuity-store.test.mjs` (5c622a3c… → 83793b4f…). La diferencia de fuente elimina el segundo rm en el catch de release y devuelve fallo; la de tests ajusta el oráculo a bloqueo ante release ambiguo, preservando la información de persistencia. Por ello las pruebas que dependen del store modificado, aunque su propio blob coincida, no se pueden declarar PASS en el candidato actual por herencia del CI anterior.
+
+Se releyó además el árbol del probe ya ejecutado el 25-dic en Codespaces `05b0d4ec7c0d0244fc4ebd125fa8f74622d65e3d`. **Coinciden exactamente** con la auditoría los blobs del store `440870f546b2ce8e4c497b348945ca3b71253872`, test store `83793b4f86db9ec070d6d2669032bed25f80216a`, probe predelete `3352e08e5d7f2e70a2988f6cc33dacbd24b1d325` y probe successor `264e695ad7dda5ed4a47ebac9c15fc26e062040d`. El informe previo conserva el resultado AssertionError del probe predelete, Node v24.22.2, con inyección de filesystem y directorio temporal. **No repetir:** el retiro del retry no resuelve el riesgo de sustitución antes del primer rm, y su evidencia histórica sigue ligada a esos blobs y ese entorno, no a explotación R1. B2/O4 conserva UNKNOWN/BLOCKING.
+
+### 11.3. Adaptador real identificado: evidencia de fuente exacta
+
+Todos los blobs siguientes se fijaron al snapshot de referencia. Las citas de líneas corresponden a ese SHA. La categoría es inspección estática local del texto remoto, no resultado de ejecución ni revisión de Claude.
+
+| Archivo | Blob SHA |
+|---|---|
+| `src/nexo/application/chronicle-append.mjs` | `898c5af1e93734666e2924a675503739ed17e9bf` |
+| `src/shared/effect-adapter.mjs` | `fd9dbbb55a5be8fff389f5e9f645920967e10415` |
+| `src/nexo/adapters/chronicle-effect.mjs` | `6daf742eb0048724557151a728bf807613a854e9` |
+| `src/nexo/adapters/chronicle-observation.mjs` | `82c7531fcb143f38a5f121ffcc5b5ab44a9d419f` |
+| `src/nexo/core/chronicle-settlement-contract.mjs` | `4d04930cbf67b5943916cc497dd44b14c87e27bd` |
+| `src/nexo/core/continuity-owner.mjs` | `6d1fa37745ca57e5ab5093b9cdcabf1ff5495261` |
+| `src/nexo/core/continuity-operations.mjs` | `cc295e3bf9fe1c0c4ae7e0de172d0d22e8d9b3c5` |
+| `src/nexo/core/chronicle-store.mjs` | `59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a` |
+| `src/nexo/core/resource-limits.mjs` | `98355d5dc8298695233495d4bab2264b3eeba7b3` |
+| `src/nexo/core/continuity-service.mjs` | `8dbb81a21139bff03b8887ae9686d19b690deb04` |
+| `src/nexo/mission-memory.mjs` | `7154c1a2632328e14ca873f24f90b7c650f33956` |
+| `src/assistants/memory.js` | `2b51f77b8ba46476462434e232fa9707962cf6d5` |
+| `src/lumina/simulation-adapter.mjs` | `8820e62c616b96f04b6a0d4aa1308830452419d6` |
+
+Anclas previamente recuperadas y consultadas únicamente en el seam: owner-backed runtime `a7a014489209273ce78d0103afa785728d4c467c`; continuity store internal `440870f546b2ce8e4c497b348945ca3b71253872`; snapshot `56cbd1753f1fa3fb67c3592e5a5664b58d96c4c3`; contract `6ea25fa828ca7ceb9c82984e2a7e768888b2cd8a`; runtime genérico `30095725e6676fb3dddfd510fbf1915c22694c50`.
+
+### 11.4. Cadena canónica, no confundida con la simulación
+
+1. `runNexoChronicleAppend` (application/chronicle-append:274–406) valida argumentos, bloquea inicialización Continuity+append, hace preflight de ambos stores, registra/recupera la misión y exige identidad/contenido de la operación. La inicialización Chronicle por bandera sigue presente (329–352); es la brecha P08 ya identificada, no un nuevo hallazgo.
+2. Abre el propietario Continuity con el store y verificador concreto (continuity-service:51–63). Registra únicamente handler/verifier Chronicle, sin proporcionar journal local a createEffectAdapter (chronicle-append:398–405).
+3. El runtime owner-backed (160–179) sólo permite `chronicle_append`; repair y las demás acciones se bloquean antes de PREPARED/dispatch. Reconstruye estado y dependencias; `recordPrepared` exige plan ejecutable, comprueba identidad, añade obligación y devuelve confirmación persistida (owner:396–514).
+4. Owner-backed runtime:286–353 exige commit confirmado en revisión sucesora exacta antes de llamar `executePrepared`. El adaptador compartido:389–411 exige recibo y coincidencia de identidad. No autentica procedencia del recibo por sí solo; el seam owner-backed aporta el control normal. La ruta canónica no crea un segundo journal local ni utiliza su poda genérica (:282–319).
+5. Handler Chronicle:59–94 llama `append` con clave de operación y contenido. Chronicle store:296–389 devuelve already_present para la misma clave/contenido, conflict para la misma clave con contenido diferente, o confirma un nuevo append. No confundir dispatch con nueva entrada persistida.
+6. Postcondition y verificador (chronicle-effect:96–108; chronicle-observation:66–107) vuelven a leer Chronicle. Ausencia no prueba historia negativa ni causalidad; contenido exacto observado no autentica escritor. El runtime persiste lineage, luego owner.reconcilePrepared observa y revalida Continuity antes del commit de settlement (owner:752–909); devuelve `redispatchAuthorized:false`. Terminal outcome se registra aparte y requiere recibo/revisión exacta (owner-backed:13–128, 369–473).
+7. Si ocurre una interrupción entre PREPARED y outcome, con datos intactos, el runtime recupera por observación o replay de settlement; no reenvía el handler automáticamente (184–240). El resultado público conserva `authorization: NOT_EVALUATED` (chronicle-append:82–95).
+
+### 11.5. Delta adversarial principal: la evidencia estructural no es autenticidad
+
+**W-N6 — replay de settlement sin observación fresca (CONFIRMADO ESTÁTICAMENTE; consecuencia hostil condicional).** El ramo de recuperación de owner-backed:185–203 acepta `isValidNexoChronicleSettlementRecord(entry)` y llama a la escritura terminal sin invocar el verificador de Chronicle. El contrato settlement:8–50 verifica forma, identidad, fuente declarada y evidencia asociada, y explícitamente no demuestra autenticación, causalidad o durabilidad. Owner.recordOutcome:264–321 vuelve a cargar Continuity, verifica coincidencias estructurales de settlement/evidencia, y :352–393 reusa o persiste el outcome; no vuelve a observar Chronicle. Por tanto, bajo el supuesto de un escritor con capacidad de producir un envelope consistente pero no auténtico, el runtime puede confiar en una liquidación falsa como si fuera persistida y publicar/comunicar un outcome terminal de un append cuya realidad histórica no está demostrada. No es prueba de explotación en R1, no implica ejecución de repair ni autorización de efectos protegidos y no se aporta un procedimiento de modificación del archivo. Una prueba que sólo verifica el valor de `source` o un hash recalculable no establecería autenticidad.
+
+**Importante:** no es intrínsecamente un defecto de recuperación bajo la premisa histórica de almacenamiento íntegro; esa ruta evita repetir un efecto. El resultado constituye una brecha respecto del nuevo adversario capaz de modificar la evidencia. Volver a leer Chronicle tampoco resolvería por sí solo la amenaza si el mismo actor puede manipular ambos stores. Mantener diferenciadas autenticidad, frescura, causalidad, durabilidad y autorización.
+
+### 11.6. Matriz A–E adjudicada por alcance
+
+| ID | Delta sobre §10.6 | Clasificación |
+|---|---|---|
+| A — PREPARED crash/restart | PREPARED intacto bloquea dispatch nuevo; recuperación observa Chronicle; ausencia deja `reconciled_observed` no ejecutable; settlement intacto permite replay terminal sin redispatch. Se localizaron tests específicos (§11.7) y evidencia histórica de CI del clasificador (§11.2.1), no del candidato con store modificado. | Defensa cooperativa confirmada en fuente; ejecución sobre este SHA NO VERIFICADA; crash real adversarial R1 UNKNOWN. |
+| B — efecto + pérdida/falsificación del journal + replan | No basta borrar únicamente una evidencia si persiste un outcome de Chronicle: continuidad-operations:352–423 bloquea un completed claim sin settlement. Antes de outcome, si se pierde la única obligación, no hay prueba autenticada de completitud histórica. La ruta real puede volver a admitir una operación que parezca ejecutable si la historia vinculante es inexistente; si Chronicle íntegro conserva misma clave y contenido, `already_present` evita una segunda entrada. El replan genérico:39–70 consulta journal en memoria; no se demostró que sea una vía de ejecución protegida desde la ruta canónica. No confundir admisión de un plan, dispatch, nueva entrada, ni efecto protegido. Se encontró además W-N6, que afecta veracidad de completion aun sin redispatch. | Barreras y condiciones delimitadas en fuente; duplicación de efecto físico y ruta de replan protegido NO DEMOSTRADAS. |
+| C — mismo revision, distinto contenido | Store internal:479–544 compara revisión para CAS. Compara snapshot íntegro en recuperación de error de escritura, pero no autentica contenido anterior como precondición de la publicación. | Limitación de diseño confirmada; capacidad de sustitución adversarial R1 condicional. |
+| D — publicación de estado no auténtico en revisión sucesora | Owner:414–430,494–509 muestra candidato derivado del snapshot cargado y commit por revisión; owner:264–321,375–393 muestra el seam de outcome con W-N6. No depende sólo de asumir que existe un caller: hay caller canónico real. Los predicados estructurales y de misión siguen aplicándose. | Ruta de código confirmada bajo precondición de snapshot no auténtico estructuralmente válido; permisos/manifestación reales UNKNOWN. |
+| E — pérdida selectiva, truncamiento, evicción | Contrato:111–128 obliga a vincular PREPARED existente, no certifica que no falten entradas. Canonical owner añade o clona; resource-limits:65–78 rechaza exceso de colecciones/documento, y store:484–485 impone límite antes de publicar. No se identificó poda normal del journal canónico en los seams revisados. Generic shared adapter:177–198,201–214 poda todo estado distinto de prepared (límite blando 200); mission-memory:1–39,53–69 poda estados reconocidos settled/reconciled y retiene misiones obligadas según esa clasificación. El runtime genérico:63–66, sin embargo, considera esos estados pendientes de verificación de objetivo. Es una tensión de contratos del camino legacy/simulación, no prueba de evicción canónica ni de bypass M0. El actual assistants/memory.js sólo conserva aprendizaje, no es ese journal. | Completitud no autenticada y distinción retención confirmadas en fuente. Poda canónica actual no demostrada; pérdida efectiva/evicción legacy con consecuencias protegidas UNKNOWN. |
+
+Sin cambio de clasificación de B2/O4, B3, P05, P07-C, P08 ni P09. No interpretar A como cierre de B2/B3 ni C/D/W-N6 como demostración de explotación.
+
+### 11.7. Pruebas ya presentes — no ejecutar ni repetir
+
+| Archivo / blob | Oráculo que contiene el código |
+|---|---|
+| `tests/nexo/chronicle-runtime.test.mjs` — `96704027abe6dbde308ce9b86a4597985afe3069` | 1019–1090: replay de settlement sólo llama a outcome; explícitamente no reconcilia otra vez; evidencia incompleta bloqueada. 1343–1370: concurrente cooperativo misma operación, máximo un dispatch y una entrada. 1402–1433: stores/owner reales, preparado+append previo simulado, reopen, 0 dispatch nuevo y outcome completado. 1435–1478: replay y PREPARED sin entrada, UNKNOWN, 0 dispatch. 1480+ pérdida simulada de recibo de outcome. |
+| `tests/nexo/effect-adapter.test.mjs` — `2a6127efadbc2e374a1366f337131ab8d1ecad21` | 327–420: verifier de solo lectura y recibo canonical PREPARED; 423–444: precondition blocked sin segundo ledger. |
+| `tests/nexo/effect-intent-persistence.test.mjs` — `579964c3e684744d79ec39a3162c3a505ca70072` | Orden de persistencia intent en adapter genérico. No sustituye prueba canónica. |
+| `tests/nexo/restart-reconstruction.test.mjs` — `a8ebd45332f26b006fc1a7bebdccaeef05179084` | 137–262: retener planes, obligaciones PREPARED/unknown y causalidad de misiones en memoria legacy, no un ataque a filesystem R1. |
+| `tests/nexo/m0-effect-exclusion.test.mjs` — `27c22129e41658bfb804e5f8baa4e3b6fecb2e57` | Entry points declarados de repair bloquean antes de acceder a dependencias; no demuestra exclusión de todos los procesos hostiles. |
+
+No se ejecutó ninguna de esas pruebas en esta continuación. El CI histórico del clasificador incluye varios de esos archivos, con integración del store anterior (§11.2.1); no demuestra el árbol posterior. El test de replay confirma la intención de recuperar sin una segunda observación, no autenticación. Pruebas simuladas/reopen en proceso no equivalen a crash físico, pérdida de energía, competencia no cooperativa ni dispositivo real.
+
+### 11.8. Obligaciones de cierre derivadas (propuesta, NO mecanismo seleccionado)
+
+- **Frontera de autoridad real:** inventariar qué puede alterar el adversario del mismo UID en R1: código, bootstrap/launcher, configuración, rutas y namespace, Continuity, Chronicle, locks, secretos/credenciales y ancla. Separar evidencia física de mera suposición. Si puede escribir íntegramente todo lo que una comprobación confía, una comprobación puramente local de formato o hash recalculable por ese actor no distingue el historial auténtico del falso.
+- **Identidad y frescura de estado:** demostrar que una revisión aceptada corresponde al contenido auténtico y no a un historial anterior o una sustitución; distinguir integridad/autenticidad de compare-and-swap cooperativo. Conservar moratoria y decisiones ya ratificadas; ninguna activación operacional.
+- **Autoridad del commit:** un titular desplazado no puede promover estado; demostrar autoridad vigente unida al commit, no sólo comprobación previa ni error posterior al write. Reutilizar evidencia B2 ya existente (dos carreras, §19 del expediente B2/B3); no repetir el probe.
+- **Completitud y continuidad:** ausencia/evicción/pérdida del registro relevante debe emitir UNKNOWN-STOP o recuperación independiente; no convertir missing en primera creación válida. Separación de init y append P08 sigue ratificada, pendiente.
+- **Vínculo efecto–settlement–outcome:** predicado de completion que no acepte evidencia no auténtica, preservando la recuperación sin redispatch. No confundir observación con causalidad. Si la fuente observada y el registro pertenecen a la misma frontera atacable, se requiere una garantía independiente antes de hacer claims más fuertes.
+- **Ruta canónica vs legacy:** conservar aislamiento de los entrypoints autorizados; verificar diferencia de políticas de retención únicamente si un caller del alcance M0 las vuelve alcanzables. No expandir el universo P09 por inferencia a librerías no declaradas; sí identificar cómo se impondrá la frontera ante el actor hostil incluido.
+- **Prueba futura sólo tras decisión expresa:** diseño del mecanismo primero; criterios falsables y escenarios negativos después; implementación aislada y ejecución exact-SHA autorizadas en un entorno aprobado. No se está autorizando T1–T8, pruebas de manipulación, CI, R1, migración, merge o activación.
+
+### 11.9. Handoff mínimo y prioridad
+
+1. Recuperar HEAD del 28-dic si cambió y contrastar blobs anteriores; si no cambian, **no repetir §11.3–§11.7**.
+2. La incorporación del delta a este expediente, STATUS y handoff fue autorizada después del análisis; verificar commit, contenido y HEAD remoto. No modificar gates.
+3. Claude: cuando disponga de uso, adjuntar completos los ocho primeros archivos de §11.3 y el test Chronicle runtime de §11.7; cinco archivos de §10 ya identificados siguen anclados. Revisión independiente concentrada en W-N6, B/D, condiciones de A y la frontera canónica/legacy. No presentarle sólo hashes ni atribuirle esta inspección.
+4. Prioridad de decisión: consolidar una especificación de amenaza/autoridad para el proceso hostil mismo UID y decidir cómo se cumplirá sin violar autonomía offline; antes de elegir mecanismo, contrastar contra P05/P07-C B2/B3, P08 y P09. Abrir sólo las preguntas todavía no resueltas por D-RB ratificadas y el ancla externa no activada.
+5. P01-G: el CI exacto del clasificador y sus pasos ya se verificaron, pero no aparece el guard. No repetir la consulta si el estado no cambia. Obtener evidencia exacta del guard/candidato bajo autorización específica; no trasladar evidencia de ramas divergentes. Mantener el CI histórico de Chronicle/restart como evidencia de su árbol anterior.
+
+### 11.10. Estado conservador final
+
+**M0 INCOMPLETE; P05 OPEN; B2/O4 UNKNOWN/BLOCKING; B3 sin demostración suficiente; P07-C UNKNOWN/BLOCKING; P08 DECIDED/RATIFIED — IMPLEMENTATION PENDING; P09/O7 OPEN/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL. Authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.** No promoción, no elección de mecanismo, no implementación.
+
+El resultado de hoy reduce el conjunto de incógnitas de la auditoría; no demuestra resistencia a un escritor hostil del mismo UID ni un compromiso efectivo de efectos protegidos.

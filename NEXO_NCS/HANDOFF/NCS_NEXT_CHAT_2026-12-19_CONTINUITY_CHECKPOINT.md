@@ -396,3 +396,9 @@ En la conversación del 25-12 se mencionó flock sobre archivo persistente como 
 - P05: OPEN; P09/O7: OPEN/UNKNOWN; M0: INCOMPLETE.
 - authorization: NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.
 - No hay mecanismo seleccionado; no hay permiso inferido para implementar uno.
+
+---
+
+## 10. Checkpoint de continuidad — adaptador Chronicle, matriz A–E y evidencia CI (2026-12-28)
+
+Leer primero el STATUS de la rama `ncs-m0-claude-adversarial-audit-2026-12-28` y el expediente `NEXO_NCS/BUILD/NCS_M0_CLAUDE_ADVERSARIAL_CLOSURE_AUDIT_2026-12-28.md` §11, sobre base inspeccionada `1f7bc8e41e96632f8639208e189f35bfb933c020`. Dueño autorizó incorporación documental exclusivamente. No repetir adaptador/chain A–E, búsquedas de CI histórico, prueba B2 ni comparaciones de blobs mientras no cambien; los resultados y SHA están en §11. W-N6 es una brecha de integridad de evidencia condicionada al escritor hostil, no una ejecución de efecto protegido. Siguiente frontera: definir compatibilidad entre actor mismo UID y R1 histórico, reconciliando D-RB, P05/P07-C, P08/P09 y ancla externa sin seleccionar mecanismo. M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; gates sin cambio. No ejecución ni implementación.

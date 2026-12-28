@@ -1,3 +1,16 @@
+## DELTA — MATRIZ A–E CHRONICLE, W-N6 Y CI HISTÓRICO (2026-12-28)
+
+Checkpoint de análisis estático incorporado por autorización explícita del propietario, limitada a documentación en la rama `ncs-m0-claude-adversarial-audit-2026-12-28`. Expediente `NEXO_NCS/BUILD/NCS_M0_CLAUDE_ADVERSARIAL_CLOSURE_AUDIT_2026-12-28.md`, §11; base inspeccionada `1f7bc8e41e96632f8639208e189f35bfb933c020`.
+
+- A: defensa cooperativa PREPARED/restart trazada en fuente y tests existentes; no afirmación de verificación adversarial R1. W-N6: replay de settlement estructuralmente válido sin observación fresca de Chronicle, con consecuencia hostil condicionada a capacidad de alterar evidencia. B/D/E delimitados; no demostración de efecto protegido duplicado.
+- Identificado adaptador real Chronicle y su cadena PREPARED→dispatch→lineage→settlement→outcome; no repetir §11.3–11.7 mientras blobs no cambien. Distinguir journal canónico sin poda observada del legacy/simulación.
+- Tres CI históricos success exact-SHA `00525243e01bf0c82bc8b42b6441caee6faba8ef`: runs 50574467181, 50574467054, 50574467052; no guard P01-G ni npm test completo entre pasos verificados. Árbol posterior difiere en store Continuity y su test; no transferir PASS. Confirmados blobs idénticos del store y probes al experimento B2 del 25-dic; no repetir.
+- Siguiente frontera: reconciliar actor hostil mismo UID con el límite R1 históricamente aceptado y decisiones ya ratificadas; exigir evidencia de una frontera de autoridad efectiva antes de seleccionar mecanismos. Claude pendiente de revisión independiente de archivos completos.
+
+**Sin promoción ni ejecución:** M0 INCOMPLETE; P05 OPEN; B2/O4 y P07-C UNKNOWN/BLOCKING; B3 sin demostración suficiente; P08 RATIFIED/IMPLEMENTATION PENDING; P09/O7 OPEN/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP. Ningún código, test, workflow, main ni dispositivo modificado.
+
+---
+
 ## DELTA — PAQUETE DE FUENTE PARA REVISIÓN CLAUDE B2-N1 / B2-R2 (2026-12-28)
 
 Se preparó un paquete de revisión consultiva, con extractos literales y blobs del snapshot, en:
