@@ -32,6 +32,12 @@ function canStartRegex(tokens) {
   }
 
   if (previous.type !== "punct") return false;
+  if (previous.value === ")") return previous.closesControlHeader === true;
+  if (previous.value === "}") {
+    if (previous.closingBraceKind === "statement") return true;
+    if (previous.closingBraceKind === "expression") return false;
+    throw new Error("ambiguous slash after JavaScript brace in product source");
+  }
   if (
     (previous.value === "+" && tokens[tokens.length - 2]?.value === "+") ||
     (previous.value === "-" && tokens[tokens.length - 2]?.value === "-")
@@ -47,8 +53,10 @@ function tokenize(source) {
   let i = 0;
   let lineBreakBefore = false;
   const push = (type, value, start, end) => {
-    tokens.push({ type, value, start, end, lineBreakBefore });
+    const token = { type, value, start, end, lineBreakBefore };
+    tokens.push(token);
     lineBreakBefore = false;
+    return token;
   };
 
   // Template raw text is opaque. Each ${...} substitution is recursively
@@ -82,7 +90,47 @@ function tokenize(source) {
 
   function scanCode(stopAtInterpolationEnd = false) {
     const contextStart = tokens.length;
-    let braceDepth = 0;
+    // Matching delimiters carry lexical context, independently for each
+    // template substitution. A close-paren of a control header is followed
+    // by a statement, unlike a call or grouping close-paren.
+    const parens = [];
+    const braces = [];
+    const controlHeaders = new Set(["if", "while", "for", "with", "switch", "catch"]);
+    const previousToken = (offset = 1) =>
+      tokens.length - offset >= contextStart ? tokens[tokens.length - offset] : undefined;
+    const isMember = token => token?.type === "punct" && (token.value === "." || token.value === "#");
+    const opensControlHeader = () => {
+      const previous = previousToken();
+      if (previous?.type !== "id") return false;
+      if (controlHeaders.has(previous.value)) return !isMember(previousToken(2));
+      return previous.value === "await" && previousToken(2)?.value === "for" && !isMember(previousToken(3));
+    };
+
+    // Distinguish established statement-list blocks from expression braces.
+    // A function/declaration/method body can contain statements, but its
+    // closing brace's expression-vs-statement role is not always knowable
+    // from this small scanner. A later slash in such context fails closed.
+    const openingBrace = () => {
+      const prev = previousToken();
+      const outer = braces[braces.length - 1];
+      const atStatementList = outer ? outer.statementList && parens.length === outer.parenDepth
+        : !stopAtInterpolationEnd && parens.length === 0;
+      const statement = (!prev && atStatementList) ||
+        prev?.closesControlHeader === true ||
+        (prev?.type === "id" && ["else", "do", "try", "catch", "finally"].includes(prev.value) && !isMember(previousToken(2))) ||
+        (atStatementList && prev?.type === "punct" &&
+          (prev.value === ";" || prev.value === "{" || prev.closingBraceKind === "statement"));
+      if (statement) return { closingKind: "statement", statementList: true, parenDepth: parens.length };
+      if (prev?.type === "punct" && (prev.value === ")" ||
+          (prev.value === ">" && previousToken(2)?.value === "="))) {
+        return { closingKind: "ambiguous", statementList: true, parenDepth: parens.length };
+      }
+      if ((!prev && stopAtInterpolationEnd) ||
+          (prev?.type === "punct" && ["=", "(", "[", ","].includes(prev.value))) {
+        return { closingKind: "expression", statementList: false, parenDepth: parens.length };
+      }
+      return { closingKind: "ambiguous", statementList: false, parenDepth: parens.length };
+    };
     while (i < source.length) {
       const c = source[i];
       if (c === " " || c === "\t" || c === "\v" || c === "\f" || c === "\r" || c === "\n") {
@@ -106,7 +154,7 @@ function tokenize(source) {
         i = end + 2;
         continue;
       }
-      if (c === "/" && source[i + 1] !== "=" && canStartRegex(tokens.slice(contextStart))) {
+      if (c === "/" && canStartRegex(tokens.slice(contextStart))) {
         const start = i++;
         let inClass = false;
         let escaped = false;
@@ -167,11 +215,22 @@ function tokenize(source) {
         continue;
       }
       if (c === "`") { scanTemplate(stopAtInterpolationEnd); continue; }
-      if (c === "{") { push("punct", c, i, i + 1); i++; braceDepth++; continue; }
-      if (c === "}") {
-        if (stopAtInterpolationEnd && braceDepth === 0) { i++; return; }
-        if (braceDepth > 0) braceDepth--;
+      if (c === "(") {
+        parens.push(opensControlHeader());
         push("punct", c, i, i + 1); i++; continue;
+      }
+      if (c === ")") {
+        push("punct", c, i, i + 1).closesControlHeader = parens.pop() === true;
+        i++; continue;
+      }
+      if (c === "{") {
+        braces.push(openingBrace());
+        push("punct", c, i, i + 1); i++; continue;
+      }
+      if (c === "}") {
+        if (stopAtInterpolationEnd && braces.length === 0) { i++; return; }
+        push("punct", c, i, i + 1).closingBraceKind = braces.pop()?.closingKind ?? "ambiguous";
+        i++; continue;
       }
       if (/[A-Za-z_$]/.test(c)) {
         const start = i++;
@@ -278,6 +337,82 @@ const interpolationCommentBrace = "const value = `" + "${/* } */ import('./comme
 assert.deepEqual(specifiers(interpolationCommentBrace), ["./comment-brace.mjs"], "braces in comments must not terminate interpolation scanning");
 const interpolationRegexBrace = "const value = `" + "${/}/.test(input) ? import('./regex-brace.mjs') : null}" + "`;";
 assert.deepEqual(specifiers(interpolationRegexBrace), ["./regex-brace.mjs"], "braces in regex literals must not terminate interpolation scanning");
+
+// Regression: a statement-start regex must not hide a real module loader.
+// In particular, the escaped slash followed by the closing delimiter must
+// never be mistaken for the start of a line comment.
+const statementRegex = String.raw`/\/\//.test(value);`;
+const literalAfterRegex = ' import("../core/continuity-store-internal.mjs");';
+const computedAfterRegex = ' import(target);';
+const regexStatementPrefixes = [
+  "if (condition) ",
+  "if (check((condition))) ",
+  "if /* before */ (condition) /* after */ ",
+  "while (condition) ",
+  "for (; condition; ) ",
+  "if (condition) {} ",
+  "if (condition) {} else {} ",
+  "try {} catch (error) {} ",
+  "try {} catch {} ",
+  "try {} finally {} ",
+  "switch (condition) {} ",
+  "{ {} } ",
+];
+for (const prefix of regexStatementPrefixes) {
+  const literal = prefix + statementRegex + literalAfterRegex;
+  assert.deepEqual(specifiers(literal), ["../core/continuity-store-internal.mjs"],
+    "statement regex must expose literal import: " + prefix);
+  assert.equal(hasComputedLoader(literal), false);
+  assert.equal(hasComputedLoader(prefix + statementRegex + computedAfterRegex), true,
+    "statement regex must expose computed import: " + prefix);
+  assert.equal(hasComputedLoader(prefix + statementRegex + ' require(target);'), true,
+    "statement regex must expose computed require: " + prefix);
+
+  const inTemplate = body => "const result = `" + "${(() => { " + body + "\n})()}" + "`;";
+  assert.deepEqual(specifiers(inTemplate(literal)), ["../core/continuity-store-internal.mjs"],
+    "statement regex inside template must expose literal import: " + prefix);
+  assert.equal(hasComputedLoader(inTemplate(prefix + statementRegex + computedAfterRegex)), true,
+    "statement regex inside template must expose computed import: " + prefix);
+  assert.equal(hasComputedLoader(inTemplate(prefix + statementRegex + ' require(target);')), true,
+    "statement regex inside template must expose computed require: " + prefix);
+}
+const asyncFor = "for await (const item of stream) " + statementRegex;
+assert.deepEqual(specifiers(asyncFor + literalAfterRegex), ["../core/continuity-store-internal.mjs"],
+  "for-await header must expose literal import");
+assert.equal(hasComputedLoader(asyncFor + computedAfterRegex), true,
+  "for-await header must expose computed import");
+
+// Conversely, division after a call, grouping, or a keyword-named member is
+// not a regex. The ordinary literal/computed loaders on its line remain visible.
+for (const expression of [
+  "calculate() / divisor",
+  "(numerator + denominator) / divisor",
+  "obj.if() / divisor",
+  "obj?.while() / divisor",
+  "({ value: 1 }) / divisor",
+  "{ value: 1 } / divisor",
+  "({ if() {} }).if() / divisor",
+]) {
+  const literal = "const ratio = " + expression + ";" + literalAfterRegex;
+  assert.deepEqual(specifiers(literal), ["../core/continuity-store-internal.mjs"],
+    "division must expose literal import: " + expression);
+  assert.equal(tokenize(literal).filter(token => token.type === "regex").length, 0,
+    "division must not be scanned as a regex: " + expression);
+  assert.equal(hasComputedLoader("const ratio = " + expression + ";" + computedAfterRegex), true,
+    "division must expose computed import: " + expression);
+}
+
+// /= starts a regex literal when the grammar expects a statement, not an
+// assignment operator. Ordinary division assignment remains arithmetic.
+assert.deepEqual(specifiers("if (condition) /=/.test(value);" + literalAfterRegex),
+  ["../core/continuity-store-internal.mjs"], "statement regex beginning with equals");
+assert.deepEqual(specifiers("value /= divisor;" + literalAfterRegex),
+  ["../core/continuity-store-internal.mjs"], "division assignment must stay visible");
+
+// A declaration/expression body whose slash context is not established must
+// stop the guard, never silently hide an import as comment trivia.
+assert.throws(() => tokenize("function f() {} " + statementRegex + literalAfterRegex),
+  /ambiguous slash after JavaScript brace/, "ambiguous slash must fail closed");
 
 // Malformed template and interpolation fixtures must fail closed.
 const bt = String.fromCharCode(96);
