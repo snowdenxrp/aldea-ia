@@ -18,7 +18,7 @@ El resultado coincide con el paquete, el SHA y el entorno esperado. El verificad
 
 ## Adjudicación
 
-La compatibilidad de la publicación propuesta no quedó demostrada. El grupo de operaciones bajo la etiqueta link comprende escribir el archivo de origen, enlazar, consultar metadatos, retirar el primer nombre, leer y volver a consultar metadatos. No identifica la llamada exacta que devolvió EACCES. No atribuir el resultado a una política de Android, a F2FS ni a Node sin discriminar primero la operación fallida.
+La compatibilidad de la publicación propuesta no quedó demostrada. El grupo de operaciones bajo la etiqueta link comprende escribir el archivo de origen, enlazar, consultar metadatos, retirar el primer nombre, leer y volver a consultar metadatos. El primer recibo no identificaba la llamada exacta que devolvió EACCES. El resultado del diagnóstico posterior aparece al final de este documento. No atribuir el resultado a una política de Android, a F2FS ni a Node sin discriminar primero la operación fallida.
 
 No promover la rama experimental ni convertir el resultado Linux en aceptación Android. El mecanismo de publicación del producto mantiene la obligación de detenerse ante incertidumbre. No intentar root, cambios de permisos del sistema, desactivación de controles ni mover el almacén a rutas compartidas para obtener un resultado favorable.
 
@@ -65,3 +65,14 @@ JS
 Si vuelve a aparecer EACCES, conservar la fase y syscall comunicadas y revisar el diseño según la operación exacta. No repetir la suite completa ni modificar el producto sin una hipótesis nueva y una solución compatible con el perfil autorizado. Si el diagnóstico mínimo pasa, comparar con las diferencias del ensayo inicial antes de concluir nada.
 
 Las diez ejecuciones CI anteriores de 128828afad2d permanecen como evidencia Linux. R1 y la incorporación a la siguiente candidata quedan pendientes. B2/B3 y D14/D16 globales permanecen abiertos. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP.
+
+
+## Actualización · resultado del diagnóstico por llamada
+
+El propietario informó la salida del ensayo mínimo de este documento. Se conserva literalmente el JSON en [TERMUX_LINK_RECEIPT_2026-12-29.json](TERMUX_LINK_RECEIPT_2026-12-29.json). Node v26.4.0, status STOP, cleanup OK, phase link, code EACCES, syscall link.
+
+**La llamada de enlace físico quedó identificada.** El ensayo llegó a la llamada `fs.link` tras crear el directorio y escribir el archivo sintético. La terminal informó EACCES en esa llamada. La comprobación de identidad, las operaciones posteriores a la creación del enlace y el contrato completo no llegaron a ejecutarse. El resultado es evidencia comunicada por el propietario del entorno probado. No acredita por sí solo una causa de nivel de kernel, una política específica de Android ni una limitación universal de F2FS.
+
+La corrección experimental requiere precisamente ese mecanismo para publicar el propietario. Se mantiene como evidencia Linux y queda sin aceptación para R1 en el POCO. No repetir este ensayo sin una hipótesis distinta, no cambiar permisos ni trasladar el almacén real. No sustituir el enlace por una escritura directa ni por otra operación que pueda reemplazar inadvertidamente un registro.
+
+Siguiente misión de ingeniería: evaluar una representación de publicación compatible con las operaciones permitidas en Termux, con visibilidad completa, exclusión del reemplazo y conservación de los residuos inciertos; revisar compatibilidad de datos y contratos. Toda propuesta debe incluir oráculos y pruebas sintéticas en el mismo HOME. La selección y el cambio de producto quedan pendientes. RC4, main y la corrección experimental se conservan.

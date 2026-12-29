@@ -661,3 +661,8 @@ Pendiente recibir y cotejar la línea JSON de Termux. No repetir CI ni las 2,100
 ## 38. Chronicle · resultado físico de Termux (2026-12-29)
 
 [Recibo](../LAB/CHRONICLE_R1_2026-12-29/TERMUX_RECEIPT_2026-12-29.json) y [adjudicación](../LAB/CHRONICLE_R1_2026-12-29/TERMUX_RESULT_2026-12-29.md). El propietario comunicó Node v26.4.0, android arm64, rodin, f2fs, seis fuentes, SHA del producto y del paquete coincidentes, STOP en fase link con EACCES y cleanup OK. La fase agrupa varias llamadas. La operación exacta y la causa quedan sin confirmar. No llegó a la colisión ni al contrato del almacén. La prueba mínima prepara el diagnóstico por llamada en el mismo HOME. No repetir CI o las rondas anteriores. No promover candidata. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP.
+
+
+## 39. Chronicle · llamada de enlace identificada en Termux (2026-12-29)
+
+[Recibo del diagnóstico](../LAB/CHRONICLE_R1_2026-12-29/TERMUX_LINK_RECEIPT_2026-12-29.json) y [adjudicación actualizada](../LAB/CHRONICLE_R1_2026-12-29/TERMUX_RESULT_2026-12-29.md). Resultado comunicado por Kevin: Node v26.4.0, STOP, cleanup OK, phase link, EACCES, syscall link. El mecanismo de enlace físico requerido por 128828afad2d93bd973413d0a54975f46ebe19f3 no está validado para R1. Causa subyacente no determinada. No ejecutar otra vez ambos ensayos sin hipótesis nueva. Evaluar publicación compatible mediante operaciones permitidas por el entorno y pruebas sintéticas sin cambiar contratos ni permisos del sistema. No promover candidata. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP.

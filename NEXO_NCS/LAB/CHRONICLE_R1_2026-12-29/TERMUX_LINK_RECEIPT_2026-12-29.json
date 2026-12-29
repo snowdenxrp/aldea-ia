@@ -1,0 +1,1 @@
+{"node":"v26.4.0","status":"STOP","cleanup":"OK","failure":{"phase":"link","code":"EACCES","syscall":"link"}}
