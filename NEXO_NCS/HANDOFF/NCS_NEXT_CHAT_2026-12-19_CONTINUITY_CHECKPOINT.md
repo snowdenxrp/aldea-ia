@@ -586,3 +586,10 @@ Esta sección vive **sólo en la rama `ncs-m0-d14-serialized-resource-limit-lab-
 ## 25. Laboratorio aislado D14 — lectura UTF-8 exacta (2026-12-28)
 
 Sólo rama `ncs-m0-d14-serialized-resource-limit-lab-2026-12-28`. Base `7746b1ad6cff3963a064f6327cfd7460a71355a2`. Segundo ensayo: **6/6 PASS, exit 0** (12 casos acumulados en dos ejecuciones separadas). Referencia `NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/README.md`, nuevos archivos `read-boundaries.test.mjs` (blob `95b131d214388301a76fb1909b4492c97d2961bd`) y `read-execution.txt` (blob `9411f53334344cfa49331fefd000800602df3fd3`). Módulo fuente intacto (blob `98355d5dc8298695233495d4bab2264b3eeba7b3`); Node v24.24.0 Linux x86_64. Archivos temporales UTF-8 sintéticos: límite menos un byte y límite exacto aceptados con hash de texto coincidente; límite más un byte rechazado por el helper. Sin stores reales, sin checkout íntegro, sin CI ni intervención en Core o gates. No repetir el inventario ni ambos ensayos sin delta pertinente. D14 parcial, D16 pendiente; el candidato final requiere validación y trazabilidad específicas. No reactivar tareas pausadas. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP.
+
+
+---
+
+## 26. Laboratorio D14 — referencia técnica para validar (2026-12-28)
+
+Sólo rama de laboratorio. `NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/VALIDATION_BASE.md` documenta cotejo Git exacto desde `b5102014adcc748cceb9d77ff84a237bbd34232a`: auditoría y B2 16/16 rutas D14 idénticas; también identidad de todas las entradas externas a NEXO_NCS (ruta, tipo, modo y SHA). P01G 13/16; main 0/16 (14 ausentes, 2 diferentes). Base propuesta para **preparar** validación: auditoría `593af0a3bd38be943107dd2886583520516dc110`; no SHA candidato final, sin merge ni cambio de decisiones. 12 pruebas previas conservadas, ninguna nueva realizada. No repetir pruebas/cotejo sin delta. Sólo cuando exista candidato ratificado, alcance/entorno y autorización correspondiente se podrá validar D14/D16 integralmente. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP. Mantener pausas y ramas aisladas.

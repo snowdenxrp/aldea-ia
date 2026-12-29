@@ -77,3 +77,10 @@ Método: archivos temporales creados y eliminados exclusivamente por el propio t
 **Resultado:** 6/6 pruebas nuevas PASS, 0 fail, 0 skip, 0 cancelled, exit 0. Duración informada 2283.144672 ms (no constituye medición de rendimiento o consumo agregado). Acumulado del laboratorio: 12 casos de dos ejecuciones separadas, 6 de serialización y 6 de lectura; no es cobertura total de D14.
 
 No se acredita validación de documentos reales, integración del runtime, límites agregados, resiliencia/persistencia, ni D16/CI sobre el candidato final. No se accede a almacenes reales ni se cambian Core, workflows, gates o ramas de producto. Ejecución directa del entorno disponible; sin nueva tarea remota Codex. Mantener M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP y CJ3-T8 PAUSED/NOT-RUN. Evitar repetir ambos ensayos sin cambio pertinente; conservar artefactos para trazabilidad y validación posterior del candidato final conforme a los criterios D14/D16.
+
+
+---
+
+## D14 — compatibilidad documental por identidad de Git (2026-12-28)
+
+Nuevo análisis `VALIDATION_BASE.md` sobre HEAD `b5102014adcc748cceb9d77ff84a237bbd34232a`: 16/16 rutas seleccionadas iguales en auditoría y B2, 13/16 en P01G, 0/16 en main (14 ausentes, 2 diferentes). Auditoría y B2 también coinciden con el laboratorio en todas las entradas externas a NEXO_NCS por ruta, tipo, modo y SHA. La auditoría `593af0a3bd38be943107dd2886583520516dc110` es **base técnica propuesta de preparación**, no candidato final. No se transfieren PASS de ejecución integral ni CI a otras ramas; no se repiten las 12 pruebas. Sin nuevo estado técnico.
