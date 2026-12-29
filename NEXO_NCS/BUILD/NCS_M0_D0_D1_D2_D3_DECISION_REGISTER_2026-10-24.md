@@ -243,3 +243,81 @@ Conservar U como clasificación actual hasta que el propietario confirme el alca
 - Estado: P01-A L DECIDED; P01-G PENDING/UNKNOWN; primera creación STOP; raíz legítima PENDING/UNKNOWN; `authorization: NOT_EVALUATED`; M0 INCOMPLETO.
 - Referencias: [decisión P01-A=L y reconciliación Qwen](NCS_M0_P01_OWNER_DECISION_L_AND_QWEN_RECONCILIATION_2026-11-01.md) y [brecha finita P01-G](NCS_M0_P01_G_FINITE_REMAINING_RULE_AND_OWNER_DECISION_2026-11-02.md).
 - Solo reconciliación documental; no autoriza implementación, tests, CI, bootstrap ni efectos protegidos.
+
+
+---
+
+## 12. Consolidación de decisiones D0–D3 para la línea de meta vigente (2026-12-28)
+
+**Alcance:** reconciliación documental solicitada por el propietario, exclusivamente en la rama `ncs-m0-claude-adversarial-audit-2026-12-28`. Base `fb73707414c9de1e29a8821018e7848179de0761` (árbol `7e7f26dbb1f18217bab1d39829472aab08585986`, no truncado). Conecta los IDs existentes de §§2,8,10 y 11 con la matriz de **20 criterios** del HANDOFF §18. No modifica la redacción histórica, no emite otra ratificación ni crea gates. Mantiene las autorizaciones específicas de cada rama y no autoriza implementación, ejecución, compras ni cambios en main. No presenta una decisión aceptada como comprobación de comportamiento.
+
+### 12.1 Precedencia y procedencia
+
+El registro de octubre no captura por sí solo decisiones de noviembre/diciembre. Se conservan las referencias históricas, sin reabrirlas. Para esta delta, las siguientes fuentes se verificaron por blob o lectura remota de la rama correspondiente:
+
+| Ref | Fuente (ruta relativa a NEXO_NCS/) | Blob / referencia exacta |
+|---|---|---|
+| META | `BUILD/NCS_M0_FINISH_LINE_AND_ACCEPTANCE_CRITERIA_2026-10-24.md`, §9 y delta 28-oct | `3d9c0f32413d1f93fc120fb32585dca4451f263a` |
+| REG | Registro presente, versión anterior a esta delta | `53691bce19edc20c6a3acb6dd99aca4d6d58e33a` |
+| ST | `STATUS.md`, rama auditoría, base indicada | `8a9e20c9a86318d4f9ad1095d04e72d56e1c1d8f` |
+| D1D6 | `BUILD/NCS_M0_D2_P03_P04_CONTRACT_RATIFICATION_PROPOSAL_2026-11-03.md`, §10 | `bbea5dfba737c1bf584bc8d64b3437e491729687` |
+| P05 | ST L4255–4265, remite a `BUILD/NCS_M0_D2_P05_POLICY_C_TECHNICAL_DEFINITION_2026-11-03.md` | ratificación 07-nov en ST |
+| P07 | `DECISIONS/NCS_M0_P07_V22_V23_OWNER_RATIFICATION_2026-11-27.md` | `3bcdcc4e547ea4e59deb8a794e8eb48e158e1e94` |
+| O6 | `DECISIONS/NCS_M0_P07_A_P05_O6_OWNER_DECISIONS_2026-11-27.md` | `6cc5b21448abc3d31e284aebda0d1b7be3e32514` |
+| PATH | `BUILD/NCS_M0_PERSISTENCE_PATH_POLICY_RATIFICATION_2026-10-26.md` | `66208020fb875c375c6ad6c74eaa9e8c71030400` |
+| RAW1 | `DECISIONS/NCS_M0_O7_RAW1_LUMINA_MEMORY_NAMESPACE_OWNER_DECISION_2026-12-06.md`; decisión Actions separada | `8517b63a181b523a1bdbba837f023fffec7f1e0e`; `ee3a972b92341e736d5ec887192a7b2c280beba1` |
+| RAW2 | `STATUS.md`, rama `ncs-m0-p01g-template-interpolation-fix-2026-12-05`, delta inicial 06/07-dic | HEAD `d73bbfcb84fdc2fe7810cb3894b080d7ced54c9d`, blob `0e163f7061028618cee7bb26078f9e7a421f839f` |
+| LAB | `STATUS.md`, rama `ncs-m0-th01-b-p0-lab-source-2026-12-28`, deltas iniciales del 28-dic | HEAD `2019cdd593585ce894e86e021d043f7b1352922d`, blob `12c9d321f60458c4b61d2ed22f2478674c2eb8eb` |
+| PRIORIDAD | `DECISIONS/NCS_M0_SCOPE_PRIORITY_2026-11-28.md` | `a38e8cf500698db972491f4debfa2c6f50c11ace` |
+| RECURSOS | `DECISIONS/NCS_M0_RESOURCE_BUDGET_PROFILE_ACCEPTED_2026-10-22.md` | `4c1adaafda91ccf1e9b760d528b6c121c490e19e` |
+| V2.1 | `DECISIONS/NCS_M0_CONSTITUTIONAL_AUTHORIZATION_DECLARATION_V2_1_RATIFICATION_2026-11-26.md` | `7113f04becbd4cbe047cdb53b63b16692881e22a` |
+
+ST y las ramas están separados: una decisión documentada en RAW2 no implica integración en la rama de auditoría ni en producto. Los números de línea ST se refieren al blob indicado. El expediente LAB prevalece para su propio alcance, no prueba viabilidad de todo M0.
+
+### 12.2 Base de diseño: no volver a pedir ratificaciones O-01…O-11
+
+| IDs existentes | Fecha/fuente | Lectura vigente | Límite |
+|---|---|---|---|
+| O-01, O-02, O-03, O-04 | 24-oct, REG §2; reafirmados 25-oct en O-08 | D0-C1…C4 aceptadas como principios de raíz, inicialización separada, identidad inequívoca y sin migración automática. | No demuestran implementación completa ni protocolo específico de primera creación. |
+| O-05 | 24-oct, REG §2 | Secuencia de D1 diseño antes de implementación/evidencia aceptada. | No congela D1 ni autoriza cambios globales. |
+| O-06 | 24-oct, META §9 | Criterios A–E como línea de meta; cierre de construcción distinto de autoridad de efectos. | No equivale a acta de aceptación ni a commissioning. |
+| O-07 | 24-oct, REG §2 y META §9 | Reparación/migración legacy excluidas en el alcance operativo inicial; conservar capacidad no demostrada como no disponible. | No prueba aislamiento o inaccesibilidad de comportamiento existente. |
+| O-08 | 25-oct, REG §8.1 | Reafirmación de O-01…O-04, no otra decisión pendiente. | Sin transferencia de evidencia a SHA nuevo. |
+| O-09 | 25-oct, REG §8.1 | Separación Nexo/Lúmina como diseño previo a cualquier cambio. | Los trabajos de Lúmina no son prioridad M0; sólo los límites que afecten directamente al alcance deben conservarse. |
+| O-10, O-11 | 25-oct, REG §8.1; deltas D1D6 y P05 | Admisión requerida en alcance y tratamiento conservador de incertidumbre; decisiones posteriores complementan ambos. | Cumplimiento y recuperación siguen sujetos a evidencia y autorización separada. |
+
+**Resultado de inventario:** 11/11 IDs O registrados, agrupados sin duplicar ratificaciones de base. Esto no certifica 11 obligaciones técnicas cumplidas.
+
+### 12.3 Reconciliación de P-01…P-10 (identificadores canónicos de §8.2)
+
+| ID | Decisiones que ya constan (fuente/fecha) | Pendiente real / tipo de evidencia | Vinculación con META |
+|---|---|---|---|
+| P-01 | P01-B=C (27-oct REG §10.6) se conserva para la pregunta general de alcance; regla provisional 28-oct §10.7; P01-A=L 01-nov §10.8 (sustituye U); P01-G regla 02-nov ST L882–890 y mecanismo ratificado 28-nov ST L614–628. No confundir P01-B=C con evidencia histórica de separación operacional (ST L954–962). | P-01 global no cerrado. Condiciones de aplicación, alcance restante, evidencia de entorno y completitud del contrato; no reabrir decisiones normativas ya aprobadas. P01-B=C no selecciona una solución ni se revoca por CI histórico. | A2–A4, C9–C11 |
+| P-02 | O-09, PRIORIDAD 28-nov, perímetro ST 27-nov, RAW1 06-dic, RAW2 07-dic (rama separada): la política RAW2 fue decidida por delegación explícita, no un permiso de implementación. | Separación y cumplimiento técnico siguen sin acreditarse globalmente. No pedir nuevamente RAW2, LP ni PATH; no asumir que la excepción de alcance equivale a aislamiento demostrado. No afirmar P-02 global ratificado/cerrado por esas decisiones parciales. | A1–A3, B5–B8, D15 |
+| P-03 | Dirección contractual D1–D6 ratificada 03-nov D1D6 §10; ST L4263 y L4297–4305 confirma precedencia. | Aplicación y cobertura de contrato pendiente; D6 conserva valor histórico dentro de R1 y debe leerse con TH-01 B posterior. | B6–B7, C11–C13 |
+| P-04 | Dirección contractual D1–D6 03-nov, conjuntamente con P-03; resoluciones técnicas delegadas no son pruebas ni selección final. | Mecanismo definitivo/evidencia aplicable no seleccionados o acreditados en las fuentes consultadas. No repetir decisión de dirección. | C11–C13 |
+| P-05 | C ratificada 07-nov (ST L4255–4265); O6 27-nov añade decisión de autoridad por incidente, sin conceder autorización automática. | OPEN; evidencia de cumplimiento y recuperación no cerrada. No volver a elegir A/B/C ni interpretar ratificación como mecanismo validado. | C10–C13, D17 |
+| P-06 | D1D6 §10.1 D4 fija tratamiento de incertidumbre; P05-C y P07 complementan política. | No se identifica ratificación de valores numéricos o mecanismo específico de recuperación en las fuentes revisadas; no presentar candidatos antiguos como aprobados. Pendiente dentro del diseño aplicable. | C11–C13, D14 |
+| P-07 | P07 V2.2 + delta V2.3 ratificados 27-nov (P07, O6); protección de activos registrada en ST 27-nov. | P07-C UNKNOWN/BLOCKING; contrato ratificado no equivale a mecanismo, evidencia o garantía universal. No reabrir V2.1 ni volver a elegir el criterio normativo. | A3, C10–C12, D15–D17 |
+| P-08 | Mapping lógico ratificado 09-nov ST L657–683; RAW2 L1–13 corrige referencias antiguas. Política PATH distinta, 26-oct. | Resolver/compatibilidad efectiva y entorno siguen pendientes; no afirmar destino físico final aprobado ni devolver layout a UNSELECTED. | A3, C9–C10, D15 |
+| P-09 | Universo declarado ratificado 09-nov ST L670–683; mecanismo P01-G 28-nov acotado al alcance aprobado. | OPEN/UNKNOWN para cobertura efectiva; no transferir CI, no confundir decisión de alcance con evidencia universal. | B5–B6, D16–D17 |
+| P-10 | META ratificada como base; HANDOFF §§17–18 organiza evidencia por rama y 20 criterios. | Matriz de evidencia/acta final aún no completa; faltan contratos y evidencia exacta para aceptación. No es una nueva pregunta técnica al propietario. | E18–E20 |
+
+**Resultado de inventario:** 10/10 identificadores P reconciliados. Ninguno recibe un nuevo PASS. La tabla no pretende una lista exhaustiva de toda decisión constitucional ni una conclusión sobre todas las implementaciones históricas.
+
+### 12.4 Aplicabilidad D0–D3 y decisión posterior TH-01 B
+
+- **D0:** principios de diseño ratificados; P-01/P-07/P-08 conservan entregas pendientes. No establecer ROOT_READY ni confundir objeto operacional con autoridad.
+- **D1:** secuencia de diseño ratificada, separación y universo declarado documentados. P-02/P-09 conservan evidencia pendiente y P-10 recoge cierre. Diferenciar D1 (bloque D0–D3) de D1 individual del paquete D1D6.
+- **D2:** P-03/P-04 dirección contractual y P05-C ratificadas; P-06 no convertido en elección por inferencia. La evidencia de P07-C/P05 sigue bloqueante. D2 individual del paquete D1D6 es otra etiqueta; no mezclar.
+- **D3:** migración/cutover legacy excluidos del alcance operativo inicial conforme META §9/O-04/O-07, no cerrados para fases futuras. El entorno y su aplicabilidad a M0 siguen requiriendo evidencia en los contratos vigentes. No confundir D3 (bloque de entorno/migración) con D3 del paquete D1D6.
+- **TH-01 B (28-dic):** ratificación posterior en ST L13–15. Amplía el objetivo de garantía respecto de R1 histórico y exige evaluar una frontera local independiente; no selecciona tecnología, ni amplía a otros actores no ratificados. R1/A-08 A y D1D6 D6 históricos no se reescriben. En LAB, R1/R2 son candidatos de corrección de fuente; R3 BLOCKING/UNKNOWN y P0/P1 NOT-RUN. Por tanto, la evidencia de R1 histórico no acredita TH-01 B. Mantener lab y auditoría separados, sin iniciar pruebas aplazadas.
+- **Recursos y autoridad:** RECURSOS es base aceptada, no validación completa. V2.1 es ratificación con alcance propio, no autorización general ni declaración de efectos autorizados. META y la directiva estratégica conservan la independencia local/offline como objetivo, sin declarar que ya se haya demostrado.
+
+### 12.5 Correcciones de precedencia y próxima entrega
+
+Se resolvieron **confusiones documentales**, no brechas técnicas. No describir P01-A como U vigente, P01-G como regla sin ratificar, P03/P04 D1–D6 como no ratificadas, P05-C como no ratificada, V2.3 como no ratificada, P08 como layout unselected, P09 como universo sin decidir, RAW2 como política sin decidir ni R1 histórico como suficiente para TH-01 B. En todas esas materias queda pendiente la evidencia correspondiente; mantener el estado real.
+
+**Próxima entrega documental finita:** completar la lista de exclusiones y condiciones de aplicabilidad para el acta de M0 (META A1/A3/D17/E20) utilizando únicamente decisiones ratificadas de este registro, META y PRIORIDAD. Clasificar cada alcance como expresamente aceptado, pendiente de decisión o no demostrado; recuperar sólo una fuente faltante concreta si fuese necesario. No ampliar exclusiones por comodidad, no seleccionar tecnología, no ejecutar ni reabrir evaluaciones conocidas. Registrar el requisito de TH-01 B como obligatorio, no como exclusión ni capacidad alcanzada. Si una exclusión o condición necesitara una decisión nueva, presentar al propietario la pregunta concreta y su impacto antes de resolverla. Los pendientes de evidencia que no requieren una decisión de alcance no se convierten en nuevas votaciones.
+
+No hay cambio de estados canónicos: **M0 INCOMPLETE; P05 OPEN; P07-C UNKNOWN/BLOCKING; P08 RATIFIED / IMPLEMENTATION PENDING; P09 y O7 OPEN/UNKNOWN; O8 UNKNOWN; O9/E2/E3 PARTIAL; TH-01 B ratificada/viabilidad UNKNOWN; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP.** CJ3-T8 PAUSED/NOT-RUN; Daybreak pendiente. Sin cambios en STATUS, main, código, pruebas, workflows, ramas históricas/lab, controles, datos, dispositivos o configuración de cuenta. Sin costes nuevos.
