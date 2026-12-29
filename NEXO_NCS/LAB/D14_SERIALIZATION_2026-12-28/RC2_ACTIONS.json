@@ -1,0 +1,184 @@
+[
+  {
+    "id": 52460767086,
+    "name": "Nexo — bounded mission admission and restart continuity",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52460767086",
+    "sha": "220fa237b189db7b82cfaefe1a5237621f6aabe7",
+    "attempt": 1,
+    "jobs": [
+      {
+        "name": "mission-admission-continuity",
+        "id": 162288863068,
+        "result": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/orchestrator.test.mjs",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/runtime.test.mjs",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/effect-adapter.test.mjs",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/restart-reconstruction.test.mjs",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/simulation-restart-persistence.test.mjs",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/continuity-contract.test.mjs",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/continuity-store.test.mjs",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/continuity-migration.test.mjs",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/chronicle-store.test.mjs",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/chronicle-runtime.test.mjs",
+            "success"
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 52460767070,
+    "name": "Nexo — STEP 4 semantic validation",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52460767070",
+    "sha": "220fa237b189db7b82cfaefe1a5237621f6aabe7",
+    "attempt": 1,
+    "jobs": [
+      {
+        "name": "semantic-validation",
+        "id": 162288862581,
+        "result": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/final-semantic-validator.test.mjs",
+            "success"
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 52460767182,
+    "name": "Nexo — STEP 5 outcome classification",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52460767182",
+    "sha": "220fa237b189db7b82cfaefe1a5237621f6aabe7",
+    "attempt": 1,
+    "jobs": [
+      {
+        "name": "outcome-classification",
+        "id": 162288863252,
+        "result": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/outcome-classifier.test.mjs",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/restart-reconstruction.test.mjs",
+            "success"
+          ],
+          [
+            "Run node tests/nexo/protected-transition.test.mjs",
+            "success"
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      }
+    ]
+  }
+]

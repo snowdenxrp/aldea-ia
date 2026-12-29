@@ -1,0 +1,772 @@
+--- after-continuity-bootstrap-launcher | SHA256 original 3acc4602a5e7caea0c0c61f00b08aa2354b48ce6f0f6fa29f6bd79f682db9258 ---
+Nexo M0 bootstrap preflight and launcher contract tests passed.
+
+--- after-continuity-bootstrap-positive-cli | SHA256 original 4e27b95045ee0bfec25061bd167a0ea7ddd8af635952410b68d835bd47d22835 ---
+Nexo positive, expired, and mismatched foreground bootstrap CLI protocol tests completed.
+
+--- after-continuity-contract | SHA256 original e415680a059747173cd485a19dfe3b06e15e981e570df3c610d947f3992a777b ---
+Nexo continuity shape, snapshot separation, and prepared-operation context contract OK.
+Nexo-owned continuity store: independent file boundary, strict load, conditional commit and stale-writer conflict OK.
+Nexo continuity owner: mission admission, durable PREPARED-before-dispatch, identity binding and no redispatch OK.
+Nexo core continuity operations: detached mission/outcome records, reconstruction, and idempotency identity binding OK.
+
+--- after-p01g-continuity-no-bypass-guard | SHA256 original 876dbfab19e4694ebd45edf1306c62df8d843b33fb1dc3dd88ce84aac706ddc0 ---
+P01-G no-bypass architecture guard passed for canonicalized static, literal-dynamic, and literal CommonJS imports across all declared product roots.
+
+--- after-status | SHA256 original d158b8785627eab6eaa670630275060668300907c29fbf9b3cd2f8524d0911d5 ---
+p01g-continuity-no-bypass-guard exit=0
+continuity-contract exit=0
+continuity-bootstrap-launcher exit=0
+continuity-bootstrap-positive-cli exit=0
+
+--- before-continuity-contract | SHA256 original 5d884595386a43a25eb3f205f72a760615c1d850911671173168cff7335e946d ---
+Nexo continuity shape, snapshot separation, and prepared-operation context contract OK.
+Nexo-owned continuity store: independent file boundary, strict load, conditional commit and stale-writer conflict OK.
+Nexo continuity owner: mission admission, durable PREPARED-before-dispatch, identity binding and no redispatch OK.
+Nexo core continuity operations: detached mission/outcome records, reconstruction, and idempotency identity binding OK.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 2
+
+    at file://[SCRATCH]/work/tests/nexo/continuity-contract.test.mjs:1423:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 2,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+--- before-p01g-continuity-no-bypass-guard | SHA256 original be67ca60ecaa88037825f1012d31feeed2c3ea8eab5f7d7fc2ab06337eb3caa9 ---
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: computed import() and require() specifiers anywhere in the declared product roots are unsupported and must fail closed
++ actual - expected
+
++ [
++   'scripts/nexo-continuity-bootstrap.mjs'
++ ]
+- []
+
+    at file://[SCRATCH]/work/tests/nexo/p01g-continuity-no-bypass-guard.test.mjs:747:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ 'scripts/nexo-continuity-bootstrap.mjs' ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+--- before-status | SHA256 original 9a09b69ba46e99a677adbc68703ed21e6409a30707b864d04ab8e5ca0440b169 ---
+p01g-continuity-no-bypass-guard exit=1
+continuity-contract exit=1
+
+--- cleanup | SHA256 original f424f555a41bcc2c144da80f718696c7fc02111e18ee2beb4ec43b350f4aa418 ---
+Nexo bounded temporary cleanup regression passed
+
+--- guard | SHA256 original 876dbfab19e4694ebd45edf1306c62df8d843b33fb1dc3dd88ce84aac706ddc0 ---
+P01-G no-bypass architecture guard passed for canonicalized static, literal-dynamic, and literal CommonJS imports across all declared product roots.
+
+--- incremental | SHA256 original 584d0ce48cc84c422141cb23d9c52372f136cab0494c24919cd31f09542b9765 ---
+✔ measurement never encodes a whole container or a large string at once (3.04444ms)
+✔ Continuity stops before visiting records beyond the document budget (57.647678ms)
+✔ Chronicle stops before visiting records beyond the document budget (97.150247ms)
+✔ exact pretty JSON, escapes, surrogate pairs split at chunk boundaries and final LF (3.0155ms)
+✔ deterministic differential check on 2000 nested JSON values (23.003687ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 335.468315
+
+--- npm-test | SHA256 original 9994fd869b452aa31036204eccb79eefa7bb197aaf3baee8809c728aadcc7c3d ---
+
+> test
+> node tests/nexo/core-contracts.test.mjs && node tests/assistants.test.mjs && node tests/assistant-squad-audit.test.mjs && node tests/assistant-cli-decoupling.test.mjs && node tests/simulate-cli-decoupling.test.mjs && node tests/randomness.test.mjs && node tests/cognition-audit.test.mjs && node tests/ecology-audit.test.mjs && node tests/system-audit.test.mjs && node tests/development-audit.test.mjs && node tests/production-audit.test.mjs && node tests/economy-audit.test.mjs && node tests/evolution-audit.test.mjs && node tests/exploration-audit.test.mjs && node tests/planning-audit.test.mjs && node tests/collective-audit.test.mjs && node tests/ecosystem-feedback-audit.test.mjs && node tests/deep-autonomy-audit.test.mjs && node tests/institutions-audit.test.mjs && node tests/technology-audit.test.mjs && node tests/governance-audit.test.mjs && node tests/specialization-audit.test.mjs && node tests/professional-lineage-audit.test.mjs && node tests/comprehensive-architecture-audit.test.mjs && node tests/research-audit.test.mjs && node tests/research-reproducibility-semantics-audit.test.mjs && node tests/spatial-visual-baseline-audit.test.mjs && node tests/spatial-scale-audit.test.mjs && node tests/spatial-runtime-audit.test.mjs && node tests/territorial-biomes-audit.test.mjs && node tests/territorial-agency-audit.test.mjs && node tests/visual-world-animation-audit.test.mjs && node tests/biome-aware-visual-audit.test.mjs && node tests/settlement-state-audit.test.mjs && node tests/final-architecture-audit.test.mjs && node tests/spatial-region-state-audit.test.mjs && node tests/visual-scalability-audit.test.mjs && node tests/agent-locomotion-audit.test.mjs && node tests/behavioral-exploration-audit.test.mjs && node tests/behavioral-activity-routines-audit.test.mjs && node tests/multi-phase-activity-audit.test.mjs && node tests/movement-nonfinite-state.test.mjs && node tests/humanoid-visual-fidelity-audit.test.mjs && node tests/action-failure-taxonomy-audit.test.mjs && node tests/village-visual-audit.test.mjs && node tests/village-materials.test.mjs && node tests/village-ambience.test.mjs && node tests/village-lod.test.mjs && node tests/visual-detail-audit.test.mjs && node tests/visual-role-accessories-audit.test.mjs && node tests/nexo/orchestrator.test.mjs && node tests/nexo/effect-adapter.test.mjs && node tests/nexo/effect-intent-persistence.test.mjs && node tests/nexo/chronicle-store.test.mjs && node tests/nexo/root-bootstrap-protocol.test.mjs && node tests/nexo/chronicle-runtime.test.mjs && node tests/nexo/runtime.test.mjs && node tests/nexo/runtime-concurrency.test.mjs && node tests/nexo/simulation-adapter.test.mjs && node tests/nexo/restart-reconstruction.test.mjs && node tests/nexo/simulation-restart-persistence.test.mjs && node tests/nexo/repair-session.test.mjs && node tests/nexo/repair-owner-lifecycle.test.mjs && node tests/nexo/m0-effect-exclusion.test.mjs && node tests/nexo/m0-import-graph-guard.test.mjs && node tests/nexo/protected-transition.test.mjs && node tests/nexo/repair-settlement-crash-cuts.test.mjs && node tests/nexo/entrypoint.test.mjs && node tests/nexo/p01g-continuity-no-bypass-guard.test.mjs && node tests/nexo/continuity-store-public-facade-runtime.test.mjs && node tests/nexo/continuity-test-support-fixture-conflict.test.mjs && node tests/nexo/continuity-bootstrap-positive-cli.test.mjs && node tests/nexo/continuity-store.test.mjs && node tests/nexo/continuity-migration.test.mjs && node tests/nexo/continuity-bootstrap-launcher.test.mjs && node tests/nexo/continuity-contract.test.mjs && node tests/nexo/conditional-commit-persist-state.test.mjs && node tests/nexo/mission-request-preview.test.mjs && node tests/nexo/mission-admission-options-input-guard.test.mjs && node tests/nexo/chronicle-observation-input-guard.test.mjs && node tests/nexo/persisted-repair-observation-input-guard.test.mjs && node tests/nexo/chronicle-effect-input-guard.test.mjs && node tests/nexo/chronicle-session-input-guard.test.mjs && node tests/nexo/mission-draft-preview-input-guard.test.mjs && node tests/nexo/mission-admission-wrapper-input-guard.test.mjs && node tests/nexo/continuity-service-options-input-guard.test.mjs && node tests/nexo/open-loops-query.test.mjs && node tests/nexo/mission-preview-input-resource-limit.test.mjs && node tests/nexo/repair-mission-verification.test.mjs && node tests/nexo/temporary-cleanup-bounds.test.mjs
+
+NEXO CORE isolation contract tests: PASS
+Lúmina assistants: todas las pruebas pasaron.
+
+Lúmina assistants: todas las pruebas pasaron.
+
+Lúmina assistant squad audit: 5 especialistas + auditor coordinador verificados.
+▶ assistants CLI keeps Lúmina memory ephemeral and never touches the historical file
+  ✔ direct invocation: existing valid memory with opaque Nexo payload (411.606064ms)
+  ✔ direct invocation: existing malformed memory (394.542792ms)
+  ✔ direct invocation: absent memory file (275.95033ms)
+  ✔ npm invocation: existing valid memory with opaque Nexo payload (570.361788ms)
+  ✔ npm invocation: existing malformed memory (545.916876ms)
+  ✔ npm invocation: absent memory file (530.423191ms)
+✔ assistants CLI keeps Lúmina memory ephemeral and never touches the historical file (2732.179703ms)
+▶ assistants CLI rejects NEXO_LUMINA_MEMORY_PATH before state or memory I/O
+  ✔ direct invocation rejects "/tmp/forbidden-lumina-memory.json" (250.875852ms)
+  ✔ direct invocation rejects "" (248.145105ms)
+  ✔ npm invocation rejects "/tmp/forbidden-lumina-memory.json" (494.099618ms)
+  ✔ npm invocation rejects "" (490.827784ms)
+✔ assistants CLI rejects NEXO_LUMINA_MEMORY_PATH before state or memory I/O (1485.359028ms)
+✔ Lúmina Actions workflow never invokes or publishes assistant memory (6.042439ms)
+✔ assistants CLI ignores NEXO_STATE_PATH and persists only beside its launcher (316.021662ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4546.896626
+▶ simulate CLI persists in an isolated sandbox and preserves Nexo field presence
+  ✔ preserves historical nexoMemory exactly (387.01361ms)
+  ✔ does not seed nexoMemory in a fresh state (305.71075ms)
+✔ simulate CLI persists in an isolated sandbox and preserves Nexo field presence (694.644258ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 709.334315
+Lúmina randomness: secuencias con misma semilla son reproducibles y semillas distintas producen secuencias distintas.
+Lúmina cognition audit: aprendizaje, memoria y habilidades verificadas.
+Lúmina ecology audit: consumo, regeneración y recurso finito verificados.
+Lúmina system audit: 10 áreas de invariantes verificadas.
+Lúmina development audit: construcción, costes, seguridad y persistencia verificados.
+Lúmina production audit: herramientas, cultivos y cosecha verificados.
+Lúmina economy audit: transferencia, dinero, precios y límites verificados.
+Lúmina economy audit: el comercio también entra en la valoración de decisiones.
+Lúmina evolution audit: ciclo de vida, cultura y clima verificados.
+Lúmina exploration audit: territorio persistente verificado.
+Lúmina planning audit: planes adaptativos verificados.
+Lúmina collective audit: cooperación, contribuciones y refugio compartido verificados.
+Lúmina ecosystem audit: presión, resiliencia y regeneración adaptativa verificadas.
+Lúmina deep autonomy audit: objetivos, progreso, fallos, cooldown y finalización verificados.
+Lúmina institutions audit: formación emergente, reserva comunitaria y redistribución verificadas.
+Lúmina technology audit: experiencia colectiva, niveles acumulativos y efectos tecnológicos verificados.
+Lúmina governance audit: propuestas, votación y persistencia de normas verificadas.
+Specialization audit OK
+Professional lineage audit OK
+{
+  "audit": "lumina-comprehensive-architecture",
+  "horizons": [
+    1,
+    30,
+    100,
+    500,
+    1000,
+    3000
+  ],
+  "results": [
+    {
+      "day": 2,
+      "alive": 2,
+      "births": 0,
+      "deaths": 0,
+      "roles": 0,
+      "roleKinds": 0,
+      "knowledge": 0,
+      "mentorship": 0,
+      "discoveries": 0,
+      "researchTopics": 1,
+      "researchExperiments": 2,
+      "reproducedResearch": 0,
+      "techLevels": {
+        "tools": 0,
+        "construction": 0,
+        "agriculture": 0
+      },
+      "institutions": 0,
+      "governanceHistory": 0,
+      "trades": 0,
+      "projects": 0,
+      "events": 2,
+      "failures": {}
+    },
+    {
+      "day": 31,
+      "alive": 0,
+      "births": 0,
+      "deaths": 0,
+      "roles": 0,
+      "roleKinds": 0,
+      "knowledge": 0,
+      "mentorship": 0,
+      "discoveries": 0,
+      "researchTopics": 1,
+      "researchExperiments": 6,
+      "reproducedResearch": 1,
+      "techLevels": {
+        "tools": 0,
+        "construction": 0,
+        "agriculture": 0
+      },
+      "institutions": 0,
+      "governanceHistory": 0,
+      "trades": 0,
+      "projects": 0,
+      "events": 8,
+      "failures": {}
+    },
+    {
+      "day": 101,
+      "alive": 0,
+      "births": 0,
+      "deaths": 0,
+      "roles": 0,
+      "roleKinds": 0,
+      "knowledge": 0,
+      "mentorship": 0,
+      "discoveries": 0,
+      "researchTopics": 1,
+      "researchExperiments": 6,
+      "reproducedResearch": 1,
+      "techLevels": {
+        "tools": 0,
+        "construction": 0,
+        "agriculture": 0
+      },
+      "institutions": 0,
+      "governanceHistory": 0,
+      "trades": 0,
+      "projects": 0,
+      "events": 8,
+      "failures": {}
+    },
+    {
+      "day": 501,
+      "alive": 0,
+      "births": 0,
+      "deaths": 0,
+      "roles": 0,
+      "roleKinds": 0,
+      "knowledge": 0,
+      "mentorship": 0,
+      "discoveries": 0,
+      "researchTopics": 1,
+      "researchExperiments": 6,
+      "reproducedResearch": 1,
+      "techLevels": {
+        "tools": 0,
+        "construction": 0,
+        "agriculture": 0
+      },
+      "institutions": 0,
+      "governanceHistory": 0,
+      "trades": 0,
+      "projects": 0,
+      "events": 8,
+      "failures": {}
+    },
+    {
+      "day": 1001,
+      "alive": 0,
+      "births": 0,
+      "deaths": 0,
+      "roles": 0,
+      "roleKinds": 0,
+      "knowledge": 0,
+      "mentorship": 0,
+      "discoveries": 0,
+      "researchTopics": 1,
+      "researchExperiments": 6,
+      "reproducedResearch": 1,
+      "techLevels": {
+        "tools": 0,
+        "construction": 0,
+        "agriculture": 0
+      },
+      "institutions": 0,
+      "governanceHistory": 0,
+      "trades": 0,
+      "projects": 0,
+      "events": 8,
+      "failures": {}
+    },
+    {
+      "day": 3001,
+      "alive": 0,
+      "births": 0,
+      "deaths": 0,
+      "roles": 0,
+      "roleKinds": 0,
+      "knowledge": 0,
+      "mentorship": 0,
+      "discoveries": 0,
+      "researchTopics": 1,
+      "researchExperiments": 6,
+      "reproducedResearch": 1,
+      "techLevels": {
+        "tools": 0,
+        "construction": 0,
+        "agriculture": 0
+      },
+      "institutions": 0,
+      "governanceHistory": 0,
+      "trades": 0,
+      "projects": 0,
+      "events": 8,
+      "failures": {}
+    }
+  ],
+  "verdict": "PASS"
+}
+{
+  "audit": "lumina-research-experimentation",
+  "summary": {
+    "topics": 1,
+    "experiments": 6,
+    "evidence": 6,
+    "reproducedTopics": 1,
+    "strongest": [
+      {
+        "id": "resource-regeneration",
+        "confidence": 0.79,
+        "contributors": 2,
+        "experiments": 6,
+        "independentReplications": 5,
+        "supported": 0,
+        "contradicted": 6
+      }
+    ]
+  },
+  "longRun": {
+    "topics": 1,
+    "experiments": 6,
+    "evidence": 6,
+    "reproducedTopics": 1,
+    "strongest": [
+      {
+        "id": "resource-regeneration",
+        "confidence": 0.79,
+        "contributors": 2,
+        "experiments": 6,
+        "independentReplications": 5,
+        "supported": 0,
+        "contradicted": 6
+      }
+    ]
+  },
+  "agentsWithResearchKnowledge": 2,
+  "verdict": "PASS"
+}
+{
+  "audit": "research-reproducibility-semantics",
+  "reproducedTopics": 1,
+  "verdict": "PASS"
+}
+{
+  "audit": "lumina-spatial-visual-baseline",
+  "bounds": {
+    "minX": -46,
+    "maxX": 46,
+    "minZ": -46,
+    "maxZ": 46
+  },
+  "agents": [
+    {
+      "id": "alex",
+      "x": -8,
+      "z": -8
+    },
+    {
+      "id": "bruno",
+      "x": 10,
+      "z": 10
+    }
+  ],
+  "verdict": "PASS"
+}
+{"audit":"lumina-spatial-scale","bounds":{"minX":-34,"maxX":34,"minZ":-34,"maxZ":34},"totalRegions":81,"activeRegions":41,"coverageRatio":0.5062,"verdict":"PASS"}
+{"audit":"lumina-spatial-scale","bounds":{"minX":-64,"maxX":64,"minZ":-64,"maxZ":64},"totalRegions":256,"activeRegions":41,"coverageRatio":0.1602,"verdict":"PASS"}
+{"audit":"lumina-spatial-scale","bounds":{"minX":-128,"maxX":128,"minZ":-128,"maxZ":128},"totalRegions":1024,"activeRegions":41,"coverageRatio":0.04,"verdict":"PASS"}
+Lúmina spatial scale audit: partición regional y escalas 68/128/256 verificadas.
+{
+  "audit": "lumina-spatial-runtime",
+  "totalRegions": 144,
+  "activeRegions": 46,
+  "knownRegions": 2,
+  "verdict": "PASS"
+}
+{
+  "audit": "lumina-territorial-biomes",
+  "biomeAtOrigin": "plains",
+  "regionsWithBiome": 4,
+  "verdict": "PASS"
+}
+{
+  "audit": "territorial-agency",
+  "biome": "plains",
+  "region": "4:4",
+  "verdict": "PASS"
+}
+{
+  "audit": "lumina-visual-world-animation",
+  "environment": [
+    "trees",
+    "rocks",
+    "plants"
+  ],
+  "animation": "activity-driven-limb-motion",
+  "verdict": "PASS"
+}
+{
+  "audit": "biome-aware-visual",
+  "environment": [
+    "trees",
+    "rocks",
+    "plants"
+  ],
+  "settlementIdentity": "biome-connected",
+  "verdict": "PASS"
+}
+{
+  "audit": "settlement-state",
+  "region": "5:5",
+  "level": 1,
+  "verdict": "PASS"
+}
+{
+  "audit": "final-architecture",
+  "regions": 144,
+  "activeRegions": 25,
+  "verdict": "PASS"
+}
+{
+  "audit": "spatial-region-state",
+  "region": "8:7",
+  "biome": "mountain",
+  "verdict": "PASS"
+}
+{
+  "audit": "visual-scalability",
+  "culling": "default",
+  "settlementState": "connected",
+  "densityActivity": "connected",
+  "verdict": "PASS"
+}
+{
+  "audit": "agent-locomotion",
+  "agents": [
+    {
+      "id": "alex",
+      "distanceTravelled": 5.400000000000001
+    },
+    {
+      "id": "bruno",
+      "distanceTravelled": 5.399999999999996
+    }
+  ],
+  "verdict": "PASS"
+}
+{
+  "explorationDiagnostic": {
+    "knownRegions": [
+      "4:4",
+      "7:7",
+      "6:6",
+      "5:4",
+      "5:5",
+      "6:5",
+      "7:6",
+      "8:7",
+      "3:3",
+      "8:8",
+      "9:8",
+      "2:2",
+      "2:3",
+      "2:4",
+      "7:8",
+      "3:4",
+      "3:5",
+      "6:7",
+      "5:6",
+      "4:6",
+      "4:5",
+      "3:6"
+    ],
+    "positions": [
+      {
+        "id": "alex",
+        "position": {
+          "x": -14.416550282776967,
+          "z": -1.6080431660336663
+        },
+        "intent": {
+          "name": "drink",
+          "amount": 5,
+          "baseValue": 0.5,
+          "effects": {
+            "thirst": 1.8
+          },
+          "distance": 10.67771112732255,
+          "target": {
+            "x": -18,
+            "z": 0
+          }
+        },
+        "activity": "moving",
+        "excursions": 1,
+        "areas": []
+      },
+      {
+        "id": "bruno",
+        "position": {
+          "x": -5.663488918513259,
+          "z": -5.845190269219764
+        },
+        "intent": {
+          "name": "rest",
+          "baseValue": 999,
+          "effects": {
+            "energy": 7
+          },
+          "target": null
+        },
+        "activity": "resting",
+        "excursions": 1,
+        "areas": [
+          "area-1"
+        ]
+      }
+    ]
+  }
+}
+{
+  "audit": "behavioral-exploration",
+  "agents": [
+    {
+      "id": "alex",
+      "excursions": 1,
+      "distance": 124.7,
+      "areas": 0
+    },
+    {
+      "id": "bruno",
+      "excursions": 1,
+      "distance": 100.8,
+      "areas": 1
+    }
+  ],
+  "knownRegions": 22,
+  "verdict": "PASS"
+}
+{
+  "audit": "behavioral-activity-routines",
+  "activities": [
+    "teaching",
+    "gathering"
+  ],
+  "agents": [
+    {
+      "id": "alex",
+      "last": "share_knowledge",
+      "activity": "gathering"
+    },
+    {
+      "id": "bruno",
+      "last": null,
+      "activity": "moving"
+    }
+  ],
+  "verdict": "PASS"
+}
+{
+  "audit": "multi-phase-activity",
+  "phases": [
+    "approach",
+    "inspect",
+    "collect"
+  ],
+  "activity": "gathering",
+  "lastAction": null,
+  "verdict": "PASS"
+}
+{
+  "audit": "movement-nonfinite-state",
+  "verdict": "PASS"
+}
+{
+  "audit": "lumina-humanoid-visual-fidelity",
+  "details": [
+    "torso",
+    "neck",
+    "shoulders",
+    "ears",
+    "eyes",
+    "mouth",
+    "knees",
+    "cuffs"
+  ],
+  "verdict": "PASS"
+}
+{
+  "audit": "lumina-action-failure-taxonomy",
+  "verdict": "PASS"
+}
+{
+  "audit": "lumina-village-visual-geometry",
+  "river": {
+    "centerX": -18,
+    "width": 10,
+    "length": 150
+  },
+  "bridge": {
+    "x": -18,
+    "z": 0,
+    "lengthX": 14,
+    "widthZ": 3.8,
+    "deckHeight": 0.55
+  },
+  "buildings": 16,
+  "paths": 10,
+  "trees": 20,
+  "houseMinScale": 1,
+  "treeMinScale": 1.7,
+  "verdict": "PASS"
+}
+{
+  "audit": "lumina-village-materials",
+  "families": [
+    "ground",
+    "soil",
+    "wood",
+    "stone",
+    "roof",
+    "water",
+    "foliage"
+  ],
+  "verdict": "PASS"
+}
+{
+  "audit": "lumina-village-ambience",
+  "config": {
+    "fog": {
+      "near": 58,
+      "far": 170
+    },
+    "sun": {
+      "intensity": 2.2
+    },
+    "ambient": {
+      "intensity": 1.2
+    },
+    "lamps": {
+      "count": 8,
+      "range": 9,
+      "intensity": 0.75
+    }
+  },
+  "verdict": "PASS"
+}
+{
+  "audit": "lumina-village-lod",
+  "levels": [
+    "close",
+    "medium",
+    "far"
+  ],
+  "integration": "live-renderer",
+  "verdict": "PASS"
+}
+{
+  "audit": "lumina-visual-detail",
+  "characters": "humanoid-modular",
+  "structures": [
+    "shelter",
+    "farm"
+  ],
+  "verdict": "PASS"
+}
+{
+  "audit": "visual-role-accessories",
+  "roles": [
+    "farmer",
+    "builder",
+    "craftsperson",
+    "trader",
+    "gatherer"
+  ],
+  "verdict": "PASS"
+}
+Nexo: auditoría profunda de contratos, dependencias, evidencia, memoria y replanificación OK.
+Nexo: adaptador tipado con concurrencia, idempotencia, detección de efecto parcial y evidencia estricta OK.
+Nexo: trusted per-action verifier probe remains read-only and never dispatches.
+Nexo: canonical PREPARED receipt gates dispatch without creating a second adapter journal.
+Nexo: canonical mode precondition block remains single-ledger.
+prepared-intent persistence ordering verified
+Nexo Chronicle store contract tests passed
+Nexo M0 root bootstrap protocol vector tests passed (software vector only).
+Nexo Chronicle owner-backed runtime tests passed
+Nexo: runtime automatic evidence + failure/replan + persisted idempotency + lineage OK.
+Nexo: concurrent runtime mission commits converge without lost step outcomes.
+Lúmina: adaptador de simulación aislado con consecuencias reales, whitelist y evidencia OK.
+Nexo: durable mission restart reconstruction + execution/outcome crash-window semantics OK.
+Nexo: learning memory snapshot isolation OK.
+Nexo: real file save -> restart -> reconstruct preserves mission memory and simulation state; repair crash-cut remains explicitly unsettled; read-only repair observations are non-mutating.
+NCS M0: all public repair entrypoints fail closed before accessing dependencies.
+NCS M0: all Nexo scripts are classified; product roots satisfy their domain import policies.
+NEXO STEP 7 missing-authority-gate fail-closed probe: PASS
+Nexo repair crash cuts: observed settlement remains non-causal and blocked; stale revision and absent invariant preserve PREPARED.
+Nexo independent entrypoint: unsupported commands fail closed; Chronicle delegates without Lúmina or content leakage.
+P01-G no-bypass architecture guard passed for canonicalized static, literal-dynamic, and literal CommonJS imports across all declared product roots.
+Nexo production continuity store facade runtime contract passed.
+Nexo test fixture conflict mismatch is rejected and competing state is preserved.
+Nexo positive, expired, and mismatched foreground bootstrap CLI protocol tests completed.
+Nexo-owned continuity store: independent file boundary, strict load, conditional commit and stale-writer conflict OK.
+Nexo continuity owner fixture tests: reconstruction, load-only production opening, canonical reopen, corrupt-store fail-closed, execution-lineage isolation and PREPARED admission guard OK.
+Nexo M0 bootstrap preflight and launcher contract tests passed.
+Nexo continuity shape, snapshot separation, and prepared-operation context contract OK.
+Nexo-owned continuity store: independent file boundary, strict load, conditional commit and stale-writer conflict OK.
+Nexo continuity owner: mission admission, durable PREPARED-before-dispatch, identity binding and no redispatch OK.
+Nexo core continuity operations: detached mission/outcome records, reconstruction, and idempotency identity binding OK.
+NEXO STEP 3C real persistState integration tests: PASS
+Nexo mission admission options input guard tests passed
+Nexo Chronicle observation input guard tests passed
+Nexo persisted repair observation input guard tests passed
+Nexo Chronicle effect input guard tests passed
+Nexo Chronicle session input guard tests passed
+Nexo mission draft preview input guard tests passed
+Nexo mission admission options input guard tests passed.
+Nexo continuity service options input guard tests passed.
+Nexo Open Loops: bounded read-only projection, journal separation, privacy and UNKNOWN linkage OK.
+Nexo bounded temporary cleanup regression passed
+
+--- status | SHA256 original fbf0f8b7e60383d2920ca89f73a42f8bb4f24a5f661455afb6acc7e88ca31dcd ---
+npm-test exit=0
+guard exit=0
+cleanup exit=0
+incremental exit=0
+stores exit=0
+
+--- stores | SHA256 original f3a8e99bbe08f5bcb4d6bd1175c202a084907dfc9407507a28b3eac83acad037 ---
+✔ Continuity missions 10000 and +1 (2148.280269ms)
+✔ Continuity attempts 20000 and +1 (1080.465905ms)
+✔ Continuity doNotRepeat 20000 and +1 (1281.957862ms)
+✔ Continuity executions 10000 and +1 (442.414399ms)
+✔ Continuity effectJournal 20000 and +1 (939.802911ms)
+✔ Continuity envelope 16777216 and 16777217 bytes (2190.054233ms)
+✔ Chronicle 10000 and 10001 entries (206.028759ms)
+✔ Chronicle document 33554432 and 33554433 bytes from same base (3391.733087ms)
+✔ Continuity oversized input preserves every byte (202.161521ms)
+✔ Chronicle oversized input preserves every byte (382.650509ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12462.457396
+
