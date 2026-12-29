@@ -1,0 +1,65 @@
+{
+  "scope": "LAB_ONLY",
+  "node": "v24.24.0",
+  "kit": "ffd1af6675d1cf62e59df8302880f352ba056d0845e2c6243d7af4076f097814",
+  "results": [
+    {
+      "point": "lock",
+      "childExit": 73,
+      "revision": 0,
+      "retry": "blocked",
+      "bytesUnchanged": true,
+      "pathsUnchanged": true
+    },
+    {
+      "point": "slot",
+      "childExit": 73,
+      "revision": 0,
+      "retry": "blocked",
+      "bytesUnchanged": true,
+      "pathsUnchanged": true
+    },
+    {
+      "point": "marker",
+      "childExit": 73,
+      "revision": 0,
+      "retry": "blocked",
+      "bytesUnchanged": true,
+      "pathsUnchanged": true
+    },
+    {
+      "point": "rename",
+      "childExit": 73,
+      "revision": 1,
+      "retry": "blocked",
+      "bytesUnchanged": true,
+      "pathsUnchanged": true
+    },
+    {
+      "point": "remove-marker",
+      "childExit": 73,
+      "revision": 1,
+      "retry": "blocked",
+      "bytesUnchanged": true,
+      "pathsUnchanged": true
+    },
+    {
+      "point": "remove-slot",
+      "childExit": 73,
+      "revision": 1,
+      "retry": "blocked",
+      "bytesUnchanged": true,
+      "pathsUnchanged": true
+    },
+    {
+      "point": "remove-lock",
+      "childExit": 73,
+      "revision": 1,
+      "retry": "already_present",
+      "bytesUnchanged": true,
+      "pathsUnchanged": true
+    }
+  ],
+  "fsMagic": "ef53",
+  "cleanup": "OK"
+}

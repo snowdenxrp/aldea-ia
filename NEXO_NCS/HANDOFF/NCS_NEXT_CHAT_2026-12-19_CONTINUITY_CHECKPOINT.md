@@ -666,3 +666,12 @@ Pendiente recibir y cotejar la línea JSON de Termux. No repetir CI ni las 2,100
 ## 39. Chronicle · llamada de enlace identificada en Termux (2026-12-29)
 
 [Recibo del diagnóstico](../LAB/CHRONICLE_R1_2026-12-29/TERMUX_LINK_RECEIPT_2026-12-29.json) y [adjudicación actualizada](../LAB/CHRONICLE_R1_2026-12-29/TERMUX_RESULT_2026-12-29.md). Resultado comunicado por Kevin: Node v26.4.0, STOP, cleanup OK, phase link, EACCES, syscall link. El mecanismo de enlace físico requerido por 128828afad2d93bd973413d0a54975f46ebe19f3 no está validado para R1. Causa subyacente no determinada. No ejecutar otra vez ambos ensayos sin hipótesis nueva. Evaluar publicación compatible mediante operaciones permitidas por el entorno y pruebas sintéticas sin cambiar contratos ni permisos del sistema. No promover candidata. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP.
+
+
+## 40. Chronicle · laboratorio de publicación por directorios (2026-12-29)
+
+[Propuesta, evidencia e instrucciones para el POCO](../LAB/CHRONICLE_R1_DIRECTORY_2026-12-29/README.md) · [Paquete fijado](https://github.com/snowdenxrp/aldea-ia/commit/75283e210bf6b10c0b497a0edc7b9d8d70431f19) · [Comparación](../LAB/CHRONICLE_R1_DIRECTORY_2026-12-29/replay.json) · [Siete cortes de proceso](../LAB/CHRONICLE_R1_DIRECTORY_2026-12-29/restart.json).
+
+Con link denegado sintéticamente, la base 128828afad2d93bd973413d0a54975f46ebe19f3 quedó bloqueada y la variante inicializó sin usar enlaces físicos. En dos sistemas Linux se verificaron 256 pares de escrituras. Tras siete salidas abruptas de un hijo en ext4, el reintento conservó los bytes y las rutas en todos los casos. Los seis bloqueos residuales impidieron continuar. El lector heredado comprobó datos en secuencia, sin versiones activas simultáneas. El cambio de tipo de owner.json queda en evaluación. La propuesta se limita al laboratorio.
+
+Próximo dato, una línea JSON real CHRONICLE-DIR/1 del kit con SHA-256 ffd1af6675d1cf62e59df8302880f352ba056d0845e2c6243d7af4076f097814. Cotejar con review.py y manifest.json de la carpeta nueva. No confundir LAB_OK con evidencia del POCO ni repetir las pruebas de enlace anteriores. Incluso un resultado consistente requiere revisión antes de decidir cambios de producto. Sin promoción, sin cambios en RC4 ni main. R1, B2/B3 y D14/D16 globales pendientes. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP.
