@@ -225,3 +225,48 @@ Los cuatro árboles remotos fueron recuperados sin truncar. El laboratorio no se
 **Uso de Codex:** el propietario confirma que dispone también de Codex. Reservarlo para una tarea concreta y autorizada de ingeniería o validación funcional, con SHA y entrega definidos, reutilizando esta tabla en vez de reconstruir el inventario. Esta comprobación de metadatos se completó directamente con GitHub; no se abrió una tarea Codex, no se enviaron archivos a un tercero y no se solicitó otro gasto. No ejecutar ensayos suspendidos ni sustituir Daybreak/Trusted Access con otro servicio. Cualquier autorización específica de implementación/ejecución deberá corresponder al trabajo que se proponga.
 
 **No cambia el estado:** M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP; TH-01 B ratificada/viabilidad UNKNOWN. No hay nuevo PASS, nueva elección tecnológica, exclusión nueva, cambio de runtime, pruebas, workflows, gates, STATUS, main, dispositivo ni ramas de laboratorio/históricas.
+
+
+### 8. Reconciliación funcional puntual D14 — prueba de vista previa (2026-12-28)
+
+Delta acotada respecto de §7; no reabrir el diseño de 4 MiB ya conciliado ni repetir el inventario de CI §6. Base de auditoría `714037c13819a62a5b3d8fe7e1fb468fb7bb27c0`, árbol `907fc5c0755daca989c11825c8c2b8451894c5e7`, no truncado. Se contrastó **un único archivo de pruebas funcionales** discrepante: `tests/nexo/mission-request-preview.test.mjs` (histórico `74475371c4b50291535822b55212f1c5989afdbf` en `cdbdef0d8046a95567851eeebb2e41e054112c79`; actual `bf3d224261178125f2e06faab58b3527d4369c9c`). Ambos blobs se recuperaron y cotejaron con sus árboles exactos.
+
+**Resultado de comparación textual:** ambos tienen 388 posiciones de línea (incluyendo el separador final según la división por LF). Hay una única línea sustituida (L8), la importación del soporte de prueba; el resto del texto coincide exactamente. Por tanto, los casos y aserciones funcionales de ese archivo no fueron eliminados o reescritos entre estos dos blobs. Esto no demuestra equivalencia de su ejecución, dependencias o fixture; tampoco constituye un análisis de seguridad ni una autorización para modificarlo.
+
+#### Recibo histórico posterior, aplicable a la versión del archivo
+
+El registro ST de 06-dic ya contiene el run 47736651085; en lugar de volver a ejecutar pruebas, se comprobó una cuestión distinta: si aquel run incluía **el archivo actual y la prueba funcional como parte de la suite configurada**. Se verificaron remotamente ID y head_sha exacto `ac01c1f31ac663a8f35b4cffbd6bf0f4afeba056`, status completed, conclusion success; árbol `1f1acd3590590aac9959d1be264f4fd40b9c1197`, no truncado. Job `tests` ID `146358144890`: paso `Run tests` success. El workflow y package.json de ese SHA se recuperaron por blob; se comprobó que el paso ejecuta la suite npm test y que su script incluye directamente el archivo de preview. No se inspeccionaron los logs completos de la prueba individual ni se ejecutó una suite nueva.
+
+[Recibo histórico 47736651085](https://github.com/snowdenxrp/aldea-ia/actions/runs/47736651085). **No es CI del HEAD de auditoría**.
+
+Comparación adicional de 12 rutas identificadas por la prueba, su reconciliación funcional del 23-oct y los metadatos de ejecución. Todas coinciden por Git blob entre el SHA de 06-dic y la base de auditoría de 28-dic.
+
+| Ruta seleccionada | Git blob común |
+|---|---|
+| `tests/nexo/mission-request-preview.test.mjs` | `bf3d224261178125f2e06faab58b3527d4369c9c` |
+| `src/nexo/core/resource-limits.mjs` | `98355d5dc8298695233495d4bab2264b3eeba7b3` |
+| `src/nexo/core/mission-admission-contract.mjs` | `d4ddd88c6c59827e944f8811d00e52cea336f0c1` |
+| `src/nexo/application/mission-request-preview.mjs` | `4e317b646d0c7b7403acfb63732dec8c3fe7778b` |
+| `scripts/nexo.mjs` | `e471eb478a09aa8a9a8323795583e198cdf0a127` |
+| `package.json` | `3e3c5c2b950ef6539a6de2e94268c38190ba5a8d` |
+| `.github/workflows/nexo-deterministic-tests.yml` | `16c855ad89850a37a1131156f8bddddb86bbedb8` |
+| `tests/nexo/support/continuity-test-support.mjs` | `b329cea29b63e8642a9d6b58aa29a248fd7af5ff` |
+| `src/nexo/application/continuity-queries.mjs` | `e1915e94e53e71d37a37952fead37ba62bdae79a` |
+| `src/nexo/core/continuity-operations.mjs` | `cc295e3bf9fe1c0c4ae7e0de172d0d22e8d9b3c5` |
+| `src/nexo/core/continuity-contract.mjs` | `6ea25fa828ca7ceb9c82984e2a7e768888b2cd8a` |
+| `src/nexo/core/continuity-store.mjs` | `4a32531175ca42ea2bc34513d7be0fce640abd8c` |
+
+No es un cierre transitivo de dependencias. Para evitar una afirmación de equivalencia global, también se contaron, sin abrir su contenido, los blobs en cuatro directorios:
+
+| Directorio | Iguales | Diferentes | Total por snapshot |
+|---|---:|---:|---:|
+| `src/nexo/` | 38 | 1 | 39 |
+| `scripts/` | 15 | 1 | 16 |
+| `tests/nexo/` | 54 | 3 | 57 |
+| `.github/workflows/` | 29 | 0 | 29 |
+
+Los cinco objetos diferentes agregados en los tres primeros directorios impiden afirmar identidad global de producto o de ejecución. No se investigaron sus detalles aquí; no se afirma que afecten específicamente esta prueba. Tampoco compararon otros directorios ajenos ni el entorno de ejecución. El resultado global de CI anterior sigue ligado a su SHA exacto.
+
+**Decisión de continuidad documental:** conservar el caso de preview como evidencia funcional histórica más reciente de la versión del archivo (la evidencia del 23-oct conserva su alcance original). No regenerar fixtures, reescribir casos, cambiar el límite de recursos ni volver a solicitar la investigación histórica sin un cambio o fallo concreto. D14/D16 no pasan a PASS: falta evidencia del SHA final de producto y de la aplicabilidad de su entorno. Una revisión integral no está justificada sólo por el nombre distinto del blob. Si aparece un SHA candidato y autorización para validación funcional, Codex podrá reutilizar la evidencia en vez de rehacer este inventario; ninguna tarea nueva fue iniciada.
+
+**Estados sin promoción:** M0 INCOMPLETE, authorization NOT_EVALUATED, protected effects STOP, UNKNOWN-STOP, TH-01 B ratificada/viabilidad UNKNOWN; se mantienen CJ3-T8 PAUSED/NOT-RUN y las demás condiciones del handoff. Sin cambios en código, pruebas, workflows, gates, STATUS, main, ramas históricas/lab ni dispositivo.

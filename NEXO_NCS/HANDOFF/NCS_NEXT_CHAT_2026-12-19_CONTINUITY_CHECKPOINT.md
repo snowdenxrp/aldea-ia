@@ -558,3 +558,10 @@ Se añadió una delta al documento existente `NEXO_NCS/BUILD/NCS_M0_ACCEPTANCE_C
 ## 21. Aplicabilidad histórica D14/D16 por blob (2026-12-28)
 
 Se completó §7 del documento existente `NEXO_NCS/BUILD/NCS_M0_ACCEPTANCE_CRITERIA_EVIDENCE_STATUS_2026-10-25.md` sobre base `2f799891fd9e4daff0cc40186dc398c311fcaaed`. Cruce de 13 rutas asociadas a recursos y 3 workflows contra SHA histórico `cdbdef0d8046a95567851eeebb2e41e054112c79`, cuatro ramas por árbol completo: auditoría/B2/contextual 6/13 iguales, P01-G/RAW 7/13 iguales; 0/3 workflows coincidentes en cada rama. Seis fuentes comunes idénticas; no inferir comportamiento ni transferir PASS por blob, revisar diferencias únicamente cuando exista SHA candidato y autorización correspondiente. Codex está disponible según propietario y se reservará para trabajo concreto sin repetir inventarios; esta tarea fue verificación de metadatos con GitHub, sin iniciar Codex, CI o ensayos. Mantener §20, CJ3-T8 PAUSED/NOT-RUN, lab separado, M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP.
+
+
+---
+
+## 22. D14 — delta de prueba funcional de preview (2026-12-28)
+
+§8 de `NEXO_NCS/BUILD/NCS_M0_ACCEPTANCE_CRITERIA_EVIDENCE_STATUS_2026-10-25.md` añade evidencia concreta, sobre base `714037c13819a62a5b3d8fe7e1fb468fb7bb27c0`: entre blobs históricos y actuales de mission-request-preview.test.mjs sólo se sustituye una línea de importación del soporte, todos los casos/aserciones textuales se conservan. Verificado recibo posterior ya registrado (run 47736651085 / SHA `ac01c1f31ac663a8f35b4cffbd6bf0f4afeba056` / job 146358144890 / Run tests success) y presencia directa de esa prueba en la suite configurada. Cotejo de 12/12 blobs específicos iguales; comparación de directorios muestra 5 objetos diferentes fuera de esos 12, por lo que no se transfiere PASS global ni al SHA final. No repetir 4 MiB/fixtures/recibos sin delta, no ejecutar pruebas suspendidas, no abrir tarea Codex sin necesidad y autorización correspondiente. D14/D16 pendientes de versión/entorno final; M0 INCOMPLETE, authorization NOT_EVALUATED, protected effects STOP, UNKNOWN-STOP.
