@@ -1,0 +1,786 @@
+{
+  "repository": "snowdenxrp/aldea-ia",
+  "branch": "ncs-m0-rc3-2026-12-29",
+  "sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+  "tree": "864294fac0ffee2cbf3b4520c80fd634b559670f",
+  "scope": "Direct invocation of tests/nexo/*.test.mjs. File count only. D16 BLOCKED.",
+  "baseline": {
+    "run": 52464974847,
+    "job": 162302658101,
+    "npm_test_commands": 91,
+    "tests_nexo": [
+      "tests/nexo/core-contracts.test.mjs",
+      "tests/nexo/orchestrator.test.mjs",
+      "tests/nexo/effect-adapter.test.mjs",
+      "tests/nexo/effect-intent-persistence.test.mjs",
+      "tests/nexo/chronicle-store.test.mjs",
+      "tests/nexo/root-bootstrap-protocol.test.mjs",
+      "tests/nexo/chronicle-runtime.test.mjs",
+      "tests/nexo/runtime.test.mjs",
+      "tests/nexo/runtime-concurrency.test.mjs",
+      "tests/nexo/simulation-adapter.test.mjs",
+      "tests/nexo/restart-reconstruction.test.mjs",
+      "tests/nexo/simulation-restart-persistence.test.mjs",
+      "tests/nexo/repair-session.test.mjs",
+      "tests/nexo/repair-owner-lifecycle.test.mjs",
+      "tests/nexo/m0-effect-exclusion.test.mjs",
+      "tests/nexo/m0-import-graph-guard.test.mjs",
+      "tests/nexo/protected-transition.test.mjs",
+      "tests/nexo/repair-settlement-crash-cuts.test.mjs",
+      "tests/nexo/entrypoint.test.mjs",
+      "tests/nexo/p01g-continuity-no-bypass-guard.test.mjs",
+      "tests/nexo/continuity-store-public-facade-runtime.test.mjs",
+      "tests/nexo/continuity-test-support-fixture-conflict.test.mjs",
+      "tests/nexo/continuity-bootstrap-positive-cli.test.mjs",
+      "tests/nexo/continuity-store.test.mjs",
+      "tests/nexo/continuity-migration.test.mjs",
+      "tests/nexo/continuity-bootstrap-launcher.test.mjs",
+      "tests/nexo/continuity-contract.test.mjs",
+      "tests/nexo/conditional-commit-persist-state.test.mjs",
+      "tests/nexo/mission-request-preview.test.mjs",
+      "tests/nexo/mission-admission-options-input-guard.test.mjs",
+      "tests/nexo/chronicle-observation-input-guard.test.mjs",
+      "tests/nexo/persisted-repair-observation-input-guard.test.mjs",
+      "tests/nexo/chronicle-effect-input-guard.test.mjs",
+      "tests/nexo/chronicle-session-input-guard.test.mjs",
+      "tests/nexo/mission-draft-preview-input-guard.test.mjs",
+      "tests/nexo/mission-admission-wrapper-input-guard.test.mjs",
+      "tests/nexo/continuity-service-options-input-guard.test.mjs",
+      "tests/nexo/open-loops-query.test.mjs",
+      "tests/nexo/mission-preview-input-resource-limit.test.mjs",
+      "tests/nexo/repair-mission-verification.test.mjs",
+      "tests/nexo/temporary-cleanup-bounds.test.mjs",
+      "tests/nexo/incremental-json-size.test.mjs"
+    ],
+    "source": "RC3_RECEIPT.json"
+  },
+  "additional_tests": [
+    {
+      "test": "tests/nexo/assistants-runtime-cli.test.mjs",
+      "blob": "62a62d2cc8aca9041a02da52415de3388cb4f17e",
+      "run": 52466182352,
+      "job": 162306653822,
+      "step": 10,
+      "ci": "failure",
+      "local_exit": 1,
+      "log_marker": "SyntaxError: Unexpected end of JSON input"
+    },
+    {
+      "test": "tests/nexo/final-semantic-validator.test.mjs",
+      "blob": "b7b2e5626d20c192a57e42e7ce7aa2c84914054e",
+      "run": 52531638065,
+      "job": 162526339037,
+      "step": 4,
+      "ci": "success",
+      "local_exit": 0,
+      "log_marker": "NEXO STEP 4 final semantic validator contract tests: PASS"
+    },
+    {
+      "test": "tests/nexo/observation-equivalence.test.mjs",
+      "blob": "a1a52245b656f43972e58a9d03f5a11b421a1e8c",
+      "run": 52531889188,
+      "job": 162527201572,
+      "step": 5,
+      "ci": "success",
+      "local_exit": 0,
+      "log_marker": "NEXO M0 observation-equivalence contract tests: PASS"
+    },
+    {
+      "test": "tests/nexo/observation.test.mjs",
+      "blob": "55925795ba08aeb8b0d3380e2d21ccc952ef9bbd",
+      "run": 52531889188,
+      "job": 162527201572,
+      "step": 4,
+      "ci": "success",
+      "local_exit": 0,
+      "log_marker": "NEXO STEP 7 observation contract tests: PASS"
+    },
+    {
+      "test": "tests/nexo/outcome-classifier.test.mjs",
+      "blob": "140311decb0ac6467d8de523d49ec497837d996e",
+      "run": 52531889188,
+      "job": 162527201572,
+      "step": 6,
+      "ci": "success",
+      "local_exit": 0,
+      "log_marker": "NEXO STEP 5 outcome classifier contract tests: PASS"
+    },
+    {
+      "test": "tests/nexo/policy-context-resolver.test.mjs",
+      "blob": "a19e8529b27f3d98c42b390301c89631428c660c",
+      "run": 52531930228,
+      "job": 162527338295,
+      "step": 4,
+      "ci": "success",
+      "local_exit": 0,
+      "log_marker": "NEXO STEP 7 policyContext resolver contract tests: PASS"
+    },
+    {
+      "test": "tests/nexo/reconciliation.test.mjs",
+      "blob": "816f9a23a3819340fc5d64d41bde094de0e0166b",
+      "run": 52531889188,
+      "job": 162527201572,
+      "step": 9,
+      "ci": "success",
+      "local_exit": 0,
+      "log_marker": "NEXO STEP 6 reconciliation contract tests: PASS (fail-closed authority boundary)"
+    },
+    {
+      "test": "tests/nexo/step-7-negative-resource-equivalence.test.mjs",
+      "blob": "88652c2a1e7b0e55f4c08241d97df98858cc2be5",
+      "run": 52531797900,
+      "job": 162526882132,
+      "step": 4,
+      "ci": "success",
+      "local_exit": 0,
+      "log_marker": "NEXO STEP 7 negative-resource equivalence tests: PASS"
+    },
+    {
+      "test": "tests/nexo/step-7-negative-resource-handoff.test.mjs",
+      "blob": "f5a8f0fd63abc9622ade9e4c514a90be990ddf53",
+      "run": 52531837480,
+      "job": 162527018867,
+      "step": 4,
+      "ci": "success",
+      "local_exit": 0,
+      "log_marker": "NEXO STEP 7 negative-resource handoff tests: PASS"
+    },
+    {
+      "test": "tests/nexo/step-7-provenance.test.mjs",
+      "blob": "0538b6c03b260cf492544a5986bace9959c07eec",
+      "run": 52531977454,
+      "job": 162527497209,
+      "step": 4,
+      "ci": "success",
+      "local_exit": 0,
+      "log_marker": "NEXO STEP 7 semantic provenance tests: PASS"
+    }
+  ],
+  "ci_node": "22.24.0",
+  "local_node": "24.24.0",
+  "local_linux_x86_64": "Temporary partial copy, 248 files. Local diagnostic data below is not CI.",
+  "runs": [
+    {
+      "id": 52466182352,
+      "run_number": 385,
+      "run_attempt": 1,
+      "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52466182352",
+      "name": "Nexo M0 — repair settlement crash cuts",
+      "path": ".github/workflows/nexo-m0-repair-crash-cuts.yml",
+      "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+      "head_branch": "ncs-m0-rc3-2026-12-29",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "failure",
+      "job": {
+        "id": 162306653822,
+        "name": "repair-crash-cuts",
+        "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52466182352/job/162306653822",
+        "started_at": "2026-12-29T06:40:00Z",
+        "completed_at": "2026-12-29T06:40:10Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "number": 1,
+            "conclusion": "success"
+          },
+          {
+            "name": "Checkout",
+            "number": 2,
+            "conclusion": "success"
+          },
+          {
+            "name": "Node.js",
+            "number": 3,
+            "conclusion": "success"
+          },
+          {
+            "name": "Install dependencies",
+            "number": 4,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run repair settlement crash-cut regression",
+            "number": 5,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run Nexo continuity owner migration regression",
+            "number": 6,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run owner-backed repair lifecycle integration regression",
+            "number": 7,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run canonical owner-backed repair session regression",
+            "number": 8,
+            "conclusion": "success"
+          },
+          {
+            "name": "Check runtime bridge and opt-in assistant entrypoint syntax",
+            "number": 9,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run isolated assistants runtime CLI regression",
+            "number": 10,
+            "conclusion": "failure"
+          },
+          {
+            "name": "Run persisted repair mission goal verification regression",
+            "number": 11,
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Node.js",
+            "number": 21,
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Checkout",
+            "number": 22,
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "number": 23,
+            "conclusion": "success"
+          }
+        ]
+      },
+      "workflow_blob": "004d848ad4b814c88d64f42ca1a56aeeb02a9400",
+      "log_extract": [
+        "2026-12-29T06:40:03.4833336Z e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "2026-12-29T06:40:04.1194962Z node: v22.24.0",
+        "2026-12-29T06:40:05.3400279Z ##[group]Run node tests/nexo/repair-settlement-crash-cuts.test.mjs",
+        "2026-12-29T06:40:05.6394225Z ##[group]Run node tests/nexo/continuity-migration.test.mjs",
+        "2026-12-29T06:40:06.0207896Z ##[group]Run node tests/nexo/repair-owner-lifecycle.test.mjs",
+        "2026-12-29T06:40:06.3346986Z ##[group]Run node tests/nexo/repair-session.test.mjs",
+        "2026-12-29T06:40:06.5676421Z ##[group]Run node tests/nexo/assistants-runtime-cli.test.mjs",
+        "2026-12-29T06:40:06.6665727Z SyntaxError: Unexpected end of JSON input",
+        "2026-12-29T06:40:06.6667059Z     at runIsolated (file:///home/runner/work/aldea-ia/aldea-ia/tests/nexo/assistants-runtime-cli.test.mjs:56:25)",
+        "2026-12-29T06:40:06.6724723Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "id": 52531638065,
+      "run_number": 1022,
+      "run_attempt": 1,
+      "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52531638065",
+      "name": "Nexo — STEP 4 semantic validation",
+      "path": ".github/workflows/nexo-step-4-semantic-validation.yml",
+      "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+      "head_branch": "ncs-m0-rc3-2026-12-29",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "job": {
+        "id": 162526339037,
+        "name": "semantic-validation",
+        "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52531638065/job/162526339037",
+        "started_at": "2026-12-29T13:33:29Z",
+        "completed_at": "2026-12-29T13:33:38Z",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "number": 1,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run node tests/nexo/final-semantic-validator.test.mjs",
+            "number": 4,
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "number": 7,
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "number": 8,
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "number": 9,
+            "conclusion": "success"
+          }
+        ]
+      },
+      "workflow_blob": "855084918e2ed7f71ca1ff46b8dd107cf5fb65f3",
+      "log_extract": [
+        "2026-12-29T13:33:32.4035755Z e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "2026-12-29T13:33:35.3818716Z node: v22.24.0",
+        "2026-12-29T13:33:35.3967621Z ##[group]Run node tests/nexo/final-semantic-validator.test.mjs",
+        "2026-12-29T13:33:35.4851260Z NEXO STEP 4 final semantic validator contract tests: PASS"
+      ]
+    },
+    {
+      "id": 52531797900,
+      "run_number": 3,
+      "run_attempt": 1,
+      "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52531797900",
+      "name": "Nexo — STEP 7 negative-resource equivalence",
+      "path": ".github/workflows/nexo-step-7-negative-resource-equivalence.yml",
+      "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+      "head_branch": "ncs-m0-rc3-2026-12-29",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "job": {
+        "id": 162526882132,
+        "name": "negative-resource-equivalence",
+        "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52531797900/job/162526882132",
+        "started_at": "2026-12-29T13:34:23Z",
+        "completed_at": "2026-12-29T13:34:28Z",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "number": 1,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run node tests/nexo/step-7-negative-resource-equivalence.test.mjs",
+            "number": 4,
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "number": 7,
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "number": 8,
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "number": 9,
+            "conclusion": "success"
+          }
+        ]
+      },
+      "workflow_blob": "d7851c82693201fb7708b47f266b6f2bfc6c4d8a",
+      "log_extract": [
+        "2026-12-29T13:34:25.9882614Z e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "2026-12-29T13:34:26.5654240Z node: v22.24.0",
+        "2026-12-29T13:34:26.5785926Z ##[group]Run node tests/nexo/step-7-negative-resource-equivalence.test.mjs",
+        "2026-12-29T13:34:26.6197260Z NEXO STEP 7 negative-resource equivalence tests: PASS"
+      ]
+    },
+    {
+      "id": 52531837480,
+      "run_number": 2,
+      "run_attempt": 1,
+      "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52531837480",
+      "name": "nexo-step-7-negative-resource-handoff",
+      "path": ".github/workflows/nexo-step-7-negative-resource-handoff.yml",
+      "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+      "head_branch": "ncs-m0-rc3-2026-12-29",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "job": {
+        "id": 162527018867,
+        "name": "negative-resource-handoff",
+        "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52531837480/job/162527018867",
+        "started_at": "2026-12-29T13:34:36Z",
+        "completed_at": "2026-12-29T13:34:43Z",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "number": 1,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run node tests/nexo/step-7-negative-resource-handoff.test.mjs",
+            "number": 4,
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "number": 7,
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "number": 8,
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "number": 9,
+            "conclusion": "success"
+          }
+        ]
+      },
+      "workflow_blob": "8cec5f5ba5ab9b3f4caacd3105a32258aebd3e83",
+      "log_extract": [
+        "2026-12-29T13:34:39.8226894Z e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "2026-12-29T13:34:40.4289323Z node: v22.24.0",
+        "2026-12-29T13:34:40.4781489Z ##[group]Run node tests/nexo/step-7-negative-resource-handoff.test.mjs",
+        "2026-12-29T13:34:40.5611439Z NEXO STEP 7 negative-resource handoff tests: PASS"
+      ]
+    },
+    {
+      "id": 52531889188,
+      "run_number": 129,
+      "run_attempt": 1,
+      "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52531889188",
+      "name": "Nexo — M0 non-authority core contracts",
+      "path": ".github/workflows/nexo-step-7-observation-contract.yml",
+      "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+      "head_branch": "ncs-m0-rc3-2026-12-29",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "job": {
+        "id": 162527201572,
+        "name": "observation-contract",
+        "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52531889188/job/162527201572",
+        "started_at": "2026-12-29T13:34:55Z",
+        "completed_at": "2026-12-29T13:35:09Z",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "number": 1,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run node tests/nexo/observation.test.mjs",
+            "number": 4,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run node tests/nexo/observation-equivalence.test.mjs",
+            "number": 5,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run node tests/nexo/outcome-classifier.test.mjs",
+            "number": 6,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run node tests/nexo/core-contracts.test.mjs",
+            "number": 7,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run node tests/nexo/protected-transition.test.mjs",
+            "number": 8,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run node tests/nexo/reconciliation.test.mjs",
+            "number": 9,
+            "conclusion": "success"
+          },
+          {
+            "name": "Legacy simulation planner regression guard (non-authoritative)",
+            "number": 10,
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "number": 19,
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "number": 21,
+            "conclusion": "success"
+          }
+        ]
+      },
+      "workflow_blob": "e22b51cf977d464d04f5c3d43bcddfa8d2cacafd",
+      "log_extract": [
+        "2026-12-29T13:34:58.2656979Z e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "2026-12-29T13:34:58.7822389Z node: v22.24.0",
+        "2026-12-29T13:34:58.8214763Z ##[group]Run node tests/nexo/observation.test.mjs",
+        "2026-12-29T13:34:58.8965712Z NEXO STEP 7 observation contract tests: PASS",
+        "2026-12-29T13:34:58.9104886Z ##[group]Run node tests/nexo/observation-equivalence.test.mjs",
+        "2026-12-29T13:34:58.9459184Z NEXO M0 observation-equivalence contract tests: PASS",
+        "2026-12-29T13:34:58.9556393Z ##[group]Run node tests/nexo/outcome-classifier.test.mjs",
+        "2026-12-29T13:34:58.9926706Z NEXO STEP 5 outcome classifier contract tests: PASS",
+        "2026-12-29T13:34:59.0023138Z ##[group]Run node tests/nexo/core-contracts.test.mjs",
+        "2026-12-29T13:34:59.0426859Z NEXO CORE isolation contract tests: PASS",
+        "2026-12-29T13:34:59.4350169Z ##[group]Run node tests/nexo/protected-transition.test.mjs",
+        "2026-12-29T13:34:59.4889861Z NEXO STEP 7 missing-authority-gate fail-closed probe: PASS",
+        "2026-12-29T13:34:59.5102865Z ##[group]Run node tests/nexo/reconciliation.test.mjs",
+        "2026-12-29T13:34:59.5466736Z NEXO STEP 6 reconciliation contract tests: PASS (fail-closed authority boundary)",
+        "2026-12-29T13:34:59.5563518Z ##[group]Run node tests/nexo/orchestrator.test.mjs"
+      ]
+    },
+    {
+      "id": 52531930228,
+      "run_number": 7,
+      "run_attempt": 1,
+      "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52531930228",
+      "name": "Nexo — STEP 7 policyContext resolver",
+      "path": ".github/workflows/nexo-step-7-policy-context-resolver.yml",
+      "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+      "head_branch": "ncs-m0-rc3-2026-12-29",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "job": {
+        "id": 162527338295,
+        "name": "resolver",
+        "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52531930228/job/162527338295",
+        "started_at": "2026-12-29T13:35:24Z",
+        "completed_at": "2026-12-29T13:35:36Z",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "number": 1,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run node tests/nexo/policy-context-resolver.test.mjs",
+            "number": 4,
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "number": 7,
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "number": 8,
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "number": 9,
+            "conclusion": "success"
+          }
+        ]
+      },
+      "workflow_blob": "874e425c259a9343194357b62f5adbc43065248e",
+      "log_extract": [
+        "2026-12-29T13:35:28.7509146Z e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "2026-12-29T13:35:32.8870917Z node: v22.24.0",
+        "2026-12-29T13:35:32.8972349Z ##[group]Run node tests/nexo/policy-context-resolver.test.mjs",
+        "2026-12-29T13:35:33.4057948Z NEXO STEP 7 policyContext resolver contract tests: PASS"
+      ]
+    },
+    {
+      "id": 52531977454,
+      "run_number": 2,
+      "run_attempt": 1,
+      "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52531977454",
+      "name": "Nexo — STEP 7 semantic provenance",
+      "path": ".github/workflows/nexo-step-7-semantic-provenance.yml",
+      "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+      "head_branch": "ncs-m0-rc3-2026-12-29",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "job": {
+        "id": 162527497209,
+        "name": "semantic-provenance",
+        "head_sha": "e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52531977454/job/162527497209",
+        "started_at": "2026-12-29T13:35:24Z",
+        "completed_at": "2026-12-29T13:35:29Z",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "number": 1,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "conclusion": "success"
+          },
+          {
+            "name": "Run node tests/nexo/step-7-provenance.test.mjs",
+            "number": 4,
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "number": 7,
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "number": 8,
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "number": 9,
+            "conclusion": "success"
+          }
+        ]
+      },
+      "workflow_blob": "2802576ac9f4c9ffa10227a6db535fa08c56b1db",
+      "log_extract": [
+        "2026-12-29T13:35:26.7930102Z e9c68b92e8b2ccee6d52cea7b7759058e827638a",
+        "2026-12-29T13:35:27.2384138Z node: v22.24.0",
+        "2026-12-29T13:35:27.2514151Z ##[group]Run node tests/nexo/step-7-provenance.test.mjs",
+        "2026-12-29T13:35:27.2874380Z NEXO STEP 7 semantic provenance tests: PASS"
+      ]
+    }
+  ],
+  "diagnostic": [
+    {
+      "repair": false,
+      "mode": "set",
+      "exit": 1,
+      "stdoutBytes": 0,
+      "rejection": "Error: NEXO_LUMINA_MEMORY_PATH is prohibited while Lúmina memory persistence is disabled.",
+      "revision": 0
+    },
+    {
+      "repair": false,
+      "mode": "empty",
+      "exit": 1,
+      "stdoutBytes": 0,
+      "rejection": "Error: NEXO_LUMINA_MEMORY_PATH is prohibited while Lúmina memory persistence is disabled.",
+      "revision": 0
+    },
+    {
+      "repair": false,
+      "mode": "unset",
+      "exit": 1,
+      "stdoutBytes": 4931,
+      "rejection": null,
+      "revision": 1,
+      "report": "error"
+    },
+    {
+      "repair": true,
+      "mode": "set",
+      "exit": 1,
+      "stdoutBytes": 0,
+      "rejection": "Error: NEXO_LUMINA_MEMORY_PATH is prohibited while Lúmina memory persistence is disabled.",
+      "revision": 0
+    },
+    {
+      "repair": true,
+      "mode": "empty",
+      "exit": 1,
+      "stdoutBytes": 0,
+      "rejection": "Error: NEXO_LUMINA_MEMORY_PATH is prohibited while Lúmina memory persistence is disabled.",
+      "revision": 0
+    },
+    {
+      "repair": true,
+      "mode": "unset",
+      "exit": 1,
+      "stdoutBytes": 4931,
+      "rejection": null,
+      "revision": 1,
+      "report": "error"
+    }
+  ],
+  "proposal_only": {
+    "applied_to_rc3": false,
+    "ci_verified": false,
+    "local_run": [
+      "repair-settlement-crash-cuts=0",
+      "continuity-migration=0",
+      "repair-owner-lifecycle=0",
+      "repair-session=0",
+      "syntax=0",
+      "assistants-runtime-cli=0",
+      "repair-mission-verification=0",
+      "Isolated assistants CLI passed { repair: false, override: 'absent' }",
+      "Isolated assistants CLI passed { repair: false, override: 'empty' }",
+      "Isolated assistants CLI passed { repair: false, override: 'path' }",
+      "Isolated assistants CLI passed { repair: true, override: 'absent' }",
+      "Isolated assistants CLI passed { repair: true, override: 'empty' }",
+      "Isolated assistants CLI passed { repair: true, override: 'path' }"
+    ]
+  }
+}
