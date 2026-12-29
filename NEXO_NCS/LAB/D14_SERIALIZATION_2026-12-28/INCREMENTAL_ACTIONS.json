@@ -1,0 +1,195 @@
+{
+  "runs": [
+    {
+      "id": 52460070971,
+      "name": "Nexo — STEP 4 semantic validation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52460070971",
+      "sha": "6f6a1f6bc1a95895e8baf9b21377b9f0db0517e8",
+      "attempt": 1,
+      "jobs": [
+        {
+          "name": "semantic-validation",
+          "id": 162286565016,
+          "result": "success",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Run actions/checkout@v4",
+              "success"
+            ],
+            [
+              "Run actions/setup-node@v4",
+              "success"
+            ],
+            [
+              "Run node tests/nexo/final-semantic-validator.test.mjs",
+              "success"
+            ],
+            [
+              "Post Run actions/setup-node@v4",
+              "success"
+            ],
+            [
+              "Post Run actions/checkout@v4",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 52460070942,
+      "name": "Nexo — STEP 5 outcome classification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52460070942",
+      "sha": "6f6a1f6bc1a95895e8baf9b21377b9f0db0517e8",
+      "attempt": 1,
+      "jobs": [
+        {
+          "name": "outcome-classification",
+          "id": 162286564353,
+          "result": "success",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Run actions/checkout@v4",
+              "success"
+            ],
+            [
+              "Run actions/setup-node@v4",
+              "success"
+            ],
+            [
+              "Run node tests/nexo/outcome-classifier.test.mjs",
+              "success"
+            ],
+            [
+              "Run node tests/nexo/restart-reconstruction.test.mjs",
+              "success"
+            ],
+            [
+              "Run node tests/nexo/protected-transition.test.mjs",
+              "success"
+            ],
+            [
+              "Post Run actions/setup-node@v4",
+              "success"
+            ],
+            [
+              "Post Run actions/checkout@v4",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 52460070926,
+      "name": "Nexo — bounded mission admission and restart continuity",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52460070926",
+      "sha": "6f6a1f6bc1a95895e8baf9b21377b9f0db0517e8",
+      "attempt": 1,
+      "jobs": [
+        {
+          "name": "mission-admission-continuity",
+          "id": 162286564195,
+          "result": "failure",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Run actions/checkout@v4",
+              "success"
+            ],
+            [
+              "Run actions/setup-node@v4",
+              "success"
+            ],
+            [
+              "Run node tests/nexo/orchestrator.test.mjs",
+              "success"
+            ],
+            [
+              "Run node tests/nexo/runtime.test.mjs",
+              "success"
+            ],
+            [
+              "Run node tests/nexo/effect-adapter.test.mjs",
+              "success"
+            ],
+            [
+              "Run node tests/nexo/restart-reconstruction.test.mjs",
+              "success"
+            ],
+            [
+              "Run node tests/nexo/simulation-restart-persistence.test.mjs",
+              "success"
+            ],
+            [
+              "Run node tests/nexo/continuity-contract.test.mjs",
+              "failure"
+            ],
+            [
+              "Run node tests/nexo/continuity-store.test.mjs",
+              "skipped"
+            ],
+            [
+              "Run node tests/nexo/continuity-migration.test.mjs",
+              "skipped"
+            ],
+            [
+              "Run node tests/nexo/chronicle-store.test.mjs",
+              "skipped"
+            ],
+            [
+              "Run node tests/nexo/chronicle-runtime.test.mjs",
+              "skipped"
+            ],
+            [
+              "Post Run actions/setup-node@v4",
+              "skipped"
+            ],
+            [
+              "Post Run actions/checkout@v4",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "failureLogExtract": [
+    "2026-12-29T05:54:46.6310547Z AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "2026-12-29T05:54:46.6311322Z 1 !== 2",
+    "2026-12-29T05:54:46.6311896Z     at file:///home/runner/work/aldea-ia/aldea-ia/tests/nexo/continuity-contract.test.mjs:1423:12 {",
+    "2026-12-29T05:54:46.6313156Z   actual: 1,",
+    "2026-12-29T05:54:46.6313568Z   expected: 2,",
+    "2026-12-29T05:54:46.6315237Z Node.js v22.24.0",
+    "2026-12-29T05:54:46.6354785Z ##[error]Process completed with exit code 1."
+  ]
+}
