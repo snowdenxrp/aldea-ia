@@ -1,0 +1,49 @@
+# NCS M0 — D14 / evidencia de serialización sintética
+
+Fecha: 2026-12-28. **Resultado de tarea funcional acotada: 6/6 PASS.** No declara M0 completo ni D14 global cerrado.
+
+## Alcance y autorización
+
+El propietario autorizó específicamente verificar el checkpoint y SHA candidato, crear una rama aislada, crear y ejecutar pruebas sintéticas y publicar/confirmar el resultado. Esta prueba sólo ejerce las funciones de medición y validación de tamaño serializado de datos sintéticos en memoria. No utiliza una instancia de Nexo, adapters, stores reales, inicialización operacional, locks, red, dispositivo, efectos, pruebas suspendidas ni servicios externos. No cambia código Core, configuración, perfiles, tests preexistentes, package, gates, STATUS, workflows ni main.
+
+El SHA de partida es el checkpoint documental remoto `593af0a3bd38be943107dd2886583520516dc110`, rama `ncs-m0-claude-adversarial-audit-2026-12-28` (árbol `d838eb9df1b9cad8ae950689cc017579b9831581`, no truncado). Es **referencia de laboratorio para esta prueba**, no selección de SHA final de producto. Rama aislada: `ncs-m0-d14-serialized-resource-limit-lab-2026-12-28`, verificada al crearla desde ese SHA. Perfil aprobado: `NEXO_NCS/DECISIONS/NCS_M0_RESOURCE_BUDGET_PROFILE_ACCEPTED_2026-10-22.md`, blob `4c1adaafda91ccf1e9b760d528b6c121c490e19e`.
+
+## Custodia de los bytes
+
+| Artefacto | Git blob | SHA-256 |
+|---|---|---|
+| `src/nexo/core/resource-limits.mjs` (copia local exacta del checkpoint, sin edición) | `98355d5dc8298695233495d4bab2264b3eeba7b3` | `16cef2c22c4d996ac21e2e75b3eddb256b2e0159f1e85589e720cf0ebc0b5a4e` |
+| `serialization-boundaries.test.mjs` (único nuevo archivo de prueba en laboratorio) | `dab527bcaf8a18ff74334ace4f7b7a46daf4e56b` | `0512013cb1fc06c6c195f40fbbfb99d7e0fc51bd0e93ca9f5e6d911f735a25cb` |
+| `execution.txt` (salida original, sin edición) | `2d88e816502442fe477e15fd1f851636fb4d8fe2` | `abdb15af294978b8682021e5a7916f0303827ff5e7a066a46b74038732a2a0fe` |
+
+La prueba se ejecutó directamente en un directorio temporal del entorno de trabajo disponible con exactamente la copia del módulo de origen y el archivo de prueba anterior, no mediante checkout íntegro de un commit y no mediante CI. Los hashes de ambos archivos se comprobaron antes de la ejecución. El test se publicó después como commit `399da4c76582bec93fea40cc62d12161dbaf2445`; el árbol remoto confirma el mismo blob de prueba y el módulo fuente intacto. No afirmar que se ejecutó un commit que todavía no existía.
+
+## Método y resultado
+
+Entorno observado: Linux x86_64, Node.js v24.24.0; proceso de prueba con límite de heap configurado de 512 MiB, timeout 120 s y concurrencia de test 1. Una ejecución; exit code 0. Comando desde la raíz de la copia aislada (no se necesita paquete externo):
+
+```sh
+timeout 120s node --max-old-space-size=512 --test --test-concurrency=1 NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/serialization-boundaries.test.mjs
+```
+
+Oráculo de tamaño: codificación UTF-8 mediante TextEncoder de JSON formateado y terminador de línea, comparada con el helper de medición. Fixtures con cadenas Unicode sintéticas distribuidas entre registros; sin carga de archivo real ni contenido de usuario. Los registros son objetos sintéticos del contrato **del helper**, no se presentan como documentos semánticamente válidos de Continuity/Chronicle para el runtime.
+
+| Helper de presupuesto | Límite ratificado (bytes) | Tamaño medido | Resultado esperado y observado | Estado |
+|---|---:|---:|---|---|
+| Continuity | 16777216 | 16777215 | Aceptado | PASS |
+| Continuity | 16777216 | 16777216 | Aceptado | PASS |
+| Continuity | 16777216 | 16777217 | Rechazado por límite | PASS |
+| Chronicle | 33554432 | 33554431 | Aceptado | PASS |
+| Chronicle | 33554432 | 33554432 | Aceptado | PASS |
+| Chronicle | 33554432 | 33554433 | Rechazado por límite | PASS |
+
+Se comprobaron los códigos de rechazo esperados en los dos excesos y que el tamaño serializado del fixture no cambió. 6 tests, 6 pass, 0 fail, 0 skip, 0 cancelled. El runner informó 2474.76179 ms como duración, **no** una medición reproducible de rendimiento, memoria residente ni presupuesto agregado.
+
+## Lectura estricta
+
+- **Brecha puntual resuelta para los helpers y los bytes ejecutados:** igualdad exacta en los topes 16/32 MiB y su inmediato entorno funcional. Evidencia nueva, no sólo documental.
+- **No queda acreditado:** validación semántica de documentos, lectura real, preservación de archivos/revisiones frente a rechazo, persistencia, concurrencia, recuperación, aplicación a todos los entrypoints, límite total de memoria/disco, el runtime de TH-01 B, CI completo ni el eventual SHA final del producto. No se altera ningún estado técnico fuera de esta tarea.
+- Los 10/10 topes de la decisión y sus precedentes siguen inventariados en el documento de aceptación §9. No repetir este test sin cambio pertinente de fuente, contrato, artefacto o entorno. Para aceptación final, aplicar evidencias a la versión candidata real según el criterio D14/D16.
+- Se usó ejecución directa del entorno de trabajo; no se abrió tarea remota de Codex Tasks porque esa interfaz no estuvo disponible. No se requirió una compra ni servicio nuevo.
+
+**Estado conservado:** D14 cobertura parcial con evidencia incremental; D16 pendiente para SHA final. M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP; TH-01 B viabilidad UNKNOWN. CJ3-T8 PAUSED/NOT-RUN. No mover main ni ramas de producto por esta evidencia.

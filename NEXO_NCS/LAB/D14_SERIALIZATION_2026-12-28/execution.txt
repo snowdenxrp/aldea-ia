@@ -1,0 +1,20 @@
+D14_RESULT collection=Continuity limit=16777216 measured=16777215 expected=accepted result=PASS
+D14_RESULT collection=Continuity limit=16777216 measured=16777216 expected=accepted result=PASS
+D14_RESULT collection=Continuity limit=16777216 measured=16777217 expected=rejected result=PASS
+D14_RESULT collection=Chronicle limit=33554432 measured=33554431 expected=accepted result=PASS
+D14_RESULT collection=Chronicle limit=33554432 measured=33554432 expected=accepted result=PASS
+D14_RESULT collection=Chronicle limit=33554432 measured=33554433 expected=rejected result=PASS
+✔ Continuity serialization below cap (354.797602ms)
+✔ Continuity serialization exact cap (256.180278ms)
+✔ Continuity serialization above cap (293.906569ms)
+✔ Chronicle serialization below cap (475.721469ms)
+✔ Chronicle serialization exact cap (428.847304ms)
+✔ Chronicle serialization above cap (449.773082ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2474.76179
