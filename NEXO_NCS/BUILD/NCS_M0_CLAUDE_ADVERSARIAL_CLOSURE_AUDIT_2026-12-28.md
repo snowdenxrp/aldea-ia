@@ -1050,3 +1050,10 @@ Cada registro futuro (privado donde incluya detalles de dispositivo) separará: 
 **Ningún estado operativo cambia:** TH-01 B RATIFICADA; factibilidad/isolación/host UNKNOWN; M0 INCOMPLETE; P05 OPEN; B2/O4 y P07-C UNKNOWN/BLOCKING; B3 sin demostración; P08 RATIFIED/IMPLEMENTATION PENDING; P09/O7 OPEN/UNKNOWN; O8 UNKNOWN; O9 PARTIAL; E2/E3 PARTIAL; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP. No se modifica A-01/A-04/A-06/A-08, moratoria D-RB, ni gates. No se creó o ejecutó prototipo.
 
 **NO REPETIR:** §§10–14, grafo estático y candidatos de pruebas por blob actuales, investigación octubre, captura R1, ACA-1/T02/D-RB. Reabrir P0/P1 por evidencia nueva de plataforma/artefacto, imposibilidad del observador, cambio de blobs o autorización expresa. Siguiente acción única: decisión del propietario sobre autorizar la preparación aislada P0, con los límites anteriores.
+
+
+---
+
+## Recepción posterior CJ3 — recuperación de effectJournal (2026-12-28)
+
+Adjudicación independiente en `NEXO_NCS/BUILD/NCS_M0_CLAUDE_EFFECTJOURNAL_CJ3_ADJUDICATION_2026-12-28.md`; original preservado sin edición en `NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEWS/2026-12-28_CLAUDE_EFFECTJOURNAL_CJ3.md`. Delta **CJ3-RACE** (B2 del informe Claude; no B2/O4 histórico): ventana cooperativa source-confirmed, EXECUTION NOT-RUN; T8 determinista propuesto, no autorizado/ejecutado en esta recepción. Verificar el expediente nuevo antes de repetir §11. P0 R1/R2 Java en rama laboratorio sigue separado y no fue entregado aquí. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP; sin cambio de gates, STATUS ni main.
