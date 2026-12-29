@@ -1,6 +1,8 @@
 # Chronicle en Termux · ensayo para el POCO X7 Pro
 
-29 de diciembre de 2026 · **Prueba física pendiente** · [Producto 128828afad2d](https://github.com/snowdenxrp/aldea-ia/commit/128828afad2d93bd973413d0a54975f46ebe19f3) · [Paquete fijado](https://github.com/snowdenxrp/aldea-ia/commit/6d76a41fbf6cb5ad50370242ffefc7bf68110d48)
+29 de diciembre de 2026 · **Prueba física reportada: STOP** · [Producto 128828afad2d](https://github.com/snowdenxrp/aldea-ia/commit/128828afad2d93bd973413d0a54975f46ebe19f3) · [Paquete fijado](https://github.com/snowdenxrp/aldea-ia/commit/6d76a41fbf6cb5ad50370242ffefc7bf68110d48)
+
+Actualización: el propietario ejecutó el ensayo y obtuvo STOP en la fase link con EACCES. Ver [resultado físico y diagnóstico acotado](TERMUX_RESULT_2026-12-29.md) antes de repetir el ensayo o proponer la adopción.
 
 La pregunta es si el almacenamiento privado de Termux permite publicar un registro completo del propietario sin reemplazar uno existente y ejecutar el contrato original de Chronicle. El único dato pendiente para evaluar esa compatibilidad es la salida real del teléfono. El laboratorio Linux no acredita Android.
 

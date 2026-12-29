@@ -1,0 +1,1 @@
+{"schema":"CHRONICLE-R1/1","scope":"TERMUX","product":"128828afad2d93bd973413d0a54975f46ebe19f3","node":"v26.4.0","platform":"android","arch":"arm64","status":"STOP","cleanup":"OK","kit":"e8b31a576e81b723ac9975806a25783af254d59d30965abd4a8d015b98e177ad","device":"rodin","fs":"f2fs","fsMagic":"f2f52010","files":6,"failure":{"phase":"link","code":"EACCES"},"ms":87}
