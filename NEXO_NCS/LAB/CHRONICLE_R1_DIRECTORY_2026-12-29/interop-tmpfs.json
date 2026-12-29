@@ -1,0 +1,122 @@
+{
+  "scope": "LINUX_LAB_ONLY",
+  "node": "v24.24.0",
+  "kit": "ffd1af6675d1cf62e59df8302880f352ba056d0845e2c6243d7af4076f097814",
+  "blobs": {
+    "rc4": "59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a",
+    "link": "9b0f3f3b2c043e61caafd81fe860b99724141dc4",
+    "dir": "38e08728d2ff8e14282b5d7f1c1d941281d5b883"
+  },
+  "dependencies": {
+    "lock-deadline": "60f80eeb5f213fff539f5e4224a387898899d668",
+    "resource-limits": "e0aff457211a8e533f0ec102080d202b49c197a9"
+  },
+  "rows": [
+    {
+      "holder": "rc4",
+      "point": "ready",
+      "other": "dir",
+      "initialize": "blocked:NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT",
+      "append": "blocked:NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT",
+      "activeSnapshotUnchanged": true,
+      "sequential": {
+        "duplicate": "already_present",
+        "second": "committed",
+        "readBackBoth": 2
+      }
+    },
+    {
+      "holder": "link",
+      "point": "ready",
+      "other": "dir",
+      "initialize": "blocked:NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT",
+      "append": "blocked:NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT",
+      "activeSnapshotUnchanged": true,
+      "sequential": {
+        "duplicate": "already_present",
+        "second": "committed",
+        "readBackBoth": 2
+      }
+    },
+    {
+      "holder": "link",
+      "point": "staged",
+      "other": "dir",
+      "initialize": "blocked:NEXO_CHRONICLE_LOCK_STATE_UNKNOWN",
+      "append": "rejected:NEXO_CHRONICLE_LOCK_STATE_UNKNOWN",
+      "activeSnapshotUnchanged": true,
+      "sequential": {
+        "duplicate": "already_present",
+        "second": "committed",
+        "readBackBoth": 2
+      }
+    },
+    {
+      "holder": "link",
+      "point": "linked",
+      "other": "dir",
+      "initialize": "blocked:NEXO_CHRONICLE_LOCK_STATE_UNKNOWN",
+      "append": "rejected:NEXO_CHRONICLE_LOCK_STATE_UNKNOWN",
+      "activeSnapshotUnchanged": true,
+      "sequential": {
+        "duplicate": "already_present",
+        "second": "committed",
+        "readBackBoth": 2
+      }
+    },
+    {
+      "holder": "dir",
+      "point": "slot",
+      "other": "rc4",
+      "initialize": "blocked:NEXO_CHRONICLE_LOCK_STATE_UNKNOWN",
+      "append": "rejected:NEXO_CHRONICLE_LOCK_STATE_UNKNOWN",
+      "activeSnapshotUnchanged": true,
+      "sequential": {
+        "duplicate": "already_present",
+        "second": "committed",
+        "readBackBoth": 2
+      }
+    },
+    {
+      "holder": "dir",
+      "point": "ready",
+      "other": "rc4",
+      "initialize": "blocked:NEXO_CHRONICLE_LOCK_STATE_UNKNOWN",
+      "append": "rejected:NEXO_CHRONICLE_LOCK_STATE_UNKNOWN",
+      "activeSnapshotUnchanged": true,
+      "sequential": {
+        "duplicate": "already_present",
+        "second": "committed",
+        "readBackBoth": 2
+      }
+    },
+    {
+      "holder": "dir",
+      "point": "slot",
+      "other": "link",
+      "initialize": "blocked:NEXO_CHRONICLE_LOCK_STATE_UNKNOWN",
+      "append": "rejected:NEXO_CHRONICLE_LOCK_STATE_UNKNOWN",
+      "activeSnapshotUnchanged": true,
+      "sequential": {
+        "duplicate": "already_present",
+        "second": "committed",
+        "readBackBoth": 2
+      }
+    },
+    {
+      "holder": "dir",
+      "point": "ready",
+      "other": "link",
+      "initialize": "blocked:NEXO_CHRONICLE_LOCK_STATE_UNKNOWN",
+      "append": "rejected:NEXO_CHRONICLE_LOCK_STATE_UNKNOWN",
+      "activeSnapshotUnchanged": true,
+      "sequential": {
+        "duplicate": "already_present",
+        "second": "committed",
+        "readBackBoth": 2
+      }
+    }
+  ],
+  "fsMagic": "1021994",
+  "cleanup": "OK"
+}

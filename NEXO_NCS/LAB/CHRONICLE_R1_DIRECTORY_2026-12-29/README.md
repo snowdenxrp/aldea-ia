@@ -41,7 +41,7 @@ El programa comprueba el HOME privado, su propietario, la ruta de Node, Android 
 
 La [política de Android 16 en AOSP](https://android.googlesource.com/platform/system/sepolicy/+/android16-release/private/app_neverallows.te) prohíbe la operación de enlace físico de archivos a los dominios de aplicaciones clasificados como `all_untrusted_apps`. Es consistente con la observación `link EACCES`. No se ha determinado el dominio, la política efectiva o la causa exacta en ese dispositivo. No se atribuye la denegación a f2fs. La [API de archivos de Node 26.4.0](https://nodejs.org/download/release/v26.4.0/docs/api/fs.html) documenta la creación de directorios sin recursión, el error ante una ruta existente y los lectores de directorio.
 
-La escritura directa del JSON expondría un intervalo con el archivo vacío o incompleto. Un reemplazo ordinario mediante rename sobre un archivo ocupado perdería la exclusión de reemplazo. Esta variante representa la identidad entera en un solo nombre bajo una reserva exclusiva. Se propone para evaluación en el teléfono y se mantiene pendiente la decisión de producto.
+La escritura directa del JSON expondría un intervalo con el archivo vacío o incompleto. Un reemplazo ordinario mediante rename sobre un archivo ocupado perdería la exclusión de reemplazo. Esta variante representa la identidad entera en un solo nombre bajo una reserva exclusiva. El [recibo del teléfono](TERMUX_RESULT_2026-12-29.md) respalda esta variante en el entorno probado. La decisión de producto queda pendiente.
 
 | Estado observado | Respuesta |
 |---|---|
@@ -58,7 +58,7 @@ La liberación exige que la representación y el identificador correspondan al e
 
 ### Compatibilidad y límites
 
-El esquema y los bytes de Chronicle siguen la versión 1. El nombre transitorio `owner.json` cambia de tipo y requiere revisión de lectores y herramientas antes de cualquier adopción. La prueba de ida y vuelta usa versiones en secuencia, sin un bloqueo activo entre ellas. No se admite operación simultánea con versiones antiguas. Una transición futura requeriría detener escritores, comprobar el estado bajo el procedimiento autorizado y conservar cualquier residuo incierto para revisión.
+El esquema y los bytes de Chronicle siguen la versión 1. El nombre transitorio `owner.json` cambia de tipo y requiere revisión de lectores y herramientas antes de cualquier adopción. La prueba inicial de ida y vuelta usa versiones en secuencia. El [ensayo adicional de interoperabilidad](INTEROP.md) examina también el comportamiento ante bloqueos activos. No se admite operación simultánea con versiones antiguas. Una transición futura requeriría detener escritores, comprobar el estado bajo el procedimiento autorizado y conservar cualquier residuo incierto para revisión.
 
 Se presupone un padre privado de confianza y escritores cooperativos. Siguen fuera de la demostración la sustitución de rutas por terceros, un proceso hostil del mismo UID, la durabilidad frente a pérdida de energía, el retroceso del historial y la exclusión de un titular desplazado en el punto de escritura. Un cierre abrupto puede dejar el almacén indisponible. No se autoriza recuperación por ausencia, tiempo, PID o token. Chronicle permanece separado del estado de continuidad y de las decisiones de admisión.
 
@@ -92,6 +92,6 @@ TMPDIR="$PWD" node restart.mjs
 
 ## Próxima decisión
 
-La [revisión del recibo físico](TERMUX_RESULT_2026-12-29.md) terminó con datos consistentes. Revisar el formato transitorio y la interoperabilidad antes de decidir una rama de producto. Cualquier SHA adoptado requerirá sus propias comprobaciones finales, incluidas D14 y D16. Sin promoción de candidata ni cambios en RC4, main, el producto experimental anterior, Core, controles o flujos de CI.
+La [revisión del recibo físico](TERMUX_RESULT_2026-12-29.md) terminó con datos consistentes. La [revisión de interoperabilidad](INTEROP.md) respalda el cambio con escritores detenidos. La próxima decisión es la preparación de una rama de producto aislada. Cualquier SHA adoptado requerirá sus propias comprobaciones finales, incluidas D14 y D16. Sin promoción de candidata ni cambios en RC4, main, el producto experimental anterior, Core, controles o flujos de CI.
 
 **M0 INCOMPLETE · authorization NOT_EVALUATED · protected effects STOP · UNKNOWN-STOP.** R1, B2/B3 y D14/D16 globales pendientes.
