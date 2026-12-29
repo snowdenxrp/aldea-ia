@@ -613,3 +613,8 @@ Consultar `NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/INCREMENTAL_D14.md`. Rama `
 ## 30. RC2 preparada · cierre de las dos regresiones de prueba
 
 Rama `ncs-m0-rc2-2026-12-28` verificada en `220fa237b189db7b82cfaefe1a5237621f6aabe7`. Consultar `NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/RC2_READINESS.md`, resultados locales y recibos GitHub del SHA. Lanzador con stdin/stdout explícitos y prueba exclusiva alineada con un solo intento de liberación B2. Guard, implementación del lock, workflows, RC1 y main sin cambios. npm test local exit 0, 90 comandos, pruebas independientes 5/5 y 10/10. Tres workflows automáticos correctos en preparación. D16 integral y entorno R1 pendientes. Sin promoción global de D14, P01-G, B2/B3 ni M0. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP.
+
+
+## 31. D16 · CI de RC2 verificada (2026-12-29)
+
+Ver `NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/D16_RC2.md` y sus recibos. [Run 52462004043](https://github.com/snowdenxrp/aldea-ia/actions/runs/52462004043), job 162292906398, intento 1, ncs-m0-rc2-2026-12-28, SHA `220fa237b189db7b82cfaefe1a5237621f6aabe7`, Node v22.24.0, npm 10.9.9, 10 pasos correctos, 90 comandos de npm test y ambos controles independientes correctos. No repetir este despacho sin delta. D16 global pendiente de cobertura de contratos, en particular la prueba incremental que queda fuera de npm test. Si se autoriza el cambio de suite, preservar RC2 y exigir nueva CI en el SHA resultante. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP.

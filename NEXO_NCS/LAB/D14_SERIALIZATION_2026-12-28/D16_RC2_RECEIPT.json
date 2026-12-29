@@ -1,0 +1,504 @@
+{
+  "run": {
+    "id": 52462004043,
+    "run_number": 4643,
+    "run_attempt": 1,
+    "workflow_id": 367420741,
+    "name": "Nexo — deterministic persistence tests",
+    "path": ".github/workflows/nexo-deterministic-tests.yml",
+    "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52462004043",
+    "event": "workflow_dispatch",
+    "head_branch": "ncs-m0-rc2-2026-12-28",
+    "head_sha": "220fa237b189db7b82cfaefe1a5237621f6aabe7",
+    "created_at": "2026-12-29T06:09:22Z",
+    "run_started_at": "2026-12-29T06:09:22Z",
+    "updated_at": "2026-12-29T06:09:47Z",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "job": {
+    "id": 162292906398,
+    "name": "tests",
+    "html_url": "https://github.com/snowdenxrp/aldea-ia/actions/runs/52462004043/job/162292906398",
+    "head_sha": "220fa237b189db7b82cfaefe1a5237621f6aabe7",
+    "run_id": 52462004043,
+    "run_attempt": 1,
+    "started_at": "2026-12-29T06:09:28Z",
+    "completed_at": "2026-12-29T06:09:46Z",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-29T06:09:29Z",
+        "completed_at": "2026-12-29T06:09:30Z"
+      },
+      {
+        "name": "Checkout",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-29T06:09:30Z",
+        "completed_at": "2026-12-29T06:09:31Z"
+      },
+      {
+        "name": "Node.js",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-29T06:09:31Z",
+        "completed_at": "2026-12-29T06:09:32Z"
+      },
+      {
+        "name": "Install",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-29T06:09:32Z",
+        "completed_at": "2026-12-29T06:09:32Z"
+      },
+      {
+        "name": "Run tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-29T06:09:32Z",
+        "completed_at": "2026-12-29T06:09:43Z"
+      },
+      {
+        "name": "Run P01-G architecture guard independently",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-29T06:09:43Z",
+        "completed_at": "2026-12-29T06:09:43Z"
+      },
+      {
+        "name": "Bounded temporary cleanup regression",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-29T06:09:43Z",
+        "completed_at": "2026-12-29T06:09:43Z"
+      },
+      {
+        "name": "Post Node.js",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-29T06:09:43Z",
+        "completed_at": "2026-12-29T06:09:43Z"
+      },
+      {
+        "name": "Post Checkout",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-29T06:09:43Z",
+        "completed_at": "2026-12-29T06:09:44Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-29T06:09:44Z",
+        "completed_at": "2026-12-29T06:09:44Z"
+      }
+    ]
+  },
+  "tree": "8c59fe72a75da53eac1a22d7c061d9e752149cd7",
+  "files": [
+    {
+      "path": ".github/workflows/nexo-deterministic-tests.yml",
+      "blob": "16c855ad89850a37a1131156f8bddddb86bbedb8"
+    },
+    {
+      "path": "package.json",
+      "blob": "3e3c5c2b950ef6539a6de2e94268c38190ba5a8d"
+    },
+    {
+      "path": "src/nexo/core/resource-limits.mjs",
+      "blob": "e0aff457211a8e533f0ec102080d202b49c197a9"
+    },
+    {
+      "path": "scripts/nexo-continuity-bootstrap.mjs",
+      "blob": "984395b1916b39e171c58d020e7eac17433ebd52"
+    },
+    {
+      "path": "tests/nexo/incremental-json-size.test.mjs",
+      "blob": "17633eb3e01c928f48f48f14a3463a0c74432eb8"
+    }
+  ],
+  "commands_in_order": [
+    {
+      "path": "tests/nexo/core-contracts.test.mjs",
+      "blob": "2db7a36567c274e61da0ec5a97f5a0b59a1a40e1"
+    },
+    {
+      "path": "tests/assistants.test.mjs",
+      "blob": "a27b615ecbdd9e944c02f8d3da0a728c7989b18e"
+    },
+    {
+      "path": "tests/assistant-squad-audit.test.mjs",
+      "blob": "f427224d80023f65063767ba5afed419cb21f406"
+    },
+    {
+      "path": "tests/assistant-cli-decoupling.test.mjs",
+      "blob": "c257cd5633782a4f9781a7ebf96c336c42db5b36"
+    },
+    {
+      "path": "tests/simulate-cli-decoupling.test.mjs",
+      "blob": "62beefccbf6dff4e3e6abc46024ac005efb78928"
+    },
+    {
+      "path": "tests/randomness.test.mjs",
+      "blob": "ab212a7179c6b21cee1ade8f840111f6837b7b42"
+    },
+    {
+      "path": "tests/cognition-audit.test.mjs",
+      "blob": "c6c908e45dbab601c7ed4a6ab2bca41affb411af"
+    },
+    {
+      "path": "tests/ecology-audit.test.mjs",
+      "blob": "24c6c4b8d324d4ad2b586dbf5de3bb795c9aba46"
+    },
+    {
+      "path": "tests/system-audit.test.mjs",
+      "blob": "6920076f6932c5cf22e8c84cf327c7a9a0478ee9"
+    },
+    {
+      "path": "tests/development-audit.test.mjs",
+      "blob": "432107e00caa08304398ab75b973d16ca47fb421"
+    },
+    {
+      "path": "tests/production-audit.test.mjs",
+      "blob": "58237d41a46458fb0d5642ec7ff553c31e8ee90b"
+    },
+    {
+      "path": "tests/economy-audit.test.mjs",
+      "blob": "af8200c369091374f0c7b60f303d17526b540083"
+    },
+    {
+      "path": "tests/evolution-audit.test.mjs",
+      "blob": "7b980a1ec49f5fa02a291eb4ea9138b6d360501a"
+    },
+    {
+      "path": "tests/exploration-audit.test.mjs",
+      "blob": "883b64c19fd258e0aad20d2a86d6554933569102"
+    },
+    {
+      "path": "tests/planning-audit.test.mjs",
+      "blob": "b510f47d6d085b62b3c5242482106d3364840749"
+    },
+    {
+      "path": "tests/collective-audit.test.mjs",
+      "blob": "4fdd7b73af1e44c2ac3c03a413b4d0a6331ea404"
+    },
+    {
+      "path": "tests/ecosystem-feedback-audit.test.mjs",
+      "blob": "dd372edfb0e2a124ab7466ab7eb000178b55047e"
+    },
+    {
+      "path": "tests/deep-autonomy-audit.test.mjs",
+      "blob": "7e88b7c34ad1f095b3dde3b17d4850594bdb6631"
+    },
+    {
+      "path": "tests/institutions-audit.test.mjs",
+      "blob": "c460762925f3876f253043734d7c6f3502193e29"
+    },
+    {
+      "path": "tests/technology-audit.test.mjs",
+      "blob": "f5b5a7b22068bcbde2e1dad305618abc99c282d1"
+    },
+    {
+      "path": "tests/governance-audit.test.mjs",
+      "blob": "8a7959de41402c32f1e4a251c5d10a3d17be84a0"
+    },
+    {
+      "path": "tests/specialization-audit.test.mjs",
+      "blob": "53d0a59daca6ebdea84f231916a827bb5cff1834"
+    },
+    {
+      "path": "tests/professional-lineage-audit.test.mjs",
+      "blob": "a9354519f1ed70a2aa74bce9af59872182b91812"
+    },
+    {
+      "path": "tests/comprehensive-architecture-audit.test.mjs",
+      "blob": "9ada4fe3a78b2a38cfc80ad846320ea09f53c471"
+    },
+    {
+      "path": "tests/research-audit.test.mjs",
+      "blob": "9508857015c5ed316879c36b2fadbf1f838978a3"
+    },
+    {
+      "path": "tests/research-reproducibility-semantics-audit.test.mjs",
+      "blob": "5ff974bdd275732f049abe7bf677a7f84ebaf666"
+    },
+    {
+      "path": "tests/spatial-visual-baseline-audit.test.mjs",
+      "blob": "f718d763438f7ca38f1bd86e2209e157636f5f6b"
+    },
+    {
+      "path": "tests/spatial-scale-audit.test.mjs",
+      "blob": "4c4488805495028a2bcecfda743f7239b9a4b670"
+    },
+    {
+      "path": "tests/spatial-runtime-audit.test.mjs",
+      "blob": "040f5a533dc0c8448491bdb2858a9ea590aa2a72"
+    },
+    {
+      "path": "tests/territorial-biomes-audit.test.mjs",
+      "blob": "462f60299d54dc8e3fbabae3006266b00db48f6a"
+    },
+    {
+      "path": "tests/territorial-agency-audit.test.mjs",
+      "blob": "67e3c9a24462712eed9544333048934e0de35de1"
+    },
+    {
+      "path": "tests/visual-world-animation-audit.test.mjs",
+      "blob": "553c7534a87503e63ad19cb051d21846c11d7d08"
+    },
+    {
+      "path": "tests/biome-aware-visual-audit.test.mjs",
+      "blob": "f33245b2666144204dafd0947ea5086d8cbecf56"
+    },
+    {
+      "path": "tests/settlement-state-audit.test.mjs",
+      "blob": "4e4fb2fd2430ac37ae015ad89dabd5d62cc4aab3"
+    },
+    {
+      "path": "tests/final-architecture-audit.test.mjs",
+      "blob": "8fea3acc3d0bf0ec5f0f48bc4e2099e95f49c90f"
+    },
+    {
+      "path": "tests/spatial-region-state-audit.test.mjs",
+      "blob": "dad86a83bbe8a041e3b8ab72e25a12eb1b9beaed"
+    },
+    {
+      "path": "tests/visual-scalability-audit.test.mjs",
+      "blob": "96c7202a77c7d14bf6bb086c980b3743e20649f3"
+    },
+    {
+      "path": "tests/agent-locomotion-audit.test.mjs",
+      "blob": "3a5186da60be6ebd2de6d0a9e822566145f8bd98"
+    },
+    {
+      "path": "tests/behavioral-exploration-audit.test.mjs",
+      "blob": "52ce757e6e4ab373e2fd8c06ee1591d108fe8fdd"
+    },
+    {
+      "path": "tests/behavioral-activity-routines-audit.test.mjs",
+      "blob": "89bb7a8dc48b4c9c5eea35c66bdac8fb48ea1ab2"
+    },
+    {
+      "path": "tests/multi-phase-activity-audit.test.mjs",
+      "blob": "906afed0c9cf8cbaba820019e10819d78fb3ca38"
+    },
+    {
+      "path": "tests/movement-nonfinite-state.test.mjs",
+      "blob": "8e4808fcec60a26eab72074c77083c8617c5b706"
+    },
+    {
+      "path": "tests/humanoid-visual-fidelity-audit.test.mjs",
+      "blob": "ae50d7728c8e95281160b8cbd046ca5312cf322e"
+    },
+    {
+      "path": "tests/action-failure-taxonomy-audit.test.mjs",
+      "blob": "22af23188e48b0921875bef8c2e64a848176b166"
+    },
+    {
+      "path": "tests/village-visual-audit.test.mjs",
+      "blob": "0536e74263bdbe79683af9ec4170b60dbd3217d7"
+    },
+    {
+      "path": "tests/village-materials.test.mjs",
+      "blob": "4568369f1d9f476f488e378b018ef6652479ca35"
+    },
+    {
+      "path": "tests/village-ambience.test.mjs",
+      "blob": "2f1c772d466d4aa51f9874ce422424c1399a31db"
+    },
+    {
+      "path": "tests/village-lod.test.mjs",
+      "blob": "5cbaa020ea1f211b969ca28e9b9775a49edce3f3"
+    },
+    {
+      "path": "tests/visual-detail-audit.test.mjs",
+      "blob": "9285c426ea3e44b9cd37c10092752504b7020021"
+    },
+    {
+      "path": "tests/visual-role-accessories-audit.test.mjs",
+      "blob": "7c015f89e2ed230438ab295b75bdd5abaf9e45c0"
+    },
+    {
+      "path": "tests/nexo/orchestrator.test.mjs",
+      "blob": "2cf5911d200bc948cb51e69d5bbca2e9acb68da5"
+    },
+    {
+      "path": "tests/nexo/effect-adapter.test.mjs",
+      "blob": "2a6127efadbc2e374a1366f337131ab8d1ecad21"
+    },
+    {
+      "path": "tests/nexo/effect-intent-persistence.test.mjs",
+      "blob": "579964c3e684744d79ec39a3162c3a505ca70072"
+    },
+    {
+      "path": "tests/nexo/chronicle-store.test.mjs",
+      "blob": "cef642f262b4456f2a3c39626781ba359c611650"
+    },
+    {
+      "path": "tests/nexo/root-bootstrap-protocol.test.mjs",
+      "blob": "996c031224ba4544d8982ca4fd1762e9d4f44dc0"
+    },
+    {
+      "path": "tests/nexo/chronicle-runtime.test.mjs",
+      "blob": "96704027abe6dbde308ce9b86a4597985afe3069"
+    },
+    {
+      "path": "tests/nexo/runtime.test.mjs",
+      "blob": "ae5dc72b41fb9737231f97bb56b481660f77df16"
+    },
+    {
+      "path": "tests/nexo/runtime-concurrency.test.mjs",
+      "blob": "d62ebfb6af91b0f795496dfe5bc5a750070df091"
+    },
+    {
+      "path": "tests/nexo/simulation-adapter.test.mjs",
+      "blob": "89535216f3c8e5481d4ac4842e0ff2a6ed89473c"
+    },
+    {
+      "path": "tests/nexo/restart-reconstruction.test.mjs",
+      "blob": "a8ebd45332f26b006fc1a7bebdccaeef05179084"
+    },
+    {
+      "path": "tests/nexo/simulation-restart-persistence.test.mjs",
+      "blob": "8c0d6382a59351bca66dea987d86bbe2997be0df"
+    },
+    {
+      "path": "tests/nexo/repair-session.test.mjs",
+      "blob": "5bca8938bf7e43ec8952aed0033bdf7c4ee65f51"
+    },
+    {
+      "path": "tests/nexo/repair-owner-lifecycle.test.mjs",
+      "blob": "577d380b19d0128beb00df2f378f987522637395"
+    },
+    {
+      "path": "tests/nexo/m0-effect-exclusion.test.mjs",
+      "blob": "27c22129e41658bfb804e5f8baa4e3b6fecb2e57"
+    },
+    {
+      "path": "tests/nexo/m0-import-graph-guard.test.mjs",
+      "blob": "9a4e2a3ec42dcce5737555b182ca367649085405"
+    },
+    {
+      "path": "tests/nexo/protected-transition.test.mjs",
+      "blob": "65353fe9e20898fb13f225ee004240b6c54687f1"
+    },
+    {
+      "path": "tests/nexo/repair-settlement-crash-cuts.test.mjs",
+      "blob": "475ae54ec814250261c82966ec9cc98b246b547b"
+    },
+    {
+      "path": "tests/nexo/entrypoint.test.mjs",
+      "blob": "9556c88a68a233dbd1e0a95ca33640ef5090b400"
+    },
+    {
+      "path": "tests/nexo/p01g-continuity-no-bypass-guard.test.mjs",
+      "blob": "6a1db4bc4f37c14ffab68baa0ca0c8174f081e9c"
+    },
+    {
+      "path": "tests/nexo/continuity-store-public-facade-runtime.test.mjs",
+      "blob": "15d54560f82da85910d7c56ecb7b5530f6d993cb"
+    },
+    {
+      "path": "tests/nexo/continuity-test-support-fixture-conflict.test.mjs",
+      "blob": "952727e2979174d063dca59d454eb135216b917f"
+    },
+    {
+      "path": "tests/nexo/continuity-bootstrap-positive-cli.test.mjs",
+      "blob": "9e892cb98deb5821b716dd9b93b9295b2d55282f"
+    },
+    {
+      "path": "tests/nexo/continuity-store.test.mjs",
+      "blob": "83793b4f86db9ec070d6d2669032bed25f80216a"
+    },
+    {
+      "path": "tests/nexo/continuity-migration.test.mjs",
+      "blob": "3f58f052e4e47deef18e4bb2b86424ad5f4e1fcd"
+    },
+    {
+      "path": "tests/nexo/continuity-bootstrap-launcher.test.mjs",
+      "blob": "0142713322cd8913f39c10c83f3e6c66de41a044"
+    },
+    {
+      "path": "tests/nexo/continuity-contract.test.mjs",
+      "blob": "a1daa08b53ca1f53f4e3e4882b94543954b05f06"
+    },
+    {
+      "path": "tests/nexo/conditional-commit-persist-state.test.mjs",
+      "blob": "6170e52f6f04e74126b49afad2ccf39b187b45c9"
+    },
+    {
+      "path": "tests/nexo/mission-request-preview.test.mjs",
+      "blob": "bf3d224261178125f2e06faab58b3527d4369c9c"
+    },
+    {
+      "path": "tests/nexo/mission-admission-options-input-guard.test.mjs",
+      "blob": "860a9371c49c0ecebe1f25459d0a5806a855fe95"
+    },
+    {
+      "path": "tests/nexo/chronicle-observation-input-guard.test.mjs",
+      "blob": "861cf17a2fbb1f06f4833a778f3bd5ceda49f3ae"
+    },
+    {
+      "path": "tests/nexo/persisted-repair-observation-input-guard.test.mjs",
+      "blob": "56703ec8370bd589e4ffd006141106495702d03a"
+    },
+    {
+      "path": "tests/nexo/chronicle-effect-input-guard.test.mjs",
+      "blob": "2ad54c86ebd57cd4a30f5fb11a94ee27980056dd"
+    },
+    {
+      "path": "tests/nexo/chronicle-session-input-guard.test.mjs",
+      "blob": "76d27ddee20ed84fb26f2ef5dc6039e4e7ecc648"
+    },
+    {
+      "path": "tests/nexo/mission-draft-preview-input-guard.test.mjs",
+      "blob": "795522825e55a7b84476c7918f6432522a9ab38e"
+    },
+    {
+      "path": "tests/nexo/mission-admission-wrapper-input-guard.test.mjs",
+      "blob": "8859835f5dd445544f1866f971dde228324c3bb5"
+    },
+    {
+      "path": "tests/nexo/continuity-service-options-input-guard.test.mjs",
+      "blob": "6fb56545e237db75e4b9b9e07b6c3e7da50a4103"
+    },
+    {
+      "path": "tests/nexo/open-loops-query.test.mjs",
+      "blob": "5a210d99814ced97427e9678210bba45111fefa4"
+    },
+    {
+      "path": "tests/nexo/mission-preview-input-resource-limit.test.mjs",
+      "blob": "0da8f9caa4dbda97a9ce62c4158c7a255a90fe4c"
+    },
+    {
+      "path": "tests/nexo/repair-mission-verification.test.mjs",
+      "blob": "b5c5899ce00ac00eb06a5d210e55f27f8d742242"
+    },
+    {
+      "path": "tests/nexo/temporary-cleanup-bounds.test.mjs",
+      "blob": "730c152eeecb9d0f3d0c5f685d27e37159353903"
+    }
+  ],
+  "exact_npm_command_matches_log": true,
+  "incremental_in_npm_test": false,
+  "explicit_incremental_references_in_29_workflows": 0
+}
