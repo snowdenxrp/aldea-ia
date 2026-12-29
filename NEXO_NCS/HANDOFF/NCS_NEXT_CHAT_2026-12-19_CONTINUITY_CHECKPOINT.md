@@ -598,3 +598,8 @@ Sólo rama de laboratorio. `NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/VALIDATION
 ## 27. RC1 preparada · 2026-12-28
 
 Rama `ncs-m0-rc1-2026-12-28` fijada en `593af0a3bd38be943107dd2886583520516dc110` de auditoría. Consultar `NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/RC1_VALIDATION.md` en el laboratorio para los criterios y recibos. D14 parcial, D16 pendiente. Sin nueva ejecución de pruebas solicitada en esta preparación. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP. Mantener pausas.
+
+
+## 28. RC1 · Validación funcional D14 (2026-12-28)
+
+Ver `NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/RC1_FUNCTIONAL.md` y sus tres artefactos en la rama de laboratorio. RC1 `593af0a3bd38be943107dd2886583520516dc110` intacta. Copia parcial de 59 archivos verificados, Linux x86_64 Node v24.24.0. Cinco scripts exit 0 y 10/10 casos externos aprobados. Los diez límites tienen evidencia funcional local. D14 parcial por materialización completa antes de medir el candidato (resource-limits.mjs L57–86), alcance y entorno. Priorizar medición incremental compatible y prueba de parada temprana antes de repetir los casos. D16 pendiente, cero runs observados por SHA. Mantener M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP y pausas existentes.

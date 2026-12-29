@@ -1,0 +1,39 @@
+tests/nexo/mission-preview-input-resource-limit.test.mjs exit=0
+tests/nexo/mission-request-preview.test.mjs exit=0
+tests/nexo/chronicle-store.test.mjs exit=0
+tests/nexo/continuity-store.test.mjs exit=0
+tests/nexo/chronicle-runtime.test.mjs exit=0
+extra exit=0
+
+--- mission-preview-input-resource-limit.log (empty) ---
+
+--- mission-request-preview.log (empty) ---
+
+--- chronicle-store.log (combined stdout/stderr) ---
+Nexo Chronicle store contract tests passed
+
+--- continuity-store.log (combined stdout/stderr) ---
+Nexo-owned continuity store: independent file boundary, strict load, conditional commit and stale-writer conflict OK.
+
+--- chronicle-runtime.log (combined stdout/stderr) ---
+Nexo Chronicle owner-backed runtime tests passed
+
+--- store.log (combined stdout/stderr) ---
+✔ Continuity missions 10000 and +1 (2024.587351ms)
+✔ Continuity attempts 20000 and +1 (769.303665ms)
+✔ Continuity doNotRepeat 20000 and +1 (989.603705ms)
+✔ Continuity executions 10000 and +1 (345.571082ms)
+✔ Continuity effectJournal 20000 and +1 (802.14542ms)
+✔ Continuity envelope 16777216 and 16777217 bytes (1827.951819ms)
+✔ Chronicle 10000 and 10001 entries (98.047279ms)
+✔ Chronicle document 33554432 and 33554433 bytes from same base (3281.601398ms)
+✔ Continuity oversized input preserves every byte (99.621252ms)
+✔ Chronicle oversized input preserves every byte (173.469216ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10603.432525
