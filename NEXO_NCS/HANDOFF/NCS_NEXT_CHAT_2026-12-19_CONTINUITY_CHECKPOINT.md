@@ -478,3 +478,62 @@ El paquete existente `NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEWS/NCS_M0_TH01B_P0_R1_R
 4. **Pendientes diferidos:** hardware/Daybreak, ensayo CJ3-T8, build/ejecución Android, comprobaciones P0/P1, O0/R3 y cambios de Core sólo tras disponibilidad, autorización y requisitos adecuados. No reducir las exigencias por falta de recursos. No pagar una segunda vez por investigación ya archivada.
 
 **No hay cambio de estado:** M0 INCOMPLETE, authorization NOT_EVALUATED, protected effects STOP, UNKNOWN-STOP, TH-01 B ratificada/viabilidad UNKNOWN. No se modificaron código, pruebas, workflows, gates, STATUS, main, datos/dispositivo, configuración de cuenta ni rama lab. Una nueva compra no es requisito para organizar evidencia documental. Confirmar HEAD y leer este índice antes de abrir un chat nuevo; no repetir investigaciones sin delta.
+
+
+---
+
+## 18. Trazabilidad de los 20 criterios de aceptación M0 (2026-12-28)
+
+Delta documental del índice §17; no sustituye la matriz oficial de cierre ni añade gates, enums o criterios. Base remota de lectura: `8942e291424ca5b82dd6734238d50d6981e3d7c8`, árbol `5c77b8131451ef909cab3002194d4e38f1662d52` sin truncar. La línea de meta aceptada el 24-oct (y aclarada el 28-oct) distingue **M0_BUILD_COMPLETE** de **PROTECTED_EFFECTS_AUTHORIZED**. El primero exige evidencia verificable de los criterios obligatorios del alcance; el segundo es independiente y continúa STOP. No se exige comprar un producto o contratar un servicio para preparar esta trazabilidad. No se elimina ningún requisito técnico o de autoridad por razones de presupuesto.
+
+### 18.1 Fuentes versionadas
+
+Paths relativos a `NEXO_NCS/`, blobs confirmados en el árbol base. Las referencias H17/LAB y B2/P01G de §17 identifican ramas separadas, no evidencia del HEAD de auditoría.
+
+| Alias | Documento / ubicación | Blob |
+|---|---|---|
+| META | `BUILD/NCS_M0_FINISH_LINE_AND_ACCEPTANCE_CRITERIA_2026-10-24.md`, §§2–3, 8–9 y delta inicial | `3d9c0f32413d1f93fc120fb32585dca4451f263a` |
+| MATRIZ | `BUILD/NCS_M0_CLOSEOUT_GATE_MATRIX_2026-10-27.md` | `eb76838d89c5e72a42e29f6b3f700dd25095a149` |
+| RUTA | `BUILD/NCS_M0_MINIMAL_CLOSURE_ROUTE_2026-10-29.md` | `fde9f0299b4bf95334fce740c44999135c98046e` |
+| TRAZA | `BUILD/NCS_M0_ACCEPTANCE_CRITERIA_TRACEABILITY_2026-10-28.md` | `310d8886cb1a8ea8f21c250393cd72488930cffc` |
+| E23 | `BUILD/NCS_M0_E2_E3_CLOSURE_ASSESSMENT_2026-10-28.md` | `d9067a752090219351e341fa569e923da1e25432` |
+| ST | `STATUS.md` | `8a9e20c9a86318d4f9ad1095d04e72d56e1c1d8f` |
+| H17 | Handoff presente, §§16–17 en la base | `51343ae912ecfa4a7e34f72d7faf1e7a61236127` |
+| VISION | `MASTER/NEXO_STRATEGIC_VISION_AND_AUTONOMY_DIRECTIVE.md` | `1da6463c8d80235483ced9cfeffa1105bb6a60c4` |
+
+META define exactamente 20 criterios en A–E. Los demás documentos aportan procedencia, no autoridad nueva. MATRIZ/RUTA/TRAZA/E23 son registros históricos con deltas; cuando exista contradicción, conservar el antecedente y aplicar la decisión o evidencia posterior en su alcance. ST se cita por líneas del blob inmóvil, no por la posición cambiante del archivo. No presentar el resultado como una auditoría de código o certificación.
+
+### 18.2 Correspondencia criterio → registro → entrega faltante
+
+Las palabras «registrado», «histórico», «parcial» y «pendiente» aquí describen la trazabilidad, no el resultado formal de un gate. La última columna identifica documentos/evidencia exigidos por META, no una orden para ejecutar ensayos. No se otorga PASS por referencia documental.
+
+| Nº original | Criterio resumido de META §3 | Registro existente / lectura acotada | Entrega exigida para una aceptación futura |
+|---|---|---|---|
+| A1 | Alcance y exclusiones explícitos | META §9: M0 no autoritativo; cutover legacy excluido por ahora. ST 13–23: TH-01 B ratificada; VISION no amplía M0 automáticamente. | Consolidación de alcance vigente que incorpore decisiones posteriores y exclusiones expresas; no inferir viabilidad. |
+| A2 | Decisiones necesarias registradas | ST 13–23, 657–683, 929–962: TH-01 B, P08/P09 (alcance), P01-A=L y distinciones P01-B registradas. Varias decisiones/condiciones siguen abiertas. | Registro reconciliado de decisiones aplicables, con fuente del propietario y pendientes explícitos. |
+| A3 | Coherencia de los contratos D0–D3 | META §9, MATRIZ, ST 23–36: contratos y estados parciales, exclusión legacy acotada. | Referencias a versiones finales coherentes; decisiones y diferimientos identificados, sin congelación por inferencia. |
+| A4 | Semántica limitada de ROOT_READY | META §3.4; ST 791: ROOT_READY no establecido. | Referencia a contrato aceptado y evidencia aplicable; no equiparar estado técnico con autoridad. |
+| B5 | Inventario reproducible dentro del alcance | ST 670–683: alcance P09 ratificado, cobertura efectiva OPEN/UNKNOWN; ST 9: inventario estático acotado no sustituye evidencia completa. | Índice del inventario vigente y cobertura faltante con su fuente. |
+| B6 | Evidencia arquitectónica específica al SHA | MATRIZ §2; ST 33: resultados históricos de CI de alcance limitado, no cobertura general. | Resultado de la prueba requerida sobre el SHA evaluado, sólo bajo autorización y requisitos aplicables. |
+| B7 | Separación de estados técnicos y autoridad | META §§2–3; ST 929–938: P01-A=L ratificada; estado de autorización separado. | Contratos finales y evidencia de separación; no inferir identidad o autorización. |
+| B8 | Exclusión/bloqueo de repair, dispatch y efectos protegidos | META §2; ST 23, 36, 64: STOP declarado; H17 conserva límites. | Acta que conserve explícitamente estas exclusiones y límites; no convertir STOP declarado en prueba de cumplimiento global. |
+| C9 | Protocolo aprobado de primera inicialización | MATRIZ; ST 954–962: evidencia histórica de separación operacional acotada, no protocolo global aceptado. | Contrato aplicable ratificado y evidencia del alcance aceptado. |
+| C10 | Tratamiento de estados incompletos o ambiguos | TRAZA, MATRIZ; ST 23–36 conserva pendientes. | Evidencia verificable de las propiedades exigidas por META §3.10; sin promoción por documentación. |
+| C11 | Cobertura determinista requerida | H17: evidencia B2 histórica; CJ3-T8 PAUSED/NOT-RUN; LAB no ejecutado. | Registro de cobertura completa de los requisitos aprobados, con resultados exactos; pausa vigente. |
+| C12 | Propiedades de recuperación y readmisión | ST 23–36: B2/O4 y P07-C UNKNOWN/BLOCKING, B3 insuficiente. | Evidencia aceptada de las propiedades en alcance; no cierre mientras falte. |
+| C13 | Distinción de resultados y estados de recuperación | META §3.13; MATRIZ; H17 y ST 23–36: antecedentes acotados y pendientes. | Contrato final y evidencia correspondiente a cada resultado exigido; no extrapolar antecedentes. |
+| D14 | Límites de recursos y efectos permitidos | META §8; MATRIZ §3: conservar límites históricos, no afirmar cobertura completa. | Correspondencia contrato/evidencia de los límites incluidos en el alcance vigente. |
+| D15 | Política de rutas y filesystem aplicable | ST 657–683: P08/P09 con decisiones, pendientes de cobertura; R1 histórico limitado por TH-01 B posterior. | Contrato aceptado y referencias de evidencia que cubran su política y entorno. |
+| D16 | Regresiones CI en SHA exacto | ST 33; H17: CI y pruebas históricas por rama/SHA. RUTA contiene antecedentes específicos. | Manifiesto final del SHA de implementación y pruebas, jobs/runs y resultados pertinentes. |
+| D17 | Sin brechas obligatorias UNKNOWN/BLOCKED | ST 23, 36; H17: varias brechas y viabilidad de TH-01 B pendientes. | Acta de resolución verificable o exclusión expresa aceptada cuando sea compatible con el alcance; sin exclusiones por silencio. |
+| E18 | Evidencia enlazada criterio por criterio | TRAZA, RUTA, ST y H17; §§18.1–18.2 añaden correspondencia documental, no acreditación final. | Ledger final con referencia a contrato, prueba, SHA, job/run y resultado para cada criterio aplicable. |
+| E19 | Diferenciar clase de evidencia y decisión | ST y H17 distinguen decisiones, revisión de fuente y evidencia histórica; H17 5/5 integridad del paquete no equivale a ejecución. | Clasificación explícita de cada evidencia; marcar ausencia y antigüedad, nunca inferir una clase superior. |
+| E20 | Consistencia D0–D3 y acta de aceptación | META §§3.20, 5, 9; MATRIZ §2; no hay acta final satisfactoria establecida en los registros consultados. | Acta de aceptación final revisada por propietario con resultados, exclusiones y pendientes. |
+
+**Cobertura de trazabilidad: 20/20 filas originales**, no 20/20 criterios cumplidos ni porcentaje de progreso técnico. Ningún criterio recibe una nueva clasificación PASS ni se cambia el estado canónico. E18 gana un índice de consulta; sigue faltando evidencia de aceptación final. No declarar que todos los registros originales estén al día, ni que el sistema esté listo para uso autoritativo.
+
+### 18.3 Próxima entrega documental finita
+
+Usar el registro de decisiones D0–D3 existente (identificado en MATRIZ §4) y META, no abrir otro informe general. Preparar una tabla compacta únicamente de decisiones **necesarias para el alcance vigente**: identificador existente, fuente y fecha de ratificación, alcance, dependencia documental y estado pendiente cuando corresponda. Distinguir ratificación histórica de aplicación al alcance TH-01 B; no seleccionar una opción técnica ni reabrir decisiones sin delta. Verificar el HEAD remoto antes de cualquier escritura y mantener intactos los documentos canónicos de producto salvo autorización específica. Revisar los 20 criterios contra el registro resultante sólo si hay evidencia nueva; no repetir este índice.
+
+La revisión final corresponde al propietario con fuentes verificables. Un cambio de contrato, alcance o blob que invalide una referencia exige renovar esa referencia; un chat nuevo no la invalida por sí solo. Mantener pausas y límites de §16–17, incluso si falta evidencia. No se han ejecutado pruebas, instalado software, modificado dispositivo, iniciado scans ni solicitado gastos. No se altera main, código, tests, workflows, gates o STATUS. **M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP; TH-01 B ratificada/viabilidad UNKNOWN.**
