@@ -593,3 +593,8 @@ Sólo rama `ncs-m0-d14-serialized-resource-limit-lab-2026-12-28`. Base `7746b1ad
 ## 26. Laboratorio D14 — referencia técnica para validar (2026-12-28)
 
 Sólo rama de laboratorio. `NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/VALIDATION_BASE.md` documenta cotejo Git exacto desde `b5102014adcc748cceb9d77ff84a237bbd34232a`: auditoría y B2 16/16 rutas D14 idénticas; también identidad de todas las entradas externas a NEXO_NCS (ruta, tipo, modo y SHA). P01G 13/16; main 0/16 (14 ausentes, 2 diferentes). Base propuesta para **preparar** validación: auditoría `593af0a3bd38be943107dd2886583520516dc110`; no SHA candidato final, sin merge ni cambio de decisiones. 12 pruebas previas conservadas, ninguna nueva realizada. No repetir pruebas/cotejo sin delta. Sólo cuando exista candidato ratificado, alcance/entorno y autorización correspondiente se podrá validar D14/D16 integralmente. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP. Mantener pausas y ramas aisladas.
+
+
+## 27. RC1 preparada · 2026-12-28
+
+Rama `ncs-m0-rc1-2026-12-28` fijada en `593af0a3bd38be943107dd2886583520516dc110` de auditoría. Consultar `NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/RC1_VALIDATION.md` en el laboratorio para los criterios y recibos. D14 parcial, D16 pendiente. Sin nueva ejecución de pruebas solicitada en esta preparación. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP. Mantener pausas.
