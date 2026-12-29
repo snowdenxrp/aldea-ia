@@ -136,8 +136,7 @@ if (result.status !== "committed") process.exitCode = 1;`;
   assert.equal(crossProcessEntries.length, 2);
   assert.deepEqual(new Set(crossProcessEntries.map(entry => entry.operationKey)), new Set(["cross-process-a", "cross-process-b"]));
 
-  // Keep the writer paused after creating its file, before writing any bytes.
-  // A concurrent reader must see no canonical owner until the complete record is published.
+  // Pause after reserving the slot and before publishing the complete name.
   const publicationPath = path.join(root, "publication.json");
   const publicationLock = publicationPath + ".lock";
   const publicationOwner = path.join(publicationLock, "owner.json");
@@ -151,15 +150,11 @@ if (result.status !== "committed") process.exitCode = 1;`;
     filePath: publicationPath,
     fsModule: {
       ...fs,
-      writeFile: async (target, data, options) => {
-        if (path.dirname(target) !== publicationLock) return fs.writeFile(target, data, options);
-        const handle = await fs.open(target, options?.flag ?? "w", options?.mode);
-        try {
+      mkdir: async (target, ...args) => {
+        await fs.mkdir(target, ...args);
+        if (target === publicationOwner) {
           opened.resolve();
           await resume.promise;
-          await handle.writeFile(data, "utf8");
-        } finally {
-          await handle.close();
         }
       }
     }
@@ -168,15 +163,17 @@ if (result.status !== "committed") process.exitCode = 1;`;
     filePath: publicationPath,
     fsModule: {
       ...fs,
-      open: async (target, ...args) => {
-        try {
-          const handle = await fs.open(target, ...args);
-          if (target === publicationOwner) inspected.resolve("visible");
-          return handle;
-        } catch (error) {
-          if (target === publicationOwner) inspected.resolve(error.code);
-          throw error;
-        }
+      opendir: async (target, options) => {
+        const dir = await fs.opendir(target, options);
+        if (target !== publicationOwner) return dir;
+        return {
+          read: async () => {
+            const next = await dir.read();
+            inspected.resolve(next ? next.name : null);
+            return next;
+          },
+          close: () => dir.close()
+        };
       }
     }
   });
@@ -188,7 +185,7 @@ if (result.status !== "committed") process.exitCode = 1;`;
     await Promise.race([opened.promise, pending[0].then(endedBeforeProbe)]);
     pending.push(contender.append(sameEntry));
     const observation = await Promise.race([inspected.promise, ...pending.map(p => p.then(endedBeforeProbe))]);
-    assert.equal(observation, "ENOENT", "a partial owner must never be visible");
+    assert.equal(observation, null, "a partial owner must never be visible");
     assert.deepEqual(await fs.readFile(publicationPath), initialBytes);
   } finally {
     resume.resolve();
@@ -198,50 +195,106 @@ if (result.status !== "committed") process.exitCode = 1;`;
   assert.deepEqual(await publicationStore.loadCurrent(), { status: "loaded", storeRevision: 1, entries: [sameEntry] });
   await assert.rejects(fs.access(publicationLock), { code: "ENOENT" });
 
-  // Publication faults must stop before the store is touched. The fixture owns
-  // this entire temporary root; the store may not purge ambiguous residues.
-  for (const fault of ["partial", "collision", "unsupported", "lost-response", "unlink"]) {
+  // All faults below are confined to the synthetic directory. A failure at
+  // publication must neither write the document nor erase ambiguous evidence.
+  const markerA = "v2-" + process.pid + "-" + "a".repeat(32);
+  const markerB = "v2-" + process.pid + "-" + "b".repeat(32);
+  const publicationFaults = [
+    "file", "empty-file", "reserved", "lost-reservation", "denied-marker",
+    "existing-marker", "extra-marker", "lost-marker", "readback", "foreign-sibling"
+  ];
+  for (const fault of publicationFaults) {
     const target = path.join(root, "owner-" + fault + ".json");
     const lock = target + ".lock";
     const owner = path.join(lock, "owner.json");
     const other = JSON.stringify({ pid: process.pid, token: "existing-owner" });
-    let staged;
+    let marker, injections = 0, dataWrites = 0, dirRemovals = 0;
+    const inject = () => { injections++; };
     const io = {
       ...fs,
-      writeFile: async (file, data, options) => {
-        if (path.dirname(file) === lock) {
-          staged = file;
-          if (fault === "partial") {
-            await fs.writeFile(file, "{", options);
-            throw new Error("interrupted owner write");
-          }
+      writeFile: async (...args) => { dataWrites++; return fs.writeFile(...args); },
+      rmdir: async (...args) => { dirRemovals++; return fs.rmdir(...args); },
+      opendir: async (file, ...args) => {
+        if (file === owner && fault === "readback") {
+          inject();
+          throw Object.assign(new Error("failed verification"), {code:"EACCES"});
         }
-        return fs.writeFile(file, data, options);
+        return fs.opendir(file, ...args);
       },
-      link: async (from, to) => {
-        if (fault === "collision") await fs.writeFile(owner, other, { flag: "wx" });
-        if (fault === "unsupported") throw Object.assign(new Error("link unavailable"), { code: "ENOTSUP" });
-        await fs.link(from, to);
-        if (fault === "lost-response") throw new Error("lost publication response");
-      },
-      unlink: async file => {
-        if (fault === "unlink") throw new Error("failed staging cleanup");
-        return fs.unlink(file);
+      mkdir: async (file, options) => {
+        if (file === owner) {
+          if (fault === "file" || fault === "empty-file") {
+            inject();
+            await fs.writeFile(file, fault === "file" ? other : "", {flag:"wx"});
+          }
+          if (fault === "reserved") { inject(); await fs.mkdir(file); }
+          await fs.mkdir(file, options);
+          if (fault === "lost-reservation") { inject(); throw new Error("lost reply"); }
+          return;
+        }
+        if (path.dirname(file) !== owner) return fs.mkdir(file, options);
+        marker = path.basename(file);
+        if (fault === "denied-marker") {
+          inject();
+          throw Object.assign(new Error("denied"), {code:"EACCES"});
+        }
+        if (fault === "existing-marker") { inject(); await fs.mkdir(file); }
+        if (fault === "extra-marker") { inject(); await fs.mkdir(path.join(owner, markerA)); }
+        if (fault === "foreign-sibling") {
+          inject();
+          await fs.writeFile(path.join(lock, "other"), "keep", {flag:"wx"});
+        }
+        await fs.mkdir(file, options);
+        if (fault === "lost-marker") { inject(); throw new Error("lost reply"); }
       }
     };
     const failed = await createNexoChronicleStore({ filePath: target, fsModule: io }).initialize();
-    assert.deepEqual(failed, { status: "blocked", code: "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN" }, fault);
-    await assert.rejects(fs.access(target), { code: "ENOENT" });
-    assert.notEqual(staged, owner);
-    const bytes = await fs.readFile(staged, "utf8");
-    if (fault === "partial") assert.equal(bytes, "{");
-    else assert.equal(JSON.parse(bytes).pid, process.pid);
-    if (fault === "partial" || fault === "unsupported") {
-      await assert.rejects(fs.access(owner), { code: "ENOENT" });
+    assert.deepEqual(failed, {status:"blocked",code:"NEXO_CHRONICLE_LOCK_STATE_UNKNOWN"}, fault);
+    assert.deepEqual([injections, dataWrites], [1, 0], fault);
+    assert.equal(dirRemovals, fault === "lost-reservation" ? 1 : 0, fault);
+    await assert.rejects(fs.access(target), {code:"ENOENT"});
+    await assert.rejects(fs.access(target + ".tmp"), {code:"ENOENT"});
+    if (fault === "file" || fault === "empty-file") {
+      assert.equal(await fs.readFile(owner, "utf8"), fault === "file" ? other : "");
     } else {
-      assert.equal(await fs.readFile(owner, "utf8"), fault === "collision" ? other : bytes);
+      const expected = !marker || fault === "denied-marker" ? [] :
+        fault === "extra-marker" ? [marker, markerA] : [marker];
+      assert.deepEqual((await fs.readdir(owner)).sort(), expected.sort(), fault);
     }
+    if (fault === "foreign-sibling") assert.equal(await fs.readFile(path.join(lock, "other"),"utf8"), "keep");
   }
+
+  const markerCases = ["bad-name", "bad-pid", "newline", "regular", "nested", "multiple", "slot-empty", "live", "stale"];
+  for (const kind of markerCases) {
+    const target = path.join(root, "marker-" + kind + ".json");
+    const lock = target + ".lock";
+    const slot = path.join(lock, "owner.json");
+    await fs.mkdir(lock);
+    await fs.mkdir(slot);
+    const name = kind === "bad-name" ? "invalid" : kind === "bad-pid" ? "v2-2147483648-" + "0".repeat(32) :
+      kind === "newline" ? markerA + "\n" : kind === "stale" ? "v2-2147483647-" + "c".repeat(32) : markerA;
+    const item = path.join(slot, name);
+    if (kind === "regular") await fs.writeFile(item, "keep", {flag:"wx"});
+    else if (kind !== "slot-empty") await fs.mkdir(item);
+    if (kind === "nested") await fs.writeFile(path.join(item, "keep"), "other", {flag:"wx"});
+    if (kind === "multiple") await fs.mkdir(path.join(slot, markerB));
+    if (kind === "stale") {
+      const past = new Date(Date.now() - 120000);
+      await fs.utimes(lock, past, past);
+    }
+    const before = (await fs.readdir(slot)).sort();
+    const result = await createNexoChronicleStore({filePath:target, lockWaitMs:100}).initialize();
+    const timeout = kind === "live" || kind === "slot-empty";
+    const code = timeout ? "NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT" :
+      kind === "stale" ? "NEXO_CHRONICLE_LOCK_STALE_RECOVERY_REQUIRED" : "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN";
+    assert.deepEqual(result, {status:"blocked", code, ...(timeout ? {phase:"lock_acquisition",writeStarted:false} : {})},kind);
+    assert.deepEqual((await fs.readdir(slot)).sort(),before);
+    if (kind === "regular") assert.equal(await fs.readFile(item,"utf8"),"keep");
+    if (kind === "nested") assert.equal(await fs.readFile(path.join(item, "keep"),"utf8"),"other");
+    await assert.rejects(fs.access(target),{code:"ENOENT"});
+  }
+  assert.equal(publicationFaults.length, 10);
+  assert.equal(markerCases.length, 9);
 
   // A present empty record is not equivalent to a missing name. Do not
   // retry a failed read hoping for valid data, or remove the unknown lock.
@@ -276,17 +329,17 @@ if (result.status !== "committed") process.exitCode = 1;`;
   });
   assert.deepEqual(await fs.readdir(unpublishedPath + ".lock"), []);
   await assert.rejects(fs.access(unpublishedPath), { code: "ENOENT" });
-  console.log("Chronicle owner publication: concurrent pair, five publication faults, empty and absent owners OK");
+  console.log("Directory owner tests OK (10 publication faults, 9 marker cases, paused writer, empty and absent owners)");
 
   // Failed lock owner-record creation must clean up the directory created by this process.
   const ownerFailurePath = path.join(root, "owner-write-failure.json");
   const fsWithOwnerWriteFailure = {
     ...fs,
-    writeFile: async (file, ...args) => {
+    mkdir: async (file, ...args) => {
       if (path.dirname(file) === ownerFailurePath + ".lock") {
-        throw new Error("simulated lock owner record failure");
+        throw new Error("simulated slot creation failure");
       }
-      return fs.writeFile(file, ...args);
+      return fs.mkdir(file, ...args);
     }
   };
   const ownerFailureStore = createNexoChronicleStore({ filePath: ownerFailurePath, fsModule: fsWithOwnerWriteFailure });
@@ -389,19 +442,12 @@ if (result.status !== "committed") process.exitCode = 1;`;
   const notOwnedReleaseLock = String(notOwnedReleasePath) + ".lock";
   const fsWithNotOwnedRelease = {
     ...fs,
-    open: async (target, ...args) => {
-      if (String(target) !== path.join(notOwnedReleaseLock, "owner.json")) return fs.open(target, ...args);
-      const bytes = Buffer.from(JSON.stringify({ pid: process.pid, token: "different-owner" }));
-      let offset = 0;
-      return {
-        read: async (buffer, bufferOffset, length) => {
-          const bytesRead = Math.min(length, bytes.length - offset);
-          if (bytesRead > 0) bytes.copy(buffer, bufferOffset, offset, offset + bytesRead);
-          offset += bytesRead;
-          return { bytesRead };
-        },
-        close: async () => {}
-      };
+    rename: async (from, to) => {
+      await fs.rename(from, to);
+      if (to !== notOwnedReleasePath) return;
+      const slot = path.join(notOwnedReleaseLock, "owner.json");
+      const [prior] = await fs.readdir(slot);
+      await fs.rename(path.join(slot, prior), path.join(slot, markerB));
     }
   };
   const notOwnedReleaseStore = createNexoChronicleStore({
@@ -426,7 +472,51 @@ if (result.status !== "committed") process.exitCode = 1;`;
   ]);
   await assert.doesNotReject(() => fs.access(notOwnedReleaseLock),
     "Chronicle must not delete a lock whose owner token does not match");
+  assert.deepEqual(await fs.readdir(path.join(notOwnedReleaseLock, "owner.json")), [markerB]);
   await fs.rm(notOwnedReleaseLock, { recursive: true, force: true });
+
+  // Fail immediately before, or lose the reply after, each removal. Verify the
+  // bytes independently and ensure that a successful commit is never retried.
+  for (const timing of ["before", "after"]) {
+    for (const step of [1, 2, 3]) {
+      const target = path.join(root, "release-" + timing + "-" + step + ".json");
+      const lock = target + ".lock";
+      const slot = path.join(lock, "owner.json");
+      const fixture = createNexoChronicleStore({ filePath: target });
+      assert.equal((await fixture.initialize()).status, "committed");
+      let calls = 0;
+      const io = {
+        ...fs,
+        rmdir: async (name, options) => {
+          calls++;
+          const stop = () => { throw Object.assign(new Error("cleanup interruption"), {code:"EIO"}); };
+          if (calls === step && timing === "before") stop();
+          await fs.rmdir(name, options);
+          if (calls === step) stop();
+        }
+      };
+      const entry = {operationKey:"release:single",content:"once"};
+      const result = await createNexoChronicleStore({ filePath:target, fsModule:io }).append(entry);
+      assert.deepEqual(result, {
+        status:"blocked", code:"NEXO_CHRONICLE_LOCK_RELEASE_FAILED", persistenceStatus:"committed",
+        storeRevision:1, lockRelease:{status:"failed",code:"EIO"}
+      });
+      assert.equal(calls, step);
+      const bytes = JSON.parse(await fs.readFile(target,"utf8"));
+      assert.equal(bytes.storeRevision, 1);
+      assert.deepEqual(bytes.entries, [entry]);
+      const done = step - (timing === "before" ? 1 : 0);
+      if (done === 0) {
+        const names = await fs.readdir(slot);
+        assert.equal(names.length, 1);
+        assert.match(names[0], /^v2-[1-9][0-9]{0,9}-[a-f0-9]{32}$/);
+      }
+      if (done === 1) assert.deepEqual(await fs.readdir(slot), []);
+      if (done === 2) assert.deepEqual(await fs.readdir(lock), []);
+      if (done === 3) await assert.rejects(fs.access(lock), {code:"ENOENT"});
+    }
+  }
+  console.log("Directory owner release interruptions OK (6 cases)");
 
   // Persistent cleanup failure must preserve the commit fact but block the public handoff.
   const releaseFailurePath = path.join(root, "release-failure.json");
@@ -435,11 +525,11 @@ if (result.status !== "committed") process.exitCode = 1;`;
   const releaseFailureLock = String(releaseFailurePath) + ".lock";
   const fsWithReleaseFailure = {
     ...fs,
-    rm: async (target, ...args) => {
+    rmdir: async (target, ...args) => {
       if (String(target) === releaseFailureLock) {
         throw Object.assign(new Error("simulated lock cleanup permission error"), { code: "EACCES" });
       }
-      return fs.rm(target, ...args);
+      return fs.rmdir(target, ...args);
     }
   };
   const releaseFailureStore = createNexoChronicleStore({
@@ -677,11 +767,11 @@ if (result.status !== "committed") process.exitCode = 1;`;
       if (String(target) === lateReleaseFailureLock) await new Promise(resolve => setTimeout(resolve, 40));
       return fs.mkdir(target, ...args);
     },
-    rm: async (target, ...args) => {
+    rmdir: async (target, ...args) => {
       if (String(target) === lateReleaseFailureLock) {
         throw Object.assign(new Error("simulated late-lock release failure"), { code: "EACCES" });
       }
-      return fs.rm(target, ...args);
+      return fs.rmdir(target, ...args);
     }
   };
   const lateReleaseFailureStore = createNexoChronicleStore({
