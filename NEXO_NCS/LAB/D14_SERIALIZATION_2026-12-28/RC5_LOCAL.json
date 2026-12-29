@@ -1,0 +1,363 @@
+{
+  "product": "80534d5dfbfe862b78db4727c225aa7bc789365d",
+  "tree": "82ec5dc03611911120c8302571442c05a570460d",
+  "scope": "LINUX_LOCAL_PARTIAL_TREE",
+  "os": "Linux x64",
+  "node": "v24.24.0",
+  "npm": "11.21.3",
+  "offline": true,
+  "sourceFiles": 248,
+  "dependencies": "No dependencies or devDependencies in package.json. No local install.",
+  "npmCommandCount": 91,
+  "localNexoFiles": 52,
+  "extraTests": [
+    "tests/nexo/assistants-runtime-cli.test.mjs",
+    "tests/nexo/final-semantic-validator.test.mjs",
+    "tests/nexo/observation-equivalence.test.mjs",
+    "tests/nexo/observation.test.mjs",
+    "tests/nexo/outcome-classifier.test.mjs",
+    "tests/nexo/policy-context-resolver.test.mjs",
+    "tests/nexo/reconciliation.test.mjs",
+    "tests/nexo/step-7-negative-resource-equivalence.test.mjs",
+    "tests/nexo/step-7-negative-resource-handoff.test.mjs",
+    "tests/nexo/step-7-provenance.test.mjs"
+  ],
+  "diagnostic": {
+    "initial": "npm test returned 0. Local harness stopped afterwards on one temporary entry named node-compile-cache.",
+    "control": "npm --version also created node-compile-cache in an empty TMPDIR.",
+    "remaining": "Remaining tests used fresh HOME and TMPDIR. All exited 0.",
+    "repeat": "Only npm test repeated with NODE_COMPILE_CACHE separate from TMPDIR. Exit 0. TMPDIR empty."
+  },
+  "commands": [
+    {
+      "id": "rc1-store-boundaries",
+      "cmd": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "../rc1-store-boundaries.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 6517,
+      "logSha256": "9b4458a0672ff3e218cd14647959a3855e85d444c3d9b4389fa202094603ec9c",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "✔ Continuity missions 10000 and +1 (1604.16055ms)",
+        "✔ Continuity attempts 20000 and +1 (604.599448ms)",
+        "✔ Continuity doNotRepeat 20000 and +1 (643.602288ms)",
+        "✔ Continuity executions 10000 and +1 (308.379142ms)",
+        "✔ Continuity effectJournal 20000 and +1 (541.312986ms)",
+        "✔ Continuity envelope 16777216 and 16777217 bytes (708.268766ms)",
+        "✔ Chronicle 10000 and 10001 entries (106.023159ms)",
+        "✔ Chronicle document 33554432 and 33554433 bytes from same base (1662.859611ms)",
+        "✔ Continuity oversized input preserves every byte (56.057279ms)",
+        "✔ Chronicle oversized input preserves every byte (63.326381ms)",
+        "ℹ tests 10",
+        "ℹ suites 0",
+        "ℹ pass 10",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 6450.222703"
+      ]
+    },
+    {
+      "id": "read-boundaries",
+      "cmd": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "../lab/NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/read-boundaries.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 1036,
+      "logSha256": "c2ae10c2d4c1cddba003ffb235c239077982e9839bae2dc771f30c1a74fa9816",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "✔ Continuity-size: 16777215 bytes (limit 16777216) (153.99926ms)",
+        "✔ Continuity-size: 16777216 bytes (limit 16777216) (148.350202ms)",
+        "✔ Continuity-size: 16777217 bytes (limit 16777216) (48.170483ms)",
+        "✔ Chronicle-size: 33554431 bytes (limit 33554432) (234.907419ms)",
+        "✔ Chronicle-size: 33554432 bytes (limit 33554432) (238.175637ms)",
+        "✔ Chronicle-size: 33554433 bytes (limit 33554432) (95.449429ms)",
+        "ℹ tests 6",
+        "ℹ suites 0",
+        "ℹ pass 6",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 992.487695"
+      ]
+    },
+    {
+      "id": "serialization-boundaries",
+      "cmd": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "../lab/NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/serialization-boundaries.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 1652,
+      "logSha256": "cdea17ed534aa922c678907f379098d87116b25e6d4719fb2d4c48b070256085",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "D14_RESULT collection=Continuity limit=16777216 measured=16777215 expected=accepted result=PASS",
+        "D14_RESULT collection=Continuity limit=16777216 measured=16777216 expected=accepted result=PASS",
+        "D14_RESULT collection=Continuity limit=16777216 measured=16777217 expected=rejected result=PASS",
+        "D14_RESULT collection=Chronicle limit=33554432 measured=33554431 expected=accepted result=PASS",
+        "D14_RESULT collection=Chronicle limit=33554432 measured=33554432 expected=accepted result=PASS",
+        "D14_RESULT collection=Chronicle limit=33554432 measured=33554433 expected=rejected result=PASS",
+        "✔ Continuity serialization below cap (214.543724ms)",
+        "✔ Continuity serialization exact cap (177.979252ms)",
+        "✔ Continuity serialization above cap (166.226191ms)",
+        "✔ Chronicle serialization below cap (338.025622ms)",
+        "✔ Chronicle serialization exact cap (312.946877ms)",
+        "✔ Chronicle serialization above cap (318.803901ms)",
+        "ℹ tests 6",
+        "ℹ suites 0",
+        "ℹ pass 6",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 1606.847555"
+      ]
+    },
+    {
+      "id": "npm-test",
+      "cmd": [
+        "npm",
+        "test"
+      ],
+      "exit": 0,
+      "elapsedMs": 20703,
+      "logSha256": "e0d57a95328edd2ecf7b48f76718e7e479b204327e1749f1dd48159834031aef",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 1,
+      "npmScriptMatched": true,
+      "incrementalTests": 5
+    },
+    {
+      "id": "assistants-runtime-cli.test.mjs",
+      "cmd": [
+        "node",
+        "tests/nexo/assistants-runtime-cli.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 809,
+      "logSha256": "b27d56a3d8d9c1c569e26bb4041f57157a946a2bbeb85613d206e539e9b030f7",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "Isolated assistants CLI passed { repair: false, override: 'absent' }",
+        "Isolated assistants CLI passed { repair: false, override: 'empty' }",
+        "Isolated assistants CLI passed { repair: false, override: 'path' }",
+        "Isolated assistants CLI passed { repair: true, override: 'absent' }",
+        "Isolated assistants CLI passed { repair: true, override: 'empty' }",
+        "Isolated assistants CLI passed { repair: true, override: 'path' }"
+      ]
+    },
+    {
+      "id": "final-semantic-validator.test.mjs",
+      "cmd": [
+        "node",
+        "tests/nexo/final-semantic-validator.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 66,
+      "logSha256": "10ed5bcb75681a73281993ae0e21fcaec0b75f732acde70770001cb6b48b524c",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "NEXO STEP 4 final semantic validator contract tests: PASS"
+      ]
+    },
+    {
+      "id": "observation-equivalence.test.mjs",
+      "cmd": [
+        "node",
+        "tests/nexo/observation-equivalence.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 35,
+      "logSha256": "d8a6f0f8451d6e9febda34664e986e51948710acf52a0d39cb37ab9b7bd425be",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "NEXO M0 observation-equivalence contract tests: PASS"
+      ]
+    },
+    {
+      "id": "observation.test.mjs",
+      "cmd": [
+        "node",
+        "tests/nexo/observation.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 37,
+      "logSha256": "43095d4cbe8816c692d366ca31cf9e1c300332648ddef641db36588732bc719f",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "NEXO STEP 7 observation contract tests: PASS"
+      ]
+    },
+    {
+      "id": "outcome-classifier.test.mjs",
+      "cmd": [
+        "node",
+        "tests/nexo/outcome-classifier.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 41,
+      "logSha256": "dc92f12bb2dd09f3868ec4781cfbc65a38a96a44da86738a42914d311d7d3a39",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "NEXO STEP 5 outcome classifier contract tests: PASS"
+      ]
+    },
+    {
+      "id": "policy-context-resolver.test.mjs",
+      "cmd": [
+        "node",
+        "tests/nexo/policy-context-resolver.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 38,
+      "logSha256": "68d4cfb3f9261c362eba053f8f7e1ca22d5d5bf8fe2b4eb6f9c9a4e3afcfa2be",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "NEXO STEP 7 policyContext resolver contract tests: PASS"
+      ]
+    },
+    {
+      "id": "reconciliation.test.mjs",
+      "cmd": [
+        "node",
+        "tests/nexo/reconciliation.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 42,
+      "logSha256": "79c44d994f3b4ff07b2971f12bd2da26c780d42fa6230957624bd4bd4b21500b",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "NEXO STEP 6 reconciliation contract tests: PASS (fail-closed authority boundary)"
+      ]
+    },
+    {
+      "id": "step-7-negative-resource-equivalence.test.mjs",
+      "cmd": [
+        "node",
+        "tests/nexo/step-7-negative-resource-equivalence.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 64,
+      "logSha256": "8c9ffe7a2a7539749d8e727d4c18980c220be38a20c2de39895458dc002a93db",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "NEXO STEP 7 negative-resource equivalence tests: PASS"
+      ]
+    },
+    {
+      "id": "step-7-negative-resource-handoff.test.mjs",
+      "cmd": [
+        "node",
+        "tests/nexo/step-7-negative-resource-handoff.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 37,
+      "logSha256": "6c4ea3b986e583fdb05f3be16aa9964f831c093bb3d9174be59ee420b8831ba3",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "NEXO STEP 7 negative-resource handoff tests: PASS"
+      ]
+    },
+    {
+      "id": "step-7-provenance.test.mjs",
+      "cmd": [
+        "node",
+        "tests/nexo/step-7-provenance.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 37,
+      "logSha256": "c465152e144d047b61137e716f38e815554cb5be1b7cd3db1dfc449f327cf3ea",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "NEXO STEP 7 semantic provenance tests: PASS"
+      ]
+    },
+    {
+      "id": "p01g-continuity-no-bypass-guard",
+      "cmd": [
+        "node",
+        "tests/nexo/p01g-continuity-no-bypass-guard.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 475,
+      "logSha256": "876dbfab19e4694ebd45edf1306c62df8d843b33fb1dc3dd88ce84aac706ddc0",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "P01-G no-bypass architecture guard passed for canonicalized static, literal-dynamic, and literal CommonJS imports across all declared product roots."
+      ]
+    },
+    {
+      "id": "temporary-cleanup-bounds",
+      "cmd": [
+        "node",
+        "tests/nexo/temporary-cleanup-bounds.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedMs": 96,
+      "logSha256": "f424f555a41bcc2c144da80f718696c7fc02111e18ee2beb4ec43b350f4aa418",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "output": [
+        "Nexo bounded temporary cleanup regression passed"
+      ]
+    },
+    {
+      "id": "npm-cache-separated",
+      "cmd": [
+        "npm",
+        "test"
+      ],
+      "exit": 0,
+      "elapsedMs": 19818,
+      "logSha256": "a4d0c19aa6c262a2214d0213ac100ecd1671a8cfb8ac141d52ac2a69629841f1",
+      "sourceBlobsBefore": 248,
+      "sourceBlobsAfter": 248,
+      "tmpEntriesAfter": 0,
+      "npmScriptMatched": true,
+      "incrementalTests": 5
+    }
+  ]
+}
