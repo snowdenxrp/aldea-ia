@@ -1,10 +1,12 @@
 # Chronicle en Termux · ensayo de publicación mediante directorios
 
-29 de diciembre de 2026 · **Propuesta de laboratorio. Prueba física pendiente.**
+29 de diciembre de 2026 · **Prueba física reportada y revisada.** [Resultado del POCO y alcance](TERMUX_RESULT_2026-12-29.md) · [Recibo](TERMUX_RECEIPT_2026-12-29.json)
 
 El [diagnóstico anterior](../CHRONICLE_R1_2026-12-29/TERMUX_RESULT_2026-12-29.md) localizó el error en la llamada de enlace físico. La pregunta ahora es si una identidad completa publicada con `mkdir` permite a los escritores cooperativos de Chronicle trabajar en el HOME privado de Termux sin sustituir un propietario existente.
 
-## Una ejecución en el POCO X7 Pro
+## Instrucciones del ensayo ya realizado en el POCO X7 Pro
+
+El recibo de esta versión ya se verificó. Conservar el bloque para reproducibilidad. Evitar repetirlo sin una hipótesis nueva.
 
 Usar Bash en Termux en primer plano, sin root, con al menos 160 MiB libres. El bloque requiere conexión para descargar un único archivo de 97,656 bytes. Comprueba su SHA-256 antes de ejecutarlo. El ensayo es local y usa únicamente datos sintéticos. No instala paquetes ni solicita cambios de permisos.
 
@@ -90,6 +92,6 @@ TMPDIR="$PWD" node restart.mjs
 
 ## Próxima decisión
 
-Recibir y revisar un solo JSON físico de esta versión. Si se observa STOP, conservar la fase y el código sin repetir automáticamente el ensayo. Si la información concuerda, revisar el formato transitorio y la interoperabilidad antes de decidir una rama de producto. Cualquier SHA adoptado requerirá sus propias comprobaciones finales, incluidas D14 y D16. Sin promoción de candidata ni cambios en RC4, main, el producto experimental anterior, Core, controles o flujos de CI.
+La [revisión del recibo físico](TERMUX_RESULT_2026-12-29.md) terminó con datos consistentes. Revisar el formato transitorio y la interoperabilidad antes de decidir una rama de producto. Cualquier SHA adoptado requerirá sus propias comprobaciones finales, incluidas D14 y D16. Sin promoción de candidata ni cambios en RC4, main, el producto experimental anterior, Core, controles o flujos de CI.
 
 **M0 INCOMPLETE · authorization NOT_EVALUATED · protected effects STOP · UNKNOWN-STOP.** R1, B2/B3 y D14/D16 globales pendientes.
