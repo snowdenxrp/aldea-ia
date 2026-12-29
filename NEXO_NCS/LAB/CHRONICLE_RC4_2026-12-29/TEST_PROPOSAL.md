@@ -89,6 +89,7 @@ No se cambian las aserciones, los límites, el tratamiento de un propietario des
 +  throw new AggregateError(testErrors, "Chronicle test and cleanup failed", { cause: testErrors[0] });
  }
  console.log("Nexo Chronicle store contract tests passed");
+ 
 ```
 
 ## Controles aislados
