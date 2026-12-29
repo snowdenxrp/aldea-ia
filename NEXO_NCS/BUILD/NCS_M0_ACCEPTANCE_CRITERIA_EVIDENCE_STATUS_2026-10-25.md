@@ -270,3 +270,63 @@ Los cinco objetos diferentes agregados en los tres primeros directorios impiden 
 **Decisión de continuidad documental:** conservar el caso de preview como evidencia funcional histórica más reciente de la versión del archivo (la evidencia del 23-oct conserva su alcance original). No regenerar fixtures, reescribir casos, cambiar el límite de recursos ni volver a solicitar la investigación histórica sin un cambio o fallo concreto. D14/D16 no pasan a PASS: falta evidencia del SHA final de producto y de la aplicabilidad de su entorno. Una revisión integral no está justificada sólo por el nombre distinto del blob. Si aparece un SHA candidato y autorización para validación funcional, Codex podrá reutilizar la evidencia en vez de rehacer este inventario; ninguna tarea nueva fue iniciada.
 
 **Estados sin promoción:** M0 INCOMPLETE, authorization NOT_EVALUATED, protected effects STOP, UNKNOWN-STOP, TH-01 B ratificada/viabilidad UNKNOWN; se mantienen CJ3-T8 PAUSED/NOT-RUN y las demás condiciones del handoff. Sin cambios en código, pruebas, workflows, gates, STATUS, main, ramas históricas/lab ni dispositivo.
+
+
+### 9. Inventario final de los diez topes de recursos aceptados — D14 (2026-12-28)
+
+**Entrega documental acotada completada.** Base remota `8a2a3f30476e28bed3ef818207ec79a905023e78`, árbol `140df32545792c67bf9db72529b2a815a44a65a4`, no truncado. Procedencia normativa: `DECISIONS/NCS_M0_RESOURCE_BUDGET_PROFILE_ACCEPTED_2026-10-22.md` (blob `4c1adaafda91ccf1e9b760d528b6c121c490e19e`). Se recuperó la fuente `src/nexo/core/resource-limits.mjs` (blob `98355d5dc8298695233495d4bab2264b3eeba7b3`) y se cotejaron los diez valores, aritméticamente en unidades binarias, con el perfil ratificado. Se inspeccionó sólo la evidencia funcional de los límites en los tres archivos de pruebas identificados. No se ejecutaron pruebas ni se reabrió evaluación de seguridad, diseño de concurrencia, pausas o criterios aprobados.
+
+#### 9.1 Correspondencia numérica y cobertura funcional localizada
+
+| Recurso (decisión 22-oct) | Aceptado | Declarado en fuente | Caso funcional existente en snapshot de auditoría |
+|---|---:|---:|---|
+| Entrada stdin, bytes | 262144 | 262144 | `chronicle-runtime.test.mjs` L1625–1652, exacto y exceso. |
+| Entrada Chronicle UTF-8 | 262144 | 262144 | `chronicle-store.test.mjs` L670–690, exacto y exceso UTF-8. |
+| Entradas Chronicle | 10000 | 10000 | `chronicle-store.test.mjs` L548–568, cardinalidad exacta y exceso en helper. |
+| Documento Chronicle serializado (bytes) | 33554432 | 33554432 | `chronicle-store.test.mjs` L571–595, cercano al límite y exceso en helper; L597–667, casos de persistencia y lectura acotada del documento. |
+| Continuity missions | 10000 | 10000 | `continuity-store.test.mjs` L39–46, bucle sobre todas las colecciones con máximo y exceso. |
+| Continuity attempts | 20000 | 20000 | Mismo bucle, comprobación de cardinalidad en helper. |
+| Continuity doNotRepeat | 20000 | 20000 | Mismo bucle, comprobación de cardinalidad en helper. |
+| Continuity executions | 10000 | 10000 | Mismo bucle, comprobación de cardinalidad en helper. |
+| Continuity effectJournal | 20000 | 20000 | Mismo bucle, comprobación de cardinalidad en helper. |
+| Envelope Continuity serializado (bytes) | 16777216 | 16777216 | `continuity-store.test.mjs` L25–36, cercano y exceso en helper; L846–934, casos de candidatos, persistencia y lectura acotada. |
+
+**10/10 valores numéricos coinciden; 10/10 topes tienen casos documentados en las regiones revisadas.** Los cinco límites de colecciones comparten un bucle de pruebas; no contabilizarlos como cinco ejecuciones independientes. El resultado prueba identidad de los valores declarados y presencia de casos, no aplicación exhaustiva al runtime, rendimiento, pico de memoria, presupuesto total ni ejecución nueva. Otros límites declarados fuera del perfil original no se convierten en topes ratificados por este cotejo.
+
+#### 9.2 Vinculación a evidencia anterior ya verificada
+
+Se utilizó el SHA histórico `ac01c1f31ac663a8f35b4cffbd6bf0f4afeba056` (árbol `1f1acd3590590aac9959d1be264f4fd40b9c1197`, no truncado). El run 47736651085 y job 146358144890 están verificados en §8. Se confirmó ahora que los tres archivos de pruebas figuran directamente en la suite npm test de ese SHA y que el workflow declara esa suite en el paso Run tests. El package y workflow coinciden con los blobs de §8. No se inspeccionaron logs individuales ni se reejecutó CI.
+
+| Archivo | Blob 06-dic | Blob auditoría |
+|---|---|---|
+| `tests/nexo/chronicle-runtime.test.mjs` | `96704027abe6dbde308ce9b86a4597985afe3069` | `96704027abe6dbde308ce9b86a4597985afe3069` |
+| `tests/nexo/chronicle-store.test.mjs` | `8e182932ae98ad40c3655f6be3bf5e0585bfac26` | `cef642f262b4456f2a3c39626781ba359c611650` |
+| `tests/nexo/continuity-store.test.mjs` | `5c622a3c3bd95ba996b57e7ee7037f43e33f06da` | `83793b4f86db9ec070d6d2669032bed25f80216a` |
+
+Se cotejaron **11 regiones funcionales** concretas del texto actual frente al histórico de 06-dic, sin inferir comportamiento por coincidencia:
+
+| Región funcional | Archivo / líneas actuales | Comparación con 06-dic |
+|---|---|---|
+| Chronicle cardinality | `chronicle-store.test.mjs` L548–568 | Igual (L548–568) |
+| Chronicle serialized helper | `chronicle-store.test.mjs` L571–595 | Igual (L571–595) |
+| Chronicle near-limit persisted document | `chronicle-store.test.mjs` L597–655 | Diferente; evidencia histórica posterior separada |
+| Chronicle existing document over limit | `chronicle-store.test.mjs` L659–667 | Igual (L648–656) |
+| Chronicle entry bytes | `chronicle-store.test.mjs` L670–690 | Igual (L659–679) |
+| Continuity collection helper | `continuity-store.test.mjs` L39–46 | Igual (L39–46) |
+| Continuity serialized candidate | `continuity-store.test.mjs` L846–866 | Igual (L846–866) |
+| Continuity near-limit persistence | `continuity-store.test.mjs` L867–923 | Igual (L867–923) |
+| Continuity existing document over limit | `continuity-store.test.mjs` L925–934 | Igual (L925–934) |
+| stdin exact and over cap | `chronicle-runtime.test.mjs` L1625–1652 | Igual (L1625–1652) |
+| Continuity serialized helper | `continuity-store.test.mjs` L25–36 | Igual (L25–36) |
+
+Resultado: 10/11 bloques textualmente idénticos; una región de Chronicle difiere, y tiene expediente histórico posterior ya registrado. No se reabre su evaluación. La evidencia de `RESEARCH/CHRONICLE_D2/2026-12-18/VALIDACION_DIRECTA_ORACULO_CHRONICLE_2026-12-18.md` (blob `be92eb47fea2eef61f529d9169c1323c3415f27d`) atribuye a Snow una única ejecución directa exit 0 en `53a145c8fac2771deb0358f71be83570c902940e`, Node v24.22.1, test `cef642f262b4456f2a3c39626781ba359c611650`. Se recuperó el árbol histórico `8acaf202d7058f49a43fbb4e90f1bb27b82685b0`, no truncado: el blob de ese test, recurso-límites `98355d5dc8298695233495d4bab2264b3eeba7b3` y Chronicle store `59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a` coinciden con la base actual (3/3 seleccionados). Reutilizar sólo la evidencia de ejecución reportada para aquel SHA, no como CI ni como PASS de auditoría. La coincidencia de bloques tampoco transfiere el CI de 06-dic al HEAD actual.
+
+#### 9.3 Conclusión de la tarea y pendientes materiales
+
+- **Completo:** inventario de los diez topes ratificados, comparación numérica de declaración, existencia de casos funcionales y enlace con evidencia histórica específica. No volver a repetir este inventario, ni las tablas §§6–8, mientras no exista delta de contrato, fuente o evidencia.
+- **No declarado completo D14:** la evidencia en los bloques consultados para los tamaños de documentos serializados (16/32 MiB) acredita presencia de casos cercanos y sobre límite, no una constatación nueva del caso de igualdad exacta byte por byte. No afirmar que tal caso no exista en todo el repositorio: no se revisaron todos los tests. La cobertura de rutas y el presupuesto agregado siguen condicionados al alcance/entorno final; no inventar otros topes.
+- **Pendiente D16:** no se ha fijado ni validado un SHA de producto final en esta tarea; la rama documental no es candidato de aceptación. Los recibos de CI conservan sus SHA exactos.
+- **Siguiente paso material (propuesta no ejecutada):** una vez identificada la versión a evaluar y con autorización correspondiente, hacer una validación funcional breve de los límites de serialización utilizando sólo datos sintéticos y recintos de prueba, con atención al tamaño exacto y al inmediato exceso. No cambiar el perfil aprobado, no modificar datos reales, Core, gates, main ni reabrir los experimentos pausados. Esto no reemplaza CI del SHA final ni la evidencia de entorno. Codex podría asistir con esa tarea convencional, si resulta necesario, sin reconstruir los inventarios existentes.
+- **STOP:** no declarar M0 completo por 10/10 valores, 11 regiones cotejadas o runs antiguos. TH-01 B permanece ratificada/viabilidad UNKNOWN; P05 OPEN; P07-C UNKNOWN/BLOCKING; P09/O7 OPEN/UNKNOWN y demás pendientes sin promoción. CJ3-T8 PAUSED/NOT-RUN, laboratorios separados, Daybreak pendiente. M0 INCOMPLETE, authorization NOT_EVALUATED, protected effects STOP, UNKNOWN-STOP. No se realizaron pruebas, cambios de código, CI, workflows, gates, STATUS, main, datos o dispositivo ni gastos adicionales.
+
+Esta delta pone fin a la **tarea de trazabilidad documental de recursos ratificados**, no a D14 ni al cierre completo de M0. A partir de aquí, continuar sólo con nueva evidencia material o autorización concreta de trabajo funcional; no producir nuevas tablas que repitan la misma comprobación.
