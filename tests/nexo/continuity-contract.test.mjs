@@ -1419,8 +1419,24 @@ for (const [method, fields] of accessorCallCases) {
     assert.equal(result.status, "failed");
     assert.equal(result.code, "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED");
     assert.equal(result.persistenceStatus, "committed");
-    assert.equal(result.lockRelease.status, "failed");
-    assert.equal(releaseAttempts, 2);
+    assert.equal(result.storeRevision, 0);
+    assert.deepEqual(result.lockRelease, { status: "failed", code: "EACCES", initialCode: "EACCES" });
+    // B2: an ambiguous removal must never trigger another removal by pathname.
+    assert.equal(releaseAttempts, 1);
+    const publishedBytes = await fs.readFile(releasePath);
+    const published = JSON.parse(publishedBytes.toString("utf8"));
+    assert.equal(published.storeRevision, 0);
+    assert.deepEqual(published.snapshot, emptySnapshot);
+    await fs.access(releasePath + ".lock");
+    assert.deepEqual(await releaseStore.commitIfCurrent(0, emptySnapshot), {
+      status: "failed",
+      code: "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED",
+      phase: "lock_acquisition",
+      writeStarted: false
+    }, "an unresolved release must block a subsequent write in the same process");
+    assert.equal(releaseAttempts, 1);
+    assert.deepEqual(await fs.readFile(releasePath), publishedBytes);
+    await fs.access(releasePath + ".lock");
   } finally {
     await fs.rm(`${releasePath}.lock`, { recursive: true, force: true });
     await fs.rm(releaseDirectory, { recursive: true, force: true });
