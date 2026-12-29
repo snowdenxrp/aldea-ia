@@ -1,0 +1,14 @@
+✔ Continuity-size: 16777215 bytes (limit 16777216) (632.179271ms)
+✔ Continuity-size: 16777216 bytes (limit 16777216) (227.464327ms)
+✔ Continuity-size: 16777217 bytes (limit 16777216) (107.856609ms)
+✔ Chronicle-size: 33554431 bytes (limit 33554432) (465.468376ms)
+✔ Chronicle-size: 33554432 bytes (limit 33554432) (440.127075ms)
+✔ Chronicle-size: 33554433 bytes (limit 33554432) (202.727385ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2283.144672

@@ -47,3 +47,33 @@ Se comprobaron los códigos de rechazo esperados en los dos excesos y que el tam
 - Se usó ejecución directa del entorno de trabajo; no se abrió tarea remota de Codex Tasks porque esa interfaz no estuvo disponible. No se requirió una compra ni servicio nuevo.
 
 **Estado conservado:** D14 cobertura parcial con evidencia incremental; D16 pendiente para SHA final. M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP; TH-01 B viabilidad UNKNOWN. CJ3-T8 PAUSED/NOT-RUN. No mover main ni ramas de producto por esta evidencia.
+
+
+---
+
+## D14 — lectura UTF-8 de archivos sintéticos en los límites exactos (2026-12-28)
+
+Base de esta ejecución: `7746b1ad6cff3963a064f6327cfd7460a71355a2`. Segundo ensayo funcional complementario, sin repetir el de serialización en memoria. Módulo `src/nexo/core/resource-limits.mjs` intacto: blob `98355d5dc8298695233495d4bab2264b3eeba7b3`, SHA-256 `16cef2c22c4d996ac21e2e75b3eddb256b2e0159f1e85589e720cf0ebc0b5a4e`.
+
+Artefactos: `read-boundaries.test.mjs` (blob `95b131d214388301a76fb1909b4492c97d2961bd`, SHA-256 `88bad6f09e6af7fab5c143f6339a6ddfa351c97ac6abb8bf6c1561d8b548e1fd`) y `read-execution.txt` (blob `9411f53334344cfa49331fefd000800602df3fd3`, salida exacta del runner). Fuente y prueba comprobadas antes de ejecutar en copia aislada de archivos, no checkout integral ni CI. Los artefactos se publican después del ensayo.
+
+Entorno: Linux x86_64, Node v24.24.0; una ejecución, timeout 120 s, heap máximo configurado 512 MiB, concurrencia 1.
+
+```sh
+timeout 120s node --max-old-space-size=512 --test --test-concurrency=1 NEXO_NCS/LAB/D14_SERIALIZATION_2026-12-28/read-boundaries.test.mjs
+```
+
+Método: archivos temporales creados y eliminados exclusivamente por el propio test; texto UTF-8 sintético con caracteres de dos bytes y carácter ASCII opcional. Se compara el límite declarado con el valor esperado, el tamaño del texto con `stat`, y para lecturas aceptadas se comprueba tamaño en bytes y SHA-256 del texto devuelto contra el original. Para el inmediato superior se comprueba rechazo con el código sintético proporcionado al helper `D14_SYNTHETIC_FILE_LIMIT_EXCEEDED`. Las denominaciones Continuity/Chronicle sólo indican el tamaño ratificado, no la invocación de sus almacenes.
+
+| Perfil | Límite (bytes) | Fixture (bytes) | Resultado observado y esperado | Estado |
+|---|---:|---:|---|---|
+| 16 MiB | 16777216 | 16777215 | Aceptado, texto íntegro | PASS |
+| 16 MiB | 16777216 | 16777216 | Aceptado, texto íntegro | PASS |
+| 16 MiB | 16777216 | 16777217 | Rechazado por límite | PASS |
+| 32 MiB | 33554432 | 33554431 | Aceptado, texto íntegro | PASS |
+| 32 MiB | 33554432 | 33554432 | Aceptado, texto íntegro | PASS |
+| 32 MiB | 33554432 | 33554433 | Rechazado por límite | PASS |
+
+**Resultado:** 6/6 pruebas nuevas PASS, 0 fail, 0 skip, 0 cancelled, exit 0. Duración informada 2283.144672 ms (no constituye medición de rendimiento o consumo agregado). Acumulado del laboratorio: 12 casos de dos ejecuciones separadas, 6 de serialización y 6 de lectura; no es cobertura total de D14.
+
+No se acredita validación de documentos reales, integración del runtime, límites agregados, resiliencia/persistencia, ni D16/CI sobre el candidato final. No se accede a almacenes reales ni se cambian Core, workflows, gates o ramas de producto. Ejecución directa del entorno disponible; sin nueva tarea remota Codex. Mantener M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP y CJ3-T8 PAUSED/NOT-RUN. Evitar repetir ambos ensayos sin cambio pertinente; conservar artefactos para trazabilidad y validación posterior del candidato final conforme a los criterios D14/D16.
