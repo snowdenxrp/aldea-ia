@@ -182,3 +182,46 @@ Los nombres de pasos provienen del job remoto. Esta delta no releyó logs comple
 **D16: resultado documental útil.** Preservar los 21 recibos SUCCESS con sus SHA y el CANCELLED por separado; el SHA de producto final evaluable no está establecido por esta verificación. No usar el éxito de otro SHA para rellenarlo. No forzar la reejecución de un run antiguo cancelado por completar estadísticas. Si posteriormente se identifica un SHA candidato de producto y los requisitos/autoridades para probarlo, registrar únicamente los resultados correspondientes y las diferencias de cobertura pertinentes.
 
 **No repetir:** esta sección completa el inventario histórico acotado que se proponía en §5. La próxima entrega material requiere una nueva pieza de evidencia directamente aplicable a un pendiente del §4; si no la hay, mantener los estados y esperar hasta disponer de ella. No abrir otra matriz general ni ejecutar experimentos suspendidos. El registro y el acta final siguen pendientes; M0 INCOMPLETE, authorization NOT_EVALUATED, protected effects STOP, UNKNOWN-STOP.
+
+
+### 7. Aplicabilidad del inventario D14/D16 por identidad de archivos (2026-12-28)
+
+Continuación acotada de §6. No se releerán logs ya cotejados ni se lanzarán ensayos por rutina. Se verificó si los archivos asociados a la evidencia histórica de recursos mantienen exactamente el mismo objeto Git en los snapshots registrados en el handoff. Se consultaron únicamente metadatos de árboles Git; **no se inspeccionaron cambios de código, no se ejecutaron pruebas y no se comparó comportamiento**.
+
+**Referencia histórica:** `cdbdef0d8046a95567851eeebb2e41e054112c79` (árbol `95190b27ba159fcaee8738b2a14b4619c36f2139`, no truncado), run determinista 39898264772 verificado en §6 y conciliación mission preview 23-oct. Se prefirió este SHA por ser la referencia histórica posterior de las cinco consultadas, no porque sea un candidato final de producto. Las rutas seleccionadas se derivan del handoff de recursos (blob `78aaaf8c232f77ae2f92502cadb2d42088fa3682`), la reconciliación de preview (blob `b17a15a0853dc8f6971608b1bfaf56a6001135f0`) y el registro de workflows §6. No constituyen un grafo de dependencias completo.
+
+| Etiqueta local de lectura | Ref remota exacta | Árbol Git completo |
+|---|---|---|
+| Auditoría | `2f799891fd9e4daff0cc40186dc398c311fcaaed` | `b6a3e9a18466243965c4188afcd8693a786cd5e4` |
+| B2 | `70f7757c5167e095690abaf321bf80dbac337f03` | `23e61d22f18f1e58ebd41a3a0e5ef11ed6fb9411` |
+| P01-G/RAW | `d73bbfcb84fdc2fe7810cb3894b080d7ced54c9d` | `8934d570daebbd43d872c6cedadad8327646a108` |
+| Contextual | `00525243e01bf0c82bc8b42b6441caee6faba8ef` | `30011c3d4813d10e976a06bb259875d25e61a445` |
+
+Los cuatro árboles remotos fueron recuperados sin truncar. El laboratorio no se trata como rama de producto; no se comparó ni tocó. Las ramas tienen fines distintos y los resultados se mantienen separados. `=` indica igualdad exacta de blob; `≠` indica objeto diferente, **no una regresión demostrada ni un cambio de comportamiento**. Las marcas de la última columna siguen el orden Auditoría / B2 / P01-G-RAW / Contextual.
+
+| Ruta | Blob histórico (23-oct) | Blob en auditoría antes de esta delta | Identidad por rama |
+|---|---|---|---|
+| `src/nexo/core/resource-limits.mjs` | `98355d5dc8298695233495d4bab2264b3eeba7b3` | `98355d5dc8298695233495d4bab2264b3eeba7b3` | = / = / = / = |
+| `src/nexo/core/continuity-store.mjs` | `9ffd28930abdbe29f5b041711cc29b74dc99fbae` | `4a32531175ca42ea2bc34513d7be0fce640abd8c` | ≠ / ≠ / ≠ / ≠ |
+| `src/nexo/core/chronicle-store.mjs` | `59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a` | `59d2fdebbcd6ddfb3bbe9524d8da7f52397b4e3a` | = / = / = / = |
+| `src/nexo/core/mission-admission-contract.mjs` | `d4ddd88c6c59827e944f8811d00e52cea336f0c1` | `d4ddd88c6c59827e944f8811d00e52cea336f0c1` | = / = / = / = |
+| `src/nexo/application/chronicle-append.mjs` | `5a20044bcddbaee79d0117934eefaea5f3b2c3bc` | `898c5af1e93734666e2924a675503739ed17e9bf` | ≠ / ≠ / ≠ / ≠ |
+| `src/nexo/application/mission-request-preview.mjs` | `4e317b646d0c7b7403acfb63732dec8c3fe7778b` | `4e317b646d0c7b7403acfb63732dec8c3fe7778b` | = / = / = / = |
+| `scripts/nexo-chronicle-session.mjs` | `30a53de2f108aa255a1dfd61ce78c19788de160b` | `30a53de2f108aa255a1dfd61ce78c19788de160b` | = / = / = / = |
+| `scripts/nexo.mjs` | `e471eb478a09aa8a9a8323795583e198cdf0a127` | `e471eb478a09aa8a9a8323795583e198cdf0a127` | = / = / = / = |
+| `tests/nexo/continuity-store.test.mjs` | `c3af56077b94c8d641979e0853de7f70fa45d82f` | `83793b4f86db9ec070d6d2669032bed25f80216a` | ≠ / ≠ / ≠ / ≠ |
+| `tests/nexo/chronicle-store.test.mjs` | `8e182932ae98ad40c3655f6be3bf5e0585bfac26` | `cef642f262b4456f2a3c39626781ba359c611650` | ≠ / ≠ / = / ≠ |
+| `tests/nexo/mission-request-preview.test.mjs` | `74475371c4b50291535822b55212f1c5989afdbf` | `bf3d224261178125f2e06faab58b3527d4369c9c` | ≠ / ≠ / ≠ / ≠ |
+| `tests/nexo/entrypoint.test.mjs` | `47d6d6fe0736938ef562eb23fc8397c78fa10c4c` | `9556c88a68a233dbd1e0a95ca33640ef5090b400` | ≠ / ≠ / ≠ / ≠ |
+| `package.json` | `ff567d8187a7cd9772ebdb06aab8bac69e9e2842` | `3e3c5c2b950ef6539a6de2e94268c38190ba5a8d` | ≠ / ≠ / ≠ / ≠ |
+| `.github/workflows/nexo-deterministic-tests.yml` | `3ebd313baecccaa42d89c995dfe8cdbd7f95400a` | `16c855ad89850a37a1131156f8bddddb86bbedb8` | ≠ / ≠ / ≠ / ≠ |
+| `.github/workflows/nexo-m0-acceptance.yml` | `60323063fe6656eb7e7710825f327fa7e39526c3` | `288859bd7e125598b310172f15338d884f64d619` | ≠ / ≠ / ≠ / ≠ |
+| `.github/workflows/nexo-m0-chronicle.yml` | `65b2bc04a015f5bd1fe010e3f3eec6e0481514e7` | `ee92feb6b2e767424643656680a96f06ae758dcd` | ≠ / ≠ / ≠ / ≠ |
+
+**Resultado:** 13 rutas seleccionadas de fuente, pruebas y package; en auditoría, B2 y contextual, 6/13 coinciden y 7/13 difieren. En P01-G/RAW, 7/13 coinciden y 6/13 difieren. Para las 3 definiciones de workflow elegidas, 0/3 coincide en cada rama. No sumar estos resultados como número de criterios ni de brechas. La identidad de las seis fuentes comunes permite reutilizar su documentación histórica sin volver a investigar los mismos bytes; **no extiende el PASS de los tests**, pues difieren pruebas, otras fuentes, package y workflows. El SHA de la prueba de octubre sigue siendo el único amparado por su recibo.
+
+**Implicación para el cierre:** se evita reabrir el contrato/documentación de los archivos idénticos por un cambio de conversación. Los elementos diferentes se tratan como evidencia de *cambio de versión solamente*. Para una comprobación posterior de D14/D16, primero debe identificarse el SHA de producto objeto de aceptación y contrastarse la evidencia funcional de recursos con sus diferencias; no asumir que esta rama documental es ese candidato. No hace falta inventar un nuevo requisito, repetir la totalidad del historial ni relanzar el run histórico cancelado; el criterio de CI exacto permanece pendiente. Ninguna rama parcial es automáticamente una versión aceptada de M0.
+
+**Uso de Codex:** el propietario confirma que dispone también de Codex. Reservarlo para una tarea concreta y autorizada de ingeniería o validación funcional, con SHA y entrega definidos, reutilizando esta tabla en vez de reconstruir el inventario. Esta comprobación de metadatos se completó directamente con GitHub; no se abrió una tarea Codex, no se enviaron archivos a un tercero y no se solicitó otro gasto. No ejecutar ensayos suspendidos ni sustituir Daybreak/Trusted Access con otro servicio. Cualquier autorización específica de implementación/ejecución deberá corresponder al trabajo que se proponga.
+
+**No cambia el estado:** M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP; UNKNOWN-STOP; TH-01 B ratificada/viabilidad UNKNOWN. No hay nuevo PASS, nueva elección tecnológica, exclusión nueva, cambio de runtime, pruebas, workflows, gates, STATUS, main, dispositivo ni ramas de laboratorio/históricas.
