@@ -440,3 +440,41 @@ Leer primero `NEXO_NCS/BUILD/NCS_M0_CLAUDE_EFFECTJOURNAL_CJ3_ADJUDICATION_2026-1
 ## 16. Pausa solicitada — CJ3-T8 (2026-12-28)
 
 Leer `NEXO_NCS/HANDOFF/NCS_M0_CJ3_T8_PREFLIGHT_PAUSE_2026-12-28.md`. Preflight verificado 89/89 blobs de src y package.json sobre `8e8fa27cadff6b4700fc8a4ee5a73a38039964c3`; se corrigió sólo copia local histórica, no repo. CJ3-T8 **NOT-RUN / PAUSED** por petición del propietario de guardar únicamente. No se creó rama T8 ni harness. Reanudar desde preflight y adjudicación CJ3, no repetir §15 ni auditorías previas si no hay delta. LAB-P0 R1/R2 Java sigue separado. M0 INCOMPLETE, authorization NOT_EVALUATED, protected effects STOP; no cambios productivos, STATUS, gates o main.
+
+
+---
+
+## 17. Continuidad documental sin gasto adicional — índice de ramas (2026-12-28)
+
+El propietario solicita continuar con otras líneas de trabajo sin compras adicionales. No añadir compromisos de pago, suscripciones, hardware, instalaciones, scans ni servicios externos. Mantener CJ3-T8 en pausa y preservar expediente §16. El acceso individual Daybreak se queda pendiente de requisitos de cuenta; no perseguir rutas alternativas para las funciones no disponibles. La planificación e inventario documental del proyecto siguen disponibles sin ese trámite. No se registra información personal del propietario.
+
+### Índice de referencia comprobado en GitHub
+
+| Línea | Ref remota verificada | Estado documental y acción de continuidad |
+|---|---|---|
+| Auditoría / CJ3 | `ncs-m0-claude-adversarial-audit-2026-12-28` base `5fbb56f5fcd1b288c9b6d8857519e739ca618f94` | CJ3-T8 PAUSED/NOT-RUN, expediente y manifiesto §16; no repetir ni ejecutar por esta nota. |
+| LAB-TH-P0/P1 | `ncs-m0-th01-b-p0-lab-source-2026-12-28` `2019cdd593585ce894e86e021d043f7b1352922d` | STATUS lab §21–23: R1/R2 SOURCE CORRECTION CANDIDATE, R3 UNKNOWN/BLOCKING; P0/P1 NOT-RUN. Paquete externo existente, no revisión nueva. Javet 6.0.5 candidato, no seleccionado. No descargar/build/instalar aquí. |
+| B2/B3 | `ncs-m0-b2-lock-release-race-reproduction-2026-12-22` `70f7757c5167e095690abaf321bf80dbac337f03` | STATUS 25-dic y BUILD §19.2; evidencia histórica exacta y sus límites conservados; B2/O4 UNKNOWN/BLOCKING. No repetir ensayos ni seleccionar mecanismos. |
+| P01-G/RAW | `ncs-m0-p01g-template-interpolation-fix-2026-12-05` `d73bbfcb84fdc2fe7810cb3894b080d7ced54c9d` | STATUS conserva decisiones documentales RAW-2/P08; no reabrir ratificaciones ni asumir implementación. |
+| Clasificador contextual | `ncs-m0-p01g-contextual-loader-classifier-2026-12-19` `00525243e01bf0c82bc8b42b6441caee6faba8ef` | Snapshot histórico, revisar índice de evidencia del 19-dic en su alcance exacto. No transferir resultados a HEAD posteriores. |
+
+### Delta de integridad del paquete P0
+
+El paquete existente `NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEWS/NCS_M0_TH01B_P0_R1_R2_REVIEW_PACKET_2026-12-28.md` (blob `99a568fa883e92a4ba6b3180f6d8bfc50af898dc`) declara cinco blobs. El HEAD de laboratorio actual conserva exactamente esos cinco archivos, según árbol remoto completo no truncado `4e9c2a3175e2ce59c31660fea372fe4c022ce52d`. Resultado: **5/5 coincidencias por Git blob, 0 divergencias**; no necesidad de reconstruir paquete ni repetir revisión de fuentes anteriores. No acredita resultado de revisión externa, ejecución, compilación, compatibilidad ni seguridad.
+
+| Archivo de laboratorio | Blob |
+|---|---|
+| `README.md` | `aa187aa625061de2fb2e1f7b3bad030dbe7e3418` |
+| `app/src/main/AndroidManifest.xml` | `fb62707dce226905b3783d21c882186e1205ef9f` |
+| `app/src/main/java/org/nexo/lab/th01p0/FixtureStore.java` | `80a07de51a86094770f21c669e0ec70087d13a1a` |
+| `app/src/main/java/org/nexo/lab/th01p0/MainActivity.java` | `d4d104858ec27fdcb3fbc85e4ef159c870af98fb` |
+| `app/src/main/res/xml/lab_data_extraction_rules.xml` | `b853a8d2452fe340b2e07d1899f3437e49fb123b` |
+
+### Próximos trabajos sin gasto (propuesta; no gates ni permisos nuevos)
+
+1. **Índice y trazabilidad de requisitos:** conciliar estados históricos de cada branch con documento/commit que los justifica, distinguir DECIDED, SOURCE REVIEW, TEST-VERIFIED, NOT-RUN, UNKNOWN; no transferir evidencia entre snapshots ni inferir progreso agregado. Esta sección ya fija el índice de cinco ramas y confirma el paquete P0 sin cambios. Mantener STATUS de cada rama intacto.
+2. **Preparar criterios de entrega y revisión documental:** definir para cada hito un artefacto exacto esperado, quién lo verifica, cuándo es obsoleto y condición explícita de parada. Reusar §§11–15 y §19 del expediente lab; registrar sólo información nueva. Próximo corte sugerido: matriz de evidencia/requisito de cierre M0, sin nuevas pruebas ni instrucción operativa.
+3. **Continuidad y documentación de producto:** actualizar glosario, límites del prototipo, manual de recuperación y separación de la visión M1 respecto de M0; documentar diseño de interfaz y mensajes de estado sin implementar autoridad o modificar Core. No construir nueva funcionalidad sólo para aparentar avance.
+4. **Pendientes diferidos:** hardware/Daybreak, ensayo CJ3-T8, build/ejecución Android, comprobaciones P0/P1, O0/R3 y cambios de Core sólo tras disponibilidad, autorización y requisitos adecuados. No reducir las exigencias por falta de recursos. No pagar una segunda vez por investigación ya archivada.
+
+**No hay cambio de estado:** M0 INCOMPLETE, authorization NOT_EVALUATED, protected effects STOP, UNKNOWN-STOP, TH-01 B ratificada/viabilidad UNKNOWN. No se modificaron código, pruebas, workflows, gates, STATUS, main, datos/dispositivo, configuración de cuenta ni rama lab. Una nueva compra no es requisito para organizar evidencia documental. Confirmar HEAD y leer este índice antes de abrir un chat nuevo; no repetir investigaciones sin delta.
