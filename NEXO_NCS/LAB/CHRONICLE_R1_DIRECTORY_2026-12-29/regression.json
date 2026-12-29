@@ -1,0 +1,43 @@
+{
+  "scope": "LINUX_LAB_ONLY",
+  "base": "128828afad2d93bd973413d0a54975f46ebe19f3",
+  "node": "v24.24.0",
+  "inventory": {
+    "checked": 248,
+    "edits": {
+      "tests/nexo/chronicle-store.test.mjs": "7b0dddb3862fb988c89bdc84c7224ff412ab5591",
+      "src/nexo/core/chronicle-store.mjs": "38e08728d2ff8e14282b5d7f1c1d941281d5b883"
+    }
+  },
+  "suite": {
+    "file": "tests/nexo/chronicle-store.test.mjs",
+    "exit": 0,
+    "stdout": [
+      "Directory owner tests OK (10 publication faults, 9 marker cases, paused writer, empty and absent owners)",
+      "Directory owner release interruptions OK (6 cases)",
+      "Nexo Chronicle store contract tests passed"
+    ]
+  },
+  "unchangedTests": {
+    "files": [
+      "tests/nexo/chronicle-runtime.test.mjs",
+      "tests/nexo/temporary-cleanup-bounds.test.mjs",
+      "tests/nexo/chronicle-effect-input-guard.test.mjs",
+      "tests/nexo/chronicle-observation-input-guard.test.mjs",
+      "tests/nexo/chronicle-session-input-guard.test.mjs"
+    ],
+    "exit": 0,
+    "stdout": [
+      "Nexo Chronicle owner-backed runtime tests passed",
+      "Nexo bounded temporary cleanup regression passed",
+      "Nexo Chronicle effect input guard tests passed",
+      "Nexo Chronicle observation input guard tests passed",
+      "Nexo Chronicle session input guard tests passed"
+    ]
+  },
+  "android": "PENDING",
+  "M0": "INCOMPLETE",
+  "authorization": "NOT_EVALUATED",
+  "protectedEffects": "STOP",
+  "policy": "UNKNOWN-STOP"
+}

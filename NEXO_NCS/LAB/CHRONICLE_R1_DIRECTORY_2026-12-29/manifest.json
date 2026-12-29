@@ -1,0 +1,39 @@
+{
+  "base": "128828afad2d93bd973413d0a54975f46ebe19f3",
+  "schema": "CHRONICLE-DIR/1",
+  "scope": "LAB_PROPOSAL_ONLY",
+  "kit": "ffd1af6675d1cf62e59df8302880f352ba056d0845e2c6243d7af4076f097814",
+  "diff": "85326e06f8a69c85142fcc34735010a27520015f35c25bd76562b62dad2f9f1d",
+  "files": {
+    "tests/nexo/chronicle-store.test.mjs": {
+      "baseBlob": "aa34470ed55306062146b50b7a988c7deccd8e12",
+      "sha256": "b2a37eafaba890390137fa21cbd6d23a0eeb6c82772c8a68020ecf76dbf93239",
+      "labBlob": "7b0dddb3862fb988c89bdc84c7224ff412ab5591"
+    },
+    "src/nexo/core/chronicle-store.mjs": {
+      "baseBlob": "9b0f3f3b2c043e61caafd81fe860b99724141dc4",
+      "sha256": "a1fa9ff02c3616ea864eb3d382b9191aadd30b1b43f84a0db8bf15323bbd9f43",
+      "labBlob": "38e08728d2ff8e14282b5d7f1c1d941281d5b883"
+    },
+    "src/nexo/core/lock-deadline.mjs": {
+      "baseBlob": "60f80eeb5f213fff539f5e4224a387898899d668",
+      "sha256": "58be8ff797ac91d12dd1890bc7e24f729f59f86259d5161b1a7e05328f973123",
+      "labBlob": "60f80eeb5f213fff539f5e4224a387898899d668"
+    },
+    "src/nexo/core/resource-limits.mjs": {
+      "baseBlob": "e0aff457211a8e533f0ec102080d202b49c197a9",
+      "sha256": "88e96c068a2ac1008bbd47b999bf928dfcf13dcb15ffcaa6a4d28b98541fb1e8",
+      "labBlob": "e0aff457211a8e533f0ec102080d202b49c197a9"
+    },
+    "src/nexo/adapters/chronicle-observation.mjs": {
+      "baseBlob": "82c7531fcb143f38a5f121ffcc5b5ab44a9d419f",
+      "sha256": "42ad5def5d98f3bfa81a48ea14715a5585c9cfd44a371af60c394a18258babd1",
+      "labBlob": "82c7531fcb143f38a5f121ffcc5b5ab44a9d419f"
+    },
+    "src/nexo/adapters/chronicle-effect.mjs": {
+      "baseBlob": "6daf742eb0048724557151a728bf807613a854e9",
+      "sha256": "032dc6c121d8d179d2d804ccc29d6b4cad508b9e58cbb9b0cdf201ae2f402b25",
+      "labBlob": "6daf742eb0048724557151a728bf807613a854e9"
+    }
+  }
+}
