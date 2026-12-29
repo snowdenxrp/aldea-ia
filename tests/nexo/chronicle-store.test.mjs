@@ -8,6 +8,16 @@ import { NEXO_RESOURCE_LIMITS, assertChronicleResourceLimits } from "../../src/n
 import { observeChronicleOperation } from "../../src/nexo/adapters/chronicle-observation.mjs";
 import { createNexoChronicleEffectContracts } from "../../src/nexo/adapters/chronicle-effect.mjs";
 
+// Fail the same assertions, but never tear down a directory under a pending writer.
+async function awaitPair(tasks) {
+  const results = await Promise.allSettled(tasks);
+  const failures = results.filter(result => result.status === "rejected").map(result => result.reason);
+  if (failures.length === 1) throw failures[0];
+  if (failures.length > 1) throw new AggregateError(failures, "Chronicle operations failed");
+  return results.map(result => result.value);
+}
+
+const testErrors = [];
 const root = await fs.mkdtemp(path.join(os.tmpdir(), "nexo-chronicle-"));
 try {
   const filePath = path.join(root, "chronicle.json");
@@ -43,7 +53,7 @@ try {
   await fs.writeFile(filePath + ".tmp-old-process-1", "abandoned", "utf8");
   await fs.writeFile(filePath + ".tmp", "abandoned stable temp", "utf8");
 
-  const writes = await Promise.all([
+  const writes = await awaitPair([
     store.append({ operationKey: "mission-1:step-1", content: "record" }),
     store.append({ operationKey: "mission-1:step-1", content: "record" })
   ]);
@@ -84,7 +94,7 @@ try {
   })).status, "unknown");
 
   // Independent operations written concurrently must not overwrite each other.
-  await Promise.all([
+  await awaitPair([
     reopened.append({ operationKey: "mission-1:step-2", content: "second" }),
     reopened.append({ operationKey: "mission-1:step-3", content: "third" })
   ]);
@@ -116,7 +126,7 @@ if (result.status !== "committed") process.exitCode = 1;`;
       });
     });
   }
-  const crossProcessResults = await Promise.all([
+  const crossProcessResults = await awaitPair([
     appendInChild("cross-process-a", "entry A"),
     appendInChild("cross-process-b", "entry B")
   ]);
@@ -126,12 +136,154 @@ if (result.status !== "committed") process.exitCode = 1;`;
   assert.equal(crossProcessEntries.length, 2);
   assert.deepEqual(new Set(crossProcessEntries.map(entry => entry.operationKey)), new Set(["cross-process-a", "cross-process-b"]));
 
+  // Keep the writer paused after creating its file, before writing any bytes.
+  // A concurrent reader must see no canonical owner until the complete record is published.
+  const publicationPath = path.join(root, "publication.json");
+  const publicationLock = publicationPath + ".lock";
+  const publicationOwner = path.join(publicationLock, "owner.json");
+  const publicationStore = createNexoChronicleStore({ filePath: publicationPath });
+  assert.equal((await publicationStore.initialize()).status, "committed");
+  const initialBytes = await fs.readFile(publicationPath);
+  const opened = Promise.withResolvers();
+  const resume = Promise.withResolvers();
+  const inspected = Promise.withResolvers();
+  const writer = createNexoChronicleStore({
+    filePath: publicationPath,
+    fsModule: {
+      ...fs,
+      writeFile: async (target, data, options) => {
+        if (path.dirname(target) !== publicationLock) return fs.writeFile(target, data, options);
+        const handle = await fs.open(target, options?.flag ?? "w", options?.mode);
+        try {
+          opened.resolve();
+          await resume.promise;
+          await handle.writeFile(data, "utf8");
+        } finally {
+          await handle.close();
+        }
+      }
+    }
+  });
+  const contender = createNexoChronicleStore({
+    filePath: publicationPath,
+    fsModule: {
+      ...fs,
+      open: async (target, ...args) => {
+        try {
+          const handle = await fs.open(target, ...args);
+          if (target === publicationOwner) inspected.resolve("visible");
+          return handle;
+        } catch (error) {
+          if (target === publicationOwner) inspected.resolve(error.code);
+          throw error;
+        }
+      }
+    }
+  });
+  const sameEntry = { operationKey: "publication:one", content: "once" };
+  const pending = [writer.append(sameEntry)];
+  const endedBeforeProbe = () => { throw new Error("append finished before publication probe"); };
+  let publicationResults;
+  try {
+    await Promise.race([opened.promise, pending[0].then(endedBeforeProbe)]);
+    pending.push(contender.append(sameEntry));
+    const observation = await Promise.race([inspected.promise, ...pending.map(p => p.then(endedBeforeProbe))]);
+    assert.equal(observation, "ENOENT", "a partial owner must never be visible");
+    assert.deepEqual(await fs.readFile(publicationPath), initialBytes);
+  } finally {
+    resume.resolve();
+    publicationResults = await Promise.allSettled(pending);
+  }
+  assert.deepEqual(publicationResults.map(r => r.value?.status), ["committed", "already_present"]);
+  assert.deepEqual(await publicationStore.loadCurrent(), { status: "loaded", storeRevision: 1, entries: [sameEntry] });
+  await assert.rejects(fs.access(publicationLock), { code: "ENOENT" });
+
+  // Publication faults must stop before the store is touched. The fixture owns
+  // this entire temporary root; the store may not purge ambiguous residues.
+  for (const fault of ["partial", "collision", "unsupported", "lost-response", "unlink"]) {
+    const target = path.join(root, "owner-" + fault + ".json");
+    const lock = target + ".lock";
+    const owner = path.join(lock, "owner.json");
+    const other = JSON.stringify({ pid: process.pid, token: "existing-owner" });
+    let staged;
+    const io = {
+      ...fs,
+      writeFile: async (file, data, options) => {
+        if (path.dirname(file) === lock) {
+          staged = file;
+          if (fault === "partial") {
+            await fs.writeFile(file, "{", options);
+            throw new Error("interrupted owner write");
+          }
+        }
+        return fs.writeFile(file, data, options);
+      },
+      link: async (from, to) => {
+        if (fault === "collision") await fs.writeFile(owner, other, { flag: "wx" });
+        if (fault === "unsupported") throw Object.assign(new Error("link unavailable"), { code: "ENOTSUP" });
+        await fs.link(from, to);
+        if (fault === "lost-response") throw new Error("lost publication response");
+      },
+      unlink: async file => {
+        if (fault === "unlink") throw new Error("failed staging cleanup");
+        return fs.unlink(file);
+      }
+    };
+    const failed = await createNexoChronicleStore({ filePath: target, fsModule: io }).initialize();
+    assert.deepEqual(failed, { status: "blocked", code: "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN" }, fault);
+    await assert.rejects(fs.access(target), { code: "ENOENT" });
+    assert.notEqual(staged, owner);
+    const bytes = await fs.readFile(staged, "utf8");
+    if (fault === "partial") assert.equal(bytes, "{");
+    else assert.equal(JSON.parse(bytes).pid, process.pid);
+    if (fault === "partial" || fault === "unsupported") {
+      await assert.rejects(fs.access(owner), { code: "ENOENT" });
+    } else {
+      assert.equal(await fs.readFile(owner, "utf8"), fault === "collision" ? other : bytes);
+    }
+  }
+
+  // A present empty record is not equivalent to a missing name. Do not
+  // retry a failed read hoping for valid data, or remove the unknown lock.
+  const emptyPath = path.join(root, "empty-owner.json");
+  const emptyLock = emptyPath + ".lock";
+  const emptyOwner = path.join(emptyLock, "owner.json");
+  await fs.mkdir(emptyLock);
+  await fs.writeFile(emptyOwner, "");
+  let ownerOpens = 0;
+  const emptyStore = createNexoChronicleStore({
+    filePath: emptyPath,
+    fsModule: {
+      ...fs,
+      open: async (file, ...args) => {
+        if (file === emptyOwner) ownerOpens++;
+        return fs.open(file, ...args);
+      }
+    }
+  });
+  assert.deepEqual(await emptyStore.initialize(), { status: "blocked", code: "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN" });
+  await assert.rejects(emptyStore.append(sameEntry), { code: "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN" });
+  assert.equal(ownerOpens, 2, "one bounded read per attempt on a present empty owner");
+  assert.equal(await fs.readFile(emptyOwner, "utf8"), "");
+  await assert.rejects(fs.access(emptyPath), { code: "ENOENT" });
+
+  const unpublishedPath = path.join(root, "unpublished.json");
+  await fs.mkdir(unpublishedPath + ".lock");
+  const unpublishedStore = createNexoChronicleStore({ filePath: unpublishedPath, lockWaitMs: 30 });
+  assert.deepEqual(await unpublishedStore.initialize(), {
+    status: "blocked", code: "NEXO_CHRONICLE_LOCK_ACQUISITION_TIMEOUT",
+    phase: "lock_acquisition", writeStarted: false
+  });
+  assert.deepEqual(await fs.readdir(unpublishedPath + ".lock"), []);
+  await assert.rejects(fs.access(unpublishedPath), { code: "ENOENT" });
+  console.log("Chronicle owner publication: concurrent pair, five publication faults, empty and absent owners OK");
+
   // Failed lock owner-record creation must clean up the directory created by this process.
   const ownerFailurePath = path.join(root, "owner-write-failure.json");
   const fsWithOwnerWriteFailure = {
     ...fs,
     writeFile: async (file, ...args) => {
-      if (String(file).endsWith(path.join("owner-write-failure.json.lock", "owner.json"))) {
+      if (path.dirname(file) === ownerFailurePath + ".lock") {
         throw new Error("simulated lock owner record failure");
       }
       return fs.writeFile(file, ...args);
@@ -606,7 +758,7 @@ if (result.status !== "committed") process.exitCode = 1;`;
   assert.doesNotThrow(() => assertChronicleResourceLimits(nearLimitPersistedDocument));
   await fs.writeFile(concurrentLimitPath, JSON.stringify(nearLimitPersistedDocument, null, 2) + "\n", "utf8");
   const concurrentLimitStore = createNexoChronicleStore({ filePath: concurrentLimitPath });
-  const concurrentLimitResults = await Promise.all([
+  const concurrentLimitResults = await awaitPair([
     concurrentLimitStore.append({
       operationKey: "concurrent-budget-a",
       content: "a".repeat(NEXO_RESOURCE_LIMITS.chronicleEntryBytes)
@@ -709,8 +861,18 @@ if (result.status !== "committed") process.exitCode = 1;`;
     store: reopened, idempotencyKey: "mission-1:step-1", missionId: "mission-1",
     stepId: "step-1", action: "chronicle_append", target: { content: "record" }
   })).status, "unknown");
+} catch (error) {
+  testErrors.push(error);
 } finally {
-  await fs.rm(root, { recursive: true, force: true });
+  try {
+    await fs.rm(root, { recursive: true, force: true });
+  } catch (error) {
+    testErrors.push(error);
+  }
+}
+if (testErrors.length === 1) throw testErrors[0];
+if (testErrors.length > 1) {
+  throw new AggregateError(testErrors, "Chronicle test and cleanup failed", { cause: testErrors[0] });
 }
 console.log("Nexo Chronicle store contract tests passed");
 

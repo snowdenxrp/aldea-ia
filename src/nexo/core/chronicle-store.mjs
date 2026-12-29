@@ -46,14 +46,46 @@ function processIsAlive(pid) {
 }
 
 async function readLockOwner(fsModule, lock) {
+  return JSON.parse(await readUtf8FileBounded(
+    fsModule,
+    path.join(lock, "owner.json"),
+    NEXO_RESOURCE_LIMITS.lockOwnerBytes,
+    "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN"
+  ));
+}
+
+// Only the mkdir winner may publish. Keep the canonical name absent until the
+// private record has been written and closed. This is visibility, not fsync.
+async function publishLockOwner(fsModule, lock, token) {
+  const staged = path.join(lock, `.owner-${token}.tmp`);
   try {
-    return JSON.parse(await readUtf8FileBounded(
-      fsModule,
-      path.join(lock, "owner.json"),
-      NEXO_RESOURCE_LIMITS.lockOwnerBytes,
-      "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN"
-    ));
-  } catch { return null; }
+    await fsModule.writeFile(staged, JSON.stringify({ pid: process.pid, token }),
+      { flag: "wx", mode: 0o600, encoding: "utf8" });
+  } catch (error) {
+    // Never remove an existing entry or recursively erase a partial record.
+    if (error?.code === "EEXIST" || error?.code === "ENOENT") {
+      throw fail("NEXO_CHRONICLE_LOCK_STATE_UNKNOWN");
+    }
+    try { await fsModule.rmdir(lock); }
+    catch { throw fail("NEXO_CHRONICLE_LOCK_STATE_UNKNOWN"); }
+    throw fail("NEXO_CHRONICLE_LOCK_ACQUISITION_FAILED");
+  }
+  try {
+    // Same-directory, no-replace publication. Never fall back to truncating
+    // owner.json, including when hard links are unavailable.
+    await fsModule.link(staged, path.join(lock, "owner.json"));
+    await fsModule.unlink(staged);
+  } catch {
+    // A lost response can mean that publication already occurred. Preserve
+    // the lock for review and never interpret link EEXIST as mkdir contention.
+    throw fail("NEXO_CHRONICLE_LOCK_STATE_UNKNOWN");
+  }
+}
+
+async function waitForLockRetry(deadlineAt, timeoutCode) {
+  const remainingMs = remainingNexoLockWaitMs(deadlineAt);
+  if (remainingMs <= 0) throw fail(timeoutCode);
+  await new Promise(resolve => setTimeout(resolve, Math.min(LOCK_RETRY_MS, remainingMs)));
 }
 
 async function acquireLock(fsModule, filePath, deadlineAt, timeoutCode) {
@@ -63,16 +95,9 @@ async function acquireLock(fsModule, filePath, deadlineAt, timeoutCode) {
     if (nexoLockDeadlineExpired(deadlineAt)) throw fail(timeoutCode);
     try {
       await fsModule.mkdir(lock);
-      try {
-        await fsModule.writeFile(path.join(lock, "owner.json"), JSON.stringify({ pid: process.pid, token }), "utf8");
-      } catch (error) {
-        // This process created the lock directory; remove its incomplete lock
-        // before propagating owner-record creation failure.
-        await fsModule.rm(lock, { recursive: true, force: true }).catch(() => {});
-        throw error;
-      }
+      await publishLockOwner(fsModule, lock, token);
       const release = async () => {
-        const owner = await readLockOwner(fsModule, lock);
+        const owner = await readLockOwner(fsModule, lock).catch(() => null);
         if (owner?.token !== token) return { status: "not_owned" };
         try {
           await fsModule.rm(lock, { recursive: true, force: true });
@@ -92,23 +117,15 @@ async function acquireLock(fsModule, filePath, deadlineAt, timeoutCode) {
       return release;
     } catch (error) {
       if (error?.code !== "EEXIST") throw error;
-      let owner = await readLockOwner(fsModule, lock);
-      if (!owner) {
-        let rawOwner;
-        try {
-          rawOwner = await readUtf8FileBounded(
-            fsModule,
-            path.join(lock, "owner.json"),
-            NEXO_RESOURCE_LIMITS.lockOwnerBytes,
-            "NEXO_CHRONICLE_LOCK_STATE_UNKNOWN"
-          );
-        } catch (error) {
-          // A lock creator may still be writing owner.json; retry only when absent.
-          if (error?.code === "ENOENT") continue;
-          throw fail("NEXO_CHRONICLE_LOCK_STATE_UNKNOWN");
-        }
-        try { owner = JSON.parse(rawOwner); }
-        catch { throw fail("NEXO_CHRONICLE_LOCK_STATE_UNKNOWN"); }
+      let owner;
+      try {
+        owner = await readLockOwner(fsModule, lock);
+      } catch (readError) {
+        // Only absence can be a publication or release in progress. Never
+        // retry a present but empty, malformed, oversized or unreadable owner.
+        if (readError?.code !== "ENOENT") throw fail("NEXO_CHRONICLE_LOCK_STATE_UNKNOWN");
+        await waitForLockRetry(deadlineAt, timeoutCode);
+        continue;
       }
       if (!owner || typeof owner !== "object" || Array.isArray(owner) ||
           !Number.isSafeInteger(owner.pid) || owner.pid <= 0 ||
@@ -130,9 +147,7 @@ async function acquireLock(fsModule, filePath, deadlineAt, timeoutCode) {
         // explicit operator recovery rather than deleting a possibly new lock.
         throw fail("NEXO_CHRONICLE_LOCK_STALE_RECOVERY_REQUIRED");
       }
-      const remainingMs = remainingNexoLockWaitMs(deadlineAt);
-      if (remainingMs <= 0) throw fail(timeoutCode);
-      await new Promise(resolve => setTimeout(resolve, Math.min(LOCK_RETRY_MS, remainingMs)));
+      await waitForLockRetry(deadlineAt, timeoutCode);
     }
   }
 }
