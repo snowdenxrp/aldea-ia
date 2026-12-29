@@ -1,0 +1,106 @@
+{
+  "scope": "LOCAL_SYNTHETIC_ONLY",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "reads": [
+    {
+      "name": "Chronicle",
+      "max": 33554432,
+      "size": 33685505,
+      "shortReadLimit": null,
+      "reads": 513,
+      "returned": 33554433,
+      "largestRequest": 65536,
+      "closed": 1,
+      "parsesOfFixture": 0,
+      "wholeFileRequests": 0,
+      "code": "NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED",
+      "unread": 131072,
+      "unchanged": true
+    },
+    {
+      "name": "Continuity",
+      "max": 16777216,
+      "size": 16908289,
+      "shortReadLimit": null,
+      "reads": 257,
+      "returned": 16777217,
+      "largestRequest": 65536,
+      "closed": 1,
+      "parsesOfFixture": 0,
+      "wholeFileRequests": 0,
+      "code": "NEXO_CONTINUITY_STORE_RESOURCE_LIMIT_EXCEEDED",
+      "unread": 131072,
+      "unchanged": true
+    },
+    {
+      "name": "Chronicle",
+      "max": 33554432,
+      "size": 33685505,
+      "shortReadLimit": 8191,
+      "reads": 4097,
+      "returned": 33554433,
+      "largestRequest": 65536,
+      "closed": 1,
+      "parsesOfFixture": 0,
+      "wholeFileRequests": 0,
+      "code": "NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED",
+      "unread": 131072,
+      "unchanged": true
+    },
+    {
+      "name": "Continuity",
+      "max": 16777216,
+      "size": 16908289,
+      "shortReadLimit": 8191,
+      "reads": 2049,
+      "returned": 16777217,
+      "largestRequest": 65536,
+      "closed": 1,
+      "parsesOfFixture": 0,
+      "wholeFileRequests": 0,
+      "code": "NEXO_CONTINUITY_STORE_RESOURCE_LIMIT_EXCEEDED",
+      "unread": 131072,
+      "unchanged": true
+    }
+  ],
+  "lastSlot": [
+    {
+      "first": "append:a",
+      "second": "append:b",
+      "initial": 9999,
+      "contenderSawOccupiedLock": true,
+      "secondRevision": 10000,
+      "firstRenames": 1,
+      "secondWrites": 0,
+      "secondRenames": 0,
+      "firstStatus": "committed",
+      "secondStatus": "blocked",
+      "code": "NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED",
+      "canonicalSha256": "c6126b4679d0d45136618f2f2e7528e898d1a7050524d49672acffbf2722c9e4",
+      "exactBytes": true
+    },
+    {
+      "first": "append:b",
+      "second": "append:a",
+      "initial": 9999,
+      "contenderSawOccupiedLock": true,
+      "secondRevision": 10000,
+      "firstRenames": 1,
+      "secondWrites": 0,
+      "secondRenames": 0,
+      "firstStatus": "committed",
+      "secondStatus": "blocked",
+      "code": "NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED",
+      "canonicalSha256": "f5795e0b67a40ddf9a20f918be1aac51fc348529aacd8128c86dec623fb4a85a",
+      "exactBytes": true
+    }
+  ],
+  "entry": {
+    "bytes": 262145,
+    "fsModuleCalls": 0,
+    "status": "blocked",
+    "code": "NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED"
+  },
+  "cleanup": "OK"
+}

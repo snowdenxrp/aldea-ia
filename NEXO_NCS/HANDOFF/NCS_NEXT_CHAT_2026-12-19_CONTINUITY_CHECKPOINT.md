@@ -686,3 +686,14 @@ El propietario reportó CHRONICLE-DIR/1 en rodin, Android arm64, f2fs y Node v26
 En Linux, ocho escenarios en ext4 y los mismos ocho en tmpfs confirmaron que los intentos con el bloqueo activo se detuvieron por plazo o estado desconocido. Con el bloqueo retirado, las versiones intercambiaron documentos sin duplicar entradas. El formato de owner.json cambia de archivo a directorio. Excluir la actualización simultánea de escritores y preservar cualquier resto incierto. El parche de laboratorio se verificó y revirtió solo en copias temporales de las dos fuentes.
 
 Pendiente decidir la preparación de una candidata aislada desde 128828afad2d93bd973413d0a54975f46ebe19f3 y validar el SHA de producto. Sin cambios en el producto, RC4 o main. El ensayo físico de la propuesta queda registrado. R1 global, B2/B3 y D14/D16 siguen pendientes. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP.
+
+
+## 42. RC5 · Chronicle por directorios y validación de candidata (2026-12-29)
+
+[RC5](https://github.com/snowdenxrp/aldea-ia/commit/80534d5dfbfe862b78db4727c225aa7bc789365d) · [Informe](../LAB/D14_SERIALIZATION_2026-12-28/RC5_VALIDATION.md) · [CI y cobertura](../LAB/D14_SERIALIZATION_2026-12-28/RC5_RECEIPT.json) · [Registro local](../LAB/D14_SERIALIZATION_2026-12-28/RC5_LOCAL.json) · [Mediciones D14](../LAB/D14_SERIALIZATION_2026-12-28/RC5_IO.json).
+
+Rama `ncs-m0-rc5-2026-12-29`, commit `80534d5dfbfe862b78db4727c225aa7bc789365d`, árbol `82ec5dc03611911120c8302571442c05a570460d`, padre único `128828afad2d93bd973413d0a54975f46ebe19f3`. Solo cambian chronicle-store.mjs y su prueba respecto al padre y a RC4. Las seis fuentes del kit reportado en el POCO coinciden. No se probó toda RC5 en Android. No mezclar escritores antiguos y nuevos durante una transición. Mantener cualquier bloqueo residual para revisión.
+
+GitHub Actions, diez flujos correctos al primer intento, 97 pasos y 52 archivos de prueba de Nexo comprobados en el SHA exacto. La validación local cubrió los diez topes numéricos, 22 casos externos y siete escenarios adicionales de lectura, concurrencia y rechazo previo. La caché de compilación de Node se aisló del directorio temporal y se conservaron los dos resultados de npm test.
+
+Conservar RC5 aislada. No repetir CI ni el ensayo del POCO sin una hipótesis nueva. Revisar la suficiencia contractual y los últimos expedientes B2/B3 antes de proponer cambios. RC4, la rama de origen y main permanecen intactas. Pendientes globales B2/B3, D14, D16 y R1. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP.
