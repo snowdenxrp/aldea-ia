@@ -1,0 +1,26 @@
+{
+  "tests/nexo/chronicle-store.test.mjs": {
+    "sha256": "519cf6aa459ae2eb0f0d3aa93b1ce55f587e9e53d4277ffdc1e67dececb7b4b4",
+    "blob": "aa34470ed55306062146b50b7a988c7deccd8e12"
+  },
+  "src/nexo/core/chronicle-store.mjs": {
+    "sha256": "6186828722128276dd29e31f8438e24ce189fa7761b74e7ec7dc552c2dcd09e3",
+    "blob": "9b0f3f3b2c043e61caafd81fe860b99724141dc4"
+  },
+  "src/nexo/core/lock-deadline.mjs": {
+    "sha256": "58be8ff797ac91d12dd1890bc7e24f729f59f86259d5161b1a7e05328f973123",
+    "blob": "60f80eeb5f213fff539f5e4224a387898899d668"
+  },
+  "src/nexo/core/resource-limits.mjs": {
+    "sha256": "88e96c068a2ac1008bbd47b999bf928dfcf13dcb15ffcaa6a4d28b98541fb1e8",
+    "blob": "e0aff457211a8e533f0ec102080d202b49c197a9"
+  },
+  "src/nexo/adapters/chronicle-observation.mjs": {
+    "sha256": "42ad5def5d98f3bfa81a48ea14715a5585c9cfd44a371af60c394a18258babd1",
+    "blob": "82c7531fcb143f38a5f121ffcc5b5ab44a9d419f"
+  },
+  "src/nexo/adapters/chronicle-effect.mjs": {
+    "sha256": "032dc6c121d8d179d2d804ccc29d6b4cad508b9e58cbb9b0cdf201ae2f402b25",
+    "blob": "6daf742eb0048724557151a728bf807613a854e9"
+  }
+}
