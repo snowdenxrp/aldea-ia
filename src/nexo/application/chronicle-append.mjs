@@ -1,11 +1,12 @@
 import { openNexoContinuityOwner } from "../core/continuity-service.mjs";
 import { createNexoContinuityStore } from "../core/continuity-store.mjs";
-import { createNexoChronicleStore } from "../core/chronicle-store.mjs";
+import { createNexoChronicleStore, NEXO_CHRONICLE_SCHEMA, NEXO_CHRONICLE_VERSION } from "../core/chronicle-store.mjs";
 import { createNexoChronicleEffectContracts, NEXO_CHRONICLE_APPEND_ACTION } from "../adapters/chronicle-effect.mjs";
 import { createEffectAdapter } from "../effect-adapter.js";
 import { executeNexoStepWithContinuityOwner } from "../core/owner-backed-runtime.mjs";
 import { NEXO_DEFAULT_LOCK_WAIT_MS, createNexoLockDeadline } from "../core/lock-deadline.mjs";
-import { NEXO_RESOURCE_LIMITS, assertUtf8ByteLimit } from "../core/resource-limits.mjs";
+import { recordNexoMissionInSnapshot } from "../core/continuity-operations.mjs";
+import { NEXO_RESOURCE_LIMITS, assertUtf8ByteLimit, assertChronicleResourceLimits, assertContinuityResourceLimits } from "../core/resource-limits.mjs";
 
 function blocked(code, details = null) {
   return {
@@ -312,11 +313,12 @@ export async function runNexoChronicleAppend(options) {
   const chronicleStore = createNexoChronicleStore({ filePath: chroniclePath, lockDeadline });
   const continuityStore = createNexoContinuityStore({ filePath: continuityPath, lockDeadline });
   let chronicleMissing = false;
+  let chronicleHead;
   let continuityMissing = false;
 
   // Preflight BOTH stores before initializing either one. A known-corrupt or
   // unapproved-missing companion store must not cause partial bootstrap writes.
-  try { await chronicleStore.loadCurrent(); }
+  try { chronicleHead = await chronicleStore.loadCurrent(); }
   catch (error) {
     if (error?.code === "NEXO_CHRONICLE_NOT_FOUND") chronicleMissing = true;
     else return blocked(error?.code ?? "NEXO_CHRONICLE_STORE_UNAVAILABLE");
@@ -340,6 +342,55 @@ export async function runNexoChronicleAppend(options) {
   } catch (error) {
     return blocked(error?.code ?? "NEXO_CONTINUITY_STORE_UNAVAILABLE", error);
   }
+  const target = { content };
+  let current = opened.current;
+  let mission = current.snapshot.missions.find(item => item?.missionId === missionId);
+  let candidate;
+  if (!mission) {
+    candidate = {
+      missionId,
+      status: "planned",
+      objective: NEXO_CHRONICLE_APPEND_ACTION,
+      steps: [{ id: stepId, action: NEXO_CHRONICLE_APPEND_ACTION, target, status: "planned", dependsOn: [] }]
+    };
+    // Reject only known insufficiency before new admission. This snapshot
+    // reserves no capacity. Each store still validates under its own lock.
+    // Existing missions must reach their ordinary replay/reconciliation path.
+    const operationKey = missionId + ":" + stepId;
+    if (chronicleHead && !chronicleHead.entries.some(entry => entry.operationKey === operationKey)) {
+      if (chronicleHead.storeRevision === Number.MAX_SAFE_INTEGER) {
+        return blocked("NEXO_CHRONICLE_REVISION_EXHAUSTED");
+      }
+      try {
+        assertChronicleResourceLimits({
+          schema: NEXO_CHRONICLE_SCHEMA,
+          schemaVersion: NEXO_CHRONICLE_VERSION,
+          storeRevision: chronicleHead.storeRevision + 1,
+          entries: [...chronicleHead.entries, { operationKey, content }]
+        });
+      } catch (error) {
+        return blocked(error?.code ?? "NEXO_CHRONICLE_STORE_UNAVAILABLE");
+      }
+    }
+    // A fresh completed append needs a mission, a prepared record,
+    // execution lineage and an outcome. It does not grow doNotRepeat.
+    for (const key of ["missions", "effectJournal", "executions", "attempts"]) {
+      if (current.snapshot[key].length >= NEXO_RESOURCE_LIMITS.continuityCollections[key]) {
+        return blocked("NEXO_CONTINUITY_STORE_RESOURCE_LIMIT_EXCEEDED");
+      }
+    }
+    if (chronicleMissing) {
+      // Avoid creating an empty companion when admission itself cannot fit.
+      try {
+        const admission = recordNexoMissionInSnapshot(current.snapshot, candidate);
+        assertContinuityResourceLimits(admission, current.storeRevision + 1);
+      } catch (error) {
+        return blocked(error?.code ?? "NEXO_CHRONICLE_MISSION_ADMISSION_FAILED");
+      }
+    }
+  }
+  chronicleHead = undefined;
+
   if (chronicleMissing) {
     try {
       const initialized = await chronicleStore.initialize();
@@ -351,16 +402,7 @@ export async function runNexoChronicleAppend(options) {
     }
   }
 
-  const target = { content };
-  let current = opened.current;
-  let mission = current.snapshot.missions.find(item => item?.missionId === missionId);
   if (!mission) {
-    const candidate = {
-      missionId,
-      status: "planned",
-      objective: NEXO_CHRONICLE_APPEND_ACTION,
-      steps: [{ id: stepId, action: NEXO_CHRONICLE_APPEND_ACTION, target, status: "planned", dependsOn: [] }]
-    };
     const recorded = await recordNexoMissionSafely({
       owner: opened.owner, expectedRevision: current.storeRevision, mission: candidate
     });

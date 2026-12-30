@@ -1399,6 +1399,38 @@ try {
   await assert.rejects(fs.access(bootstrapRaceArgs.continuityPath), { code: "ENOENT" });
   await assert.rejects(fs.access(bootstrapRaceArgs.chroniclePath), { code: "ENOENT" });
 
+  // A prior PREPARED operation can finish reconciliation at full capacity.
+  // Its existing entry must not be charged a second time.
+  const pending = await setup("d14-pending");
+  const pendingKey = "d14-pending:step-1";
+  const pendingResult = await pending.opened.owner.recordPrepared({
+    expectedRevision: pending.opened.current.storeRevision,
+    operation: {
+      idempotencyKey: pendingKey, missionId: "d14-pending", stepId: "step-1",
+      action: "chronicle_append", target: {content: "hello Nexo"}
+    }
+  });
+  assert.equal(pendingResult.status, "committed");
+  const pendingEntries = Array.from({length: NEXO_RESOURCE_LIMITS.chronicleEntries - 1},
+    (_, i) => ({operationKey: "prior-" + i, content: "fixture"}));
+  pendingEntries.push({operationKey: pendingKey, content: "hello Nexo"});
+  const pendingBytes = Buffer.from(JSON.stringify({
+    schema: "NEXO_CHRONICLE", schemaVersion: 1, storeRevision: pendingEntries.length, entries: pendingEntries
+  }, null, 2) + "\n");
+  await fs.writeFile(pending.chroniclePath, pendingBytes);
+  const recoveredFull = await runNexoChronicleAppend({
+    continuityPath: pending.continuityPath, chroniclePath: pending.chroniclePath,
+    missionId: "d14-pending", stepId: "step-1", content: "hello Nexo", lockWaitMs: 30000
+  });
+  assert.equal(recoveredFull.status, "completed");
+  assert.equal(recoveredFull.dispatchAttempted, false);
+  assert.equal(recoveredFull.redispatchAuthorized, false);
+  assert.ok(pendingBytes.equals(await fs.readFile(pending.chroniclePath)));
+  const recoveredFullSnapshot = (await pending.opened.owner.loadCurrent()).snapshot;
+  assert.equal(recoveredFullSnapshot.effectJournal.length, 1);
+  assert.equal(recoveredFullSnapshot.effectJournal[0].status, "settled_observed");
+  assert.equal(recoveredFullSnapshot.attempts[0].status, "completed");
+
   // Restart after the append but before lineage/settlement: recover by reading Chronicle, never redispatch.
   const interrupted = await setup("chronicle-interrupted");
   const prepared = await interrupted.opened.owner.recordPrepared({
@@ -1674,6 +1706,102 @@ try {
     "oversized direct application input must not initialize Chronicle");
 } finally {
   await fs.rm(cliRoot, { recursive: true, force: true });
+}
+
+// D14-OP: before admitting a new operation, capacity failures must leave
+// both stores unchanged. Use the public application and independent byte reads.
+{
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "nexo-d14-op-"));
+  const continuityPath = path.join(root, "continuity.json");
+  const chroniclePath = path.join(root, "chronicle.json");
+  const options = { continuityPath, chroniclePath, stepId: "step", content: "é\n", lockWaitMs: 30000 };
+  const encode = value => Buffer.from(JSON.stringify(value, null, 2) + "\n");
+  const document = entries => ({
+    schema: "NEXO_CHRONICLE", schemaVersion: 1, storeRevision: entries.length, entries
+  });
+  const row = i => ({ operationKey: "seed-" + i, content: "x" });
+  async function expectRejection(input, code) {
+    const before = await fs.readFile(continuityPath);
+    const previous = await fs.readFile(chroniclePath).catch(error => {
+      if (error.code !== "ENOENT") throw error;
+      return null;
+    });
+    const result = await runNexoChronicleAppend(input);
+    assert.equal(result.status, "blocked", input.missionId + ": " + result.code);
+    assert.equal(result.code, code);
+    assert.equal(result.dispatchAttempted, false);
+    assert.equal(result.redispatchAuthorized, false);
+    assert.equal(result.authorization, "NOT_EVALUATED");
+    assert.ok(before.equals(await fs.readFile(continuityPath)));
+    if (previous) assert.ok(previous.equals(await fs.readFile(chroniclePath)));
+    else await assert.rejects(fs.access(chroniclePath), {code: "ENOENT"});
+    assert.deepEqual((await fs.readdir(root)).sort(), previous
+      ? ["chronicle.json", "continuity.json"] : ["continuity.json"]);
+  }
+  try {
+    const store = createNexoContinuityStore({filePath: continuityPath});
+    assert.equal((await store.initialize(emptyContinuitySnapshot())).status, "committed");
+    const base = await fs.readFile(continuityPath);
+    const entries = Array.from({length: NEXO_RESOURCE_LIMITS.chronicleEntries - 1}, (_, i) => row(i));
+    await fs.writeFile(chroniclePath, encode(document(entries)));
+    const last = {...options, missionId: "last-slot"};
+    assert.equal((await runNexoChronicleAppend(last)).status, "completed");
+    const full = await fs.readFile(chroniclePath);
+    assert.equal(JSON.parse(full).entries.length, NEXO_RESOURCE_LIMITS.chronicleEntries);
+    const settled = await fs.readFile(continuityPath);
+    await expectRejection({...options, missionId: "over-count"}, "NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED");
+    const replay = await runNexoChronicleAppend(last);
+    assert.equal(replay.status, "completed");
+    assert.equal(replay.dispatchAttempted, false);
+    assert.ok(settled.equals(await fs.readFile(continuityPath)));
+    assert.ok(full.equals(await fs.readFile(chroniclePath)));
+    await expectRejection({...last, content: "changed"}, "NEXO_CHRONICLE_MISSION_CONTENT_MISMATCH");
+
+    // The identical entry fits at 32 MiB. One extra byte in the preceding
+    // history must make that entry ineligible before any mission is admitted.
+    await fs.writeFile(continuityPath, base);
+    const bytesInput = {...options, missionId: "byte-boundary"};
+    const next = {operationKey: "byte-boundary:step", content: bytesInput.content};
+    const payload = "x".repeat(NEXO_RESOURCE_LIMITS.chronicleEntryBytes);
+    const prefix = Array.from({length:127}, (_, i) => ({...row(i), content:payload}));
+    const tail = {...row(127), content:""};
+    const gap = NEXO_RESOURCE_LIMITS.chronicleDocumentBytes - encode(document([...prefix, tail, next])).length;
+    assert.ok(gap > 0 && gap + 1 <= NEXO_RESOURCE_LIMITS.chronicleEntryBytes);
+    tail.content = "b".repeat(gap + 1);
+    await fs.writeFile(chroniclePath, encode(document([...prefix, tail])));
+    await expectRejection(bytesInput, "NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED");
+    tail.content = tail.content.slice(1);
+    await fs.writeFile(chroniclePath, encode(document([...prefix, tail])));
+    assert.equal((await runNexoChronicleAppend(bytesInput)).status, "completed");
+    assert.equal((await fs.stat(chroniclePath)).size, NEXO_RESOURCE_LIMITS.chronicleDocumentBytes);
+
+    // No new Chronicle when Continuity already lacks room for the new mission.
+    await fs.unlink(chroniclePath);
+    const envelope = JSON.parse(base);
+    envelope.snapshot.missions = Array.from({length:NEXO_RESOURCE_LIMITS.continuityCollections.missions},
+      (_, i) => ({missionId: "fixture-" + i, steps: [{id:"s", action:"noop"}]}));
+    await fs.writeFile(continuityPath, encode(envelope));
+    await expectRejection({...options, missionId:"over-missions", initializeChronicle:true},
+      "NEXO_CONTINUITY_STORE_RESOURCE_LIMIT_EXCEEDED");
+    for (const key of ["attempts", "effectJournal", "executions"]) {
+      const filled = JSON.parse(base);
+      filled.snapshot[key] = Array.from({length: NEXO_RESOURCE_LIMITS.continuityCollections[key]},
+        (_, sampleIndex) => ({sampleIndex}));
+      await fs.writeFile(continuityPath, encode(filled));
+      await expectRejection({...options, missionId: "over-" + key, initializeChronicle: true},
+        "NEXO_CONTINUITY_STORE_RESOURCE_LIMIT_EXCEEDED");
+    }
+    const fullEnvelope = JSON.parse(base);
+    fullEnvelope.snapshot.doNotRepeat = [{payload: ""}];
+    fullEnvelope.snapshot.doNotRepeat[0].payload =
+      "x".repeat(NEXO_RESOURCE_LIMITS.continuityDocumentBytes - encode(fullEnvelope).length);
+    await fs.writeFile(continuityPath, encode(fullEnvelope));
+    await expectRejection({...options, missionId: "over-envelope", initializeChronicle: true},
+      "NEXO_CONTINUITY_STORE_RESOURCE_LIMIT_EXCEEDED");
+    console.log("D14-OP: count, bytes, replay, PREPARED recovery, mismatch and capacity before initialization OK");
+  } finally {
+    await fs.rm(root, {recursive:true, force:true});
+  }
 }
 
 // The real Nexo entrypoint uses a separately initialized Continuity store and remains independent of Lúmina.
