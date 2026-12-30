@@ -1,0 +1,644 @@
+{
+  "schema": "joint-b23/1",
+  "system": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "sha256": {
+    "fixture.py": "25f55301d0f662a372b905ce4e8469f5017bd489ac80034c7e0f89bad0043389",
+    "publication.py": "b0cd2bb1b7fc7854bde69c2daf9b34a1f12167b1ecec86015e9ca0addf9a3e4a",
+    "joint.py": "bd5080790453244544a9dcc3798060e8e8a77df49241619791c8b8b05ffac8fc"
+  },
+  "cases": [
+    {
+      "mode": "normal",
+      "actor": "A",
+      "writer": {
+        "pid": 7,
+        "actor": "A",
+        "decision": "COMMITTED",
+        "liveLock": true
+      },
+      "reads": [
+        {
+          "pid": 8,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        },
+        {
+          "pid": 10,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        },
+        {
+          "pid": 12,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "pid": 9,
+          "actor": "A",
+          "decision": "STOP_OWNED",
+          "liveLock": true
+        },
+        {
+          "pid": 11,
+          "actor": "B",
+          "decision": "STOP_OWNED",
+          "liveLock": true
+        }
+      ],
+      "cleaned": true
+    },
+    {
+      "mode": "normal",
+      "actor": "B",
+      "writer": {
+        "pid": 13,
+        "actor": "B",
+        "decision": "COMMITTED",
+        "liveLock": true
+      },
+      "reads": [
+        {
+          "pid": 14,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        },
+        {
+          "pid": 16,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        },
+        {
+          "pid": 18,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "pid": 15,
+          "actor": "B",
+          "decision": "STOP_OWNED",
+          "liveLock": true
+        },
+        {
+          "pid": 17,
+          "actor": "A",
+          "decision": "STOP_OWNED",
+          "liveLock": true
+        }
+      ],
+      "cleaned": true
+    },
+    {
+      "mode": "before",
+      "actor": "A",
+      "writer": {
+        "barrier": {
+          "point": "before",
+          "open": true,
+          "pid": 19
+        },
+        "exit": -9,
+        "replyBytes": 0
+      },
+      "reads": [
+        {
+          "pid": 20,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                3,
+                "v3",
+                "OWNED",
+                "PENDING"
+              ]
+            ],
+            []
+          ]
+        },
+        {
+          "pid": 22,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                3,
+                "v3",
+                "OWNED",
+                "PENDING"
+              ]
+            ],
+            []
+          ]
+        },
+        {
+          "pid": 24,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                3,
+                "v3",
+                "OWNED",
+                "PENDING"
+              ]
+            ],
+            []
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "pid": 21,
+          "actor": "A",
+          "decision": "STOP_OWNED",
+          "liveLock": true
+        },
+        {
+          "pid": 23,
+          "actor": "B",
+          "decision": "STOP_OWNED",
+          "liveLock": true
+        }
+      ],
+      "cleaned": true
+    },
+    {
+      "mode": "before",
+      "actor": "B",
+      "writer": {
+        "barrier": {
+          "point": "before",
+          "open": true,
+          "pid": 25
+        },
+        "exit": -9,
+        "replyBytes": 0
+      },
+      "reads": [
+        {
+          "pid": 26,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                3,
+                "v3",
+                "OWNED",
+                "PENDING"
+              ]
+            ],
+            []
+          ]
+        },
+        {
+          "pid": 28,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                3,
+                "v3",
+                "OWNED",
+                "PENDING"
+              ]
+            ],
+            []
+          ]
+        },
+        {
+          "pid": 30,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                3,
+                "v3",
+                "OWNED",
+                "PENDING"
+              ]
+            ],
+            []
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "pid": 27,
+          "actor": "B",
+          "decision": "STOP_OWNED",
+          "liveLock": true
+        },
+        {
+          "pid": 29,
+          "actor": "A",
+          "decision": "STOP_OWNED",
+          "liveLock": true
+        }
+      ],
+      "cleaned": true
+    },
+    {
+      "mode": "after",
+      "actor": "A",
+      "writer": {
+        "barrier": {
+          "point": "after",
+          "open": false,
+          "pid": 31
+        },
+        "exit": -9,
+        "replyBytes": 0
+      },
+      "reads": [
+        {
+          "pid": 32,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        },
+        {
+          "pid": 34,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        },
+        {
+          "pid": 36,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "pid": 33,
+          "actor": "A",
+          "decision": "STOP_OWNED",
+          "liveLock": true
+        },
+        {
+          "pid": 35,
+          "actor": "B",
+          "decision": "STOP_OWNED",
+          "liveLock": true
+        }
+      ],
+      "cleaned": true
+    },
+    {
+      "mode": "after",
+      "actor": "B",
+      "writer": {
+        "barrier": {
+          "point": "after",
+          "open": false,
+          "pid": 37
+        },
+        "exit": -9,
+        "replyBytes": 0
+      },
+      "reads": [
+        {
+          "pid": 38,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        },
+        {
+          "pid": 40,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        },
+        {
+          "pid": 42,
+          "state": [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "pid": 39,
+          "actor": "B",
+          "decision": "STOP_OWNED",
+          "liveLock": true
+        },
+        {
+          "pid": 41,
+          "actor": "A",
+          "decision": "STOP_OWNED",
+          "liveLock": true
+        }
+      ],
+      "cleaned": true
+    }
+  ]
+}

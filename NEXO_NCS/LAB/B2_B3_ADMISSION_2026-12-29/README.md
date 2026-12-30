@@ -45,3 +45,7 @@ M0 INCOMPLETE · authorization NOT_EVALUATED · protected effects STOP · UNKNOW
 ## Evidencia adicional de B2
 
 El [ensayo de publicación](PUBLICATION.md) estudia por separado el momento de confirmar un cambio. No sumar sus combinaciones a los intentos interproceso de B3.
+
+## Evidencia conjunta de B2 y B3
+
+El [ensayo de pérdida de respuesta](JOINT.md) combina ambas funciones en una base sintética en disco. Los cortes a ambos lados del commit produjeron el mismo silencio con dos resultados de persistencia distintos. El control sin interrupción también conserva la reserva, por lo que la finalización normal queda pendiente.
