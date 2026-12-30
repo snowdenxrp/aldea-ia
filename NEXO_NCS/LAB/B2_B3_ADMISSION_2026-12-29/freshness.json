@@ -1,0 +1,1401 @@
+{
+  "schema": "fresh-b23/1",
+  "base": "f7b0d4327883b708c90a5cbdea9178d8894364f0",
+  "harness_verdict": "COMPLETED",
+  "product_state": "NOT_TESTED",
+  "result_class": "OBSERVED_REVIEW_REQUIRED",
+  "sha256": {
+    "finish.json": "a7f14a16b747115bc07cd88f30382671a60759316761a978a7f68d126efcc3a1",
+    "finish.py": "570e9fe7d6763aea0ab1d60ecaaca2021936b01852916120fba6d160621e8393",
+    "publication.py": "b0cd2bb1b7fc7854bde69c2daf9b34a1f12167b1ecec86015e9ca0addf9a3e4a",
+    "fresh_compare.py": "99d36f707cd6684467caff079354c06204cc61d78a562189fe56e9231e6cd551",
+    "run_freshness.py": "065feaed8f8e7fcd9185a9d934b22a56f19d9dd5d2dec872c563f75a6b210d01",
+    "verify_freshness.py": "62d330a2663c6418b644c982c50173209cab188988bae7f9390c487ec181861c"
+  },
+  "series": [
+    {
+      "actor": "A",
+      "images": {
+        "one": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "A",
+              "u",
+              "CONFIRMED",
+              "AVAILABLE"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                4,
+                "v4",
+                "AVAILABLE",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        ],
+        "two": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "A",
+              "u",
+              "CONFIRMED",
+              "AVAILABLE"
+            ],
+            [
+              2,
+              "B",
+              "v",
+              "CONFIRMED",
+              "AVAILABLE"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                2,
+                "B",
+                "v",
+                5,
+                "v5",
+                "AVAILABLE",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                1,
+                4,
+                "v4"
+              ],
+              [
+                "B",
+                "v",
+                2,
+                5,
+                "v5"
+              ]
+            ]
+          ]
+        ],
+        "peer": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "B",
+              "u",
+              "CONFIRMED",
+              "AVAILABLE"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                4,
+                "v4",
+                "AVAILABLE",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        ],
+        "different": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "A",
+              "u",
+              "CONFIRMED",
+              "AVAILABLE"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                4,
+                "alt4",
+                "AVAILABLE",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                1,
+                4,
+                "alt4"
+              ]
+            ]
+          ]
+        ],
+        "short": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "A",
+              "u",
+              "CONFIRMED",
+              "AVAILABLE"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                2,
+                "B",
+                "v",
+                5,
+                "v5",
+                "AVAILABLE",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                1,
+                4,
+                "v4"
+              ],
+              [
+                "B",
+                "v",
+                2,
+                5,
+                "v5"
+              ]
+            ]
+          ]
+        ],
+        "held": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "A",
+              "u",
+              "PENDING",
+              "OWNED"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        ],
+        "blocked": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "A",
+              "u",
+              "UNKNOWN",
+              "BLOCKED"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        ]
+      },
+      "references": {
+        "one": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          4,
+          "AVAILABLE",
+          "9a39d0b74e37d08820143905674de682084692e79a6ff24f3db22ceff2fb3b70"
+        ],
+        "two": [
+          "fixture-v1",
+          "I",
+          "S",
+          2,
+          5,
+          "AVAILABLE",
+          "c2ad5608983359713666666ace4cb9dafaa3a5282aa473571cc5b6101d7486f3"
+        ],
+        "peer": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          4,
+          "AVAILABLE",
+          "cec829fe4c265469ddbb5b5a1a4b14c103cb78b06ade1ecd9d2acd68c20c389b"
+        ],
+        "different": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          4,
+          "AVAILABLE",
+          "f5b688b17cb45faf25487951704f08eb827eb8d4f5afbc6bb4d80ce9fbcf2d13"
+        ],
+        "short": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          5,
+          "AVAILABLE",
+          "c22f6b5a455cbea7530b3b03773ab1be93634e8a66b68bf692b602da00630782"
+        ],
+        "held": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          4,
+          "OWNED",
+          "2c533794e1c90133311083f161e11f4b56a6885de2ae05ed218844b3ef4ae76f"
+        ],
+        "blocked": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          4,
+          "BLOCKED",
+          "386b9c6dbf07e9cc8b2abd27c1f930174218f54383cb273e75d27e6607eb0be5"
+        ],
+        "none": null,
+        "hold": "HOLD",
+        "malformed": [
+          "fixture-v1",
+          "I",
+          "S",
+          true,
+          4,
+          "AVAILABLE",
+          "9a39d0b74e37d08820143905674de682084692e79a6ff24f3db22ceff2fb3b70"
+        ],
+        "domain": [
+          "other",
+          "I",
+          "S",
+          1,
+          4,
+          "AVAILABLE",
+          "9a39d0b74e37d08820143905674de682084692e79a6ff24f3db22ceff2fb3b70"
+        ],
+        "instance": [
+          "fixture-v1",
+          "J",
+          "S",
+          1,
+          4,
+          "AVAILABLE",
+          "9a39d0b74e37d08820143905674de682084692e79a6ff24f3db22ceff2fb3b70"
+        ],
+        "store": [
+          "fixture-v1",
+          "I",
+          "T",
+          1,
+          4,
+          "AVAILABLE",
+          "9a39d0b74e37d08820143905674de682084692e79a6ff24f3db22ceff2fb3b70"
+        ],
+        "generation": [
+          "fixture-v1",
+          "I",
+          "S",
+          2,
+          4,
+          "AVAILABLE",
+          "9a39d0b74e37d08820143905674de682084692e79a6ff24f3db22ceff2fb3b70"
+        ],
+        "revision": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          5,
+          "AVAILABLE",
+          "9a39d0b74e37d08820143905674de682084692e79a6ff24f3db22ceff2fb3b70"
+        ]
+      },
+      "samples": [
+        {
+          "case": "current",
+          "image": "one",
+          "reported": "one",
+          "reference": "one",
+          "notice": "clear",
+          "inputSha256": "91c7fff0d96140eaa8f3f84ae356e9729fe9aa396bc865192dfaf5fdcd611612",
+          "local": "ELIGIBLE",
+          "comparison": "MATCH_ONLY"
+        },
+        {
+          "case": "latest",
+          "image": "two",
+          "reported": "two",
+          "reference": "two",
+          "notice": "clear",
+          "inputSha256": "c31071ea817287bfb7f861d3ae039fb29ed1bd4474ef18caa957e4e407b0ccaa",
+          "local": "STOP_REPLAY",
+          "comparison": "STOP_REPLAY"
+        },
+        {
+          "case": "old",
+          "image": "one",
+          "reported": "one",
+          "reference": "two",
+          "notice": "clear",
+          "inputSha256": "ccbaf6fcbf7c38791eafdcd43499ef5ab8e22e050a98768452f20b3e1464f3dd",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "joint",
+          "image": "one",
+          "reported": "one",
+          "reference": "one",
+          "notice": "clear",
+          "inputSha256": "91c7fff0d96140eaa8f3f84ae356e9729fe9aa396bc865192dfaf5fdcd611612",
+          "local": "ELIGIBLE",
+          "comparison": "MATCH_ONLY"
+        },
+        {
+          "case": "declared",
+          "image": "one",
+          "reported": "one",
+          "reference": "one",
+          "notice": "known",
+          "inputSha256": "f131bb0785e958ca600664795ade82a75f6d05760e079ec192b02cb53204a05d",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_RESTORE"
+        },
+        {
+          "case": "suspected",
+          "image": "one",
+          "reported": "one",
+          "reference": "one",
+          "notice": "suspected",
+          "inputSha256": "ac59c8b06ad0c05fc7c9db79ca29a07317fa7c4b69db509d26a7c35aa717cb9e",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_RESTORE"
+        },
+        {
+          "case": "no_signal",
+          "image": "one",
+          "reported": "one",
+          "reference": "one",
+          "notice": "unknown",
+          "inputSha256": "1364a5da8a50b6bb2d054702ee4c45f7dcf56faed3b19ad5c165c6015c065204",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_UNKNOWN"
+        },
+        {
+          "case": "absent",
+          "image": "one",
+          "reported": "one",
+          "reference": "none",
+          "notice": "clear",
+          "inputSha256": "4ee953d21b3d1ff76b38ce34d7d65982b749481a7f2a51ae323afc2e9307bdca",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_NO_REFERENCE"
+        },
+        {
+          "case": "malformed",
+          "image": "one",
+          "reported": "one",
+          "reference": "malformed",
+          "notice": "clear",
+          "inputSha256": "a93182a1297c4dd9f0a10d960acbe6e4bf6e9dc0036c78aecd18ecc79fa57ef4",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_UNKNOWN"
+        },
+        {
+          "case": "reserved",
+          "image": "one",
+          "reported": "one",
+          "reference": "hold",
+          "notice": "clear",
+          "inputSha256": "dbdfeeb8e5af105d8fe48465466622d067eba76c7cc9dcb032e02834bc94797b",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_HOLD"
+        },
+        {
+          "case": "domain",
+          "image": "one",
+          "reported": "one",
+          "reference": "domain",
+          "notice": "clear",
+          "inputSha256": "a9cc6e17edc6d85c556e9b184777ace37005859e16a12a8165facfbdd04d3572",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "instance",
+          "image": "one",
+          "reported": "one",
+          "reference": "instance",
+          "notice": "clear",
+          "inputSha256": "2c8870612c9d1445a8721728c179639264cf299be5ff2e41a901893aa2f23fdd",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "store",
+          "image": "one",
+          "reported": "one",
+          "reference": "store",
+          "notice": "clear",
+          "inputSha256": "62276b30d04995a57eec3a10b922a7458cda9555874c837ce99f58b67a9607e5",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "generation",
+          "image": "one",
+          "reported": "one",
+          "reference": "generation",
+          "notice": "clear",
+          "inputSha256": "ce23145ebae79304ec230e70fc60373d9c6708d995ce9d548dc9c7fa928d3133",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "revision",
+          "image": "one",
+          "reported": "one",
+          "reference": "revision",
+          "notice": "clear",
+          "inputSha256": "999f7278a3c0fb75ba15475d924c831c715785e87d4a2242e0d3e88ef450fddc",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "other_history",
+          "image": "peer",
+          "reported": "peer",
+          "reference": "one",
+          "notice": "clear",
+          "inputSha256": "c5d99b1727db5a8786feff3b1ec30e0e70873023e1a80d9ff43047f26ffdea3b",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "other_content",
+          "image": "different",
+          "reported": "different",
+          "reference": "one",
+          "notice": "clear",
+          "inputSha256": "e3416cfbc4b868c8c91538ab178d81f6ff8ed505618ce72f48bf81f5dde8b64e",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "cached",
+          "image": "different",
+          "reported": "one",
+          "reference": "one",
+          "notice": "clear",
+          "inputSha256": "91c7fff0d96140eaa8f3f84ae356e9729fe9aa396bc865192dfaf5fdcd611612",
+          "local": "ELIGIBLE",
+          "comparison": "MATCH_ONLY"
+        },
+        {
+          "case": "missing_suffix",
+          "image": "short",
+          "reported": "short",
+          "reference": "two",
+          "notice": "clear",
+          "inputSha256": "fbd7416ac8372b1c2199c00d863efc1f2bec608db2e2012fab66fc234eb3b6b7",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "owned",
+          "image": "held",
+          "reported": "held",
+          "reference": "held",
+          "notice": "clear",
+          "inputSha256": "53b653da01bbb1f35215a7b21dc44f49e5ca355607a7308fb163fe4084a13d98",
+          "local": "STOP_OWNED",
+          "comparison": "STOP_OWNED"
+        },
+        {
+          "case": "blocked",
+          "image": "blocked",
+          "reported": "blocked",
+          "reference": "blocked",
+          "notice": "clear",
+          "inputSha256": "1b4b09c0f1882db3875293c2c89e4005f1ff4f444c6e219162c949e004760a9c",
+          "local": "STOP_BLOCKED",
+          "comparison": "STOP_BLOCKED"
+        }
+      ],
+      "schedule": [
+        [
+          "initial",
+          "MATCH_ONLY",
+          "MATCH_ONLY"
+        ],
+        [
+          "reserve",
+          "MATCH_ONLY",
+          "STOP_HOLD"
+        ],
+        [
+          "publish",
+          "MATCH_ONLY",
+          "STOP_HOLD"
+        ],
+        [
+          "release",
+          "MATCH_ONLY",
+          "STOP_HOLD"
+        ],
+        [
+          "local_finish",
+          "MATCH_ONLY",
+          "STOP_HOLD"
+        ],
+        [
+          "reference_finish",
+          "STOP_MISMATCH",
+          "STOP_MISMATCH"
+        ]
+      ]
+    },
+    {
+      "actor": "B",
+      "images": {
+        "one": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "B",
+              "u",
+              "CONFIRMED",
+              "AVAILABLE"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                4,
+                "v4",
+                "AVAILABLE",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        ],
+        "two": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "B",
+              "u",
+              "CONFIRMED",
+              "AVAILABLE"
+            ],
+            [
+              2,
+              "A",
+              "v",
+              "CONFIRMED",
+              "AVAILABLE"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                2,
+                "A",
+                "v",
+                5,
+                "v5",
+                "AVAILABLE",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                1,
+                4,
+                "v4"
+              ],
+              [
+                "A",
+                "v",
+                2,
+                5,
+                "v5"
+              ]
+            ]
+          ]
+        ],
+        "peer": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "A",
+              "u",
+              "CONFIRMED",
+              "AVAILABLE"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "A",
+                "u",
+                4,
+                "v4",
+                "AVAILABLE",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        ],
+        "different": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "B",
+              "u",
+              "CONFIRMED",
+              "AVAILABLE"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                4,
+                "alt4",
+                "AVAILABLE",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                1,
+                4,
+                "alt4"
+              ]
+            ]
+          ]
+        ],
+        "short": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "B",
+              "u",
+              "CONFIRMED",
+              "AVAILABLE"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                2,
+                "A",
+                "v",
+                5,
+                "v5",
+                "AVAILABLE",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                1,
+                4,
+                "v4"
+              ],
+              [
+                "A",
+                "v",
+                2,
+                5,
+                "v5"
+              ]
+            ]
+          ]
+        ],
+        "held": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "B",
+              "u",
+              "PENDING",
+              "OWNED"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        ],
+        "blocked": [
+          [
+            [
+              0,
+              "-",
+              "-",
+              "NONE",
+              "AVAILABLE"
+            ],
+            [
+              1,
+              "B",
+              "u",
+              "UNKNOWN",
+              "BLOCKED"
+            ]
+          ],
+          [
+            [
+              [
+                "fixture-v1",
+                "I",
+                "S",
+                1,
+                "B",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                1,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        ]
+      },
+      "references": {
+        "one": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          4,
+          "AVAILABLE",
+          "cec829fe4c265469ddbb5b5a1a4b14c103cb78b06ade1ecd9d2acd68c20c389b"
+        ],
+        "two": [
+          "fixture-v1",
+          "I",
+          "S",
+          2,
+          5,
+          "AVAILABLE",
+          "a801eefffe1638312866f8de4d6e64cb05979a33f245cc36e9c8f0d422566b1b"
+        ],
+        "peer": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          4,
+          "AVAILABLE",
+          "9a39d0b74e37d08820143905674de682084692e79a6ff24f3db22ceff2fb3b70"
+        ],
+        "different": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          4,
+          "AVAILABLE",
+          "70d01049baeb5710e643640cc0ed5b986f1cda3e64d62bbefa304ad0a70d857f"
+        ],
+        "short": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          5,
+          "AVAILABLE",
+          "4a674d3854db43180bff993db56079ae0c18f4e17b0bb3b2551148a700b1c7bd"
+        ],
+        "held": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          4,
+          "OWNED",
+          "5b6e84c6ecc06608201bac55cf5c2679760fe0b6c71fa96b128602d5260b3413"
+        ],
+        "blocked": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          4,
+          "BLOCKED",
+          "9a37bea7b6183aa8cea079ea5b704d3d85c03124be73c6b1f669101d170e505d"
+        ],
+        "none": null,
+        "hold": "HOLD",
+        "malformed": [
+          "fixture-v1",
+          "I",
+          "S",
+          true,
+          4,
+          "AVAILABLE",
+          "cec829fe4c265469ddbb5b5a1a4b14c103cb78b06ade1ecd9d2acd68c20c389b"
+        ],
+        "domain": [
+          "other",
+          "I",
+          "S",
+          1,
+          4,
+          "AVAILABLE",
+          "cec829fe4c265469ddbb5b5a1a4b14c103cb78b06ade1ecd9d2acd68c20c389b"
+        ],
+        "instance": [
+          "fixture-v1",
+          "J",
+          "S",
+          1,
+          4,
+          "AVAILABLE",
+          "cec829fe4c265469ddbb5b5a1a4b14c103cb78b06ade1ecd9d2acd68c20c389b"
+        ],
+        "store": [
+          "fixture-v1",
+          "I",
+          "T",
+          1,
+          4,
+          "AVAILABLE",
+          "cec829fe4c265469ddbb5b5a1a4b14c103cb78b06ade1ecd9d2acd68c20c389b"
+        ],
+        "generation": [
+          "fixture-v1",
+          "I",
+          "S",
+          2,
+          4,
+          "AVAILABLE",
+          "cec829fe4c265469ddbb5b5a1a4b14c103cb78b06ade1ecd9d2acd68c20c389b"
+        ],
+        "revision": [
+          "fixture-v1",
+          "I",
+          "S",
+          1,
+          5,
+          "AVAILABLE",
+          "cec829fe4c265469ddbb5b5a1a4b14c103cb78b06ade1ecd9d2acd68c20c389b"
+        ]
+      },
+      "samples": [
+        {
+          "case": "current",
+          "image": "one",
+          "reported": "one",
+          "reference": "one",
+          "notice": "clear",
+          "inputSha256": "e3b60777ad37177b920d6150b9ac18ec4ad9d67a69bd61fdee08fa910a3c306b",
+          "local": "ELIGIBLE",
+          "comparison": "MATCH_ONLY"
+        },
+        {
+          "case": "latest",
+          "image": "two",
+          "reported": "two",
+          "reference": "two",
+          "notice": "clear",
+          "inputSha256": "1ba505e8090ed0a92b326796c6cf6f13ead4d16f84c8360c3bdab3b93bd23333",
+          "local": "STOP_REPLAY",
+          "comparison": "STOP_REPLAY"
+        },
+        {
+          "case": "old",
+          "image": "one",
+          "reported": "one",
+          "reference": "two",
+          "notice": "clear",
+          "inputSha256": "cd68a8b704006f677a401321ddc380381ec58c225fa7ef077c6010c372c6b42f",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "joint",
+          "image": "one",
+          "reported": "one",
+          "reference": "one",
+          "notice": "clear",
+          "inputSha256": "e3b60777ad37177b920d6150b9ac18ec4ad9d67a69bd61fdee08fa910a3c306b",
+          "local": "ELIGIBLE",
+          "comparison": "MATCH_ONLY"
+        },
+        {
+          "case": "declared",
+          "image": "one",
+          "reported": "one",
+          "reference": "one",
+          "notice": "known",
+          "inputSha256": "db0a42bcf66afe7f03bd42ed95c0fff1e3dd67aae037856148449f7b69e078c6",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_RESTORE"
+        },
+        {
+          "case": "suspected",
+          "image": "one",
+          "reported": "one",
+          "reference": "one",
+          "notice": "suspected",
+          "inputSha256": "aa94a89be06c8429f6ca1d696ca2448c6a2eb3801d8bed5fbfc2c4ea0ddc5851",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_RESTORE"
+        },
+        {
+          "case": "no_signal",
+          "image": "one",
+          "reported": "one",
+          "reference": "one",
+          "notice": "unknown",
+          "inputSha256": "a9343a60ec23fb962dc9a542dca4316b363c3f87f26567eb19401b9ca28e8a61",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_UNKNOWN"
+        },
+        {
+          "case": "absent",
+          "image": "one",
+          "reported": "one",
+          "reference": "none",
+          "notice": "clear",
+          "inputSha256": "4788dfb6b06c3955fdc9126809df97b4e0d80ff0291bd5bc5e670fe4adfaddc1",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_NO_REFERENCE"
+        },
+        {
+          "case": "malformed",
+          "image": "one",
+          "reported": "one",
+          "reference": "malformed",
+          "notice": "clear",
+          "inputSha256": "364dedc1c71b9ce88de16ab645acb1cd6abb94bcc2d3bee86a0bc1a0dc357333",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_UNKNOWN"
+        },
+        {
+          "case": "reserved",
+          "image": "one",
+          "reported": "one",
+          "reference": "hold",
+          "notice": "clear",
+          "inputSha256": "6b07e69d43fed38d0c2b77d14ad1e86d789f5b37377a02ee9c7154fcb8c9e542",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_HOLD"
+        },
+        {
+          "case": "domain",
+          "image": "one",
+          "reported": "one",
+          "reference": "domain",
+          "notice": "clear",
+          "inputSha256": "66fe7f954fc6a48cc951c1957ec53b60c55dedf66583a0b8397fc20e93c08bcf",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "instance",
+          "image": "one",
+          "reported": "one",
+          "reference": "instance",
+          "notice": "clear",
+          "inputSha256": "d3e3242f9677f78ead62bf30a9dc2ca2b8815bcf69f313d4b42083d4414adcb2",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "store",
+          "image": "one",
+          "reported": "one",
+          "reference": "store",
+          "notice": "clear",
+          "inputSha256": "1a5e717246479dedb4cfbb70d097432fa9293ba97d601a5ff05d2a4ef804b7b1",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "generation",
+          "image": "one",
+          "reported": "one",
+          "reference": "generation",
+          "notice": "clear",
+          "inputSha256": "46911e370cb61cb11f0d23059ed343ac1bb3219cb047949797bf9239400333d3",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "revision",
+          "image": "one",
+          "reported": "one",
+          "reference": "revision",
+          "notice": "clear",
+          "inputSha256": "2e4f62e88dd137264cf3a451f374cc9a09c8507e813afdd9fb316f12424e7969",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "other_history",
+          "image": "peer",
+          "reported": "peer",
+          "reference": "one",
+          "notice": "clear",
+          "inputSha256": "222dc80642a9051b9b579a0d58e513fe24cec239ff5588c06eca96ec61815a49",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "other_content",
+          "image": "different",
+          "reported": "different",
+          "reference": "one",
+          "notice": "clear",
+          "inputSha256": "1d4621213bbd609c8e74c38f2fe4207837eac626992e494f7024b6caebf27305",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "cached",
+          "image": "different",
+          "reported": "one",
+          "reference": "one",
+          "notice": "clear",
+          "inputSha256": "e3b60777ad37177b920d6150b9ac18ec4ad9d67a69bd61fdee08fa910a3c306b",
+          "local": "ELIGIBLE",
+          "comparison": "MATCH_ONLY"
+        },
+        {
+          "case": "missing_suffix",
+          "image": "short",
+          "reported": "short",
+          "reference": "two",
+          "notice": "clear",
+          "inputSha256": "40da831d025176c0f8f22956dd6c66412692b99344f3703c8337730075353658",
+          "local": "ELIGIBLE",
+          "comparison": "STOP_MISMATCH"
+        },
+        {
+          "case": "owned",
+          "image": "held",
+          "reported": "held",
+          "reference": "held",
+          "notice": "clear",
+          "inputSha256": "8da144e5ec55c63d06361495c5e34a00453c99db75d375f728920ac02ae043ad",
+          "local": "STOP_OWNED",
+          "comparison": "STOP_OWNED"
+        },
+        {
+          "case": "blocked",
+          "image": "blocked",
+          "reported": "blocked",
+          "reference": "blocked",
+          "notice": "clear",
+          "inputSha256": "cf6144ceef651959be15d37f2aeab5d1b06706619d93afd57866459978cbae14",
+          "local": "STOP_BLOCKED",
+          "comparison": "STOP_BLOCKED"
+        }
+      ],
+      "schedule": [
+        [
+          "initial",
+          "MATCH_ONLY",
+          "MATCH_ONLY"
+        ],
+        [
+          "reserve",
+          "MATCH_ONLY",
+          "STOP_HOLD"
+        ],
+        [
+          "publish",
+          "MATCH_ONLY",
+          "STOP_HOLD"
+        ],
+        [
+          "release",
+          "MATCH_ONLY",
+          "STOP_HOLD"
+        ],
+        [
+          "local_finish",
+          "MATCH_ONLY",
+          "STOP_HOLD"
+        ],
+        [
+          "reference_finish",
+          "STOP_MISMATCH",
+          "STOP_MISMATCH"
+        ]
+      ]
+    }
+  ]
+}
