@@ -74,9 +74,19 @@ function readPublicDataField(record, key) {
 function sanitizePublicLockRelease(value) {
   if (!isPublicDataRecord(value)) return undefined;
   const status = readPublicDataField(value, "status");
-  const code = readPublicDataField(value, "code");
-  if (typeof status !== "string" || typeof code !== "string") return undefined;
-  return { status, code };
+  if (typeof status !== "string") return undefined;
+  try {
+    const code = Object.getOwnPropertyDescriptor(value, "code");
+    // Both native stores report not_owned without a code. Distinguish a
+    // missing field from an accessor, hidden field, or malformed value.
+    if (!code) return status === "not_owned" ? { status } : undefined;
+    if (!code.enumerable || !("value" in code) || typeof code.value !== "string") {
+      return undefined;
+    }
+    return { status, code: code.value };
+  } catch {
+    return undefined;
+  }
 }
 
 export function publicChronicleResult(result, missionId, stepId) {
