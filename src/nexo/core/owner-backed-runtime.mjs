@@ -228,7 +228,9 @@ async function executeNexoStepWithContinuityOwnerInternal({
           status: "unknown", code: recovered?.code ?? "NEXO_CHRONICLE_RECOVERY_UNRESOLVED",
           dispatchAttempted: false, preparedCommitted: true,
           lineageCommitted: "UNKNOWN",
-          journalSettled: recovered?.status === "unknown" ? "UNKNOWN" : false,
+          journalSettled: recovered?.journalSettled === true ? true :
+            recovered?.journalSettled === "UNKNOWN" || recovered?.status === "unknown" ||
+            recovered?.persistenceStatus === "unknown" ? "UNKNOWN" : false,
           terminalOutcomeRecorded: false, redispatchAuthorized: false, reconciliation: recovered
         };
       }
