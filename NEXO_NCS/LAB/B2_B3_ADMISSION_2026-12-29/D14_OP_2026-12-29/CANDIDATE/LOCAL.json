@@ -1,0 +1,123 @@
+{
+  "node": "v24.24.0",
+  "npm": "11.21.3",
+  "files": 248,
+  "base": "80534d5dfbfe862b78db4727c225aa7bc789365d",
+  "changedBlobs": {
+    "tests/nexo/chronicle-runtime.test.mjs": "64f7532c15a2113254458f1de0720b3e9bfc2a2b",
+    "src/nexo/application/chronicle-append.mjs": "f399fcf8cf572f051db33130d732d30f37253ca3"
+  },
+  "commands": [
+    {
+      "cmd": [
+        "npm",
+        "test"
+      ],
+      "exit": 0,
+      "ms": 47029,
+      "sha256": "9c98d6e8b0ce0d54aa3f3059d5c3c4c914452152d338ef59c3c495a2dd4ec1ea",
+      "temporaryEntries": 0,
+      "D14Marker": true
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/nexo/assistants-runtime-cli.test.mjs"
+      ],
+      "exit": 0,
+      "ms": 2166,
+      "sha256": "b27d56a3d8d9c1c569e26bb4041f57157a946a2bbeb85613d206e539e9b030f7",
+      "temporaryEntries": 0
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/nexo/final-semantic-validator.test.mjs"
+      ],
+      "exit": 0,
+      "ms": 179,
+      "sha256": "10ed5bcb75681a73281993ae0e21fcaec0b75f732acde70770001cb6b48b524c",
+      "temporaryEntries": 0
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/nexo/observation-equivalence.test.mjs"
+      ],
+      "exit": 0,
+      "ms": 137,
+      "sha256": "d8a6f0f8451d6e9febda34664e986e51948710acf52a0d39cb37ab9b7bd425be",
+      "temporaryEntries": 0
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/nexo/observation.test.mjs"
+      ],
+      "exit": 0,
+      "ms": 121,
+      "sha256": "43095d4cbe8816c692d366ca31cf9e1c300332648ddef641db36588732bc719f",
+      "temporaryEntries": 0
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/nexo/outcome-classifier.test.mjs"
+      ],
+      "exit": 0,
+      "ms": 112,
+      "sha256": "dc92f12bb2dd09f3868ec4781cfbc65a38a96a44da86738a42914d311d7d3a39",
+      "temporaryEntries": 0
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/nexo/policy-context-resolver.test.mjs"
+      ],
+      "exit": 0,
+      "ms": 129,
+      "sha256": "68d4cfb3f9261c362eba053f8f7e1ca22d5d5bf8fe2b4eb6f9c9a4e3afcfa2be",
+      "temporaryEntries": 0
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/nexo/reconciliation.test.mjs"
+      ],
+      "exit": 0,
+      "ms": 125,
+      "sha256": "79c44d994f3b4ff07b2971f12bd2da26c780d42fa6230957624bd4bd4b21500b",
+      "temporaryEntries": 0
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/nexo/step-7-negative-resource-equivalence.test.mjs"
+      ],
+      "exit": 0,
+      "ms": 176,
+      "sha256": "8c9ffe7a2a7539749d8e727d4c18980c220be38a20c2de39895458dc002a93db",
+      "temporaryEntries": 0
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/nexo/step-7-negative-resource-handoff.test.mjs"
+      ],
+      "exit": 0,
+      "ms": 128,
+      "sha256": "6c4ea3b986e583fdb05f3be16aa9964f831c093bb3d9174be59ee420b8831ba3",
+      "temporaryEntries": 0
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/nexo/step-7-provenance.test.mjs"
+      ],
+      "exit": 0,
+      "ms": 102,
+      "sha256": "c465152e144d047b61137e716f38e815554cb5be1b7cd3db1dfc449f327cf3ea",
+      "temporaryEntries": 0
+    }
+  ]
+}

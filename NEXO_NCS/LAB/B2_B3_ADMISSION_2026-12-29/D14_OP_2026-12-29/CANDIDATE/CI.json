@@ -1,0 +1,273 @@
+{
+  "product": {
+    "sha": "fe515d7a4fddf26ed5465218a50c42958e81cab8",
+    "tree": "771e12c78c6802451a5f9740f825881b3e4e85f7",
+    "base": "80534d5dfbfe862b78db4727c225aa7bc789365d",
+    "blobs": {
+      "src/nexo/application/chronicle-append.mjs": "f399fcf8cf572f051db33130d732d30f37253ca3",
+      "tests/nexo/chronicle-runtime.test.mjs": "64f7532c15a2113254458f1de0720b3e9bfc2a2b"
+    }
+  },
+  "branch": "ncs-m0-d14-op-capacity-candidate-2026-12-29",
+  "diff": [
+    {
+      "filename": "src/nexo/application/chronicle-append.mjs",
+      "status": "modified",
+      "additions": 54,
+      "deletions": 12,
+      "changes": 66,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/nexo/chronicle-runtime.test.mjs",
+      "status": "modified",
+      "additions": 128,
+      "deletions": 0,
+      "changes": 128,
+      "previous_filename": null
+    }
+  ],
+  "jobs": [
+    {
+      "run": 52667700276,
+      "job": 162991137276,
+      "name": "Nexo — STEP 4 semantic validation",
+      "branch": "ncs-m0-d14-op-capacity-candidate-2026-12-29",
+      "sha": "fe515d7a4fddf26ed5465218a50c42958e81cab8",
+      "jobSha": "fe515d7a4fddf26ed5465218a50c42958e81cab8",
+      "attempt": 1,
+      "event": "push",
+      "runConclusion": "success",
+      "jobConclusion": "success",
+      "checkout": true,
+      "node": "node: v22.24.0",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run node tests/nexo/final-semantic-validator.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52667700509,
+      "job": 162991137820,
+      "name": "Nexo — bounded mission admission and restart continuity",
+      "branch": "ncs-m0-d14-op-capacity-candidate-2026-12-29",
+      "sha": "fe515d7a4fddf26ed5465218a50c42958e81cab8",
+      "jobSha": "fe515d7a4fddf26ed5465218a50c42958e81cab8",
+      "attempt": 1,
+      "event": "push",
+      "runConclusion": "success",
+      "jobConclusion": "success",
+      "checkout": true,
+      "node": "node: v22.24.0",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run node tests/nexo/orchestrator.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run node tests/nexo/runtime.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run node tests/nexo/effect-adapter.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Run node tests/nexo/restart-reconstruction.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Run node tests/nexo/simulation-restart-persistence.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Run node tests/nexo/continuity-contract.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Run node tests/nexo/continuity-store.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Run node tests/nexo/continuity-migration.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Run node tests/nexo/chronicle-store.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Run node tests/nexo/chronicle-runtime.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 25,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 26,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 27,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "marker": "2026-12-30T03:03:11.4151443Z D14-OP: count, bytes, replay, PREPARED recovery, mismatch and capacity before initialization OK"
+    },
+    {
+      "run": 52667700314,
+      "job": 162991137399,
+      "name": "Nexo — STEP 5 outcome classification",
+      "branch": "ncs-m0-d14-op-capacity-candidate-2026-12-29",
+      "sha": "fe515d7a4fddf26ed5465218a50c42958e81cab8",
+      "jobSha": "fe515d7a4fddf26ed5465218a50c42958e81cab8",
+      "attempt": 1,
+      "event": "push",
+      "runConclusion": "success",
+      "jobConclusion": "success",
+      "checkout": true,
+      "node": "node: v22.24.0",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run node tests/nexo/outcome-classifier.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run node tests/nexo/restart-reconstruction.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run node tests/nexo/protected-transition.test.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}
