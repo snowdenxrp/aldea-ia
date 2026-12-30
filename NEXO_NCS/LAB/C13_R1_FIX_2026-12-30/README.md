@@ -1,0 +1,23 @@
+# C13-R1 — corrección mínima candidata y regresión
+30 diciembre 2026 · Autorización del propietario Kevin Omar Temix Morales para corregir exclusivamente C13-R1 en una rama aislada, reutilizar la regresión y preservar referencias. No autoriza integración, despliegue ni efectos protegidos.
+## Candidato
+- Rama ncs-m0-c13-r1-report-fix-2026-12-30: 4e108860d07b139a5a9bf2a68f14f260952ed456, árbol b623bf404b0888273addbece3e6eabd4697e3425, padre único RC5 80534d5dfbfe862b78db4727c225aa7bc789365d (árbol 82ec5dc03611911120c8302571442c05a570460d). Remotamente verificado.
+- Antecedente red [expediente previo](https://github.com/snowdenxrp/aldea-ia/tree/4c0012798ebf8f4cdd7857a6789632249daf4487/NEXO_NCS/LAB/C13_R1_2026-12-30).
+- Diferencia de árboles completos: 3289 archivos anteriores, 3287 sin cambio, dos modificados, uno añadido; 3290 en candidato. Sólo:
+  - src/nexo/core/owner-backed-runtime.mjs a7a014489209273ce78d0103afa785728d4c467c → 08aec6d152b9bbe5b8668761e575507ed6cbb9df. Una expresión de reporte en recuperación PREPARED conserva true, UNKNOWN (incluido persistenceStatus unknown), o false de acuerdo con el contrato ya usado en la otra ruta. No modifica condición de handoff, status global, autorización, dispatch, outcome ni persistencia.
+  - tests/nexo/chronicle-runtime.test.mjs 96704027abe6dbde308ce9b86a4597985afe3069 → 12887db993386e3555fc6001f2017c4a312c4c62. Un import integra la regresión permanente en la prueba ya incluida en CI. Sin cambios en package.json/workflows.
+  - tests/nexo/chronicle-recovery-receipt.test.mjs 4e9e30f9c02afec699e12f871787e124ca4cd7df. Los mismos dos recibos sintéticos del laboratorio; sin store ni adaptador real, controla ruta y ausencia de nuevas llamadas.
+## Ejecución local verificada
+Node v24.24.0, Linux x64, copia de 34 archivos; 31 blobs RC5 intactos, dos modificados y uno añadido. Todos los 33 inputs originales cotejados por blob (ver execution-receipts.json), sin instalar paquetes. HOME y TMPDIR aislados, vacíos al terminar.
+| Ejecución | Exit | Resultado |
+|---|---:|---|
+| RED, prueba permanente antes de editar runtime | 1 | Ambos expected true/UNKNOWN dieron false; los controles de ruta y no despacho preceden la aserción final |
+| GREEN, misma prueba permanente en candidato | 0 | 2/2 recibos preservados, sin nuevo despacho u outcome; stderr vacío |
+| Focal, chronicle-runtime.test.mjs candidato | 1 | Regresión C13 pasó; aserción CLI exige stderr vacío, Node propagó SecurityWarning PERM0002 sobre allow-child-process; no se atribuye a C13 ni se oculta |
+| Focal, único segundo intento con ajuste del diagnóstico | 0 | C13 2/2, Nexo Chronicle owner-backed runtime tests passed; stderr vacío |
+Los dos casos usan las mismas formas nativas de recibo que el experimento previo, no eventos reales de filesystem. La prueba del archivo completo utiliza sus fixtures de laboratorio existentes y el punto de entrada local, no efectos protegidos ni datos reales. No se volvió a ejecutar todo npm test. No se inició CI del candidato; consultas remotas al publicar: 0 ejecuciones observadas (no garantiza ausencia futura). No extrapolar CI de RC5 a esta candidata.
+## Comandos exactos (forma relativa al directorio candidato)
+RED/GREEN: en la copia correspondiente, HOME/TMPDIR nuevos bajo laboratorio, env -i PATH=/usr/bin:/bin HOME=... TMPDIR=... node --permission --allow-fs-read="$PWD" tests/nexo/chronicle-recovery-receipt.test.mjs. stdout/stderr preservados.
+Focal: env -i PATH=/usr/bin:/bin HOME=... TMPDIR=... timeout 120s node --permission --allow-fs-read="$PWD" --allow-fs-read="$TMPDIR" --allow-fs-write="$TMPDIR" --allow-child-process tests/nexo/chronicle-runtime.test.mjs (se proporcionaron rutas absolutas de tmp al flag). Segundo intento idéntico salvo HOME,TMPDIR nuevos y NODE_OPTIONS=--disable-warning=PERM0002. Esta opción silencia sólo el aviso específico ya documentado, no elimina los permisos ni altera prueba/resultado. Node advierte que habilitar procesos hijos debilita su modelo de permisos: no se afirma sandbox universal; se trató de fuente local de prueba con entorno y fixtures aislados. Se conserva evidencia de ambos intentos con stdout, stderr y exit exactos.
+## Dictamen y precedencias
+C13-R1: CORRECTION CANDIDATE / FOCAL REGRESSION VERIFIED. No equivale a integrar ni a aceptar C13 global. C13-R2/R3 sólo revisados por fuente, no modificados. B2/B3, D14-OP, O0/R3 y pruebas Android siguen como estaban. No tocar gates, STATUS canónico, main, RC4, RC5 ni las ramas de las IA; no merge autorizado. Candidato queda suspendido para futura decisión de integración con otros deltas, CI y aceptación separados. M0 INCOMPLETE / authorization NOT_EVALUATED / protected effects STOP / UNKNOWN-STOP. Sin gasto adicional.
