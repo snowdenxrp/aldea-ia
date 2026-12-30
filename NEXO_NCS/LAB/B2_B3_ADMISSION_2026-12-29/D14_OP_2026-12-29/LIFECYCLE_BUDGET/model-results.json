@@ -1,0 +1,368 @@
+{
+  "scope": "ABSTRACT_ATOMIC_ACCOUNTING_ONLY",
+  "dimensions": [
+    "cBytes",
+    "jBytes",
+    "missions",
+    "journal",
+    "executions",
+    "attempts",
+    "entries",
+    "cRevisions",
+    "jRevisions"
+  ],
+  "assumptions": [
+    "one authority; admission/credit changes atomic",
+    "all amounts conservative and known",
+    "base represented at maximum revision width",
+    "no external consumers of reserved capacity",
+    "committed bytes/counts never reclaimed in this model",
+    "STOP holds the same obligation; no execution or restart simulated"
+  ],
+  "stages": [
+    {
+      "name": "admission",
+      "cost": {
+        "cBytes": 658,
+        "jBytes": 0,
+        "missions": 1,
+        "journal": 0,
+        "executions": 0,
+        "attempts": 0,
+        "entries": 0,
+        "cRevisions": 1,
+        "jRevisions": 0
+      }
+    },
+    {
+      "name": "prepared",
+      "cost": {
+        "cBytes": 318,
+        "jBytes": 0,
+        "missions": 0,
+        "journal": 1,
+        "executions": 0,
+        "attempts": 0,
+        "entries": 0,
+        "cRevisions": 1,
+        "jRevisions": 0
+      }
+    },
+    {
+      "name": "entry",
+      "cost": {
+        "cBytes": 0,
+        "jBytes": 106,
+        "missions": 0,
+        "journal": 0,
+        "executions": 0,
+        "attempts": 0,
+        "entries": 1,
+        "cRevisions": 0,
+        "jRevisions": 1
+      }
+    },
+    {
+      "name": "lineage",
+      "cost": {
+        "cBytes": 1218,
+        "jBytes": 0,
+        "missions": 0,
+        "journal": 0,
+        "executions": 1,
+        "attempts": 0,
+        "entries": 0,
+        "cRevisions": 1,
+        "jRevisions": 0
+      }
+    },
+    {
+      "name": "observation",
+      "cost": {
+        "cBytes": 438,
+        "jBytes": 0,
+        "missions": 0,
+        "journal": 0,
+        "executions": 0,
+        "attempts": 0,
+        "entries": 0,
+        "cRevisions": 1,
+        "jRevisions": 0
+      }
+    },
+    {
+      "name": "outcome",
+      "cost": {
+        "cBytes": 551,
+        "jBytes": 0,
+        "missions": 0,
+        "journal": 0,
+        "executions": 0,
+        "attempts": 1,
+        "entries": 0,
+        "cRevisions": 1,
+        "jRevisions": 0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "one-operation-exact",
+      "headroom": {
+        "cBytes": 3183,
+        "jBytes": 106,
+        "missions": 1,
+        "journal": 1,
+        "executions": 1,
+        "attempts": 1,
+        "entries": 1,
+        "cRevisions": 5,
+        "jRevisions": 1
+      },
+      "states": 13,
+      "transitions": 12,
+      "admissionDenied": 12,
+      "unknownRetentions": 10,
+      "terminals": [
+        "0,6",
+        "6,0"
+      ],
+      "expectedCompleted": 1
+    },
+    {
+      "name": "two-operations-exact",
+      "headroom": {
+        "cBytes": 6366,
+        "jBytes": 212,
+        "missions": 2,
+        "journal": 2,
+        "executions": 2,
+        "attempts": 2,
+        "entries": 2,
+        "cRevisions": 10,
+        "jRevisions": 2
+      },
+      "states": 49,
+      "transitions": 84,
+      "admissionDenied": 0,
+      "unknownRetentions": 70,
+      "terminals": [
+        "6,6"
+      ],
+      "expectedCompleted": 2
+    },
+    {
+      "name": "two-minus-one-cBytes",
+      "headroom": {
+        "cBytes": 6365,
+        "jBytes": 212,
+        "missions": 2,
+        "journal": 2,
+        "executions": 2,
+        "attempts": 2,
+        "entries": 2,
+        "cRevisions": 10,
+        "jRevisions": 2
+      },
+      "states": 13,
+      "transitions": 12,
+      "admissionDenied": 12,
+      "unknownRetentions": 10,
+      "terminals": [
+        "0,6",
+        "6,0"
+      ],
+      "expectedCompleted": 1
+    },
+    {
+      "name": "two-minus-one-jBytes",
+      "headroom": {
+        "cBytes": 6366,
+        "jBytes": 211,
+        "missions": 2,
+        "journal": 2,
+        "executions": 2,
+        "attempts": 2,
+        "entries": 2,
+        "cRevisions": 10,
+        "jRevisions": 2
+      },
+      "states": 13,
+      "transitions": 12,
+      "admissionDenied": 12,
+      "unknownRetentions": 10,
+      "terminals": [
+        "0,6",
+        "6,0"
+      ],
+      "expectedCompleted": 1
+    },
+    {
+      "name": "two-minus-one-missions",
+      "headroom": {
+        "cBytes": 6366,
+        "jBytes": 212,
+        "missions": 1,
+        "journal": 2,
+        "executions": 2,
+        "attempts": 2,
+        "entries": 2,
+        "cRevisions": 10,
+        "jRevisions": 2
+      },
+      "states": 13,
+      "transitions": 12,
+      "admissionDenied": 12,
+      "unknownRetentions": 10,
+      "terminals": [
+        "0,6",
+        "6,0"
+      ],
+      "expectedCompleted": 1
+    },
+    {
+      "name": "two-minus-one-journal",
+      "headroom": {
+        "cBytes": 6366,
+        "jBytes": 212,
+        "missions": 2,
+        "journal": 1,
+        "executions": 2,
+        "attempts": 2,
+        "entries": 2,
+        "cRevisions": 10,
+        "jRevisions": 2
+      },
+      "states": 13,
+      "transitions": 12,
+      "admissionDenied": 12,
+      "unknownRetentions": 10,
+      "terminals": [
+        "0,6",
+        "6,0"
+      ],
+      "expectedCompleted": 1
+    },
+    {
+      "name": "two-minus-one-executions",
+      "headroom": {
+        "cBytes": 6366,
+        "jBytes": 212,
+        "missions": 2,
+        "journal": 2,
+        "executions": 1,
+        "attempts": 2,
+        "entries": 2,
+        "cRevisions": 10,
+        "jRevisions": 2
+      },
+      "states": 13,
+      "transitions": 12,
+      "admissionDenied": 12,
+      "unknownRetentions": 10,
+      "terminals": [
+        "0,6",
+        "6,0"
+      ],
+      "expectedCompleted": 1
+    },
+    {
+      "name": "two-minus-one-attempts",
+      "headroom": {
+        "cBytes": 6366,
+        "jBytes": 212,
+        "missions": 2,
+        "journal": 2,
+        "executions": 2,
+        "attempts": 1,
+        "entries": 2,
+        "cRevisions": 10,
+        "jRevisions": 2
+      },
+      "states": 13,
+      "transitions": 12,
+      "admissionDenied": 12,
+      "unknownRetentions": 10,
+      "terminals": [
+        "0,6",
+        "6,0"
+      ],
+      "expectedCompleted": 1
+    },
+    {
+      "name": "two-minus-one-entries",
+      "headroom": {
+        "cBytes": 6366,
+        "jBytes": 212,
+        "missions": 2,
+        "journal": 2,
+        "executions": 2,
+        "attempts": 2,
+        "entries": 1,
+        "cRevisions": 10,
+        "jRevisions": 2
+      },
+      "states": 13,
+      "transitions": 12,
+      "admissionDenied": 12,
+      "unknownRetentions": 10,
+      "terminals": [
+        "0,6",
+        "6,0"
+      ],
+      "expectedCompleted": 1
+    },
+    {
+      "name": "two-minus-one-cRevisions",
+      "headroom": {
+        "cBytes": 6366,
+        "jBytes": 212,
+        "missions": 2,
+        "journal": 2,
+        "executions": 2,
+        "attempts": 2,
+        "entries": 2,
+        "cRevisions": 9,
+        "jRevisions": 2
+      },
+      "states": 13,
+      "transitions": 12,
+      "admissionDenied": 12,
+      "unknownRetentions": 10,
+      "terminals": [
+        "0,6",
+        "6,0"
+      ],
+      "expectedCompleted": 1
+    },
+    {
+      "name": "two-minus-one-jRevisions",
+      "headroom": {
+        "cBytes": 6366,
+        "jBytes": 212,
+        "missions": 2,
+        "journal": 2,
+        "executions": 2,
+        "attempts": 2,
+        "entries": 2,
+        "cRevisions": 10,
+        "jRevisions": 1
+      },
+      "states": 13,
+      "transitions": 12,
+      "admissionDenied": 12,
+      "unknownRetentions": 10,
+      "terminals": [
+        "0,6",
+        "6,0"
+      ],
+      "expectedCompleted": 1
+    }
+  ],
+  "totals": {
+    "states": 179,
+    "transitions": 204,
+    "admissionDenied": 120,
+    "unknownRetentions": 170
+  }
+}

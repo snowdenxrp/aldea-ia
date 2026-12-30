@@ -1,0 +1,56 @@
+{
+  "scope": "PERSISTED_CANONICAL_SUCCESS_SHAPE_ONLY",
+  "meterByRecord": {
+    "mission": {
+      "nodes": 5,
+      "raw": 225,
+      "maxObjectDepth": 3
+    },
+    "prepared": {
+      "nodes": 2,
+      "raw": 108,
+      "maxObjectDepth": 1
+    },
+    "settled": {
+      "nodes": 4,
+      "raw": 275,
+      "maxObjectDepth": 2
+    },
+    "absent": {
+      "nodes": 4,
+      "raw": 307,
+      "maxObjectDepth": 2
+    },
+    "execution": {
+      "nodes": 9,
+      "raw": 385,
+      "maxObjectDepth": 3
+    },
+    "outcome": {
+      "nodes": 3,
+      "raw": 217,
+      "maxObjectDepth": 1
+    },
+    "entry": {
+      "nodes": 1,
+      "raw": 20,
+      "maxObjectDepth": 0
+    }
+  },
+  "successContribution": {
+    "nodes": 21,
+    "raw": 1102
+  },
+  "coefficientRawStringBytes": 7,
+  "snapshotBase": {
+    "nodes": 6,
+    "raw": 96,
+    "maxObjectDepth": 1
+  },
+  "memoryProjectionBase": {
+    "nodes": 7,
+    "raw": 61,
+    "maxObjectDepth": 2
+  },
+  "uncertainty": "no dynamic failure-text envelope; source guard counts unique object identity, this model conservatively counts JSON occurrences"
+}

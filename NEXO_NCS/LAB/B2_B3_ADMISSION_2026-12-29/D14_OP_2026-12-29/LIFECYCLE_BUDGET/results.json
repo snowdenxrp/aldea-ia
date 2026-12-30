@@ -1,0 +1,283 @@
+{
+  "product": "fe515d7a4fddf26ed5465218a50c42958e81cab8",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "scope": "ORDINARY_SYNTHETIC_SUCCESS_SIZE_ONLY",
+  "template": {
+    "maxRevision": 9007199254740991,
+    "maxTimestamp": "+275760-09-13T00:00:00.000Z",
+    "constants": {
+      "mission": 614,
+      "prepared": 266,
+      "settled": 631,
+      "notApplied": 696,
+      "execution": 1094,
+      "outcome": 507,
+      "cSuccess": 2846,
+      "cKnownObservationEnvelope": 2911,
+      "jEntry": 62,
+      "afterPreparedSuccess": 1966,
+      "afterPreparedKnownObservationEnvelope": 2031
+    },
+    "coefficients": {
+      "continuitySuccess": {
+        "missionId": 7,
+        "stepId": 7,
+        "content": 7
+      },
+      "chronicle": {
+        "missionId": 1,
+        "stepId": 1,
+        "content": 1
+      }
+    },
+    "singletonPolicy": "first insertion overhead; conservative for later insertions",
+    "globalRevisionWidthGrowth": 15
+  },
+  "cases": [
+    {
+      "name": "plain",
+      "inputRaw": [
+        7,
+        1,
+        36
+      ],
+      "inputEscaped": [
+        7,
+        1,
+        36
+      ],
+      "budget": {
+        "mission": 658,
+        "prepared": 318,
+        "settled": 727,
+        "notApplied": 756,
+        "execution": 1218,
+        "outcome": 551,
+        "cSuccess": 3154,
+        "cKnownObservationEnvelope": 3183,
+        "jEntry": 106,
+        "afterPreparedSuccess": 2178,
+        "afterPreparedKnownObservationEnvelope": 2207
+      },
+      "continuity": {
+        "before": 298,
+        "after": 3425,
+        "growth": 3127,
+        "margin": 27,
+        "revision": 9007199254740971
+      },
+      "chronicle": {
+        "before": 109,
+        "after": 215,
+        "growth": 106,
+        "margin": 0,
+        "revision": 9007199254740987
+      },
+      "shapeMatched": true,
+      "receipt": {
+        "status": "completed",
+        "authorization": "NOT_EVALUATED",
+        "redispatchAuthorized": false
+      }
+    },
+    {
+      "name": "unicode",
+      "inputRaw": [
+        9,
+        4,
+        21
+      ],
+      "inputEscaped": [
+        9,
+        4,
+        21
+      ],
+      "budget": {
+        "mission": 648,
+        "prepared": 313,
+        "settled": 712,
+        "notApplied": 756,
+        "execution": 1183,
+        "outcome": 541,
+        "cSuccess": 3084,
+        "cKnownObservationEnvelope": 3128,
+        "jEntry": 96,
+        "afterPreparedSuccess": 2123,
+        "afterPreparedKnownObservationEnvelope": 2167
+      },
+      "continuity": {
+        "before": 3425,
+        "after": 6466,
+        "growth": 3041,
+        "margin": 43,
+        "revision": 9007199254740976
+      },
+      "chronicle": {
+        "before": 215,
+        "after": 309,
+        "growth": 94,
+        "margin": 2,
+        "revision": 9007199254740988
+      },
+      "shapeMatched": true,
+      "receipt": {
+        "status": "completed",
+        "authorization": "NOT_EVALUATED",
+        "redispatchAuthorized": false
+      }
+    },
+    {
+      "name": "escaping",
+      "inputRaw": [
+        10,
+        3,
+        28
+      ],
+      "inputEscaped": [
+        12,
+        4,
+        33
+      ],
+      "budget": {
+        "mission": 663,
+        "prepared": 331,
+        "settled": 745,
+        "notApplied": 777,
+        "execution": 1225,
+        "outcome": 556,
+        "cSuccess": 3189,
+        "cKnownObservationEnvelope": 3221,
+        "jEntry": 111,
+        "afterPreparedSuccess": 2195,
+        "afterPreparedKnownObservationEnvelope": 2227
+      },
+      "continuity": {
+        "before": 6466,
+        "after": 9612,
+        "growth": 3146,
+        "margin": 43,
+        "revision": 9007199254740981
+      },
+      "chronicle": {
+        "before": 309,
+        "after": 418,
+        "growth": 109,
+        "margin": 2,
+        "revision": 9007199254740989
+      },
+      "shapeMatched": true,
+      "receipt": {
+        "status": "completed",
+        "authorization": "NOT_EVALUATED",
+        "redispatchAuthorized": false
+      }
+    },
+    {
+      "name": "long-identities",
+      "inputRaw": [
+        4098,
+        2050,
+        9
+      ],
+      "inputEscaped": [
+        4098,
+        4098,
+        9
+      ],
+      "budget": {
+        "mission": 8819,
+        "prepared": 16667,
+        "settled": 25237,
+        "notApplied": 25293,
+        "execution": 17513,
+        "outcome": 8712,
+        "cSuccess": 60281,
+        "cKnownObservationEnvelope": 60337,
+        "jEntry": 8267,
+        "afterPreparedSuccess": 34795,
+        "afterPreparedKnownObservationEnvelope": 34851
+      },
+      "continuity": {
+        "before": 9612,
+        "after": 69850,
+        "growth": 60238,
+        "margin": 43,
+        "revision": 9007199254740986
+      },
+      "chronicle": {
+        "before": 418,
+        "after": 8683,
+        "growth": 8265,
+        "margin": 2,
+        "revision": 9007199254740990
+      },
+      "shapeMatched": true,
+      "receipt": {
+        "status": "completed",
+        "authorization": "NOT_EVALUATED",
+        "redispatchAuthorized": false
+      }
+    },
+    {
+      "name": "max-content",
+      "inputRaw": [
+        5,
+        5,
+        262144
+      ],
+      "inputEscaped": [
+        5,
+        5,
+        1572859
+      ],
+      "budget": {
+        "mission": 1573483,
+        "prepared": 1573145,
+        "settled": 3146379,
+        "notApplied": 1573585,
+        "execution": 4719691,
+        "outcome": 1573376,
+        "cSuccess": 11012929,
+        "cKnownObservationEnvelope": 11012929,
+        "jEntry": 1572931,
+        "afterPreparedSuccess": 7866301,
+        "afterPreparedKnownObservationEnvelope": 7866301
+      },
+      "continuity": {
+        "before": 69850,
+        "after": 11082736,
+        "growth": 11012886,
+        "margin": 43,
+        "revision": 9007199254740991
+      },
+      "chronicle": {
+        "before": 8683,
+        "after": 1581612,
+        "growth": 1572929,
+        "margin": 2,
+        "revision": 9007199254740991
+      },
+      "shapeMatched": true,
+      "receipt": {
+        "status": "completed",
+        "authorization": "NOT_EVALUATED",
+        "redispatchAuthorized": false
+      }
+    }
+  ],
+  "cleanup": "OK",
+  "fullInputEnvelope": {
+    "missionAdmissionInputShapeAccepted": true,
+    "productOperationExecuted": false,
+    "bytesPerString": 262144,
+    "escapedPerString": 1572864,
+    "cSuccess": 33032990,
+    "jEntry": 4718654,
+    "cLimit": 16777216,
+    "jLimit": 33554432,
+    "emptyCWithBound": 33033288,
+    "emptyJWithBound": 4718763
+  }
+}
