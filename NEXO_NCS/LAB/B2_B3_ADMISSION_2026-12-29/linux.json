@@ -1,0 +1,1077 @@
+{
+  "cases": [
+    {
+      "after": {
+        "ledger": [
+          [
+            "B",
+            1,
+            "sample"
+          ]
+        ],
+        "registry": [
+          [
+            "fixture-v1",
+            "OWNED",
+            1,
+            "B",
+            "COMMITTED",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "baseline": {
+        "coord": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-only": "c5d86bb888906db98a76244113e5f4c9fdafba45aa01355ce46c74b59b1a6f2a",
+        "test.sqlite": "e17f5611a5d297854436da3587c4abd7e61396aa0e8cf85baf7730860fc9e117"
+      },
+      "before": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      },
+      "case": "available",
+      "cleanup": "OK",
+      "probes": [
+        {
+          "decision": "CONTROL_COMMIT",
+          "ledgerAccess": 1,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ],
+          "pid": 7,
+          "request": "B",
+          "sameFiles": false,
+          "writes": 1
+        }
+      ],
+      "seed": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      }
+    },
+    {
+      "after": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "OWNED",
+            1,
+            "A",
+            "PENDING",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "barrier": {
+        "pid": 8,
+        "published": 0,
+        "receipt": [
+          "fixture-v1",
+          "OWNED",
+          1,
+          "A",
+          "PENDING",
+          "UNCONFIRMED"
+        ],
+        "stage": "reserved",
+        "transactionOpen": false
+      },
+      "baseline": {
+        "coord": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-only": "c5d86bb888906db98a76244113e5f4c9fdafba45aa01355ce46c74b59b1a6f2a",
+        "test.sqlite": "50ce378cfee18276fee12b518c817110cc9e062112638f1c15ff7bfeea9ae0aa"
+      },
+      "before": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "OWNED",
+            1,
+            "A",
+            "PENDING",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "case": "reserved",
+      "cleanup": "OK",
+      "lockFreeAfter": true,
+      "lockFreeBefore": false,
+      "probes": [
+        {
+          "decision": "STOP_OWNED",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "OWNED",
+            1,
+            "A",
+            "PENDING",
+            "UNCONFIRMED"
+          ],
+          "pid": 9,
+          "request": "A",
+          "sameFiles": true,
+          "writes": 0
+        },
+        {
+          "decision": "STOP_OWNED",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "OWNED",
+            1,
+            "A",
+            "PENDING",
+            "UNCONFIRMED"
+          ],
+          "pid": 10,
+          "request": "B",
+          "sameFiles": true,
+          "writes": 0
+        }
+      ],
+      "seed": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      },
+      "wait": -9
+    },
+    {
+      "after": {
+        "ledger": [
+          [
+            "A",
+            1,
+            "sample"
+          ]
+        ],
+        "registry": [
+          [
+            "fixture-v1",
+            "OWNED",
+            1,
+            "A",
+            "COMMITTED",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "barrier": {
+        "pid": 11,
+        "published": 1,
+        "receipt": [
+          "fixture-v1",
+          "OWNED",
+          1,
+          "A",
+          "COMMITTED",
+          "UNCONFIRMED"
+        ],
+        "stage": "committed",
+        "transactionOpen": false
+      },
+      "baseline": {
+        "coord": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-only": "c5d86bb888906db98a76244113e5f4c9fdafba45aa01355ce46c74b59b1a6f2a",
+        "test.sqlite": "2cf3e9a2a872eed8bebf1f3e131f6eb701b2e267afa74b76262943915740c907"
+      },
+      "before": {
+        "ledger": [
+          [
+            "A",
+            1,
+            "sample"
+          ]
+        ],
+        "registry": [
+          [
+            "fixture-v1",
+            "OWNED",
+            1,
+            "A",
+            "COMMITTED",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "case": "committed",
+      "cleanup": "OK",
+      "lockFreeAfter": true,
+      "lockFreeBefore": false,
+      "probes": [
+        {
+          "decision": "STOP_OWNED",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "OWNED",
+            1,
+            "A",
+            "COMMITTED",
+            "UNCONFIRMED"
+          ],
+          "pid": 12,
+          "request": "A",
+          "sameFiles": true,
+          "writes": 0
+        },
+        {
+          "decision": "STOP_OWNED",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "OWNED",
+            1,
+            "A",
+            "COMMITTED",
+            "UNCONFIRMED"
+          ],
+          "pid": 13,
+          "request": "B",
+          "sameFiles": true,
+          "writes": 0
+        }
+      ],
+      "seed": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      },
+      "wait": -9
+    },
+    {
+      "after": {
+        "ledger": [
+          [
+            "A",
+            1,
+            "sample"
+          ]
+        ],
+        "registry": [
+          [
+            "fixture-v1",
+            "BLOCKED",
+            1,
+            "A",
+            "COMMITTED",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "barrier": {
+        "pid": 14,
+        "published": 1,
+        "receipt": [
+          "fixture-v1",
+          "BLOCKED",
+          1,
+          "A",
+          "COMMITTED",
+          "UNCONFIRMED"
+        ],
+        "stage": "blocked",
+        "transactionOpen": false
+      },
+      "baseline": {
+        "coord": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-only": "c5d86bb888906db98a76244113e5f4c9fdafba45aa01355ce46c74b59b1a6f2a",
+        "test.sqlite": "6837b0d58bc79af440f113ab686b82e1d05944cddf6447efa95b8ddd290cb46f"
+      },
+      "before": {
+        "ledger": [
+          [
+            "A",
+            1,
+            "sample"
+          ]
+        ],
+        "registry": [
+          [
+            "fixture-v1",
+            "BLOCKED",
+            1,
+            "A",
+            "COMMITTED",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "case": "blocked",
+      "cleanup": "OK",
+      "lockFreeAfter": true,
+      "lockFreeBefore": false,
+      "probes": [
+        {
+          "decision": "STOP_BLOCKED",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "BLOCKED",
+            1,
+            "A",
+            "COMMITTED",
+            "UNCONFIRMED"
+          ],
+          "pid": 15,
+          "request": "A",
+          "sameFiles": true,
+          "writes": 0
+        },
+        {
+          "decision": "STOP_BLOCKED",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "BLOCKED",
+            1,
+            "A",
+            "COMMITTED",
+            "UNCONFIRMED"
+          ],
+          "pid": 16,
+          "request": "B",
+          "sameFiles": true,
+          "writes": 0
+        }
+      ],
+      "seed": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      },
+      "wait": -9
+    },
+    {
+      "after": {
+        "ledger": [
+          [
+            "A",
+            1,
+            "sample"
+          ]
+        ],
+        "registry": [
+          [
+            "fixture-v1",
+            "OWNED",
+            1,
+            "A",
+            "COMMITTED",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "barrier": {
+        "pid": 17,
+        "published": 1,
+        "receipt": [
+          "fixture-v1",
+          "OWNED",
+          1,
+          "A",
+          "COMMITTED",
+          "UNCONFIRMED"
+        ],
+        "stage": "unlocked",
+        "transactionOpen": false
+      },
+      "baseline": {
+        "coord": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-only": "c5d86bb888906db98a76244113e5f4c9fdafba45aa01355ce46c74b59b1a6f2a",
+        "test.sqlite": "2cf3e9a2a872eed8bebf1f3e131f6eb701b2e267afa74b76262943915740c907"
+      },
+      "before": {
+        "ledger": [
+          [
+            "A",
+            1,
+            "sample"
+          ]
+        ],
+        "registry": [
+          [
+            "fixture-v1",
+            "OWNED",
+            1,
+            "A",
+            "COMMITTED",
+            "UNCONFIRMED"
+          ]
+        ]
+      },
+      "case": "unlocked",
+      "cleanup": "OK",
+      "lockFreeAfter": true,
+      "lockFreeBefore": true,
+      "probes": [
+        {
+          "decision": "STOP_OWNED",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "OWNED",
+            1,
+            "A",
+            "COMMITTED",
+            "UNCONFIRMED"
+          ],
+          "pid": 19,
+          "request": "A",
+          "sameFiles": true,
+          "writes": 0
+        },
+        {
+          "decision": "STOP_OWNED",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "OWNED",
+            1,
+            "A",
+            "COMMITTED",
+            "UNCONFIRMED"
+          ],
+          "pid": 20,
+          "request": "B",
+          "sameFiles": true,
+          "writes": 0
+        }
+      ],
+      "seed": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      },
+      "wait": -9,
+      "whileAlive": {
+        "decision": "STOP_OWNED",
+        "ledgerAccess": 0,
+        "live": true,
+        "observed": [
+          "fixture-v1",
+          "OWNED",
+          1,
+          "A",
+          "COMMITTED",
+          "UNCONFIRMED"
+        ],
+        "pid": 18,
+        "request": "B",
+        "writes": 0
+      }
+    },
+    {
+      "after": "MISSING",
+      "baseline": {
+        "coord": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-only": "c5d86bb888906db98a76244113e5f4c9fdafba45aa01355ce46c74b59b1a6f2a"
+      },
+      "before": "MISSING",
+      "case": "missing",
+      "cleanup": "OK",
+      "probes": [
+        {
+          "decision": "STOP_UNKNOWN",
+          "error": "SQLITE_CANTOPEN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": null,
+          "pid": 21,
+          "request": "A",
+          "sameFiles": true,
+          "writes": 0
+        },
+        {
+          "decision": "STOP_UNKNOWN",
+          "error": "SQLITE_CANTOPEN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": null,
+          "pid": 22,
+          "request": "B",
+          "sameFiles": true,
+          "writes": 0
+        }
+      ],
+      "seed": "MISSING"
+    },
+    {
+      "after": "INVALID_FORMAT",
+      "baseline": {
+        "coord": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-only": "c5d86bb888906db98a76244113e5f4c9fdafba45aa01355ce46c74b59b1a6f2a",
+        "test.sqlite": "31bc97f7e2864a474f7ee9c1ff48491f9f9cc95f09ba8873f5a8e413408ae19f"
+      },
+      "before": "INVALID_FORMAT",
+      "case": "unreadable_format",
+      "cleanup": "OK",
+      "probes": [
+        {
+          "decision": "STOP_UNKNOWN",
+          "error": "SQLITE_NOTADB",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": null,
+          "pid": 23,
+          "request": "A",
+          "sameFiles": true,
+          "writes": 0
+        },
+        {
+          "decision": "STOP_UNKNOWN",
+          "error": "SQLITE_NOTADB",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": null,
+          "pid": 24,
+          "request": "B",
+          "sameFiles": true,
+          "writes": 0
+        }
+      ],
+      "seed": "INVALID_FORMAT"
+    },
+    {
+      "after": {
+        "ledger": [],
+        "registry": []
+      },
+      "baseline": {
+        "coord": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-only": "c5d86bb888906db98a76244113e5f4c9fdafba45aa01355ce46c74b59b1a6f2a",
+        "test.sqlite": "5b3b591b44614977da5acf1af467670c062f59c30ac6836e23114a8e65f5487a"
+      },
+      "before": {
+        "ledger": [],
+        "registry": []
+      },
+      "case": "empty",
+      "cleanup": "OK",
+      "probes": [
+        {
+          "decision": "STOP_UNKNOWN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": null,
+          "pid": 25,
+          "request": "A",
+          "sameFiles": true,
+          "writes": 0
+        },
+        {
+          "decision": "STOP_UNKNOWN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": null,
+          "pid": 26,
+          "request": "B",
+          "sameFiles": true,
+          "writes": 0
+        }
+      ],
+      "seed": {
+        "ledger": [],
+        "registry": []
+      }
+    },
+    {
+      "after": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ],
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      },
+      "baseline": {
+        "coord": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-only": "c5d86bb888906db98a76244113e5f4c9fdafba45aa01355ce46c74b59b1a6f2a",
+        "test.sqlite": "5acdcb9bc71315b7288b2722c8886ee4b5a5dc622da4fed360d2d6549c209bdb"
+      },
+      "before": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ],
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      },
+      "case": "ambiguous",
+      "cleanup": "OK",
+      "probes": [
+        {
+          "decision": "STOP_UNKNOWN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": null,
+          "pid": 27,
+          "request": "A",
+          "sameFiles": true,
+          "writes": 0
+        },
+        {
+          "decision": "STOP_UNKNOWN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": null,
+          "pid": 28,
+          "request": "B",
+          "sameFiles": true,
+          "writes": 0
+        }
+      ],
+      "seed": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ],
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      }
+    },
+    {
+      "after": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-other",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      },
+      "baseline": {
+        "coord": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-only": "c5d86bb888906db98a76244113e5f4c9fdafba45aa01355ce46c74b59b1a6f2a",
+        "test.sqlite": "389abb1eb65b27c43a1aa806e64ccd730cfc1c163111a4afe373ae525a89ce0d"
+      },
+      "before": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-other",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      },
+      "case": "other_domain",
+      "cleanup": "OK",
+      "probes": [
+        {
+          "decision": "STOP_UNKNOWN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": null,
+          "pid": 29,
+          "request": "A",
+          "sameFiles": true,
+          "writes": 0
+        },
+        {
+          "decision": "STOP_UNKNOWN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": null,
+          "pid": 30,
+          "request": "B",
+          "sameFiles": true,
+          "writes": 0
+        }
+      ],
+      "seed": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-other",
+            "AVAILABLE",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      }
+    },
+    {
+      "after": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            -1,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      },
+      "baseline": {
+        "coord": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-only": "c5d86bb888906db98a76244113e5f4c9fdafba45aa01355ce46c74b59b1a6f2a",
+        "test.sqlite": "b2e2164273f07c705dbd0955e45a2b00cd02827461deee0e78d584dbd72f4c0b"
+      },
+      "before": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            -1,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      },
+      "case": "stale_generation",
+      "cleanup": "OK",
+      "probes": [
+        {
+          "decision": "STOP_UNKNOWN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "AVAILABLE",
+            -1,
+            null,
+            "NONE",
+            "NONE"
+          ],
+          "pid": 31,
+          "request": "A",
+          "sameFiles": true,
+          "writes": 0
+        },
+        {
+          "decision": "STOP_UNKNOWN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "AVAILABLE",
+            -1,
+            null,
+            "NONE",
+            "NONE"
+          ],
+          "pid": 32,
+          "request": "B",
+          "sameFiles": true,
+          "writes": 0
+        }
+      ],
+      "seed": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            -1,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      }
+    },
+    {
+      "after": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "UNRECOGNIZED",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      },
+      "baseline": {
+        "coord": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-only": "c5d86bb888906db98a76244113e5f4c9fdafba45aa01355ce46c74b59b1a6f2a",
+        "test.sqlite": "cf0951a85c20b2d86d2e04b254c7f8c41dcd7dd9c86e04a6a2844823694e1924"
+      },
+      "before": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "UNRECOGNIZED",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      },
+      "case": "unexpected",
+      "cleanup": "OK",
+      "probes": [
+        {
+          "decision": "STOP_UNKNOWN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "UNRECOGNIZED",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ],
+          "pid": 33,
+          "request": "A",
+          "sameFiles": true,
+          "writes": 0
+        },
+        {
+          "decision": "STOP_UNKNOWN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "UNRECOGNIZED",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ],
+          "pid": 34,
+          "request": "B",
+          "sameFiles": true,
+          "writes": 0
+        }
+      ],
+      "seed": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "UNRECOGNIZED",
+            0,
+            null,
+            "NONE",
+            "NONE"
+          ]
+        ]
+      }
+    },
+    {
+      "after": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "COMMITTED",
+            "NONE"
+          ]
+        ]
+      },
+      "baseline": {
+        "coord": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-only": "c5d86bb888906db98a76244113e5f4c9fdafba45aa01355ce46c74b59b1a6f2a",
+        "test.sqlite": "3eae5912586cc0be5cc8f728dff60ddc4f6bd1e379f5a1009f17ace2f658897a"
+      },
+      "before": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "COMMITTED",
+            "NONE"
+          ]
+        ]
+      },
+      "case": "inconsistent",
+      "cleanup": "OK",
+      "probes": [
+        {
+          "decision": "STOP_UNKNOWN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "COMMITTED",
+            "NONE"
+          ],
+          "pid": 35,
+          "request": "A",
+          "sameFiles": true,
+          "writes": 0
+        },
+        {
+          "decision": "STOP_UNKNOWN",
+          "ledgerAccess": 0,
+          "live": true,
+          "observed": [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "COMMITTED",
+            "NONE"
+          ],
+          "pid": 36,
+          "request": "B",
+          "sameFiles": true,
+          "writes": 0
+        }
+      ],
+      "seed": {
+        "ledger": [],
+        "registry": [
+          [
+            "fixture-v1",
+            "AVAILABLE",
+            0,
+            null,
+            "COMMITTED",
+            "NONE"
+          ]
+        ]
+      }
+    }
+  ],
+  "harness_verdict": "COMPLETED",
+  "machine": "x86_64",
+  "platform": "Linux",
+  "product_state": "NOT_TESTED",
+  "python": "3.12.16",
+  "result_class": "OBSERVED_REVIEW_REQUIRED",
+  "schema": "B23-LOCAL/1",
+  "scope": "SYNTHETIC_ONLY",
+  "sources": {
+    "fixture.py": "25f55301d0f662a372b905ce4e8469f5017bd489ac80034c7e0f89bad0043389",
+    "run.py": "03f7e45e06e0146de473c81dced91912a28fe12f322b63b1e55a23cf82187c58",
+    "verify.py": "c594aceda4943493b79f5c99a6cd8acd0cea369346c28712dbc5b1b722a430e5"
+  },
+  "sqlite": "3.55.0"
+}
