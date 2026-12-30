@@ -1,0 +1,17 @@
+--- a/src/nexo/core/continuity-owner.mjs
++++ b/src/nexo/core/continuity-owner.mjs
+@@ -826,12 +826,13 @@
+       return { status: "conflict", code: "NEXO_EFFECT_PREPARED_OBLIGATION_CHANGED", storeRevision: latest.storeRevision, preparedCommitted: false, journalSettled: false, authorization: "NOT_EVALUATED" };
+     }
+     let safeEvidence;
++    let chronicleApplied;
+     let candidate;
+     try {
+       safeEvidence = structuredClone(observation.evidence ?? null);
+       candidate = emptyCandidate(latest.snapshot);
+       const entry = candidate.effectJournal.find(item => item?.idempotencyKey === operation.idempotencyKey);
+-      const chronicleApplied = operation.action === "chronicle_append" &&
++      chronicleApplied = operation.action === "chronicle_append" &&
+         observation.status === "applied" &&
+         observation.source === "nexo-chronicle-store";
+       if (chronicleApplied) {

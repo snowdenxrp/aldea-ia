@@ -1,0 +1,212 @@
+{
+  "environment": {
+    "node": "v24.24.0",
+    "git": "2.56.1",
+    "python": "3.12.16",
+    "host": "Linux x86_64"
+  },
+  "launcher": {
+    "exit": "127\n",
+    "out": "",
+    "err": "timeout: failed to run command 'node': No such file or directory\n"
+  },
+  "suiteBefore": {
+    "exit": "0\n",
+    "out": "C13-R2 lock-release projection: 3/3 native cases, 8/8 controls preserved\nC13-R1 recovery receipts: 2/2 preserved, no new dispatch or outcome\nD14-OP: count, bytes, replay, PREPARED recovery, mismatch and capacity before initialization OK\nNexo Chronicle owner-backed runtime tests passed\n",
+    "err": ""
+  },
+  "initialProbe": {
+    "exit": "1\n",
+    "out": "",
+    "err": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- true\n\n    at file://<LAB>/cross.mjs:63:10 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+  },
+  "red": {
+    "exit": "1\n",
+    "out": "{\"mode\":\"before\",\"counts\":{\"commitCalls\":1,\"commits\":0,\"dispatch\":0,\"outcome\":0,\"prepare\":0,\"lineage\":0},\"initialRevision\":1,\"continuityBefore\":\"55b4a421735021fd4e7b52821fbed584f62dd67324627703793443f6ae2c0487\",\"chronicleBefore\":\"b09ece73c67601c9b63f2c938cdc8df80ce5b6eb0965145c0ae8022534de09aa\",\"first\":{\"status\":\"blocked\",\"code\":\"NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false},\"result\":{\"status\":\"unknown\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false,\"missionId\":\"joint\",\"stepId\":\"s\",\"code\":\"NEXO_EFFECT_OBSERVATION_COMMIT_OUTCOME_UNKNOWN\",\"preparedCommitted\":true,\"lineageCommitted\":\"UNKNOWN\",\"journalSettled\":\"UNKNOWN\",\"terminalOutcomeRecorded\":false}}\n{\"mode\":\"after\",\"counts\":{\"commitCalls\":1,\"commits\":1,\"dispatch\":0,\"outcome\":0,\"prepare\":0,\"lineage\":0},\"initialRevision\":1,\"continuityBefore\":\"9415103ebd7ff66f4c7b76788689e1abe0c222934374455acc2f4c8736684915\",\"chronicleBefore\":\"b09ece73c67601c9b63f2c938cdc8df80ce5b6eb0965145c0ae8022534de09aa\",\"first\":{\"status\":\"blocked\",\"code\":\"NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false},\"result\":{\"status\":\"unknown\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false,\"missionId\":\"joint\",\"stepId\":\"s\",\"code\":\"NEXO_EFFECT_OBSERVATION_COMMIT_OUTCOME_UNKNOWN\",\"preparedCommitted\":true,\"lineageCommitted\":\"UNKNOWN\",\"journalSettled\":\"UNKNOWN\",\"terminalOutcomeRecorded\":false}}\n{\"mode\":\"not_owned\",\"counts\":{\"commitCalls\":1,\"commits\":1,\"dispatch\":0,\"outcome\":0,\"prepare\":0,\"lineage\":0},\"initialRevision\":1,\"continuityBefore\":\"52c430249a48e92309145f538d1b8fb2d8a54ac7c71198eadc3dc03f7761317f\",\"chronicleBefore\":\"b09ece73c67601c9b63f2c938cdc8df80ce5b6eb0965145c0ae8022534de09aa\",\"first\":{\"status\":\"blocked\",\"code\":\"NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false},\"result\":{\"status\":\"unknown\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false,\"missionId\":\"joint\",\"stepId\":\"s\",\"code\":\"NEXO_CHRONICLE_RECOVERY_UNKNOWN\",\"preparedCommitted\":true,\"lineageCommitted\":\"UNKNOWN\",\"journalSettled\":\"UNKNOWN\",\"terminalOutcomeRecorded\":false}}\n",
+    "err": "{\"mode\":\"not_owned\",\"error\":\"ReferenceError\",\"message\":\"chronicleApplied is not defined\",\"frame\":\"nexo/core/continuity-owner.mjs:886:49)\"}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- true\n\n    at file://<LAB>/cross.mjs:70:10 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+  },
+  "green": {
+    "exit": "0\n",
+    "out": "{\"mode\":\"before\",\"counts\":{\"commitCalls\":1,\"commits\":0,\"dispatch\":0,\"outcome\":0,\"prepare\":0,\"lineage\":0},\"initialRevision\":1,\"continuityBefore\":\"b49bdafbf1abed2ac5a8698899614d9b9fdde018aabb0ca65a6fcd01c01d6f1f\",\"chronicleBefore\":\"b09ece73c67601c9b63f2c938cdc8df80ce5b6eb0965145c0ae8022534de09aa\",\"first\":{\"status\":\"blocked\",\"code\":\"NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false},\"result\":{\"status\":\"unknown\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false,\"missionId\":\"joint\",\"stepId\":\"s\",\"code\":\"NEXO_EFFECT_OBSERVATION_COMMIT_OUTCOME_UNKNOWN\",\"preparedCommitted\":true,\"lineageCommitted\":\"UNKNOWN\",\"journalSettled\":\"UNKNOWN\",\"terminalOutcomeRecorded\":false}}\n{\"mode\":\"after\",\"counts\":{\"commitCalls\":1,\"commits\":1,\"dispatch\":0,\"outcome\":0,\"prepare\":0,\"lineage\":0},\"initialRevision\":1,\"continuityBefore\":\"f65c5dfb8f76b69b74d10946d5fa83fc2c980c23f97be52a6d169792e0ae57f6\",\"chronicleBefore\":\"b09ece73c67601c9b63f2c938cdc8df80ce5b6eb0965145c0ae8022534de09aa\",\"first\":{\"status\":\"blocked\",\"code\":\"NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false},\"result\":{\"status\":\"unknown\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false,\"missionId\":\"joint\",\"stepId\":\"s\",\"code\":\"NEXO_EFFECT_OBSERVATION_COMMIT_OUTCOME_UNKNOWN\",\"preparedCommitted\":true,\"lineageCommitted\":\"UNKNOWN\",\"journalSettled\":\"UNKNOWN\",\"terminalOutcomeRecorded\":false}}\n{\"mode\":\"not_owned\",\"counts\":{\"commitCalls\":1,\"commits\":1,\"dispatch\":0,\"outcome\":0,\"prepare\":0,\"lineage\":0},\"initialRevision\":1,\"continuityBefore\":\"4328b3846c6cca8f869ea15e5f87c223c73f3b031084dcca8cee4ab1627dd649\",\"chronicleBefore\":\"b09ece73c67601c9b63f2c938cdc8df80ce5b6eb0965145c0ae8022534de09aa\",\"first\":{\"status\":\"blocked\",\"code\":\"NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false},\"result\":{\"status\":\"unknown\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false,\"missionId\":\"joint\",\"stepId\":\"s\",\"code\":\"NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED\",\"preparedCommitted\":true,\"lineageCommitted\":\"UNKNOWN\",\"journalSettled\":true,\"terminalOutcomeRecorded\":false,\"lockRelease\":{\"status\":\"not_owned\"}}}\n",
+    "err": ""
+  },
+  "negative": {
+    "exit": "0\n",
+    "out": "{\"mode\":\"not_owned\",\"counts\":{\"commitCalls\":1,\"commits\":1,\"dispatch\":0,\"outcome\":0,\"prepare\":0,\"lineage\":0},\"initialRevision\":1,\"continuityBefore\":\"2b09279ac37809f21c2f841c61e0fedf61eac1ca19a717dd081ed3dcab32330f\",\"chronicleBefore\":\"beda8c83026d98a0913ac00aa4a2fa8df0425cc37aaf57237959b78ffce0130c\",\"first\":{\"status\":\"blocked\",\"code\":\"NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false},\"result\":{\"status\":\"unknown\",\"authorization\":\"NOT_EVALUATED\",\"dispatchAttempted\":false,\"redispatchAuthorized\":false,\"missionId\":\"joint\",\"stepId\":\"s\",\"code\":\"NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED\",\"preparedCommitted\":true,\"lineageCommitted\":\"UNKNOWN\",\"journalSettled\":false,\"terminalOutcomeRecorded\":false,\"lockRelease\":{\"status\":\"not_owned\"}}}\n",
+    "err": ""
+  },
+  "suiteAfter": {
+    "exit": "0\n",
+    "out": "C13-R2 lock-release projection: 3/3 native cases, 8/8 controls preserved\nC13-R1 recovery receipts: 2/2 preserved, no new dispatch or outcome\nD14-OP: count, bytes, replay, PREPARED recovery, mismatch and capacity before initialization OK\nNexo Chronicle owner-backed runtime tests passed\n",
+    "err": ""
+  },
+  "readerBefore": [
+    {
+      "mode": "before",
+      "revision": 1,
+      "journal": "prepared",
+      "chronicleAfter": "b09ece73c67601c9b63f2c938cdc8df80ce5b6eb0965145c0ae8022534de09aa",
+      "continuityAfter": "55b4a421735021fd4e7b52821fbed584f62dd67324627703793443f6ae2c0487",
+      "entries": 10000,
+      "attempts": 0,
+      "executions": 0
+    },
+    {
+      "mode": "after",
+      "revision": 2,
+      "journal": "settled_observed",
+      "chronicleAfter": "b09ece73c67601c9b63f2c938cdc8df80ce5b6eb0965145c0ae8022534de09aa",
+      "continuityAfter": "e4af4d15e5c0f1a26b50f693c7c476191bd2a4db566aa21c6d57e7caf5936023",
+      "entries": 10000,
+      "attempts": 0,
+      "executions": 0
+    },
+    {
+      "mode": "not_owned",
+      "revision": 2,
+      "journal": "settled_observed",
+      "chronicleAfter": "b09ece73c67601c9b63f2c938cdc8df80ce5b6eb0965145c0ae8022534de09aa",
+      "continuityAfter": "e117928d43e04132dfdcd18a5b22e96d7bb2b5909f213d03cc603cb5129a89ac",
+      "entries": 10000,
+      "attempts": 0,
+      "executions": 0
+    }
+  ],
+  "readerAfter": [
+    {
+      "mode": "before",
+      "revision": 1,
+      "journal": "prepared",
+      "chronicleAfter": "b09ece73c67601c9b63f2c938cdc8df80ce5b6eb0965145c0ae8022534de09aa",
+      "continuityAfter": "b49bdafbf1abed2ac5a8698899614d9b9fdde018aabb0ca65a6fcd01c01d6f1f",
+      "entries": 10000,
+      "attempts": 0,
+      "executions": 0
+    },
+    {
+      "mode": "after",
+      "revision": 2,
+      "journal": "settled_observed",
+      "chronicleAfter": "b09ece73c67601c9b63f2c938cdc8df80ce5b6eb0965145c0ae8022534de09aa",
+      "continuityAfter": "2136eb676ed1eab726e6fa416f8fb7eb0b7f7d6d8e7024f129d1cc6f32c63572",
+      "entries": 10000,
+      "attempts": 0,
+      "executions": 0
+    },
+    {
+      "mode": "not_owned",
+      "revision": 2,
+      "journal": "settled_observed",
+      "chronicleAfter": "b09ece73c67601c9b63f2c938cdc8df80ce5b6eb0965145c0ae8022534de09aa",
+      "continuityAfter": "0494fcbb97a5303d308f1b400c58121c0a1791d82f935b77ede63e1ce0e870cb",
+      "entries": 10000,
+      "attempts": 0,
+      "executions": 0
+    }
+  ],
+  "checks": {
+    "manifestCounts": [
+      35,
+      35
+    ],
+    "changed": [
+      "src/nexo/core/continuity-owner.mjs"
+    ],
+    "negative": {
+      "continuityAfter": "88c1030c8f6da280c73008bf3ce21a7a5c903daa44ab4ef452073f5cdf1e488f",
+      "chronicleAfter": "beda8c83026d98a0913ac00aa4a2fa8df0425cc37aaf57237959b78ffce0130c",
+      "entries": 10000,
+      "revision": 2,
+      "journal": "reconciled_observed",
+      "observation": "not_applied",
+      "attempts": 0,
+      "executions": 0
+    }
+  },
+  "before": {
+    "package.json": "3c9a831a6a8a30ec437215adea307880c2464549",
+    "scripts/nexo-chronicle-session.mjs": "30a53de2f108aa255a1dfd61ce78c19788de160b",
+    "src/nexo/adapters/chronicle-effect.mjs": "6daf742eb0048724557151a728bf807613a854e9",
+    "src/nexo/adapters/chronicle-observation.mjs": "82c7531fcb143f38a5f121ffcc5b5ab44a9d419f",
+    "src/nexo/application/chronicle-append.mjs": "a4084df45068ae66b3e0e2e4258ec62fa1e98286",
+    "src/nexo/application/continuity-queries.mjs": "e1915e94e53e71d37a37952fead37ba62bdae79a",
+    "src/nexo/application/index.mjs": "fd2f219f5f3731cb0badfe0b4ab2f26afdea14c3",
+    "src/nexo/application/mission-request-preview.mjs": "4e317b646d0c7b7403acfb63732dec8c3fe7778b",
+    "src/nexo/core/chronicle-settlement-contract.mjs": "4d04930cbf67b5943916cc497dd44b14c87e27bd",
+    "src/nexo/core/chronicle-store.mjs": "38e08728d2ff8e14282b5d7f1c1d941281d5b883",
+    "src/nexo/core/continuity-bootstrap-contract.mjs": "84f357f8b91642b3ac09b8cc5c0137e0a915c2d7",
+    "src/nexo/core/continuity-bootstrap-internal.mjs": "e23a6d001d79faef4d32ceff90e520788ed9d8af",
+    "src/nexo/core/continuity-contract.mjs": "6ea25fa828ca7ceb9c82984e2a7e768888b2cd8a",
+    "src/nexo/core/continuity-data-guard.mjs": "1aaca792c710be1f66021c1384510eb621d09401",
+    "src/nexo/core/continuity-operations.mjs": "cc295e3bf9fe1c0c4ae7e0de172d0d22e8d9b3c5",
+    "src/nexo/core/continuity-owner.mjs": "6d1fa37745ca57e5ab5093b9cdcabf1ff5495261",
+    "src/nexo/core/continuity-service.mjs": "8dbb81a21139bff03b8887ae9686d19b690deb04",
+    "src/nexo/core/continuity-snapshot.mjs": "56cbd1753f1fa3fb67c3592e5a5664b58d96c4c3",
+    "src/nexo/core/continuity-store-internal.mjs": "440870f546b2ce8e4c497b348945ca3b71253872",
+    "src/nexo/core/continuity-store.mjs": "4a32531175ca42ea2bc34513d7be0fce640abd8c",
+    "src/nexo/core/contracts.mjs": "47a60aa0414e0282ade8e39b7544745678dfb135",
+    "src/nexo/core/lock-deadline.mjs": "60f80eeb5f213fff539f5e4224a387898899d668",
+    "src/nexo/core/mission-admission-contract.mjs": "d4ddd88c6c59827e944f8811d00e52cea336f0c1",
+    "src/nexo/core/owner-backed-runtime.mjs": "08aec6d152b9bbe5b8668761e575507ed6cbb9df",
+    "src/nexo/core/resource-limits.mjs": "e0aff457211a8e533f0ec102080d202b49c197a9",
+    "src/nexo/effect-adapter.js": "e9d1c6983f33df2deeba4c0abb4ad929cb89cf81",
+    "src/nexo/mission-memory.mjs": "7154c1a2632328e14ca873f24f90b7c650f33956",
+    "src/nexo/orchestrator.js": "9f87a53fee59163c05dde30c8260cfe9b46208fa",
+    "src/nexo/runtime.js": "30095725e6676fb3dddfd510fbf1915c22694c50",
+    "src/shared/effect-adapter.mjs": "fd9dbbb55a5be8fff389f5e9f645920967e10415",
+    "tests/nexo/chronicle-lock-release-public-result.test.mjs": "ac714d6a33e88f50b10e19f131db9a8087a05380",
+    "tests/nexo/chronicle-recovery-receipt.test.mjs": "4e9e30f9c02afec699e12f871787e124ca4cd7df",
+    "tests/nexo/chronicle-runtime.test.mjs": "8e612adfc3de53b2f55105ce67de822f3c2252ec",
+    "tests/nexo/helpers/virtual-time.mjs": "e6cd7fb8779bf465779c77a18a9b3b9c63734f55",
+    "tests/nexo/support/continuity-test-support.mjs": "b329cea29b63e8642a9d6b58aa29a248fd7af5ff"
+  },
+  "after": {
+    "package.json": "3c9a831a6a8a30ec437215adea307880c2464549",
+    "scripts/nexo-chronicle-session.mjs": "30a53de2f108aa255a1dfd61ce78c19788de160b",
+    "src/nexo/adapters/chronicle-effect.mjs": "6daf742eb0048724557151a728bf807613a854e9",
+    "src/nexo/adapters/chronicle-observation.mjs": "82c7531fcb143f38a5f121ffcc5b5ab44a9d419f",
+    "src/nexo/application/chronicle-append.mjs": "a4084df45068ae66b3e0e2e4258ec62fa1e98286",
+    "src/nexo/application/continuity-queries.mjs": "e1915e94e53e71d37a37952fead37ba62bdae79a",
+    "src/nexo/application/index.mjs": "fd2f219f5f3731cb0badfe0b4ab2f26afdea14c3",
+    "src/nexo/application/mission-request-preview.mjs": "4e317b646d0c7b7403acfb63732dec8c3fe7778b",
+    "src/nexo/core/chronicle-settlement-contract.mjs": "4d04930cbf67b5943916cc497dd44b14c87e27bd",
+    "src/nexo/core/chronicle-store.mjs": "38e08728d2ff8e14282b5d7f1c1d941281d5b883",
+    "src/nexo/core/continuity-bootstrap-contract.mjs": "84f357f8b91642b3ac09b8cc5c0137e0a915c2d7",
+    "src/nexo/core/continuity-bootstrap-internal.mjs": "e23a6d001d79faef4d32ceff90e520788ed9d8af",
+    "src/nexo/core/continuity-contract.mjs": "6ea25fa828ca7ceb9c82984e2a7e768888b2cd8a",
+    "src/nexo/core/continuity-data-guard.mjs": "1aaca792c710be1f66021c1384510eb621d09401",
+    "src/nexo/core/continuity-operations.mjs": "cc295e3bf9fe1c0c4ae7e0de172d0d22e8d9b3c5",
+    "src/nexo/core/continuity-owner.mjs": "85130022410781ff57d1a26052a69a902309b208",
+    "src/nexo/core/continuity-service.mjs": "8dbb81a21139bff03b8887ae9686d19b690deb04",
+    "src/nexo/core/continuity-snapshot.mjs": "56cbd1753f1fa3fb67c3592e5a5664b58d96c4c3",
+    "src/nexo/core/continuity-store-internal.mjs": "440870f546b2ce8e4c497b348945ca3b71253872",
+    "src/nexo/core/continuity-store.mjs": "4a32531175ca42ea2bc34513d7be0fce640abd8c",
+    "src/nexo/core/contracts.mjs": "47a60aa0414e0282ade8e39b7544745678dfb135",
+    "src/nexo/core/lock-deadline.mjs": "60f80eeb5f213fff539f5e4224a387898899d668",
+    "src/nexo/core/mission-admission-contract.mjs": "d4ddd88c6c59827e944f8811d00e52cea336f0c1",
+    "src/nexo/core/owner-backed-runtime.mjs": "08aec6d152b9bbe5b8668761e575507ed6cbb9df",
+    "src/nexo/core/resource-limits.mjs": "e0aff457211a8e533f0ec102080d202b49c197a9",
+    "src/nexo/effect-adapter.js": "e9d1c6983f33df2deeba4c0abb4ad929cb89cf81",
+    "src/nexo/mission-memory.mjs": "7154c1a2632328e14ca873f24f90b7c650f33956",
+    "src/nexo/orchestrator.js": "9f87a53fee59163c05dde30c8260cfe9b46208fa",
+    "src/nexo/runtime.js": "30095725e6676fb3dddfd510fbf1915c22694c50",
+    "src/shared/effect-adapter.mjs": "fd9dbbb55a5be8fff389f5e9f645920967e10415",
+    "tests/nexo/chronicle-lock-release-public-result.test.mjs": "ac714d6a33e88f50b10e19f131db9a8087a05380",
+    "tests/nexo/chronicle-recovery-receipt.test.mjs": "4e9e30f9c02afec699e12f871787e124ca4cd7df",
+    "tests/nexo/chronicle-runtime.test.mjs": "8e612adfc3de53b2f55105ce67de822f3c2252ec",
+    "tests/nexo/helpers/virtual-time.mjs": "e6cd7fb8779bf465779c77a18a9b3b9c63734f55",
+    "tests/nexo/support/continuity-test-support.mjs": "b329cea29b63e8642a9d6b58aa29a248fd7af5ff"
+  },
+  "sha256": {
+    "compose.py": "b6a1997610aa7add91cc9f3e18ae374db613994334ebbd433624e3ddee1bc084",
+    "confirm.py": "abf6ebea1968664bf848e27913aac13dfd21ddbe0129def8ef2bce54b67c122b",
+    "cross.mjs": "1eb36152359b8c2e0d2b6e62a45f7445d0d4baf12236fe9d0615a9e17799439c",
+    "cross.sh": "b04efef9a1e78aacf22be2e2d6da3bfb73d1832de372cc925f9514a7ea8fbb81",
+    "inputs.json": "20e42ba7e8bd9b7c106a60f81a36ce1b8301e1e9866063832ca21921ce46fe80",
+    "negative.py": "067078669ace3de41ac2334cefddd00efe71ed35ae62d98614b666574245b466",
+    "negative.sh": "00c21a5d15c66c3e79864eae7fe2f5fb59cd099c1abca65b0e22c85a64afc212",
+    "run.sh": "c571e4fdc13588f3de5e6079edf44f744a588e58688e4c969e897a7e91b016d2",
+    "scope.patch": "2c54d903c5d5d7f6fb25525705e26666eda29618808c68b48b724b948f225ec6",
+    "verify.py": "8ee802ddc6785e8e0994304ae1470e286e33205b34e0f3830c105a7809fbcec4"
+  }
+}
