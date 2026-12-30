@@ -1,0 +1,10 @@
+# P06 / P06-TIME — Adjudicación documental
+2026-12-30. Base 6d40599336fe65046db694d3b4e7639643bd4966. Sin ratificación nueva.
+## Fuentes
+- REG en 6471e25b7d078f4e572790126f84b9d1fe1ed723, blob 8c6136f5c9904a68aac83788803962f7e0b473ef L106,300: valores numéricos anteriores candidatos, mecanismo pendiente.
+- BUILD/NCS_M0_D2_P03_P04_CONTRACT_RATIFICATION_PROPOSAL_2026-11-03.md en mismo SHA, blob bbea5dfba737c1bf584bc8d64b3437e491729687 §§10.1 D4,10.2,10.3: timeout no acredita release; cancelación/crash o resultado ausente implican UNKNOWN/BLOCKED en campos afectados; no retry automático ni readmisión sin resolución demostrable. Ingeniería puede justificar presupuestos separados de espera de admisión, locks per-store y duración de operación; no implica ratificación de valores ni permiso de implementación.
+- DECISIONS/NCS_M0_P07_A_P05_O6_OWNER_DECISIONS_2026-11-27.md blob 6cc5b21448abc3d31e284aebda0d1b7be3e32514 D2–D4: decisión expresa por incidente, retención ante incertidumbre; no purga automática.
+## Conciliación preliminar
+T1 espera de admisión; T2 espera de locks; T3 duración de operación: presupuestos separados según delegación. T4 cierre: categoría analítica propuesta, no límite ratificado. Vencimiento no acredita terminación efectiva ni liberación. Retener obligaciones inciertas; no confundir STOP con cierre. TIME-01 separación, TIME-03 timeout distinto de release, TIME-04 retención, TIME-07 autoridad O6: política existente. TIME-02 valores pendientes; TIME-05 límites D14-OP durante cierre y TIME-06 terminación efectiva UNKNOWN. IDs exclusivamente documentales. No se han cotejado de nuevo los experimentos B2/D14 ni seleccionado mecanismo.
+## Continuidad
+P06 permanece pendiente de diseño y evidencia. P09/O7 revisión documental externa solicitada al propietario para Dot, entrega pendiente; contrato BUILD/NCS_M0_O7_P07C_P05_CONTRACTS_COVERAGE_AND_ENFORCEMENT_2026-11-26.md blob 43f83749350705c1e1cfc698032652b27228acf4: P09 no implica O7. No repetir censos. ACTA-DELTA parcial. M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP. Sin pruebas, cambios de producto, contratos, gates, main ni workflows.
