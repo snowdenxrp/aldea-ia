@@ -1,0 +1,353 @@
+{
+  "schema": "NEXO-C11-FIRST-USE/1",
+  "status": "OBSERVED",
+  "scope": "LOCAL_SYNTHETIC",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "runs": [
+    {
+      "kind": "empty",
+      "first": "A",
+      "second": "B",
+      "events": [
+        "A:at-lock",
+        "B:at-lock",
+        "A:before-copy",
+        "B:occupied",
+        "A:result",
+        "B:result",
+        "writers-exited",
+        "R:read"
+      ],
+      "writers": {
+        "A": {
+          "type": "result",
+          "pid": 19,
+          "result": {
+            "status": "committed",
+            "storeRevision": 0,
+            "snapshot": {
+              "schema": "NEXO_OPERATIONAL_CONTINUITY",
+              "schemaVersion": 1,
+              "missions": [],
+              "attempts": [],
+              "doNotRepeat": [],
+              "executions": [],
+              "effectJournal": []
+            }
+          },
+          "io": {
+            "mkdir": 1,
+            "busy": 0,
+            "acquired": 1,
+            "copies": 1,
+            "copied": 1
+          }
+        },
+        "B": {
+          "type": "result",
+          "pid": 20,
+          "result": {
+            "status": "conflict",
+            "code": "NEXO_CONTINUITY_STORE_ALREADY_EXISTS"
+          },
+          "io": {
+            "mkdir": 2,
+            "busy": 1,
+            "acquired": 1,
+            "copies": 0,
+            "copied": 0
+          }
+        }
+      },
+      "exits": {
+        "A": 0,
+        "B": 0,
+        "R": 0
+      },
+      "status": "OBSERVED",
+      "cleanup": "OK",
+      "absentAtCollision": true,
+      "ownerMatchesFirst": true,
+      "read": {
+        "type": "read",
+        "pid": 41,
+        "names": [
+          "continuity.json"
+        ],
+        "size": 283,
+        "sha256": "3a1d5f25f00c7ba0e030fe8b99dda074b48f9b7950bd80d8a86f46de36236a81",
+        "raw": "{\n  \"schema\": \"NEXO_CONTINUITY_STORE\",\n  \"schemaVersion\": 1,\n  \"storeRevision\": 0,\n  \"snapshot\": {\n    \"schema\": \"NEXO_OPERATIONAL_CONTINUITY\",\n    \"schemaVersion\": 1,\n    \"missions\": [],\n    \"attempts\": [],\n    \"doNotRepeat\": [],\n    \"executions\": [],\n    \"effectJournal\": []\n  }\n}\n"
+      }
+    },
+    {
+      "kind": "empty",
+      "first": "B",
+      "second": "A",
+      "events": [
+        "A:at-lock",
+        "B:at-lock",
+        "B:before-copy",
+        "A:occupied",
+        "B:result",
+        "A:result",
+        "writers-exited",
+        "R:read"
+      ],
+      "writers": {
+        "B": {
+          "type": "result",
+          "pid": 53,
+          "result": {
+            "status": "committed",
+            "storeRevision": 0,
+            "snapshot": {
+              "schema": "NEXO_OPERATIONAL_CONTINUITY",
+              "schemaVersion": 1,
+              "missions": [],
+              "attempts": [],
+              "doNotRepeat": [],
+              "executions": [],
+              "effectJournal": []
+            }
+          },
+          "io": {
+            "mkdir": 1,
+            "busy": 0,
+            "acquired": 1,
+            "copies": 1,
+            "copied": 1
+          }
+        },
+        "A": {
+          "type": "result",
+          "pid": 52,
+          "result": {
+            "status": "conflict",
+            "code": "NEXO_CONTINUITY_STORE_ALREADY_EXISTS"
+          },
+          "io": {
+            "mkdir": 2,
+            "busy": 1,
+            "acquired": 1,
+            "copies": 0,
+            "copied": 0
+          }
+        }
+      },
+      "exits": {
+        "B": 0,
+        "A": 0,
+        "R": 0
+      },
+      "status": "OBSERVED",
+      "cleanup": "OK",
+      "absentAtCollision": true,
+      "ownerMatchesFirst": true,
+      "read": {
+        "type": "read",
+        "pid": 74,
+        "names": [
+          "continuity.json"
+        ],
+        "size": 283,
+        "sha256": "3a1d5f25f00c7ba0e030fe8b99dda074b48f9b7950bd80d8a86f46de36236a81",
+        "raw": "{\n  \"schema\": \"NEXO_CONTINUITY_STORE\",\n  \"schemaVersion\": 1,\n  \"storeRevision\": 0,\n  \"snapshot\": {\n    \"schema\": \"NEXO_OPERATIONAL_CONTINUITY\",\n    \"schemaVersion\": 1,\n    \"missions\": [],\n    \"attempts\": [],\n    \"doNotRepeat\": [],\n    \"executions\": [],\n    \"effectJournal\": []\n  }\n}\n"
+      }
+    },
+    {
+      "kind": "distinct",
+      "first": "A",
+      "second": "B",
+      "events": [
+        "A:at-lock",
+        "B:at-lock",
+        "A:before-copy",
+        "B:occupied",
+        "A:result",
+        "B:result",
+        "writers-exited",
+        "R:read"
+      ],
+      "writers": {
+        "A": {
+          "type": "result",
+          "pid": 85,
+          "result": {
+            "status": "committed",
+            "storeRevision": 0,
+            "snapshot": {
+              "schema": "NEXO_OPERATIONAL_CONTINUITY",
+              "schemaVersion": 1,
+              "missions": [
+                {
+                  "missionId": "sample-A",
+                  "steps": [
+                    {
+                      "id": "s",
+                      "action": "noop"
+                    }
+                  ]
+                }
+              ],
+              "attempts": [],
+              "doNotRepeat": [],
+              "executions": [],
+              "effectJournal": []
+            }
+          },
+          "io": {
+            "mkdir": 1,
+            "busy": 0,
+            "acquired": 1,
+            "copies": 1,
+            "copied": 1
+          }
+        },
+        "B": {
+          "type": "result",
+          "pid": 86,
+          "result": {
+            "status": "conflict",
+            "code": "NEXO_CONTINUITY_STORE_ALREADY_EXISTS"
+          },
+          "io": {
+            "mkdir": 2,
+            "busy": 1,
+            "acquired": 1,
+            "copies": 0,
+            "copied": 0
+          }
+        }
+      },
+      "exits": {
+        "A": 0,
+        "B": 0,
+        "R": 0
+      },
+      "status": "OBSERVED",
+      "cleanup": "OK",
+      "absentAtCollision": true,
+      "ownerMatchesFirst": true,
+      "read": {
+        "type": "read",
+        "pid": 107,
+        "names": [
+          "continuity.json"
+        ],
+        "size": 442,
+        "sha256": "2d0e1e615047cc04d30b613a2fb4ccec8d742ccaef4d72e8f207026ac7d9fe1f",
+        "raw": "{\n  \"schema\": \"NEXO_CONTINUITY_STORE\",\n  \"schemaVersion\": 1,\n  \"storeRevision\": 0,\n  \"snapshot\": {\n    \"schema\": \"NEXO_OPERATIONAL_CONTINUITY\",\n    \"schemaVersion\": 1,\n    \"missions\": [\n      {\n        \"missionId\": \"sample-A\",\n        \"steps\": [\n          {\n            \"id\": \"s\",\n            \"action\": \"noop\"\n          }\n        ]\n      }\n    ],\n    \"attempts\": [],\n    \"doNotRepeat\": [],\n    \"executions\": [],\n    \"effectJournal\": []\n  }\n}\n"
+      }
+    },
+    {
+      "kind": "distinct",
+      "first": "B",
+      "second": "A",
+      "events": [
+        "A:at-lock",
+        "B:at-lock",
+        "B:before-copy",
+        "A:occupied",
+        "B:result",
+        "A:result",
+        "writers-exited",
+        "R:read"
+      ],
+      "writers": {
+        "B": {
+          "type": "result",
+          "pid": 119,
+          "result": {
+            "status": "committed",
+            "storeRevision": 0,
+            "snapshot": {
+              "schema": "NEXO_OPERATIONAL_CONTINUITY",
+              "schemaVersion": 1,
+              "missions": [
+                {
+                  "missionId": "sample-B",
+                  "steps": [
+                    {
+                      "id": "s",
+                      "action": "noop"
+                    }
+                  ]
+                }
+              ],
+              "attempts": [],
+              "doNotRepeat": [],
+              "executions": [],
+              "effectJournal": []
+            }
+          },
+          "io": {
+            "mkdir": 1,
+            "busy": 0,
+            "acquired": 1,
+            "copies": 1,
+            "copied": 1
+          }
+        },
+        "A": {
+          "type": "result",
+          "pid": 118,
+          "result": {
+            "status": "conflict",
+            "code": "NEXO_CONTINUITY_STORE_ALREADY_EXISTS"
+          },
+          "io": {
+            "mkdir": 2,
+            "busy": 1,
+            "acquired": 1,
+            "copies": 0,
+            "copied": 0
+          }
+        }
+      },
+      "exits": {
+        "B": 0,
+        "A": 0,
+        "R": 0
+      },
+      "status": "OBSERVED",
+      "cleanup": "OK",
+      "absentAtCollision": true,
+      "ownerMatchesFirst": true,
+      "read": {
+        "type": "read",
+        "pid": 140,
+        "names": [
+          "continuity.json"
+        ],
+        "size": 442,
+        "sha256": "be8e10d447cfce2a8bb515136b07ad4fb8673bf06cb0e231fb9121997a0fbc23",
+        "raw": "{\n  \"schema\": \"NEXO_CONTINUITY_STORE\",\n  \"schemaVersion\": 1,\n  \"storeRevision\": 0,\n  \"snapshot\": {\n    \"schema\": \"NEXO_OPERATIONAL_CONTINUITY\",\n    \"schemaVersion\": 1,\n    \"missions\": [\n      {\n        \"missionId\": \"sample-B\",\n        \"steps\": [\n          {\n            \"id\": \"s\",\n            \"action\": \"noop\"\n          }\n        ]\n      }\n    ],\n    \"attempts\": [],\n    \"doNotRepeat\": [],\n    \"executions\": [],\n    \"effectJournal\": []\n  }\n}\n"
+      }
+    }
+  ],
+  "product": "80534d5dfbfe862b78db4727c225aa7bc789365d",
+  "tree": "82ec5dc03611911120c8302571442c05a570460d",
+  "inputsSha256": "d975bb8aad5b072bec82070d01ac2eeb2cfe3d2f86cd246b5b2a7bbb31f6b12a",
+  "scriptSha256": "6f46f195e51240de1282dbdc1c51f2e7552688c1811d6c74cb971045e6c5eced",
+  "before": 16,
+  "controls": {
+    "referenceAccepted": true,
+    "rejected": [
+      "sameProcess",
+      "noCollision",
+      "wrongOwner",
+      "earlyFile",
+      "twoCommits",
+      "wrongConflict",
+      "loserCopied",
+      "wrongRevision",
+      "loserBytes",
+      "changedByte",
+      "residue",
+      "childFailed"
+    ]
+  },
+  "after": 16
+}

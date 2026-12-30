@@ -1,0 +1,22 @@
+{
+  "product": "80534d5dfbfe862b78db4727c225aa7bc789365d",
+  "tree": "82ec5dc03611911120c8302571442c05a570460d",
+  "blobs": {
+    "src/nexo/core/chronicle-settlement-contract.mjs": "4d04930cbf67b5943916cc497dd44b14c87e27bd",
+    "src/nexo/core/continuity-bootstrap-contract.mjs": "84f357f8b91642b3ac09b8cc5c0137e0a915c2d7",
+    "src/nexo/core/continuity-bootstrap-internal.mjs": "e23a6d001d79faef4d32ceff90e520788ed9d8af",
+    "src/nexo/core/continuity-contract.mjs": "6ea25fa828ca7ceb9c82984e2a7e768888b2cd8a",
+    "src/nexo/core/continuity-data-guard.mjs": "1aaca792c710be1f66021c1384510eb621d09401",
+    "src/nexo/core/continuity-operations.mjs": "cc295e3bf9fe1c0c4ae7e0de172d0d22e8d9b3c5",
+    "src/nexo/core/continuity-owner.mjs": "6d1fa37745ca57e5ab5093b9cdcabf1ff5495261",
+    "src/nexo/core/continuity-service.mjs": "8dbb81a21139bff03b8887ae9686d19b690deb04",
+    "src/nexo/core/continuity-snapshot.mjs": "56cbd1753f1fa3fb67c3592e5a5664b58d96c4c3",
+    "src/nexo/core/continuity-store-internal.mjs": "440870f546b2ce8e4c497b348945ca3b71253872",
+    "src/nexo/core/continuity-store.mjs": "4a32531175ca42ea2bc34513d7be0fce640abd8c",
+    "src/nexo/core/contracts.mjs": "47a60aa0414e0282ade8e39b7544745678dfb135",
+    "src/nexo/core/lock-deadline.mjs": "60f80eeb5f213fff539f5e4224a387898899d668",
+    "src/nexo/core/mission-admission-contract.mjs": "d4ddd88c6c59827e944f8811d00e52cea336f0c1",
+    "src/nexo/core/resource-limits.mjs": "e0aff457211a8e533f0ec102080d202b49c197a9",
+    "tests/nexo/support/continuity-test-support.mjs": "b329cea29b63e8642a9d6b58aa29a248fd7af5ff"
+  }
+}
