@@ -1,0 +1,100 @@
+{
+  "schema": "normal-b23-checks/1",
+  "harness_verdict": "COMPLETED",
+  "result_class": "OBSERVED_REVIEW_REQUIRED",
+  "product_state": "NOT_TESTED",
+  "sha256": {
+    "publication.py": "b0cd2bb1b7fc7854bde69c2daf9b34a1f12167b1ecec86015e9ca0addf9a3e4a",
+    "finish.py": "570e9fe7d6763aea0ab1d60ecaaca2021936b01852916120fba6d160621e8393",
+    "check_finish.py": "3a0de4d349965759add02e21b8c0f7df516d19dc89ae8d3caecae1d81b94edf3"
+  },
+  "admission": {
+    "counts": {
+      "STOP_UNKNOWN": 640,
+      "STOP_OWNED": 216,
+      "STOP_BLOCKED": 216,
+      "STOP_REPLAY": 4,
+      "ELIGIBLE": 4
+    },
+    "eligible": [
+      [
+        [
+          1,
+          "A",
+          "u",
+          "CONFIRMED",
+          "AVAILABLE"
+        ],
+        "v"
+      ],
+      [
+        [
+          1,
+          "A",
+          "v",
+          "CONFIRMED",
+          "AVAILABLE"
+        ],
+        "u"
+      ],
+      [
+        [
+          1,
+          "B",
+          "u",
+          "CONFIRMED",
+          "AVAILABLE"
+        ],
+        "v"
+      ],
+      [
+        [
+          1,
+          "B",
+          "v",
+          "CONFIRMED",
+          "AVAILABLE"
+        ],
+        "u"
+      ]
+    ]
+  },
+  "transition": {
+    "A": {
+      "complete": "FINALIZED",
+      "pending_release": "DECLINED_UNCHANGED",
+      "unknown_release": "DECLINED_UNCHANGED",
+      "null_release": "DECLINED_UNCHANGED",
+      "blocked": "DECLINED_UNCHANGED",
+      "unrecognized": "DECLINED_UNCHANGED",
+      "missing_turn": "DECLINED_UNCHANGED",
+      "other_turn_owner": "DECLINED_UNCHANGED",
+      "later_turn": "DECLINED_UNCHANGED",
+      "no_commit": "DECLINED_UNCHANGED",
+      "different_content": "DECLINED_UNCHANGED",
+      "no_receipt": "DECLINED_UNCHANGED",
+      "duplicate_receipt": "DECLINED_UNCHANGED",
+      "other_receipt_owner": "DECLINED_UNCHANGED",
+      "other_generation": "DECLINED_UNCHANGED",
+      "different_revision": "DECLINED_UNCHANGED"
+    },
+    "B": {
+      "complete": "FINALIZED",
+      "pending_release": "DECLINED_UNCHANGED",
+      "unknown_release": "DECLINED_UNCHANGED",
+      "null_release": "DECLINED_UNCHANGED",
+      "blocked": "DECLINED_UNCHANGED",
+      "unrecognized": "DECLINED_UNCHANGED",
+      "missing_turn": "DECLINED_UNCHANGED",
+      "other_turn_owner": "DECLINED_UNCHANGED",
+      "later_turn": "DECLINED_UNCHANGED",
+      "no_commit": "DECLINED_UNCHANGED",
+      "different_content": "DECLINED_UNCHANGED",
+      "no_receipt": "DECLINED_UNCHANGED",
+      "duplicate_receipt": "DECLINED_UNCHANGED",
+      "other_receipt_owner": "DECLINED_UNCHANGED",
+      "other_generation": "DECLINED_UNCHANGED",
+      "different_revision": "DECLINED_UNCHANGED"
+    }
+  }
+}

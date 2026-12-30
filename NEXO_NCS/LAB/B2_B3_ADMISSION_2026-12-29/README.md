@@ -49,3 +49,7 @@ El [ensayo de publicación](PUBLICATION.md) estudia por separado el momento de c
 ## Evidencia conjunta de B2 y B3
 
 El [ensayo de pérdida de respuesta](JOINT.md) combina ambas funciones en una base sintética en disco. Los cortes a ambos lados del commit produjeron el mismo silencio con dos resultados de persistencia distintos. El control sin interrupción también conserva la reserva, por lo que la finalización normal queda pendiente.
+
+## Finalización normal y segunda operación
+
+El [ensayo de dos operaciones](NORMAL.md) amplía la maqueta anterior. En 6 escenarios se completaron dos operaciones distintas y en 14 se conservó sólo la primera. Se separaron la liberación del recurso, la confirmación del cierre y la respuesta al cliente. La vigencia de un historial restaurado sigue sin demostrarse.
