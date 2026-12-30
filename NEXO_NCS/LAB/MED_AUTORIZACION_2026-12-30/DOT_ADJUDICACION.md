@@ -1,0 +1,24 @@
+# MED-AUTH-01 · Adjudicación del informe Dot
+
+30 de diciembre de 2026 · Fuente consultiva entregada por el propietario en conversación. Base [7442f159](https://github.com/snowdenxrp/aldea-ia/commit/7442f15997e9e3427f8ddca954536e1d9f44d6e9); expediente de misión [2a40d0c9](https://github.com/snowdenxrp/aldea-ia/commit/2a40d0c9038a6564886047bafe5ae484a59a2590). Síntesis y verificación documental, sin ejecución.
+
+**Aceptado con alcance documental.** Dot no localizó una decisión expresa posterior aplicable a abrir una ventana MED en las fuentes, ramas y búsquedas examinadas. Esta búsqueda no prueba inexistencia global. GPT verifica las identidades de los diez blobs en el árbol remoto de la base, el README de misión y la relación parental del checkpoint. Se reutiliza el cotejo de alcance del expediente, sin repetir la búsqueda de Dot. No se confunde coincidencia de fuentes con observaciones independientes.
+
+| Fuente en snapshot base | Blob confirmado | Alcance resumido |
+|---|---|---|
+| [Llave raíz](https://github.com/snowdenxrp/aldea-ia/blob/7442f15997e9e3427f8ddca954536e1d9f44d6e9/NEXO_NCS/DECISIONS/NCS_DECISION_SINGLE_ROOT_KEY_SINGLE_DEVICE_INITIAL_SCOPE_2026-10-19.md) | dfb647d07cb28178b3c8a3a8289d8209943db8fd | Reconocimiento inicial. Sin permiso ilimitado. |
+| [P01-G original](https://github.com/snowdenxrp/aldea-ia/blob/7442f15997e9e3427f8ddca954536e1d9f44d6e9/NEXO_NCS/BUILD/NCS_M0_P01_G_FINITE_REMAINING_RULE_AND_OWNER_DECISION_2026-11-02.md) | b946689d8918eabc59541eef9de20806b53df0b8 | Primera creación L explícita y acotada. |
+| [P01-G revisión](https://github.com/snowdenxrp/aldea-ia/blob/7442f15997e9e3427f8ddca954536e1d9f44d6e9/NEXO_NCS/BUILD/NCS_M0_P01_G_AUTHORIZATION_BOUNDARY_REVIEW_2026-11-28.md) | fecfde36b74c39fdf385c90c4309dd01ee6db3da | Frontera de bootstrap. Sin permiso MED. |
+| [P01-G/P09 ratificación](https://github.com/snowdenxrp/aldea-ia/blob/7442f15997e9e3427f8ddca954536e1d9f44d6e9/NEXO_NCS/DECISIONS/NCS_M0_P01_G_NO_BYPASS_MECHANISM_OWNER_RATIFICATION_2026-11-28.md) | bafd45b15a6fedfd2d849d2706cda72d6fe7bc40 | Implementación acotada, sin nueva ventana. |
+| [V2.1 ratificación](https://github.com/snowdenxrp/aldea-ia/blob/7442f15997e9e3427f8ddca954536e1d9f44d6e9/NEXO_NCS/DECISIONS/NCS_M0_CONSTITUTIONAL_AUTHORIZATION_DECLARATION_V2_1_RATIFICATION_2026-11-26.md) | 7113f04becbd4cbe047cdb53b63b16692881e22a | Trabajo técnico, sin autorización runtime. |
+| [P07-A/P05-O6](https://github.com/snowdenxrp/aldea-ia/blob/7442f15997e9e3427f8ddca954536e1d9f44d6e9/NEXO_NCS/DECISIONS/NCS_M0_P07_A_P05_O6_OWNER_DECISIONS_2026-11-27.md) | 6cc5b21448abc3d31e284aebda0d1b7be3e32514 | Decisión por incidente y retención. |
+| [TH-01 B](https://github.com/snowdenxrp/aldea-ia/blob/7442f15997e9e3427f8ddca954536e1d9f44d6e9/NEXO_NCS/BUILD/NCS_M0_CLAUDE_ADVERSARIAL_CLOSURE_AUDIT_2026-12-28.md) | 3b734f55b9688575403ee855ff90d9312caa08e4 | Objetivo independiente local y offline. Viabilidad pendiente. |
+| [MED ventana](https://github.com/snowdenxrp/aldea-ia/blob/7442f15997e9e3427f8ddca954536e1d9f44d6e9/NEXO_NCS/LAB/MED_VENTANA_2026-12-30/README.md) | 8d7b8f463b745b1ab87fa9b8a2a9b0ae8891f621 | Unicidad condicionada a autorización original. |
+| [W3](https://github.com/snowdenxrp/aldea-ia/blob/7442f15997e9e3427f8ddca954536e1d9f44d6e9/NEXO_NCS/LAB/B3_W3_2026-12-30/README.md) | dc08edb197dabc80a1f13c320bb5078bed9a9aee | Cierre de turnos dentro de ventana ya autorizada. |
+| [R1/R2/R3](https://github.com/snowdenxrp/aldea-ia/blob/7442f15997e9e3427f8ddca954536e1d9f44d6e9/NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEWS/TH01B_P0_CLAUDE_2026-12-30/ADJUDICATION.md) | 93f55d6623b445def875e01d92b91da9823042ec | Revisión estática limitada; R3 pendiente. |
+
+**Precisiones históricas.** En el commit e637796afc4d58bad3d30eba72f4dc03cfc1c25d, la disposición TH-01 B §13 pertenece al blob 52fb5f3d56fd9c1677c26831597d800f65a2273f. La disposición cotejada coincide con la del blob actual 3b734f55b9688575403ee855ff90d9312caa08e4. No son el mismo archivo completo. El registro V2.1 identifica el instrumento 9ae2fca3972a8b3c688346f26f6f0a267e2454ad, presente en la base. La ratificación se interpreta por su alcance expreso, sin ampliación por analogía.
+
+**Disposición de continuidad.** MED-AUTH-01 DOCUMENTED. La autorización independiente de una ventana específica queda UNKNOWN. La decisión del propietario, su reconocimiento técnico y el cumplimiento de las demás condiciones de admisión son obligaciones separadas. No solicitar una ratificación prematura de una ventana operativa sin el diseño y la evidencia pertinentes. O6 conserva su alcance de incidentes. Esperar MED-AUTH-02 (Claude, revisión final con matriz exacta) y MED-AUTH-03 (Antigravity, documentación pública) para la adjudicación conjunta. No reabrir ensayos históricos ni cambiar producto, contratos o gates.
+
+M0 INCOMPLETE · B2/B3 OPEN · D14-OP UNKNOWN · R3/O0 BLOCKING/UNKNOWN · Authorization NOT_EVALUATED · Protected effects STOP.
