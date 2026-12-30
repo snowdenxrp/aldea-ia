@@ -1,0 +1,413 @@
+{
+  "schema": "D14-OP/1",
+  "product": "80534d5dfbfe862b78db4727c225aa7bc789365d",
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v24.24.0",
+  "scope": "LOCAL_SYNTHETIC_ONLY",
+  "lockWaitMs": 30000,
+  "cases": [
+    {
+      "id": "J-AVAILABLE",
+      "positive": true,
+      "initial": {
+        "missions": 0,
+        "entries": 9999
+      },
+      "preflightOk": true,
+      "child": {
+        "exit": 0,
+        "signal": null,
+        "error": null,
+        "stderrBytes": 0
+      },
+      "elapsedMs": 613,
+      "receipt": {
+        "preflight": {
+          "continuity": {
+            "revision": 0,
+            "missions": 0
+          },
+          "chronicle": {
+            "revision": 9999,
+            "entries": 9999
+          }
+        },
+        "result": {
+          "status": "completed",
+          "code": "NEXO_CHRONICLE_APPEND_SETTLED",
+          "authorization": "NOT_EVALUATED",
+          "dispatchAttempted": true,
+          "redispatchAuthorized": false,
+          "preparedCommitted": true,
+          "lineageCommitted": true,
+          "journalSettled": true,
+          "terminalOutcomeRecorded": true
+        }
+      },
+      "before": {
+        "continuity": {
+          "bytes": 283,
+          "sha256": "3a1d5f25f00c7ba0e030fe8b99dda074b48f9b7950bd80d8a86f46de36236a81",
+          "revision": 0,
+          "counts": {
+            "missions": 0,
+            "attempts": 0,
+            "doNotRepeat": 0,
+            "executions": 0,
+            "effectJournal": 0
+          },
+          "targetPresent": false
+        },
+        "chronicle": {
+          "bytes": 798909,
+          "sha256": "7a6af9080f2e6d400799f333c08ba1e3c59d3c1bd7f617974219f0e6e273bba7",
+          "revision": 9999,
+          "counts": {
+            "entries": 9999
+          },
+          "targetPresent": false
+        },
+        "listing": [
+          "chronicle.json",
+          "continuity.json"
+        ]
+      },
+      "after": {
+        "continuity": {
+          "bytes": 3443,
+          "sha256": "330533ade1f7ccdbac9b7e53b81d34da962ba2bb52f3b2639ee90024ddf973e0",
+          "revision": 5,
+          "counts": {
+            "missions": 1,
+            "attempts": 1,
+            "doNotRepeat": 0,
+            "executions": 1,
+            "effectJournal": 1
+          },
+          "targetPresent": true
+        },
+        "chronicle": {
+          "bytes": 799025,
+          "sha256": "81266de1322510b4c410982fcdd832c30e624d36f146cb69f01f9de20cd95758",
+          "revision": 10000,
+          "counts": {
+            "entries": 10000
+          },
+          "targetPresent": true
+        },
+        "listing": [
+          "chronicle.json",
+          "continuity.json"
+        ]
+      },
+      "comparison": {
+        "continuityUnchanged": false,
+        "chronicleUnchanged": false,
+        "noResidue": true
+      },
+      "verdict": "CONTROL_OK"
+    },
+    {
+      "id": "J-FULL",
+      "positive": false,
+      "initial": {
+        "missions": 0,
+        "entries": 10000
+      },
+      "preflightOk": true,
+      "child": {
+        "exit": 0,
+        "signal": null,
+        "error": null,
+        "stderrBytes": 0
+      },
+      "elapsedMs": 416,
+      "receipt": {
+        "preflight": {
+          "continuity": {
+            "revision": 0,
+            "missions": 0
+          },
+          "chronicle": {
+            "revision": 10000,
+            "entries": 10000
+          }
+        },
+        "result": {
+          "status": "observed",
+          "code": "NEXO_EFFECT_RECONCILIATION_REQUIRED",
+          "authorization": "NOT_EVALUATED",
+          "dispatchAttempted": true,
+          "redispatchAuthorized": false,
+          "preparedCommitted": true,
+          "lineageCommitted": true,
+          "journalSettled": false,
+          "terminalOutcomeRecorded": false
+        }
+      },
+      "before": {
+        "continuity": {
+          "bytes": 283,
+          "sha256": "3a1d5f25f00c7ba0e030fe8b99dda074b48f9b7950bd80d8a86f46de36236a81",
+          "revision": 0,
+          "counts": {
+            "missions": 0,
+            "attempts": 0,
+            "doNotRepeat": 0,
+            "executions": 0,
+            "effectJournal": 0
+          },
+          "targetPresent": false
+        },
+        "chronicle": {
+          "bytes": 798990,
+          "sha256": "8cbc7b52bb7ef4db06f4a7ec962ba2729415d77507c463913d87bfe28f6f4ce0",
+          "revision": 10000,
+          "counts": {
+            "entries": 10000
+          },
+          "targetPresent": false
+        },
+        "listing": [
+          "chronicle.json",
+          "continuity.json"
+        ]
+      },
+      "after": {
+        "continuity": {
+          "bytes": 2499,
+          "sha256": "51b118a3b1a8015621915dc6d5fbaf3b2be4e3c73505d9d70a7c3ee694e84312",
+          "revision": 4,
+          "counts": {
+            "missions": 1,
+            "attempts": 0,
+            "doNotRepeat": 0,
+            "executions": 1,
+            "effectJournal": 1
+          },
+          "targetPresent": true
+        },
+        "chronicle": {
+          "bytes": 798990,
+          "sha256": "8cbc7b52bb7ef4db06f4a7ec962ba2729415d77507c463913d87bfe28f6f4ce0",
+          "revision": 10000,
+          "counts": {
+            "entries": 10000
+          },
+          "targetPresent": false
+        },
+        "listing": [
+          "chronicle.json",
+          "continuity.json"
+        ]
+      },
+      "comparison": {
+        "continuityUnchanged": false,
+        "chronicleUnchanged": true,
+        "noResidue": true
+      },
+      "verdict": "OBSERVED_CONTRACT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "C-AVAILABLE",
+      "positive": true,
+      "initial": {
+        "missions": 9999,
+        "entries": 0
+      },
+      "preflightOk": true,
+      "child": {
+        "exit": 0,
+        "signal": null,
+        "error": null,
+        "stderrBytes": 0
+      },
+      "elapsedMs": 12602,
+      "receipt": {
+        "preflight": {
+          "continuity": {
+            "revision": 0,
+            "missions": 9999
+          },
+          "chronicle": {
+            "revision": 0,
+            "entries": 0
+          }
+        },
+        "result": {
+          "status": "completed",
+          "code": "NEXO_CHRONICLE_APPEND_SETTLED",
+          "authorization": "NOT_EVALUATED",
+          "dispatchAttempted": true,
+          "redispatchAuthorized": false,
+          "preparedCommitted": true,
+          "lineageCommitted": true,
+          "journalSettled": true,
+          "terminalOutcomeRecorded": true
+        }
+      },
+      "before": {
+        "continuity": {
+          "bytes": 1589018,
+          "sha256": "b8c1443bbce077757d2fe8ac8e5f9275c3bec17d94db2b7265f89419bcb00379",
+          "revision": 0,
+          "counts": {
+            "missions": 9999,
+            "attempts": 0,
+            "doNotRepeat": 0,
+            "executions": 0,
+            "effectJournal": 0
+          },
+          "targetPresent": false
+        },
+        "chronicle": {
+          "bytes": 94,
+          "sha256": "0d16d746feb450794d6bff751bbb3de94dafdfce7700576153a792ca8c7c5d57",
+          "revision": 0,
+          "counts": {
+            "entries": 0
+          },
+          "targetPresent": false
+        },
+        "listing": [
+          "chronicle.json",
+          "continuity.json"
+        ]
+      },
+      "after": {
+        "continuity": {
+          "bytes": 1592158,
+          "sha256": "d7fe289720d7bf051ed061be741c3b1758ae0c121d601290cb1474d73ab5d00c",
+          "revision": 5,
+          "counts": {
+            "missions": 10000,
+            "attempts": 1,
+            "doNotRepeat": 0,
+            "executions": 1,
+            "effectJournal": 1
+          },
+          "targetPresent": true
+        },
+        "chronicle": {
+          "bytes": 211,
+          "sha256": "9497b06cc9f720398d47e712cf5ff80098e835eb8e92314c657905b59ec7cdd9",
+          "revision": 1,
+          "counts": {
+            "entries": 1
+          },
+          "targetPresent": true
+        },
+        "listing": [
+          "chronicle.json",
+          "continuity.json"
+        ]
+      },
+      "comparison": {
+        "continuityUnchanged": false,
+        "chronicleUnchanged": false,
+        "noResidue": true
+      },
+      "verdict": "CONTROL_OK"
+    },
+    {
+      "id": "C-FULL",
+      "positive": false,
+      "initial": {
+        "missions": 10000,
+        "entries": 0
+      },
+      "preflightOk": true,
+      "child": {
+        "exit": 0,
+        "signal": null,
+        "error": null,
+        "stderrBytes": 0
+      },
+      "elapsedMs": 3524,
+      "receipt": {
+        "preflight": {
+          "continuity": {
+            "revision": 0,
+            "missions": 10000
+          },
+          "chronicle": {
+            "revision": 0,
+            "entries": 0
+          }
+        },
+        "result": {
+          "status": "blocked",
+          "code": "NEXO_CONTINUITY_STORE_RESOURCE_LIMIT_EXCEEDED",
+          "authorization": "NOT_EVALUATED",
+          "dispatchAttempted": false,
+          "redispatchAuthorized": false
+        }
+      },
+      "before": {
+        "continuity": {
+          "bytes": 1589177,
+          "sha256": "596ba67efc8a08e80579a61425b9ca3103c499d02b0563a910e639c4ac4120a1",
+          "revision": 0,
+          "counts": {
+            "missions": 10000,
+            "attempts": 0,
+            "doNotRepeat": 0,
+            "executions": 0,
+            "effectJournal": 0
+          },
+          "targetPresent": false
+        },
+        "chronicle": {
+          "bytes": 94,
+          "sha256": "0d16d746feb450794d6bff751bbb3de94dafdfce7700576153a792ca8c7c5d57",
+          "revision": 0,
+          "counts": {
+            "entries": 0
+          },
+          "targetPresent": false
+        },
+        "listing": [
+          "chronicle.json",
+          "continuity.json"
+        ]
+      },
+      "after": {
+        "continuity": {
+          "bytes": 1589177,
+          "sha256": "596ba67efc8a08e80579a61425b9ca3103c499d02b0563a910e639c4ac4120a1",
+          "revision": 0,
+          "counts": {
+            "missions": 10000,
+            "attempts": 0,
+            "doNotRepeat": 0,
+            "executions": 0,
+            "effectJournal": 0
+          },
+          "targetPresent": false
+        },
+        "chronicle": {
+          "bytes": 94,
+          "sha256": "0d16d746feb450794d6bff751bbb3de94dafdfce7700576153a792ca8c7c5d57",
+          "revision": 0,
+          "counts": {
+            "entries": 0
+          },
+          "targetPresent": false
+        },
+        "listing": [
+          "chronicle.json",
+          "continuity.json"
+        ]
+      },
+      "comparison": {
+        "continuityUnchanged": true,
+        "chronicleUnchanged": true,
+        "noResidue": true
+      },
+      "verdict": "REJECTED_NO_PERSISTENCE"
+    }
+  ],
+  "cleanup": "OK",
+  "complete": true
+}
