@@ -1,0 +1,54 @@
+{
+  "rc5": "80534d5dfbfe862b78db4727c225aa7bc789365d",
+  "tree": "82ec5dc03611911120c8302571442c05a570460d",
+  "files": [
+    {
+      "path": "src/nexo/core/owner-backed-runtime.mjs",
+      "gitBlob": "a7a014489209273ce78d0103afa785728d4c467c",
+      "sha256": "1079258a23cedc5f2f4d71e52c29480454f3473e90e1f1a32e048afc2896daf6",
+      "bytes": 25531
+    },
+    {
+      "path": "src/nexo/core/chronicle-settlement-contract.mjs",
+      "gitBlob": "4d04930cbf67b5943916cc497dd44b14c87e27bd",
+      "sha256": "bba85b2340f560c35ca9f92fcc8b5dc885c161da48a3c96ec41c274ff6f22da6",
+      "bytes": 2451
+    },
+    {
+      "path": "src/nexo/core/continuity-operations.mjs",
+      "gitBlob": "cc295e3bf9fe1c0c4ae7e0de172d0d22e8d9b3c5",
+      "sha256": "2113fec1f16cb2ecff00b426a16492133bfc0668ec585143638e7f739d38ca53",
+      "bytes": 27337
+    },
+    {
+      "path": "src/nexo/core/contracts.mjs",
+      "gitBlob": "47a60aa0414e0282ade8e39b7544745678dfb135",
+      "sha256": "e4f5d1873a5175f002a710aad0d596e537e8a47836c0d3c8298ae35511a5e89e",
+      "bytes": 12776
+    },
+    {
+      "path": "src/nexo/core/continuity-data-guard.mjs",
+      "gitBlob": "1aaca792c710be1f66021c1384510eb621d09401",
+      "sha256": "339b34e22075ebe510ce01469b02f90a25f2599bf3ac6fe2c5aa052451bc5cf5",
+      "bytes": 2276
+    },
+    {
+      "path": "src/nexo/core/mission-admission-contract.mjs",
+      "gitBlob": "d4ddd88c6c59827e944f8811d00e52cea336f0c1",
+      "sha256": "5f662a5114ba82eb83fb00e2aeadead039d00fd1d030d19ef4561c62c1443b92",
+      "bytes": 5804
+    },
+    {
+      "path": "src/nexo/core/continuity-snapshot.mjs",
+      "gitBlob": "56cbd1753f1fa3fb67c3592e5a5664b58d96c4c3",
+      "sha256": "441f9ab1e49b39aaf23d96fe14156723e458432c3abde92a42b066ff291eaf61",
+      "bytes": 2546
+    },
+    {
+      "path": "src/nexo/core/continuity-contract.mjs",
+      "gitBlob": "6ea25fa828ca7ceb9c82984e2a7e768888b2cd8a",
+      "sha256": "65e74e853a5fbaf48a21f37620fd0968ad340f0058677f462dd0badb6b242573",
+      "bytes": 5841
+    }
+  ]
+}

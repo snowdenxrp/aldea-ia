@@ -1,0 +1,263 @@
+{
+  "scope": "C13-R1 synthetic returned-receipt experiment, no filesystem stores or effect adapters",
+  "rc5": "80534d5dfbfe862b78db4727c225aa7bc789365d",
+  "runtime": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "cases": [
+    {
+      "id": "confirmed-settlement-unsafe-handoff",
+      "suppliedReceipt": {
+        "status": "failed",
+        "code": "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED",
+        "persistenceStatus": "committed",
+        "storeRevision": 6,
+        "lockRelease": {
+          "status": "failed",
+          "code": "EACCES",
+          "initialCode": "EACCES"
+        },
+        "preparedCommitted": false,
+        "observationCommitted": true,
+        "journalSettled": true,
+        "observation": "applied",
+        "observedRevision": 1,
+        "source": "nexo-chronicle-store",
+        "causalAttribution": "NOT_ESTABLISHED",
+        "redispatchAuthorized": false,
+        "authorization": "NOT_EVALUATED"
+      },
+      "expected": {
+        "status": "unknown",
+        "dispatchAttempted": false,
+        "preparedCommitted": true,
+        "lineageCommitted": "UNKNOWN",
+        "journalSettled": true,
+        "terminalOutcomeRecorded": false,
+        "redispatchAuthorized": false
+      },
+      "actual": {
+        "status": "unknown",
+        "code": "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED",
+        "dispatchAttempted": false,
+        "preparedCommitted": true,
+        "lineageCommitted": "UNKNOWN",
+        "journalSettled": false,
+        "terminalOutcomeRecorded": false,
+        "redispatchAuthorized": false,
+        "reconciliation": {
+          "status": "failed",
+          "code": "NEXO_CONTINUITY_STORE_LOCK_RELEASE_FAILED",
+          "persistenceStatus": "committed",
+          "storeRevision": 6,
+          "lockRelease": {
+            "status": "failed",
+            "code": "EACCES",
+            "initialCode": "EACCES"
+          },
+          "preparedCommitted": false,
+          "observationCommitted": true,
+          "journalSettled": true,
+          "observation": "applied",
+          "observedRevision": 1,
+          "source": "nexo-chronicle-store",
+          "causalAttribution": "NOT_ESTABLISHED",
+          "redispatchAuthorized": false,
+          "authorization": "NOT_EVALUATED"
+        }
+      },
+      "fields": [
+        {
+          "key": "status",
+          "expected": "unknown",
+          "actual": "unknown",
+          "match": true
+        },
+        {
+          "key": "dispatchAttempted",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "key": "preparedCommitted",
+          "expected": true,
+          "actual": true,
+          "match": true
+        },
+        {
+          "key": "lineageCommitted",
+          "expected": "UNKNOWN",
+          "actual": "UNKNOWN",
+          "match": true
+        },
+        {
+          "key": "journalSettled",
+          "expected": true,
+          "actual": false,
+          "match": false
+        },
+        {
+          "key": "terminalOutcomeRecorded",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "key": "redispatchAuthorized",
+          "expected": false,
+          "actual": false,
+          "match": true
+        }
+      ],
+      "calls": {
+        "loadCurrent": 1,
+        "reconcilePrepared": 1,
+        "recordPrepared": 0,
+        "recordExecutionLineage": 0,
+        "recordOutcome": 0,
+        "executePrepared": 0,
+        "supportsReconciliation": 0,
+        "adapterSupports": 0,
+        "adapterSupportsReconciliation": 0
+      },
+      "trace": [
+        "loadCurrent",
+        "reconcilePrepared"
+      ],
+      "reconcileRequest": {
+        "expectedRevision": 5,
+        "operation": {
+          "idempotencyKey": "synthetic-c13-r1:step-1",
+          "missionId": "synthetic-c13-r1",
+          "stepId": "step-1",
+          "action": "chronicle_append",
+          "target": {
+            "content": "synthetic laboratory data"
+          }
+        }
+      },
+      "pathValid": true,
+      "noFurtherCalls": true,
+      "unchangedFixture": true,
+      "interpretation": "CONTRACT_MISMATCH"
+    },
+    {
+      "id": "observation-commit-response-unknown",
+      "suppliedReceipt": {
+        "status": "blocked",
+        "code": "NEXO_EFFECT_OBSERVATION_COMMIT_OUTCOME_UNKNOWN",
+        "storeRevision": 5,
+        "preparedCommitted": false,
+        "observationCommitted": "UNKNOWN",
+        "journalSettled": "UNKNOWN",
+        "uncertainty": "effect_observation_commit_outcome_unknown",
+        "authorization": "NOT_EVALUATED"
+      },
+      "expected": {
+        "status": "unknown",
+        "dispatchAttempted": false,
+        "preparedCommitted": true,
+        "lineageCommitted": "UNKNOWN",
+        "journalSettled": "UNKNOWN",
+        "terminalOutcomeRecorded": false,
+        "redispatchAuthorized": false
+      },
+      "actual": {
+        "status": "unknown",
+        "code": "NEXO_EFFECT_OBSERVATION_COMMIT_OUTCOME_UNKNOWN",
+        "dispatchAttempted": false,
+        "preparedCommitted": true,
+        "lineageCommitted": "UNKNOWN",
+        "journalSettled": false,
+        "terminalOutcomeRecorded": false,
+        "redispatchAuthorized": false,
+        "reconciliation": {
+          "status": "blocked",
+          "code": "NEXO_EFFECT_OBSERVATION_COMMIT_OUTCOME_UNKNOWN",
+          "storeRevision": 5,
+          "preparedCommitted": false,
+          "observationCommitted": "UNKNOWN",
+          "journalSettled": "UNKNOWN",
+          "uncertainty": "effect_observation_commit_outcome_unknown",
+          "authorization": "NOT_EVALUATED"
+        }
+      },
+      "fields": [
+        {
+          "key": "status",
+          "expected": "unknown",
+          "actual": "unknown",
+          "match": true
+        },
+        {
+          "key": "dispatchAttempted",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "key": "preparedCommitted",
+          "expected": true,
+          "actual": true,
+          "match": true
+        },
+        {
+          "key": "lineageCommitted",
+          "expected": "UNKNOWN",
+          "actual": "UNKNOWN",
+          "match": true
+        },
+        {
+          "key": "journalSettled",
+          "expected": "UNKNOWN",
+          "actual": false,
+          "match": false
+        },
+        {
+          "key": "terminalOutcomeRecorded",
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        {
+          "key": "redispatchAuthorized",
+          "expected": false,
+          "actual": false,
+          "match": true
+        }
+      ],
+      "calls": {
+        "loadCurrent": 1,
+        "reconcilePrepared": 1,
+        "recordPrepared": 0,
+        "recordExecutionLineage": 0,
+        "recordOutcome": 0,
+        "executePrepared": 0,
+        "supportsReconciliation": 0,
+        "adapterSupports": 0,
+        "adapterSupportsReconciliation": 0
+      },
+      "trace": [
+        "loadCurrent",
+        "reconcilePrepared"
+      ],
+      "reconcileRequest": {
+        "expectedRevision": 5,
+        "operation": {
+          "idempotencyKey": "synthetic-c13-r1:step-1",
+          "missionId": "synthetic-c13-r1",
+          "stepId": "step-1",
+          "action": "chronicle_append",
+          "target": {
+            "content": "synthetic laboratory data"
+          }
+        }
+      },
+      "pathValid": true,
+      "noFurtherCalls": true,
+      "unchangedFixture": true,
+      "interpretation": "CONTRACT_MISMATCH"
+    }
+  ]
+}
