@@ -1,0 +1,104 @@
+# AUTHORITY-01 · Una admisión por operación y un solo dueño de la publicación
+
+Nexo NCS M0 · 30 de diciembre de 2026 · Diseño en laboratorio · [Punto de partida](https://github.com/snowdenxrp/aldea-ia/commit/b057490994a0964983d11033d9b0d0ca0886df09)
+
+**Recomendación.** Mantener una autoridad local MED con dos responsabilidades separadas. Un registro mínimo de admisión debe poder decir «detente» sin abrir los datos de negocio. Una vez admitido el turno, el destino transaccional debe comprobar la titularidad y publicar juntos el cambio de datos, la reserva restante y el recibo. El mismo MED custodia ambas partes. La separación permite que una caída entre ellas deje el sistema detenido sin exigir una transacción que abarque las dos.
+
+**Resultado del corte.** Se identificaron las rutas que la propuesta debe mediar y un desacuerdo de las tres versiones de append con P08. Se especifican las condiciones bajo las que el diseño sería seguro y cómo refutarlas. La implementación, el aislamiento efectivo y la viabilidad en el POCO siguen UNKNOWN. No se selecciona motor, host, canal, ruta física ni formato de producto.
+
+[Mapa con líneas y método de verificación](RUTAS.md) · [Dependencias del host](HOST.tsv) · [Fuentes](SOURCES.tsv) · [Referencias y llamadas](STATIC.tsv) · [Lanzadores](LAUNCH.tsv)
+
+## 1. Dos conclusiones que afectan la integración
+
+**Las consultas también necesitan admisión.** En RC5 la API pública ofrece append y seis lecturas o vistas previas. Una de ellas, loadNexoOpenLoops, no aparece entre las cinco del lanzador principal. Al leer C, la implementación crea y retira objetos del bloqueo. Revisar sólo escrituras de contenido o sólo la CLI dejaría parte del perímetro fuera del diseño.
+
+**La orden de alta de J sigue mezclada con append.** RC5, C13 acumulado y D14 secuencial conservan una llamada condicional a initialize de Chronicle en la misma invocación. El [cotejo de líneas](RUTAS.md#p08-tiene-una-condición-verificable-antes-de-integrar) muestra las lecturas anteriores a esa llamada. Esto permite definir un rechazo temprano preciso. El mecanismo de autoridad por sí solo no corrige la semántica del comando.
+
+El [ensayo de crédito durable](../D14_DURABLE_CREDIT_2026-12-30/README.md) respalda la contabilidad en una maqueta cooperativa. El [programa de laboratorio](../D14_DURABLE_CREDIT_2026-12-30/lab.py#L36-L58) usa journal DELETE y aloja gate y docs en el mismo archivo. La [transición](../D14_DURABLE_CREDIT_2026-12-30/lab.py#L68-L99) lee el gate primero. En los [cortes](../D14_DURABLE_CREDIT_2026-12-30/lab.py#L142-L155), inspect hace integrity_check y lee documentos antes de lanzar al competidor cuando corresponde.
+
+La [sección 4.1 de SQLite](https://www.sqlite.org/lockingv3.html#hot_journals) describe la reversión de un journal pendiente antes de leer la base. Por tanto, ordenar los SELECT no demuestra que el primer proceso posterior al corte se abstenga de tocar páginas de negocio. Es un límite de la evidencia. No se observó aquí una recuperación indebida ni se invalida la contabilidad previa. Es la razón para aislar físicamente el control previo del dominio de recuperación de los datos.
+
+## 2. Qué puede cruzar la frontera
+
+- **Cliente.** Termux, checkout, CLI, sus hijos y M1 quedan fuera de la autoridad. Pueden proponer una operación enumerada con entradas de tamaño acotado. MED obtiene la identidad efectiva del canal sólo como dato de procedencia y verifica por su cuenta cada premisa. UID, PID, JSON válido, prompt o identificador de solicitud no conceden autorización.
+- **MED.** Único rol que resuelve la raíz aprobada, verifica identidad y vigencia, valida la operación, detiene o admite, aplica reglas de Core y publica. El código, configuración, versiones, loader, evidencia relevante, recursos y capacidades de actualización deben permanecer bajo custodia independiente del cliente. No acepta rutas arbitrarias, código, descriptores, objetos store, snapshots, recibos, observaciones, callbacks ni una bandera de admisión aportada por el cliente.
+- **SUP.** Supervisión manual en primer plano de su grupo cooperativo. No escribe ni recupera estado. A-01 conserva IPC Unix como referencia conceptual. La variante con separación de aplicaciones necesita conciliación formal antes de seleccionar interfaz. Ninguna sustitución implícita del canal.
+- **Salida.** Vista acotada por caso de uso o recibo de hechos separado de la liberación y del resultado del transporte. No exponer capacidad de publicación. Un cliente que perdió la respuesta no puede declarar que el efecto faltó ni ordenar su repetición.
+
+| Solicitud | Regla de diseño |
+|---|---|
+| Consultar o previsualizar | Una admisión exclusiva de la API hasta el último uso del snapshot. Request llama a un helper interno de borrador. Draft directo adquiere su propio turno. Leer sólo lo permitido por la operación. |
+| Append en pareja ya provisionada | Rechazar petición de alta o rutas de stores del cliente antes de abrir C/J. Identidad de misión y paso, contenido y límites validados dentro de MED. Presupuesto de ciclo completo antes de admitir la misión. |
+| Primera C o alta J | Procedimientos separados del flujo normal, cada uno con su propia admisión, destino y autorización. Mantener la única ceremonia de CLI de P01-G. Bajo TH-01 B falta demostrar confirmación confiable del propietario independiente de Termux. Si la ceremonia debe cambiar, resolverlo expresamente antes de implementar. |
+| Reparación, migración, versión antigua o entrada no reconocida | Sin acceso ordinario a datos auténticos. Mantener Opción A. Ausencia de archivo, actualización o reinstalación no establece primera creación. No copiar historia de Termux como verdad. |
+| Diagnóstico bloqueado | Sólo evidencia externa y metadata limitada del protocolo conforme D2. Ninguna apertura, recuperación, consulta de C/J, reconciliación automática ni modificación del registro para readmitir. |
+
+## 3. Protocolo propuesto para una instancia ya provisionada
+
+**G** designa sólo la coordinación durable. Debe tener identidad estable, capacidad preasignada y exclusión viva independiente de los archivos de negocio. Conserva fase, identidad de instancia, generación, vínculo de turno y referencia mínima al último cierre. Nunca contiene documentos, payloads ni el libro de reservas. Tampoco comparte con los datos un archivo, diario de recuperación, conexión, apertura automática ni tarea de mantenimiento. Una generación local por sí sola no acredita vigencia. Tampoco puede aceptarse un AVAILABLE antiguo restaurado. Si la plataforma no distingue esa situación dentro del alcance ratificado, el requisito sigue sin demostrarse.
+
+**X** designa el dominio transaccional de C y J, con identidades separadas, titular del turno, deuda, recibos y reserva. Una transición de X sólo puede publicarse en su propio punto de confirmación. X debe permitir verificar allí el titular actual, la fase, la operación exacta y la base vigente. No se presupone que los JSON de RC5 ofrezcan esa primitiva.
+
+1. **Antes de admitir.** Validar forma y límites superficiales. Verificar por medios propios la raíz y la identidad de G con la metadata mínima autorizada. Adquirir exclusión viva estable, sin abrir X, C, J, sus temporales o su journal. Exigir G explícitamente AVAILABLE, íntegro y vigente. Con registro ausente, ilegible, sustituido, restauración sospechada, turno agotado o prueba insuficiente, STOP. No crear el registro ordinariamente.
+2. **Tomar el turno.** Bajo la misma exclusión, cambiar en G de AVAILABLE(k, cierre anterior) a HOLD(k+1, operación, cierre anterior). Verificar la confirmación durable antes de abrir X, incluso para recuperarlo o revisarlo. El turno no se transfiere, jamás se recicla ni se deduce de un PID. La admisión pública es única. Otra solicitud se rechaza por ocupación, sin tocar X ni reservar una plaza. Un actor que no obtuvo el turno no intenta liberarlo. Esta etapa no autoriza todavía gasto ni efecto.
+3. **Vincular X.** Dentro de la exclusión, comprobar la identidad de X y la correspondencia exacta con el cierre anterior de G, versión de reglas, pareja, revisiones y obligaciones previas. Ningún turno activo ajeno. Si hay discordancia, preservar HOLD. En una consulta, registrar exclusivamente la coordinación que permita su contrato, sin escribir documentos ni inventar una misión. Si el motor abre datos adicionales fuera del alcance permitido, no es apto para ese caso.
+4. **Admitir la misión y avanzar.** En X, instalar el turno de forma condicional sobre la base cerrada válida. Para append, publicar conjuntamente admisión en C, obligación de recuperación y recibo. En cada transición posterior, condicionar el commit a ese mismo turno activo, operación, fase exacta, contenido, revisiones, límites y crédito. Actualizar juntos los documentos afectados, la fase, el saldo y el recibo, o ninguno. Un segundo actor con una copia del mismo estado tampoco puede consumir la fase dos veces. Un chequeo previo y un rename independiente no cumplen esta condición.
+5. **Cerrar una mutación.** Acreditar resultado de negocio, identidad y residuos. Sellar en X el turno contra escrituras tardías y conservar el recibo terminal. Acreditar separadamente la liberación de recursos de negocio, el fin de toda tarea diferida y el cierre de accesos a X. Sólo si el contrato permite cierre normal y existe evidencia completa, publicar en G el nuevo AVAILABLE ligado al cierre de X, todavía bajo exclusión viva. Soltar el control vivo al final. Si hay ambigüedad no intentar una segunda publicación, limpieza o liberación por nombre.
+
+La exclusión de G debe permanecer válida hasta ese último paso. El predicado transaccional de X impide reusar un turno sellado. No resuelve por sí solo la pérdida de exclusión en mitad de un turno activo. Si cabe reemplazar al titular, retener un escritor autónomo o readmitir mientras otro aún puede publicar, la composición se rechaza. O6 requiere una decisión del propietario por incidente y evidencia de que no quedan escritores vigentes. Este diseño no implementa esa recuperación.
+
+Para una consulta sin mutación de X, G consume igualmente un turno y conserva la referencia al mismo cierre de X. No exigir que el número de turnos coincida con una revisión de C/J. La consulta sólo recibe capacidades de lectura de negocio y debe demostrar liberación de sus recursos auxiliares. Para una mutación, el nuevo turno tiene que ser posterior al último sellado y la base debe coincidir exactamente. No se admite reusar una solicitud aceptada tras perder su respuesta.
+
+### Por qué el corte entre G y X puede quedar cerrado al acceso
+
+Supuestos necesarios y todavía no acreditados en R1
+
+- Toda ruta con capacidad de acceso, incluso mantenimiento, alta y versiones anteriores, obedece a MED. G es inequívoco, actual y no desplazable mientras hay trabajo vivo. Ausencia de esa evidencia implica STOP.
+- El cierre anterior permite reconocer de forma inequívoca el estado auténtico de X. El destino de X hace indivisible la condición de titularidad con la publicación. Todas las actualizaciones terminan antes de devolver disponibilidad.
+- G y X proporcionan por separado confirmación durable en la plataforma elegida. Una respuesta incierta nunca se transforma en permiso local para continuar.
+
+Bajo esos supuestos, hasta confirmar HOLD ningún actor ordinario puede abrir X. Desde HOLD hasta el cierre probado cualquier sucesor encuentra el dominio indisponible, aunque X haya terminado o el proceso anterior ya no exista. Tras un cierre válido X ya no admite escrituras del turno anterior. Así se evita depender de un commit simultáneo entre G y X. El coste aceptado es perder disponibilidad incluso si el corte se produjo justo antes de la primera escritura. La contabilidad dentro de X sí exige atomicidad.
+
+| Corte o condición | Evidencia que exigir en una validación futura | Decisión conservadora |
+|---|---|---|
+| Cliente concurrente, consulta directa o arranque con HOLD y journal de negocio pendiente | Observación independiente de la primera apertura tras el corte, antes de cualquier inspector. Control positivo admisible y control de pérdidas. Incluir metadatos, apertura, recuperación, mantenimiento y procesos hijos. | Cero acceso a X por el solicitante bloqueado. Si sólo se ven los bytes finales o falta atribución, UNKNOWN. |
+| Confirmación de G incierta antes de X | El solicitante no abre X. Un tercero exige evidencia vigente del estado de G y ausencia de incidente pendiente. | Sin inferir admisión o reintento por timeout. |
+| HOLD confirmado y X sin cambio, activo o ya sellado | Un sucesor normal sólo consulta G. Una revisión autorizada distingue los tres estados sin reconstruir hechos por conjetura. | Bloqueo hasta resolución. Ninguna limpieza automática. |
+| Dos publicaciones pretenden la misma fase o queda un titular antiguo | Comparar turno, estado base, recibo, documentos, saldo y resultado de ambas solicitudes en el destino. | A lo sumo una transición válida. Un escritor antiguo que aún pueda publicar invalida el diseño. |
+| Entrada de J confirmada y respuesta perdida | Conservar la entrada como uso, las obligaciones de C y los hechos conocidos. Si su publicación es incierta, retener el crédito disputado. Diferenciar observación, causalidad, liquidación y release. | No duplicar J ni liberar la reserva por silencio. |
+| Negocio confirmado con liberación dudosa o fallo al guardar incidente | Recibo de negocio preservado y G indisponible aunque no quepa el diagnóstico. | No convertir negocio confirmado en fallo ni release desconocido en éxito. |
+| Se pierde la respuesta al cierre final | Distinguir el estado durable acreditado y la incertidumbre del llamador. Una identidad ya aplicada no queda fresca. | Cero reintentos automáticos. Otra solicitud distinta exige cierre normal y AVAILABLE vigente comprobados. |
+
+Esta tabla contiene oráculos propuestos, sin ejecución. Para que un rechazo sea acreditable se debe enlazar de forma independiente el actor, el objeto, el intento y su resultado, con cobertura y ventana verificadas. Una respuesta de MED tampoco sustituye al observador O0. La observación del primer acceso es el delta respecto de inspeccionar primero el estado del laboratorio. No reabrir P0 mientras O0/R3 carezca de evidencia independiente.
+
+## 4. Crédito, límites y resultados
+
+Se conserva la regla de [RESIDUAL_DESIGN](https://github.com/snowdenxrp/aldea-ia/blob/fbd15cd38db1943f307de1d67df23030b29e1430/NEXO_NCS/LAB/B2_B3_ADMISSION_2026-12-29/D14_OP_2026-12-29/RESIDUAL_DESIGN.md). En cada dimensión aditiva, uso confirmado más toda reserva pendiente debe caber en el límite. Validar además forma, profundidad y límites por valor. Confirmar PREPARED antes de cualquier efecto. No conservar una transacción abierta mientras se espera una respuesta exterior. La versión de cálculo, identidad de operación y documentos de base forman parte del vínculo.
+
+Los 2675 bytes y tres revisiones de C pendientes tras J pertenecen al fixture anterior. No son una constante general. Hay que contabilizar también el coste físico máximo de G, X, diarios, temporales, páginas y cierre. Una cuenta de bytes de JSON no demuestra disponibilidad de almacenamiento bajo presión.
+
+Mantener true, false y UNKNOWN por hecho. En el productor sólo admitir códigos y campos acotados de versión conocida. Causas no reconocidas, contradictorias o excesivas conservan los hechos ya acreditados y detienen el avance. Sin texto libre de longitud ilimitada ni reconstrucción de hechos a partir de la ausencia de código. Si no es posible persistir el marcador, el HOLD ya confirmado debe bastar para detener una nueva admisión. Las muestras previas de 32 bytes no prueban la cobertura de todo el catálogo nativo, el límite de memoria en origen ni compatibilidad de todos los consumidores.
+
+## 5. Viabilidad y decisión pendiente
+
+| Alternativa evaluada | Dictamen de diseño |
+|---|---|
+| Dos JSON de RC5 y un libro lateral actualizado por separado | Insuficiente. Entre el primer cambio confirmado y el segundo existe un corte con datos y crédito de fases distintas. HOLD impide que otro avance pero no hace indivisible esa publicación. |
+| Una base con admisión y documentos, como en el ensayo | Conserva la evidencia de contabilidad. Falta demostrar abstención física antes de admisión cuando el propio motor debe recuperarse. |
+| G independiente y un destino X que confirme datos, saldo y recibos | Candidato condicional. Resuelve el orden bajo los supuestos de §3. Sigue pendiente preservar el significado y las identidades separadas de C/J, la exclusión real y la vigencia. |
+
+**Decisión específica para el propietario.** P08 conserva una raíz y los destinos `<root>/.nexo-continuity.json` y `<root>/.nexo-chronicle.json`. O7 protege la separación de los stores. Para evaluar un motor conjunto hace falta determinar si se admitiría que MED mantuviera C/J como objetos diferenciados dentro de X y los JSON fueran proyecciones sin autoridad de escritura. Esto podría cambiar la representación ratificada y la semántica de otros consumidores. La propuesta no autoriza ese cambio. Hasta decisión expresa se mantiene P08 íntegra. Si los dos archivos físicos deben seguir siendo canónicos, exigir un mecanismo que respete esos destinos y demuestre la publicación indivisible. Hoy no hay uno acreditado aquí. Nunca mantener dos fuentes de verdad.
+
+**Android sin root y offline.** El [sandbox de Android](https://source.android.com/docs/security/app-sandbox) y la [API LocalSocket](https://developer.android.com/reference/android/net/LocalSocket) respaldan estudiar separación local entre aplicaciones e IPC Unix. Eso permite proponer un MED empaquetado y verificable, con almacenamiento interno, sin UID compartido con Termux ni código de decisión suministrado por el cliente. Las fuentes no prueban conectividad inter-UID, identidad del operador, cobertura de escritores, durabilidad, paridad del host ni observación en HyperOS. No se ha demostrado que haga falta comprar equipo para esta decisión. Una llave o un segundo equipo tampoco demuestran esas propiedades por sí solos. D-RB-04 A sigue sin satisfacerse y separado de la evidencia de aislamiento local.
+
+**Siguiente paso único.** Resolver documentalmente la compatibilidad P08/O7 de la representación propuesta antes de elegir motor o escribir código. Como punto de partida se recomienda conservar ambos archivos canónicos hasta que una revisión de consumidores y de identidad justifique expresamente otra representación. El inventario y las condiciones de acceso sirven con ambas respuestas. La reconciliación de A-01, H0, la ceremonia P01-G bajo TH-01 B y O0/R3 siguen siendo dependencias independientes. No preparar build ni hacer pruebas de dispositivo por este dictamen.
+
+## 6. Precedencia y alcance
+
+- [D1–D6](../../BUILD/NCS_M0_D2_P03_P04_CONTRACT_RATIFICATION_PROPOSAL_2026-11-03.md#L234-L256) y [P01-G](../../DECISIONS/NCS_M0_P01_G_NO_BYPASS_MECHANISM_OWNER_RATIFICATION_2026-11-28.md#L14-L19) rigen admisión, diagnóstico y alta. [P08/P09](https://github.com/snowdenxrp/aldea-ia/blob/53c1524b858e069c9af181d8e0b8715ddd94dd9b/NEXO_NCS/STATUS.md#L1-L19) fijan destinos y universo de callers. [O7/P07](../../DECISIONS/NCS_M0_O7_P07_PROTECTED_ASSET_PERIMETER_OWNER_RATIFICATION_2026-11-27.md#L9-L24) delimita los activos.
+- [A-01, A-04 y A-06](https://github.com/snowdenxrp/aldea-ia/blob/3875ca36c8b7cfd8a26db393c2c6297b1f0e3fbc/NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEWS/SNOW/NCS_M0_MINIMUM_SAFE_CLOSURE_PLAN_2026-11-10.md#L6-L13) se leen con [TH-01 B §13](../../BUILD/NCS_M0_CLAUDE_ADVERSARIAL_CLOSURE_AUDIT_2026-12-28.md#L838-L846). La ampliación incluye al dominio Termux hostil. Se conservan los límites frente a compromiso de MED, sistema operativo, root y restauración global no declarada. Las [etapas H0–H4](../../BUILD/NCS_M0_CLAUDE_ADVERSARIAL_CLOSURE_AUDIT_2026-12-28.md#L910-L932) no se adjudican aquí.
+- [B2 y B3](https://github.com/snowdenxrp/aldea-ia/tree/fbd15cd38db1943f307de1d67df23030b29e1430/NEXO_NCS/LAB/B2_B3_ADMISSION_2026-12-29) se aplican antes de dar crédito a D14. PUBLICATION exige titularidad en la publicación. JOINT, NORMAL y FRESHNESS separan indisponibilidad, vigencia y cierre. [P05-C](../../BUILD/NCS_M0_D2_P05_POLICY_C_TECHNICAL_DEFINITION_2026-11-03.md#L151-L170) y [O6](../../DECISIONS/NCS_M0_P07_A_P05_O6_OWNER_DECISIONS_2026-11-27.md#L18-L54) impiden readmisión por inferencia.
+
+Se analizaron fuentes como datos. Sin ejecutar producto, repetir ensayos, combinar ramas, modificar contratos o gates, lanzar CI, intervenir el teléfono ni activar efectos. Ningún gasto adicional solicitado. Las evaluaciones externas pendientes quedan separadas.
+
+M0 INCOMPLETE · B2/B3 abiertos · P09 UNKNOWN · D14-OP integrado UNKNOWN · O0/R3 BLOCKING/UNKNOWN · P0/P1 NOT-RUN · D16 pendiente · authorization NOT_EVALUATED · protected effects STOP.
