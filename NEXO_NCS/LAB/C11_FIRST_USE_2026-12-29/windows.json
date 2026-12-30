@@ -1,0 +1,344 @@
+{
+  "schema": "C11-WINDOWS/1",
+  "product": "80534d5dfbfe862b78db4727c225aa7bc789365d",
+  "tree": "82ec5dc03611911120c8302571442c05a570460d",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "status": "OBSERVED",
+  "runs": [
+    {
+      "mode": "open",
+      "sendOrder": "AB",
+      "trace": [
+        "A:ready",
+        "B:ready",
+        "B:occupied",
+        "A:before",
+        "A:result",
+        "B:result",
+        "writers-exited",
+        "R:read"
+      ],
+      "exits": {
+        "A": 0,
+        "B": 0,
+        "R": 0
+      },
+      "pids": {
+        "A": 17,
+        "B": 18,
+        "R": 39
+      },
+      "status": "OBSERVED",
+      "winner": "A",
+      "ownerPid": 17,
+      "atCollision": "ABSENT",
+      "writers": {
+        "A": {
+          "event": "result",
+          "result": {
+            "status": "committed",
+            "storeRevision": 0,
+            "snapshot": {
+              "schema": "NEXO_OPERATIONAL_CONTINUITY",
+              "schemaVersion": 1,
+              "missions": [
+                {
+                  "missionId": "sample-A",
+                  "steps": [
+                    {
+                      "id": "s",
+                      "action": "noop"
+                    }
+                  ]
+                }
+              ],
+              "attempts": [],
+              "doNotRepeat": [],
+              "executions": [],
+              "effectJournal": []
+            }
+          },
+          "attempts": 1,
+          "busy": 0,
+          "acquired": 1,
+          "copies": 1
+        },
+        "B": {
+          "event": "result",
+          "result": {
+            "status": "conflict",
+            "code": "NEXO_CONTINUITY_STORE_ALREADY_EXISTS"
+          },
+          "attempts": 2,
+          "busy": 1,
+          "acquired": 1,
+          "copies": 0
+        }
+      },
+      "reader": {
+        "type": "read",
+        "pid": 39,
+        "names": [
+          "continuity.json"
+        ],
+        "size": 442,
+        "sha256": "2d0e1e615047cc04d30b613a2fb4ccec8d742ccaef4d72e8f207026ac7d9fe1f",
+        "raw": "{\n  \"schema\": \"NEXO_CONTINUITY_STORE\",\n  \"schemaVersion\": 1,\n  \"storeRevision\": 0,\n  \"snapshot\": {\n    \"schema\": \"NEXO_OPERATIONAL_CONTINUITY\",\n    \"schemaVersion\": 1,\n    \"missions\": [\n      {\n        \"missionId\": \"sample-A\",\n        \"steps\": [\n          {\n            \"id\": \"s\",\n            \"action\": \"noop\"\n          }\n        ]\n      }\n    ],\n    \"attempts\": [],\n    \"doNotRepeat\": [],\n    \"executions\": [],\n    \"effectJournal\": []\n  }\n}\n"
+      },
+      "cleanup": "OK"
+    },
+    {
+      "mode": "open",
+      "sendOrder": "BA",
+      "trace": [
+        "B:ready",
+        "A:ready",
+        "A:occupied",
+        "B:before",
+        "B:result",
+        "A:result",
+        "writers-exited",
+        "R:read"
+      ],
+      "exits": {
+        "B": 0,
+        "A": 0,
+        "R": 0
+      },
+      "pids": {
+        "A": 50,
+        "B": 51,
+        "R": 72
+      },
+      "status": "OBSERVED",
+      "winner": "B",
+      "ownerPid": 51,
+      "atCollision": "ABSENT",
+      "writers": {
+        "A": {
+          "event": "result",
+          "result": {
+            "status": "conflict",
+            "code": "NEXO_CONTINUITY_STORE_ALREADY_EXISTS"
+          },
+          "attempts": 2,
+          "busy": 1,
+          "acquired": 1,
+          "copies": 0
+        },
+        "B": {
+          "event": "result",
+          "result": {
+            "status": "committed",
+            "storeRevision": 0,
+            "snapshot": {
+              "schema": "NEXO_OPERATIONAL_CONTINUITY",
+              "schemaVersion": 1,
+              "missions": [
+                {
+                  "missionId": "sample-B",
+                  "steps": [
+                    {
+                      "id": "s",
+                      "action": "noop"
+                    }
+                  ]
+                }
+              ],
+              "attempts": [],
+              "doNotRepeat": [],
+              "executions": [],
+              "effectJournal": []
+            }
+          },
+          "attempts": 1,
+          "busy": 0,
+          "acquired": 1,
+          "copies": 1
+        }
+      },
+      "reader": {
+        "type": "read",
+        "pid": 72,
+        "names": [
+          "continuity.json"
+        ],
+        "size": 442,
+        "sha256": "be8e10d447cfce2a8bb515136b07ad4fb8673bf06cb0e231fb9121997a0fbc23",
+        "raw": "{\n  \"schema\": \"NEXO_CONTINUITY_STORE\",\n  \"schemaVersion\": 1,\n  \"storeRevision\": 0,\n  \"snapshot\": {\n    \"schema\": \"NEXO_OPERATIONAL_CONTINUITY\",\n    \"schemaVersion\": 1,\n    \"missions\": [\n      {\n        \"missionId\": \"sample-B\",\n        \"steps\": [\n          {\n            \"id\": \"s\",\n            \"action\": \"noop\"\n          }\n        ]\n      }\n    ],\n    \"attempts\": [],\n    \"doNotRepeat\": [],\n    \"executions\": [],\n    \"effectJournal\": []\n  }\n}\n"
+      },
+      "cleanup": "OK"
+    },
+    {
+      "mode": "late",
+      "sendOrder": "AB",
+      "trace": [
+        "B:ready",
+        "A:ready",
+        "A:published",
+        "B:occupied",
+        "A:result",
+        "B:result",
+        "writers-exited",
+        "R:read"
+      ],
+      "exits": {
+        "A": 0,
+        "B": 0,
+        "R": 0
+      },
+      "pids": {
+        "A": 83,
+        "B": 84,
+        "R": 105
+      },
+      "status": "OBSERVED",
+      "winner": "A",
+      "ownerPid": 83,
+      "atCollision": "2d0e1e615047cc04d30b613a2fb4ccec8d742ccaef4d72e8f207026ac7d9fe1f",
+      "writers": {
+        "A": {
+          "event": "result",
+          "result": {
+            "status": "committed",
+            "storeRevision": 0,
+            "snapshot": {
+              "schema": "NEXO_OPERATIONAL_CONTINUITY",
+              "schemaVersion": 1,
+              "missions": [
+                {
+                  "missionId": "sample-A",
+                  "steps": [
+                    {
+                      "id": "s",
+                      "action": "noop"
+                    }
+                  ]
+                }
+              ],
+              "attempts": [],
+              "doNotRepeat": [],
+              "executions": [],
+              "effectJournal": []
+            }
+          },
+          "attempts": 1,
+          "busy": 0,
+          "acquired": 1,
+          "copies": 1
+        },
+        "B": {
+          "event": "result",
+          "result": {
+            "status": "conflict",
+            "code": "NEXO_CONTINUITY_STORE_ALREADY_EXISTS"
+          },
+          "attempts": 2,
+          "busy": 1,
+          "acquired": 1,
+          "copies": 0
+        }
+      },
+      "reader": {
+        "type": "read",
+        "pid": 105,
+        "names": [
+          "continuity.json"
+        ],
+        "size": 442,
+        "sha256": "2d0e1e615047cc04d30b613a2fb4ccec8d742ccaef4d72e8f207026ac7d9fe1f",
+        "raw": "{\n  \"schema\": \"NEXO_CONTINUITY_STORE\",\n  \"schemaVersion\": 1,\n  \"storeRevision\": 0,\n  \"snapshot\": {\n    \"schema\": \"NEXO_OPERATIONAL_CONTINUITY\",\n    \"schemaVersion\": 1,\n    \"missions\": [\n      {\n        \"missionId\": \"sample-A\",\n        \"steps\": [\n          {\n            \"id\": \"s\",\n            \"action\": \"noop\"\n          }\n        ]\n      }\n    ],\n    \"attempts\": [],\n    \"doNotRepeat\": [],\n    \"executions\": [],\n    \"effectJournal\": []\n  }\n}\n"
+      },
+      "cleanup": "OK"
+    },
+    {
+      "mode": "late",
+      "sendOrder": "BA",
+      "trace": [
+        "B:ready",
+        "A:ready",
+        "B:published",
+        "A:occupied",
+        "B:result",
+        "A:result",
+        "writers-exited",
+        "R:read"
+      ],
+      "exits": {
+        "B": 0,
+        "A": 0,
+        "R": 0
+      },
+      "pids": {
+        "A": 116,
+        "B": 117,
+        "R": 138
+      },
+      "status": "OBSERVED",
+      "winner": "B",
+      "ownerPid": 117,
+      "atCollision": "be8e10d447cfce2a8bb515136b07ad4fb8673bf06cb0e231fb9121997a0fbc23",
+      "writers": {
+        "A": {
+          "event": "result",
+          "result": {
+            "status": "conflict",
+            "code": "NEXO_CONTINUITY_STORE_ALREADY_EXISTS"
+          },
+          "attempts": 2,
+          "busy": 1,
+          "acquired": 1,
+          "copies": 0
+        },
+        "B": {
+          "event": "result",
+          "result": {
+            "status": "committed",
+            "storeRevision": 0,
+            "snapshot": {
+              "schema": "NEXO_OPERATIONAL_CONTINUITY",
+              "schemaVersion": 1,
+              "missions": [
+                {
+                  "missionId": "sample-B",
+                  "steps": [
+                    {
+                      "id": "s",
+                      "action": "noop"
+                    }
+                  ]
+                }
+              ],
+              "attempts": [],
+              "doNotRepeat": [],
+              "executions": [],
+              "effectJournal": []
+            }
+          },
+          "attempts": 1,
+          "busy": 0,
+          "acquired": 1,
+          "copies": 1
+        }
+      },
+      "reader": {
+        "type": "read",
+        "pid": 138,
+        "names": [
+          "continuity.json"
+        ],
+        "size": 442,
+        "sha256": "be8e10d447cfce2a8bb515136b07ad4fb8673bf06cb0e231fb9121997a0fbc23",
+        "raw": "{\n  \"schema\": \"NEXO_CONTINUITY_STORE\",\n  \"schemaVersion\": 1,\n  \"storeRevision\": 0,\n  \"snapshot\": {\n    \"schema\": \"NEXO_OPERATIONAL_CONTINUITY\",\n    \"schemaVersion\": 1,\n    \"missions\": [\n      {\n        \"missionId\": \"sample-B\",\n        \"steps\": [\n          {\n            \"id\": \"s\",\n            \"action\": \"noop\"\n          }\n        ]\n      }\n    ],\n    \"attempts\": [],\n    \"doNotRepeat\": [],\n    \"executions\": [],\n    \"effectJournal\": []\n  }\n}\n"
+      },
+      "cleanup": "OK"
+    }
+  ],
+  "inputsSha256": "d975bb8aad5b072bec82070d01ac2eeb2cfe3d2f86cd246b5b2a7bbb31f6b12a",
+  "readerSha256": "6f46f195e51240de1282dbdc1c51f2e7552688c1811d6c74cb971045e6c5eced",
+  "scriptSha256": "7814d53cf179f0f1c10fea595c7427fdd9139516be4201c701d5d6e9e68f6c37",
+  "before": 16,
+  "after": 16
+}

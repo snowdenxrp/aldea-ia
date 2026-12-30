@@ -25,3 +25,21 @@ Para cotejar el recibo sin lanzar Nexo, desde esta carpeta de la rama de laborat
 Se cubre la concurrencia inicial con procesos cooperantes en los órdenes ensayados. El resultado no acredita la ceremonia CLI, competencia entre actores desplazados, tolerancia a interrupción, recuperación, readmisión, TH-01 B, Android o CI de producto. La presencia del ensayo en una rama de laboratorio no modifica RC5 ni convierte en completa la totalidad de C11 o D16.
 
 M0 INCOMPLETE · authorization NOT_EVALUATED · protected effects STOP · UNKNOWN-STOP.
+
+## Ampliación · competencia antes y después de publicar
+
+El [primer checkpoint](https://github.com/snowdenxrp/aldea-ia/commit/bea2eda8e8745aa7fbff25ab3cdefd9ee5f09e96) conserva los cuatro casos de la tabla anterior. Se añadieron cuatro casos con entradas distinguibles, en la misma copia de 16 archivos y el mismo entorno Linux. [Programa](windows.mjs) · [Recibo](windows.json) · [Comprobación independiente del recibo](check_windows.py).
+
+| Variante | Orden de señales | Titular observado | Destino al observar competencia | Lectura final |
+|---|---|---|---|---|
+| open | AB | A | Ausente | A, revisión 0 |
+| open | BA | B | Ausente | B, revisión 0 |
+| late | AB | A | Huella de A | Misma huella, revisión 0 |
+| late | BA | B | Huella de B | Misma huella, revisión 0 |
+
+- En open se envían dos señales sin esperar al primer titular. El coordinador identifica al ganador por los eventos y comprueba su PID en el registro. Los mensajes se envían en secuencia y el planificador decide cuándo corre cada proceso. No se infiere equidad ni prioridad garantizada.
+- En late se deja pasar al segundo participante después de que COPYFILE_EXCL haya terminado y antes de devolver el control a la primera operación. La observación intermedia ocurre con el bloqueo presente. No se interviene en la liberación. En ambas variantes se pausa el retorno del EEXIST real para verificar la condición y se propaga el mismo error. Orden de eventos medido por recepción en el coordinador.
+- En los cuatro casos nuevos se observó una copia, una respuesta committed, una conflict, revisión 0, 442 bytes iguales al documento esperado y sólo el archivo canónico antes de limpiar. Todos los procesos terminaron con código 0 y la limpieza fue correcta. Los dos hashes intermedios de late coincidieron con los finales. La prueba no mide visibilidad durante la copia.
+- SHA-256 de windows.json `01b9162831a4053a051a88743a681ece5103cdf27be3bf6fc9d08714c097b853`. Para verificar los recibos sin lanzar el producto, desde esta carpeta ejecutar `python3 -I -B verify.py` y `python3 -I -B check_windows.py`. El comando de la ampliación fue `NODE_OPTIONS= node windows.mjs` con directorios privados temporales. No repetir sin un cambio relevante.
+
+**Balance**. Ocho observaciones favorables en tres modalidades de primera creación. La comprobación de los recibos no suma ejecuciones. No cambia el alcance de C11, D16 o los estados canónicos. Siguiente prioridad propuesta, revisar si existe evidencia nueva de B2 y B3 antes de decidir cualquier cambio de producto.
