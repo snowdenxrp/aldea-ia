@@ -41,3 +41,7 @@ Para revisar sin ejecutar el experimento, usar `python3 -I -B verify.py linux.js
 - Vigentes [P05-C](https://github.com/snowdenxrp/aldea-ia/blob/9ae714616f504e8bafb34107aefba64546c7585a/NEXO_NCS/BUILD/NCS_M0_D2_P05_POLICY_C_TECHNICAL_DEFINITION_2026-11-03.md#L151-L170) y [O6](https://github.com/snowdenxrp/aldea-ia/blob/9ae714616f504e8bafb34107aefba64546c7585a/NEXO_NCS/DECISIONS/NCS_M0_P07_A_P05_O6_OWNER_DECISIONS_2026-11-27.md#L28-L54). Sin procedimiento aprobado y decisión válida por incidente, se conserva la indisponibilidad.
 
 M0 INCOMPLETE · authorization NOT_EVALUATED · protected effects STOP · UNKNOWN-STOP.
+
+## Evidencia adicional de B2
+
+El [ensayo de publicación](PUBLICATION.md) estudia por separado el momento de confirmar un cambio. No sumar sus combinaciones a los intentos interproceso de B3.

@@ -1,0 +1,334 @@
+{
+  "schema": "B2-MEMORY/1",
+  "scope": "SYNTHETIC_ONLY",
+  "harness_verdict": "COMPLETED",
+  "result_class": "OBSERVED_REVIEW_REQUIRED",
+  "product_state": "NOT_TESTED",
+  "fields": [
+    "domain",
+    "instance",
+    "store",
+    "generation",
+    "holder",
+    "operation",
+    "revision",
+    "content",
+    "phase",
+    "outcome"
+  ],
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "sourceSha256": "b0cd2bb1b7fc7854bde69c2daf9b34a1f12167b1ecec86015e9ca0addf9a3e4a",
+  "runs": [
+    {
+      "current": "A",
+      "stored": [
+        "D",
+        "I",
+        "S",
+        7,
+        "A",
+        "u",
+        3,
+        "v3",
+        "OWNED",
+        "PENDING"
+      ],
+      "alternative": [
+        "E",
+        "J",
+        "T",
+        6,
+        "B",
+        "t",
+        2,
+        "w3",
+        "BLOCKED",
+        "COMMITTED"
+      ],
+      "candidate": "v4",
+      "accepted": [
+        0
+      ],
+      "unchangedDeclines": 1023,
+      "other": [],
+      "singleChanges": {
+        "domain": "declined_unchanged",
+        "instance": "declined_unchanged",
+        "store": "declined_unchanged",
+        "generation": "declined_unchanged",
+        "holder": "declined_unchanged",
+        "operation": "declined_unchanged",
+        "revision": "declined_unchanged",
+        "content": "declined_unchanged",
+        "phase": "declined_unchanged",
+        "outcome": "declined_unchanged"
+      },
+      "cancellations": [
+        {
+          "point": "before_receipt",
+          "slotUnchanged": true,
+          "receipts": 0
+        },
+        {
+          "point": "before_commit",
+          "slotUnchanged": true,
+          "receipts": 0
+        }
+      ],
+      "schedules": [
+        {
+          "order": "previous-first",
+          "steps": [
+            [
+              "previous",
+              "DECLINED",
+              3,
+              0
+            ],
+            [
+              "current",
+              "COMMITTED",
+              4,
+              1
+            ],
+            [
+              "repeat",
+              "DECLINED",
+              4,
+              1
+            ]
+          ],
+          "after": [
+            [
+              [
+                "D",
+                "I",
+                "S",
+                7,
+                "A",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                7,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        },
+        {
+          "order": "current-first",
+          "steps": [
+            [
+              "current",
+              "COMMITTED",
+              4,
+              1
+            ],
+            [
+              "previous",
+              "DECLINED",
+              4,
+              1
+            ],
+            [
+              "repeat",
+              "DECLINED",
+              4,
+              1
+            ]
+          ],
+          "after": [
+            [
+              [
+                "D",
+                "I",
+                "S",
+                7,
+                "A",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "A",
+                "u",
+                7,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "current": "B",
+      "stored": [
+        "D",
+        "I",
+        "S",
+        7,
+        "B",
+        "u",
+        3,
+        "v3",
+        "OWNED",
+        "PENDING"
+      ],
+      "alternative": [
+        "E",
+        "J",
+        "T",
+        6,
+        "A",
+        "t",
+        2,
+        "w3",
+        "BLOCKED",
+        "COMMITTED"
+      ],
+      "candidate": "v4",
+      "accepted": [
+        0
+      ],
+      "unchangedDeclines": 1023,
+      "other": [],
+      "singleChanges": {
+        "domain": "declined_unchanged",
+        "instance": "declined_unchanged",
+        "store": "declined_unchanged",
+        "generation": "declined_unchanged",
+        "holder": "declined_unchanged",
+        "operation": "declined_unchanged",
+        "revision": "declined_unchanged",
+        "content": "declined_unchanged",
+        "phase": "declined_unchanged",
+        "outcome": "declined_unchanged"
+      },
+      "cancellations": [
+        {
+          "point": "before_receipt",
+          "slotUnchanged": true,
+          "receipts": 0
+        },
+        {
+          "point": "before_commit",
+          "slotUnchanged": true,
+          "receipts": 0
+        }
+      ],
+      "schedules": [
+        {
+          "order": "previous-first",
+          "steps": [
+            [
+              "previous",
+              "DECLINED",
+              3,
+              0
+            ],
+            [
+              "current",
+              "COMMITTED",
+              4,
+              1
+            ],
+            [
+              "repeat",
+              "DECLINED",
+              4,
+              1
+            ]
+          ],
+          "after": [
+            [
+              [
+                "D",
+                "I",
+                "S",
+                7,
+                "B",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                7,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        },
+        {
+          "order": "current-first",
+          "steps": [
+            [
+              "current",
+              "COMMITTED",
+              4,
+              1
+            ],
+            [
+              "previous",
+              "DECLINED",
+              4,
+              1
+            ],
+            [
+              "repeat",
+              "DECLINED",
+              4,
+              1
+            ]
+          ],
+          "after": [
+            [
+              [
+                "D",
+                "I",
+                "S",
+                7,
+                "B",
+                "u",
+                4,
+                "v4",
+                "OWNED",
+                "COMMITTED"
+              ]
+            ],
+            [
+              [
+                "B",
+                "u",
+                7,
+                4,
+                "v4"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
