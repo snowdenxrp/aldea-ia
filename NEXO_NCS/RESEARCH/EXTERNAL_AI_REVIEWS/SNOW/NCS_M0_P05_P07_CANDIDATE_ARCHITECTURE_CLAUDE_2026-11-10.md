@@ -1,3 +1,5 @@
+> **Corrigendum de lectura obligatorio — 2026-12-31 (B-DOC-2).** D-RB-01 A ratificada prevalece sobre esta propuesta histórica: la moratoria abarca RB-1, RB-2, RB-3 y RB-4. Toda mención a moratoria limitada a RB-3/RB-4, incluida §8 A-02, se lee con ese alcance total; la opción C de A-02 queda sin objeto. En §9 y en todo el documento, RB-1/RB-2 se interpretan como violaciones prohibidas, no escenarios admitidos. Ninguna prohibición normativa acredita enforcement técnico. No se selecciona mecanismo ni se modifica ninguna ratificación. Fuente: delta de compatibilidad ACA-1, blob 41f37000d0baa41edb2c647bf4f668aa38648507, K-01 y brecha 2; contrato de cierre, blob f9fa5d77b33eb4642e9e0a14de61bbda4be5974a, B-DOC-2. Autorización expresa del propietario: «Autorizo modificar ACA-1 exclusivamente para incorporar la nota de precedencia». El contenido histórico siguiente se conserva íntegro.
+
 # NCS M0 — Diseño de arquitectura para cerrar P05-C y P07-C
 
 ## Arquitectura candidata ACA-1
