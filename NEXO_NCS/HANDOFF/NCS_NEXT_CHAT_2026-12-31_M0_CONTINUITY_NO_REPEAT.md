@@ -1,0 +1,50 @@
+# NEXO NCS M0 — Relevo operativo documental para un nuevo chat
+31-12-2026 · Propietario Kevin Omar Temix Morales. Rama de continuidad: ncs-m0-external-review-continuity-2026-12-30.
+Checkpoint anterior verificado: ceafe50344245d0382b51f491847e4d2e3e10573. RC5 de referencia: 80534d5dfbfe862b78db4727c225aa7bc789365d. Este archivo no modifica decisiones ni estado canónico. Resolver HEAD remoto antes de reanudar; si hay un sucesor, leer exclusivamente el delta pertinente, no reconstruir la historia.
+
+## Estado que se conserva
+M0 INCOMPLETE · Authorization NOT_EVALUATED · Protected effects STOP · UNKNOWN-STOP.
+B2/B3 OPEN; D14-OP UNKNOWN integrado; MED-AUTH/W4 UNKNOWN; R3/O0 BLOCKING/UNKNOWN; P0/P1 NOT-RUN en prototipo Android; P08 ratificada/implementación integral pendiente; P09/O7 OPEN/UNKNOWN; C13/O9 PARTIAL; D16 final NOT-RUN. No inferir commissioning. Ningún valor experimental sustituye una ratificación.
+El entorno R1 histórico y TH-01 B no son equivalentes; no transferir Linux, userdebug, modelos abstractos ni CI a Android comercial.
+
+## Punto exacto de reanudación
+Última misión realizada: D16-CANDIDATE-IDENTITY-DELTA. Expediente HANDOFF/M0_D16_CANDIDATE_IDENTITY_DELTA_2026-12-31.md, blob 2b40b7891b501fd21b8dca6db10bfbeead85e771 en ceafe50344245d0382b51f491847e4d2e3e10573. Comparación remota y readback ya realizados.
+- C13 acumulativo ddc55dfcb0159abf40bd3f9fc134b44d5c4bbf1d: cinco rutas respecto de RC5; D14 secuencial fe515d7a4fddf26ed5465218a50c42958e81cab8: dos, contenidas en la unión anterior.
+- Laboratorio C13/D14: composición local parcial de 35 archivos y corrección del owner, con recibos históricos; no commit de producto combinado.
+- P08 eeff034e8861c924dd11d110d6ed559dc9d1076b: 8 commits/14 archivos LAB/HANDOFF, ninguna ruta de producto modificada remotamente. Su parche experimental sobre dos archivos no está integrado. La unión conocida de las cuatro intervenciones tiene siete rutas; la aplicación Chronicle comparte C13/D14/P08. No confundir inventario de rutas con compatibilidad demostrada. No repetir comparaciones ni ensayos.
+- D16: congelar SHA final sólo cuando corresponda y bajo autorización específica. No trasladar recibos históricos a otra identidad ni utilizar mapa de disparadores de cinco rutas como mapa del futuro delta.
+
+## Índice de evidencia ya completada; NO REPETIR
+Rutas relativas a NEXO_NCS; los blobs siguientes fueron verificados en el índice del HEAD anterior. Leer sólo el expediente necesario para la misión y reutilizar sus referencias. Las conclusiones conservan el alcance de cada fuente.
+
+| Frente | Artefacto de continuidad / identidad | Disposición |
+|---|---|---|
+| Base de trazabilidad | HANDOFF/M0_RC5_TRAZABILIDAD_Y_REGRESIONES_2026-12-29.md @ 9ae714616f504e8bafb34107aefba64546c7585a, blob 58f60bc8ad0e0aff2d9f6ed0c27c31bd7509f031 | 20 criterios, 21 decisiones O/P, 10 límites y sus casos, 22 recibos; no porcentaje técnico de cierre |
+| D14 determinación residual | RESIDUAL_DESIGN.md del expediente D14_OP_2026-12-29 @ fbd15cd38db1943f307de1d67df23030b29e1430, blob a41f30fc7e18f33b3ca7f0255e2876c5f93422b8 | Diseño condicionado; no repetir sizing histórico ni C1–C7 |
+| D14 matriz | LAB/D14_MED_04_2026-12-30/MATRIZ.md, blob bb23138376716561d8af3240466f91a2cff3e50e | 28 obligaciones; no abrir una segunda matriz |
+| D14 H1 y cota conjunta | HANDOFF/M0_D14_H1_D01_JOINT_BOUND_2026-12-31.md, ff8b9081bafd223ebe3acd24233f8c52d1262861 | Resultado abstracto condicionado, no suficiencia física / autoridad; H2 mapa 7 equivalencias, 3 ausencias, 6 extensiones ya hecho |
+| D14 envolvente / C13-R3 | HANDOFF/M0_D14_NATIVE_ENVELOPE_ACCEPTANCE_DELTA_2026-12-31.md, 4b2adcd3995d2d8616b55dc22742e1c46214f93a; HANDOFF/M0_C13_R3_TRANSPORT_ADJUDICATION_2026-12-30.md, e173cc0cfe0ae94fd29b518c627960df27e9d151 | Finitud semántica abstracta; cobertura de familias y resultado integrado pendiente |
+| C13/D14 owner | LAB/C13_D14_OWNER_RECEIPT_2026-12-30/README.md, fe91fb8497d01fd85f507d2f800fd2d7a7dbad1d | Corrección local y regresiones históricas acotadas, no volver a ensayar |
+| B2/B3, MED | HANDOFF/M0_ASTRA_04_COMPOSITION_ADJUDICATION no usar nombre abreviado; archivo exacto M0_ASTRA_04_B2_B3_COMPOSITION_ADJUDICATION_2026-12-30.md, f1593e8010664301db8794481687fd4de6156c8e; M0_ASTRA_04_DICTAMEN_RELEVO_B2_B3_2026-12-30.md, 5e787ffe9f93b89f869446d74718cf6f8a944dd1 | Resultados abstractos, instancia efectiva pendiente; no repetir 77 estados, 43 estados, 16 cortes, ni release histórico |
+| B3 O1/O2/O5 | HANDOFF/M0_B3_O1_O2_O5_RECEIPT_SCOPE_DELTA_2026-12-31.md, 01eb835b2513854bf5abb33ee766c10c8ca458fc | O1 favorable acotado, O2 parcial, O5 UNKNOWN. Pausar hasta evidencia primaria nueva |
+| W4 | HANDOFF/M0_ASTRA_W4_VIGENCIA_EN_CURSO_2026-12-30.md, 3082f7d7bfff7ca714a59e80788b8ccf86dcc652; M0_W4_RC5_EVIDENCE_APPLICABILITY_2026-12-30.md, cc3c2c33681c559d3d38ba49b3bb5ebf87aa0b39 | Vigencia y autoridad integradas no acreditadas |
+| MED-AUTH | LAB/MED_AUTORIZACION_2026-12-30/CONSOLIDACION_MED_AUTH_01_04.md, c9af5c41c46b6faeceb40ea733d69c28646301c9 @ 3dbf880f39be944555979af06d64423835cb5797 | Investigaciones de autenticación ya realizadas, no repetir tecnologías; autorización original UNKNOWN |
+| O0/R3 | RESEARCH/EXTERNAL_AI_REVIEWS/TH01B_P0_CLAUDE_2026-12-30/ADJUDICATION.md, 93f55d6623b445def875e01d92b91da9823042ec @ 7442f15997e9e3427f8ddca954536e1d9f44d6e9 | R1/R2 source review accepted with limits; R3 bloqueante. Perfetto y UNOTIF descartados documentalmente; no repetir candidatos sin evidencia nueva |
+| O7/P09 | HANDOFF/M0_O7_RC5_EVIDENCE_ADJUDICATION_2026-12-30.md, cdd338474590abe3f47fa4a7133499775eb36525; M0_O7_QWEN_RESIDUAL_ADJUDICATION_2026-12-31.md, 1e34f21e7c5787b411e65ef2562f660642e81209; M0_ACTA_DELTA_P09_O7_INDEX_2026-12-30.md, 4774274068f23721f10a9ad46adca289f084995d | Linux RC5 acotado; LP-T5 no bloquea modo C; LP-T1/T7 parciales, LP-T6 UNKNOWN; no censos ni repetir Qwen |
+| P06 | HANDOFF/M0_P06_TIME_DOCUMENTARY_DELTA_2026-12-30.md, e8632a2a1453d5b36b820857128582a334085e97; M0_O7_C_RESIDUAL_P06_DELTA_2026-12-31.md, 1b65e1b59cd57ac28985e66aa1e80797daa773ec | No inventar valores ni repetir cotejo |
+| P08 | HANDOFF/M0_P08_SEM_RC5_REGRESSION_SCOPE_2026-12-30.md, 37e1b5273184f804bd6d7b7eef08297e846add28; LAB/P08_SEM_REJECTION_2026-12-30/REGRESSION_RECONCILIATION.md @ eeff034e8861c924dd11d110d6ed559dc9d1076b, 62749d9b625157a87ae5c0d9748f5aaa01d47acf; INIT_RESIDUAL.md mismo directorio/ref, f23bc74126d265be31972dfbb2d8a57afc8a4f67 | Rechazo focal 6/6, ocho referencias de regresión por adaptar, alta separada no acreditada; P08-INIT-01 ya DOCUMENTED, **no repetir** |
+| DISC-08 | HANDOFF/M0_DISC08_RECOVERY_DELTA_2026-12-30.md, c1c39e59630617944d900634d4f05cac1a3a6908 | Dot recuperó propuesta y aprobación; falta cotejo propio de fuente conversacional. Intento directo exigió sesión. No repetir búsquedas ni pedir ratificación. T-01/B-DOC-1 conserva alcance parcial |
+| Selección Astra | HANDOFF/M0_ASTRA_SELECTIVE_ESCALATION_PREPARATION_2026-12-30.md, 9e8eeac691b508c68af7af06d70da8041c9e8232 | Usar razonamiento alto sólo con pregunta residual, fuentes exactas, oráculo y condición de parada |
+
+Fuentes históricas no presentes en HEAD deben consultarse por SHA fijo; no recrear archivos de otra rama.
+
+## Próxima misión, corregida para evitar duplicación
+P08-INIT-02 (nombre de seguimiento, no gate): cotejo exclusivo de evidencia ya existente que pudiera acreditar la preparación independiente requerida para conservar los ocho oráculos de regresión identificados por P08-SEM-02. Primero leer INIT_RESIDUAL.md y REGRESSION_RECONCILIATION.md en el SHA fijo anterior. Distinguir preparación sintética de admisión real. No rediseñar el alta ni repetir PROPUESTA, diagnóstico o focal 6/6. Si el expediente ya resuelve alguna fila, reutilizarla; documentar sólo una discrepancia o discriminador adicional verificable. Si no existe evidencia nueva aplicable, conservar UNKNOWN y parar este frente; pasar a una obligación distinta del índice, sin producir otro resumen redundante. No implementar ni ejecutar en esta misión. No iniciar otra campaña de observación O0 ni B3 sin evidencia nueva o condiciones autorizadas.
+
+## Reglas de continuidad y uso eficiente
+- GitHub-first: verificar HEAD, leer índice, consultar fuentes por referencia fija, registrar sólo delta nuevo, publicar documentalmente en la rama aislada con [skip ci] y cotejar readback, diff y HEAD remoto. No modificar STATUS, contratos, gates, producto, main, RC4, RC5 ni workflows. No fusionar ramas, no ejecutar efectos protegidos ni generar gastos adicionales.
+- No repetir dimensionamiento, verificación de conteos, pruebas históricas, inventarios, ratificaciones, investigación de candidatos descartados, ni auditoría amplia de actores. Mantener UNKNOWN ante evidencia insuficiente. No convertir aprobación de análisis/experimentos previos en autorización operativa nueva.
+- Usar Sol medio para lectura, trazabilidad y coordinación. Astra alto/máximo sólo para problema residual preparado que requiera razonamiento; volver a Sol cuando quede delimitado. Dot puede recuperar evidencia de GitHub e historial; no contar su reanálisis como otra medición. Claude, Qwen, DeepSeek, Antigravity, Muse, Grok reciben expedientes autosuficientes con fuentes/extractos y restricciones; no asignarles tareas a ciegas. No iniciar otra misión externa si duplica evidencia.
+- Prioridades estratégicas preservadas: seguridad defensiva autorizada, autonomía local/offline, protección de Lúmina y autoridad humana. Seguro primero, poderoso después; aprender de todos, depender de ninguno; evolucionar sin perder su integridad (ratificado). Nexo Distill es línea futura, fuera de la ruta crítica M0, preservada en HANDOFF/NEXO_DISTILL_FUTURE_RESEARCH_OWNER_DIRECTION_2026-12-30.md @ eeff034e8861c924dd11d110d6ed559dc9d1076b. No ampliar alcance ni usar fuentes sin respetar licencias y condiciones.
+
+Este relevo es un índice de continuidad, no nueva demostración ni ratificación. No se ejecutaron pruebas; no se cambió producto ni se solicitaron gastos.
