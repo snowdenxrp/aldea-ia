@@ -1,3 +1,5 @@
+> Nota de procedencia (2026-12-31, B-DOC-5): la diferencia de dos bytes entre la copia local y la publicada corresponde, según la reconciliación histórica del 10-11-2026 (§1.1, nota a, blob `6fba795912d7402221d85494b361f1a0525f20ad`), a un reformateo de línea y a la ausencia del salto de línea final, sin cambios semánticos reportados. La comparación original no se ha reproducido independientemente.
+
 # NCS M0 — Falsación arquitectónica conjunta CE-1 / CE-5 / CE-7
 
 ## P05-C y P07-C bajo el modelo R1 aceptado
