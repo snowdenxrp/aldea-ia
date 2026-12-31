@@ -1,0 +1,10 @@
+# D14-A04-EVIDENCE-RECONCILIATION-10
+Base 3866919f397ae7d2731fbb0c23ff75ed5e28a61e. Documentary delta only.
+Sources read at base: LAB/D14_MED_04_2026-12-30/MATRIZ.md blob bb23138376716561d8af3240466f91a2cff3e50e; CONSOLIDATION.md bb4dfd56419444e4d6349a3d4c13b8416f2642b9; RC5_TRANSIENT_08.md 275bbe4fd321708b1aea6f5f91b173dd4cbb1e47; RC5_CONTROL_09.md 77aa17fef64ed0af24bbee4d9f08c5a72f192f8e (latter three in this directory).
+## Delta
+A04 MEASURED LIMITED: 15 successful non-atomic samples of data subtree, observed maximum 99 KiB versus final rounded 92 KiB; no per-sample attribution or guaranteed maximum. Residual data subtree 93696 bytes; full lab 101376 bytes including two directories (7168) and log (4096), canonical 90112. Full lab final and subtree sampled maximum are distinct scopes. Internal filesystem metadata, transient control, sampler costs, all-state joint envelope and integrated accounting UNKNOWN.
+G02 PARTIAL owner-reported R1 F2FS identity and block size; no full premises. G01/D02/D03 limited receipts only; no independent transition attribution, durable receipt or integrated producer proof. B01/B02 UNKNOWN: observed consumption and free space cannot prove reservation before admission or all future costs. A02/A03 legacy inventory UNKNOWN. G03 BLOCKING/UNKNOWN; G04 NOT-RUN. Other rows unchanged; zero integrated PASS among 28 obligations.
+Claude O5/O6/O10/O13 and DeepSeek P8/P9 gain limited A04 measurements only; no discharge of associated B01/B02/D01/G01/G02 obligations. No transfer from Linux.
+## Stop rule
+End this baseline/sampling campaign. Do not repeat workloads or inventory without a named unresolved obligation and an observation capable of changing its classification. Preserve local receipt directory; no cleanup performed. Next documentary decision: assess B01 reservation feasibility against existing H1 and native-envelope evidence; distinguish logical budget from physical guarantee, do not select or implement mechanism. If no new admissible evidence, retain UNKNOWN and redirect to another concrete blocker. No product, gate, workflow or STATUS changes.
+M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.
