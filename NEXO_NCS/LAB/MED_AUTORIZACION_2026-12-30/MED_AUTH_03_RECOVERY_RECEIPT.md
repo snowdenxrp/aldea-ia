@@ -1,0 +1,5 @@
+# MED-AUTH-03 — recibo de recuperación documental
+
+Original recuperado de biblioteca ChatGPT, MED-AUTH-03.md versión 1, fecha de creación 2026-12-30T21:41:14Z. 14021 bytes, 93 líneas. SHA-256 calculado sobre archivo materializado: `91307768c011d05608f77914110f30fabd803393a190ae6db83243d077fbb43a`. Blob Git calculado localmente: `5c1053196c12f49cf35ea3705d1ce8adfba30792`. Publicado en commit `6578300c3070611513fa9f6b663652346e424ca7`; read-back del blob coincide con el original local. No reconstrucción de contenido perdido; procedencia de autoría externa no autenticada independientemente.
+
+MED-AUTH-04 original no localizado en recuperación focal de contexto/biblioteca. No reconstruir ni repetir investigación. La consolidación previa sigue aplicable con sus límites; ninguna fuente externa nueva cotejada. No se acredita identidad específica, intención, W4, R3/O0 ni autorización operativa. Sin pruebas, Codex, cambios de producto o gastos. M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.
