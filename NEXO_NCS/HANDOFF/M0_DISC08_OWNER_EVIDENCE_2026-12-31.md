@@ -18,3 +18,6 @@ Conversación identificada previamente por Dot: https://chatgpt.com/c/6af0aa76-e
 Contenido y aprobación: cotejados visualmente en evidencia aportada por propietario. T-01/B-DOC-1: PARTIAL hasta cotejo del contrato y suficiencia del archivo. Intento de recuperar el contrato en la ruta y ref citadas en el antecedente devolvió 404; no implica inexistencia. No repetir búsqueda conversacional. No cambiar STATUS, contratos ni gates.
 
 P05 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP. Sin pruebas, ejecución de producto ni autorización adicional.
+
+## Delta de cotejo del contrato
+Recuperado en NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEWS/SNOW/NCS_M0_CLOSURE_CRITICAL_PATH_AND_EVIDENCE_CONTRACT_2026-11-10.md @ 3875ca36c8b7cfd8a26db393c2c6297b1f0e3fbc, blob f9fa5d77b33eb4642e9e0a14de61bbda4be5974a, §3.1 y §7 B-DOC-1. El 404 anterior correspondía a una ruta sin prefijo NEXO_NCS/. El criterio exige contenido decidido localizable desde repo (ruta + blob) y correspondencia con declaración del propietario. DISC-08A/B: localización y registro satisfechos en alcance documental, con límites de procedencia arriba. B-DOC-1/T-01 global permanece PARTIAL hasta cotejar referencias P08/P09/P01-B=C y suficiencia del conjunto; no elevar G-4/G-5. No repetir recuperación DISC-08.
