@@ -6077,3 +6077,10 @@ Se archivó el avance adicional de la auditoría adversarial Claude en el expedi
 No se ejecutaron tests, CI ni experimentos R1; no se modificaron runtime/tests/workflows/stores/dispositivo; no se seleccionó mecanismo ni se promovió gate.
 
 **Estado preservado:** M0 INCOMPLETE; B2/O4 UNKNOWN/BLOCKING; P07-C UNKNOWN/BLOCKING; B3 sin demostración suficiente; `authorization: NOT_EVALUATED`; protected effects STOP; UNKNOWN-STOP.
+
+
+## DELTA — B-DOC-4: PROCEDENCIA HISTÓRICA D-RB / DISC-07A (2026-12-31)
+
+Por autorización expresa del propietario se incorpora el registro complementario `NEXO_NCS/DECISIONS/NCS_M0_B_DOC_4_OWNER_PROVENANCE_2026-12-31.md` sobre base `2c8c20ab41f329be0de33500cd2b4bb3f1c73420`. Las nueve respuestas originales D-RB reportadas por Dot concuerdan en opciones con el registro Snow; DISC-07A del 8-Nov CST (9-Nov UTC) queda diferenciado de la ratificación del 27-Nov. No se localizó mensaje independiente exactamente a las 15:33 CST. Los enlaces conversacionales fueron aportados por Dot vía propietario; autenticación independiente por GPT no efectuada.
+
+B-DOC-4: incorporación canónica y cotejo documental realizados; límite de procedencia independiente conservado. B-DOC-3 PARTIAL; B-DOC-5 cierre documental previo sin reapertura. No repetir investigaciones, cotejos ni ratificaciones existentes. No se modifica contrato, decisión, gate, estado técnico, producto ni autorización. M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP.
