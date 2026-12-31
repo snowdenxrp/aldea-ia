@@ -21,3 +21,10 @@ P05 OPEN; P07-C UNKNOWN/BLOCKING; P09 OPEN/UNKNOWN; M0 INCOMPLETE; authorization
 
 ## Delta de cotejo del contrato
 Recuperado en NEXO_NCS/RESEARCH/EXTERNAL_AI_REVIEWS/SNOW/NCS_M0_CLOSURE_CRITICAL_PATH_AND_EVIDENCE_CONTRACT_2026-11-10.md @ 3875ca36c8b7cfd8a26db393c2c6297b1f0e3fbc, blob f9fa5d77b33eb4642e9e0a14de61bbda4be5974a, §3.1 y §7 B-DOC-1. El 404 anterior correspondía a una ruta sin prefijo NEXO_NCS/. El criterio exige contenido decidido localizable desde repo (ruta + blob) y correspondencia con declaración del propietario. DISC-08A/B: localización y registro satisfechos en alcance documental, con límites de procedencia arriba. B-DOC-1/T-01 global permanece PARTIAL hasta cotejar referencias P08/P09/P01-B=C y suficiencia del conjunto; no elevar G-4/G-5. No repetir recuperación DISC-08.
+
+## Conciliación final de referencias T-01/B-DOC-1
+Fuente histórica verificada @ 53c1524b858e069c9af181d8e0b8715ddd94dd9b:
+- NEXO_NCS/STATUS.md, blob 5ec8f7a656978b034561a4fc8faa570441073fff, delta RATIFICACIONES P08/P09: P08 root única canónica, destinos derivados, init separado; P09 universo declarado y cobertura UNKNOWN. Coinciden con el contrato y la evidencia recuperada en su alcance común.
+- NEXO_NCS/BUILD/NCS_M0_D0_D1_D2_D3_DECISION_REGISTER_2026-10-24.md, blob 53691bce19edc20c6a3acb6dd99aca4d6d58e33a, §10.6: P01-B=C, no seleccionar todavía, aprobación registrada «Ok entonces es C»; no autoriza ejecución.
+- DISC-08A/B: transcripción y cotejo visual del propietario en este expediente; límites de procedencia conservados.
+Dictamen consultivo: 5/5 referencias localizables; obligación de registro documental satisfecha en ese alcance. Se recomienda cierre documental de T-01/B-DOC-1 sujeto a aceptación de la suficiencia de la transcripción como evidencia por el responsable del gate; no se afirma autenticación independiente de conversaciones privadas ni se cambia estado canónico. G-4/G-5 y todos los gates técnicos permanecen sin cambios. No repetir recuperación ni cotejo de estas cinco referencias sin evidencia nueva.
