@@ -1,0 +1,8 @@
+# O7-C-RESIDUAL-01 — Preparación documental
+Base 54b4e690e7b28cdc65b5e582f1706a4b558a5548. RC5 80534d5dfbfe862b78db4727c225aa7bc789365d.
+Fuente verificada: BUILD/NCS_M0_O7_RAW1_LP1_LP6_MINIMAL_IMPLEMENTATION_AND_VERIFICATION_PLAN_2026-12-06.md @ 6d40599336fe65046db694d3b4e7639643bd4966 blob f0eacf87fd8e2275e1879168fb4d0779580cc449 §§1,3–5.
+T1 exige rechazo antes de I/O y fixtures protegidos byte-identical; recibos Dot favorables acotados, no prueba universal. T5 explícitamente no bloquea C; persistencia futura bloqueada. T6 exige fallo ante identidad/destino ambiguo sin modificación del target, solo fixtures; no consta excepción general para C. T7 exige integridad y separación; §3 fase B incluye memoria, Continuity, Chronicle, locks y temporales. No inferir cobertura completa de conservación de algunos fixtures.
+T4 control YAML no acredita ejecución/despliegue; T8 reutilizar inventario; T9 recibos RC5 no transferibles al candidato final; T10 R1 fuera de autorización histórica.
+Siguiente: cotejo documental de oráculos existentes frente a §3 y §4, registrar solo obligaciones no cubiertas; sin nuevas pruebas ni mecanismos. Mantener separados MED-AUTH, R3/O0, P05/P07-C y D14-OP; preparar expediente de dependencias sin reabrir decisiones.
+Directriz estratégica del propietario: seguridad propia y competencia defensiva autorizada, inteligencia no implica autoridad, evolución verificable sin debilitar restricciones. No constituye nueva ratificación técnica ni amplía M0. Tercer lema pendiente de ratificación expresa.
+M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP. Sin cambios de producto, contratos, gates, main o workflows.
