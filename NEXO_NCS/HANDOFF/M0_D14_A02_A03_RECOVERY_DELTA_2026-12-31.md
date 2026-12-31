@@ -1,0 +1,5 @@
+# D14 A02/A03 — reconciliación de recuperación
+2026-12-31. Base 5513b340ba5cb2d97e8b4a608af6eace21321fcc. Continuación documental autorizada.
+Informe DOT B2-INTERRUPTED-WORK-RECOVERY-01: segunda página de ramas consultada por DOT; interrupción reportada confirmada, borrador original UNKNOWN. No reconstruir ni repetir búsqueda salvo aparición de original identificable. No se autentican independientemente las conversaciones privadas.
+Referencia recuperada y cotejada por GPT: HANDOFF/M0_D14_EVID_A01_A03_RESIDUAL_2026-12-30.md @ e775ffd73d0fd6c3fe0ca7177a4852cf10074e5f, blob 64c091fb0088bb7604c163e1330946f2b3e20098. Expediente secundario distinto del borrador perdido. A01 DOCUMENTED; A02/A03 CONDITIONAL, integrado UNKNOWN. Reutilizar referencia sin duplicar contenido ni repetir campañas. Falta evidencia atribuible a instancia y candidato, inventario vigente y completitud de obligaciones reales. No extrapolar Linux a Android.
+M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP. Sin cambios de producto, STATUS, gates, contratos ni workflows. Sin pruebas nuevas.
