@@ -1,0 +1,10 @@
+# O7-RC5-EVIDENCE-01 — Adjudicación preliminar
+Base documental 799d400dc20b62bf9702898536e6e2cb940a6fd4. Informe Dot recibido del propietario, base 0f61ab71e7fddd95adcb2c5d852a6deb4a4cd941. RC5 80534d5dfbfe862b78db4727c225aa7bc789365d.
+GPT recuperó RC5_RECEIPT.json en 72833dadce8776ba00e4d98458a5c1168c26fc44, blob 577a32017aed6a46bba5ec5bc936034879ad9265; confirmó referencias run 52597574321 job 162754798867 y run 52597752939 job 162755414777 y SHA RC5. Logs completos y restantes blobs no cotejados independientemente en esta sesión. Dot reporta E1 Linux Node22, E2 CLI, E3 Linux Node24 local; no equivalencia R1.
+## Clasificaciones consultivas de Dot
+T1 CI acotado parcial; T2/T3 CI acotado; T4 comprobación estática CI, runtime UNKNOWN; T5 N/A modo C, persistencia futura BLOCKED; T6 UNKNOWN; T7 CI acotado parcial; T8 PARTIAL/UNKNOWN; T9 CI exact-SHA RC5 alcance acotado; T10 UNKNOWN R1. No elevar gates. No repetir CI histórico para escenarios registrados; candidato final requiere evidencia propia.
+## Residual
+Plan LP blob f0eacf87fd8e2275e1879168fb4d0779580cc449 §4–5: T5 no bloquea mantener C. T1 rechazo y conservación de fixtures no prueban ausencia universal de I/O; T6 no se convierte automáticamente en N/A por deshabilitar persistencia; T7 evidencia de fixtures no acredita perímetro desplegado. O7-C-RESIDUAL-01 pendiente de adjudicación completa. T4 distinguir YAML de ejecución, T8 reutilizar inventario, T10 no transferir Linux a Android. Informe íntegro Dot pendiente de archivo.
+## DISC-08A/B
+Búsquedas indexadas de archivos y commits por ambos IDs sin coincidencias. STATUS.md en 799d400dc20b62bf9702898536e6e2cb940a6fd4 blob 12c9d321f60458c4b61d2ed22f2478674c2eb8eb L728–729 confirma NO LOCALIZADOS y T-01/B-DOC-1 PARTIAL. No prueba inexistencia. Siguiente recuperar contrato de cierre §3.1 y referencias históricas. No inventar decisiones.
+M0 INCOMPLETE; authorization NOT_EVALUATED; protected effects STOP. Sin pruebas, cambios de producto, contratos, gates, main ni workflows.
