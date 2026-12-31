@@ -1,0 +1,43 @@
+{
+  "scope": "local isolated candidate, not integrated; no actual store; no CI",
+  "base": "80534d5dfbfe862b78db4727c225aa7bc789365d",
+  "documentary_checkpoint": "7c5404d03cf4feda254ed409ecf1be34a7bc3c8c",
+  "node": "v24.24.0",
+  "platform": "Linux local",
+  "historical_index_entries_verified": 122,
+  "copied_manifest_entries": 93,
+  "changed": [
+    {
+      "path": "scripts/nexo-chronicle-session.mjs",
+      "before": "30a53de2f108aa255a1dfd61ce78c19788de160b",
+      "after": "0d6287f1b062a4a6a71bd99fc6654d1adb8f0787",
+      "sha256": "cf7b16c7ad766fb2adb3740a92458f793e2bbdc3519cc457a90ec3d4528e95b6"
+    },
+    {
+      "path": "src/nexo/application/chronicle-append.mjs",
+      "before": "898c5af1e93734666e2924a675503739ed17e9bf",
+      "after": "bf6eac7eb51e2bf4ac23833e060e63f0442b5bbc",
+      "sha256": "d3890b7e7fefa309e9cee8ab38101fd3f32d2b8f31aa94eb9b1c1adb5c3f10f4"
+    }
+  ],
+  "source_entries_unchanged": 91,
+  "focal": {
+    "exit": 0,
+    "stdout": "PASS: four blocked API cases; CLI rejects combined request; normal argument parsing preserved; synthetic store access denied by permission policy.\n",
+    "stderr": "",
+    "synthetic_fixture_exists_after": false,
+    "api_blocked_cases": 4,
+    "cli_reject_cases": 1,
+    "parser_positive_cases": 1,
+    "successful_append_executed": false,
+    "permissions": "read-only copied source/scripts, package and lab; no filesystem write grants, subprocess grants, or network grants",
+    "patch_applies_check": true
+  },
+  "artifact_sha256": {
+    "focal.mjs": "7b10f8de26e55c0eef703e118db9b47a9159c50033a442798ed8e14dcce3d5c0",
+    "P08-SEM.patch": "25c1700d5bd4b0cc1cea50784c76ec44e5cdc542ea24384c8088bd603774c9cb",
+    "stdout.txt": "973b5a5e7b26dad003f1644441cfccb1bd1d8f17fd7bc6ef43d0ea77524d8140",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

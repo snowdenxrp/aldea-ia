@@ -1,0 +1,73 @@
+--- a/src/nexo/application/chronicle-append.mjs
++++ b/src/nexo/application/chronicle-append.mjs
+@@ -296,6 +296,11 @@
+   if (initializeContinuity) {
+     return blocked("NEXO_M0_CONTINUITY_BOOTSTRAP_OPERATION_SEPARATION_REQUIRED");
+   }
++  // P08: append cannot initialize Chronicle. A legacy false option is inert;
++  // reject an initialization request before any store access.
++  if (initializeChronicle) {
++    return blocked("NEXO_CHRONICLE_SESSION_INPUT_INVALID");
++  }
+   try { assertUtf8ByteLimit(content, NEXO_RESOURCE_LIMITS.chronicleEntryBytes, "NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED"); }
+   catch (error) { return blocked(error?.code ?? "NEXO_CHRONICLE_RESOURCE_LIMIT_EXCEEDED"); }
+ 
+@@ -314,8 +319,7 @@
+   let chronicleMissing = false;
+   let continuityMissing = false;
+ 
+-  // Preflight BOTH stores before initializing either one. A known-corrupt or
+-  // unapproved-missing companion store must not cause partial bootstrap writes.
++  // Preflight both existing stores. An unavailable store is never initialized here.
+   try { await chronicleStore.loadCurrent(); }
+   catch (error) {
+     if (error?.code === "NEXO_CHRONICLE_NOT_FOUND") chronicleMissing = true;
+@@ -326,8 +330,8 @@
+     if (error?.code === "NEXO_CONTINUITY_STORE_NOT_FOUND") continuityMissing = true;
+     else return blocked(error?.code ?? "NEXO_CONTINUITY_STORE_UNAVAILABLE");
+   }
+-  if (chronicleMissing && !initializeChronicle) return blocked("NEXO_CHRONICLE_STORE_UNAVAILABLE");
+-  if (continuityMissing && !initializeContinuity) return blocked("NEXO_CONTINUITY_INITIAL_STATE_UNKNOWN");
++  if (chronicleMissing) return blocked("NEXO_CHRONICLE_STORE_UNAVAILABLE");
++  if (continuityMissing) return blocked("NEXO_CONTINUITY_INITIAL_STATE_UNKNOWN");
+ 
+   const contracts = createNexoChronicleEffectContracts({ store: chronicleStore });
+   let opened;
+@@ -339,16 +343,6 @@
+     });
+   } catch (error) {
+     return blocked(error?.code ?? "NEXO_CONTINUITY_STORE_UNAVAILABLE", error);
+-  }
+-  if (chronicleMissing) {
+-    try {
+-      const initialized = await chronicleStore.initialize();
+-      if (initialized.status !== "committed") {
+-        return blocked(initialized.code ?? "NEXO_CHRONICLE_INITIALIZE_FAILED", initialized);
+-      }
+-    } catch (error) {
+-      return blocked(error?.code ?? "NEXO_CHRONICLE_INITIALIZE_FAILED");
+-    }
+   }
+ 
+   const target = { content };
+--- a/scripts/nexo-chronicle-session.mjs
++++ b/scripts/nexo-chronicle-session.mjs
+@@ -11,7 +11,7 @@
+ export function parseNexoChronicleArguments(argv) {
+   const values = Object.create(null);
+   const valueOptions = new Set(["--continuity", "--chronicle", "--mission", "--step"]);
+-  const flags = new Set(["--initialize-continuity", "--initialize-chronicle", "--content-stdin"]);
++  const flags = new Set(["--initialize-continuity", "--content-stdin"]);
+   function invalid() {
+     const error = new Error("NEXO_CHRONICLE_CLI_ARGUMENTS_INVALID");
+     error.code = "NEXO_CHRONICLE_CLI_ARGUMENTS_INVALID";
+@@ -34,8 +34,7 @@
+     missionId: values["--mission"],
+     stepId: values["--step"],
+     contentFromStdin: values["--content-stdin"] === true,
+-    initializeContinuity: values["--initialize-continuity"] === true,
+-    initializeChronicle: values["--initialize-chronicle"] === true
++    initializeContinuity: values["--initialize-continuity"] === true
+   };
+ }
+ 

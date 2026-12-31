@@ -1,0 +1,1 @@
+PASS: four blocked API cases; CLI rejects combined request; normal argument parsing preserved; synthetic store access denied by permission policy.
