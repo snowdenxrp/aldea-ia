@@ -1,0 +1,10 @@
+# NCS M0 — custodia INT-M0-12 y 13
+Base: cf1a27cff2ec194e46d4622b71f191a2613c6806.
+Verificación local de originales: 2/2 ZIP íntegros, 80/80 entradas de manifiesto coincidentes.
+- INT-M0-12-RESOURCE-LAB.zip: 349668 bytes, SHA-256 b02cc814247ec63d730ea7bf930255fa17f94291d38942ec26b013a2e770e80e; manifiesto 5ed4c1db1e1e0463d7c4013f43fd5aeca970e979f57f27c14f2e70232f007cfe (69/69).
+- INT-M0-13-REPRESENTATION.zip: 375725 bytes, SHA-256 ca09399952fb0c813d1355dd2699379babc5141b58ce7d5392c8005f1cc17b53; manifiesto 65d23fcdcd37591daff53449af40167b3a45e7520c6cf0d04aa2b1a9c039f40c (11/11).
+ZIP 12 anidado en 13 byte-idéntico al adjunto independiente. Candidata idéntica entre 12 y 13, SHA-256 f452ef2c92d5c1868f32bd07cbc2058b4924a991149065ce5f5457152a4d5284.
+12: MEASURED LIMITED Linux. Recibos originales 9 evaluaciones y 3 mediciones separadas exit 0; controles permissions y runner exit 0. No reejecutados. Tamaños de envelope hipotético 707, 10282, 125291 B; máximos RSS observados 29620, 34224, 43184 KiB. No cota garantizada, no transferencia Android, no equivalencia owner. Ocho dependencias reportadas; no nueva verificación remota de fuentes.
+13: equivalencia semántica CONDITIONAL, receta de serialización DOCUMENTED, igualdad de bytes y tamaño UNKNOWN. Revisión 7 entrada, 8 deducida, no salida efectiva owner observada. Fecha efectiva debe coincidir. No se conservaron buffers completos en 12; no reconstruirlos como evidencia histórica. Obligación nueva: comparación independiente de representaciones completas bajo misma entrada sintética, revisión efectiva y valor temporal, conservar ambos buffers, procedencia, tamaños, hashes y cotejo. No repetir mediciones 12 ni revisión 13. Presupuesto agregado y oráculo compuesto siguen UNKNOWN.
+Publicación documental únicamente; binarios originales permanecen adjuntos. Sin ejecución de instrumentos, Nexo, Codex, cambios de producto, contratos, gates o workflows.
+B-envelope BLOCKING/UNKNOWN. M0 INCOMPLETE. Authorization NOT_EVALUATED. Protected effects STOP.
