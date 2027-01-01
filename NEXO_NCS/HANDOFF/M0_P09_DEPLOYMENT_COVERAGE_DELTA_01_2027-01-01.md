@@ -1,0 +1,6 @@
+# P09 — deployment coverage delta
+Base remota verificada: 584795e1180dd88f602f39b7d4fd8451fb74a8f2.
+ZIP 21652 bytes SHA-256 6f65a6b7be676651591d937862df4808ef6b916d2d5684efec4d6ac02125d60c; CRC correcto, 12 miembros, manifiesto 11/11 verificado SHA-256 14cb534981a63fcd7fd502f44004791bceacb70d6cfe47a2871112acd5e6cb98. Siete fuentes incluidas verificadas localmente tamaño/SHA-256/Git blob 7/7. Dot reporta 16 blobs cotejados; no se repite cotejo remoto individual. DICTAMEN.md SHA-256 4cc322a36d76a7d4e656b85da7c91709c9ab9a075bc1768b7baa410a8123eff9.
+P09 y DISC08A/B RATIFIED; B-DOC-3 PARTIAL. E1 Android17 OWNER-REPORTED; E3 despliegue objetivo UNKNOWN; E6 vínculo de evidencia con candidata exacta UNKNOWN. Cobertura histórica PARTIAL. Consumidores externos no identificados y dependencias no resueltas UNKNOWN. P09 OPEN; O7 separado, TH-01 B vigente.
+Suspender nuevas investigaciones repetitivas P09. P09-DEPLOYMENT-DECLARATION-01 sólo ante material auténtico diferencial; no sustituye evidencia técnica ni requiere nueva ratificación. No ampliar/reducir universo ratificado. No reabrir RCC ni repetir maqueta P08/C13.
+A vigente, B no seleccionada; Lúmina modo C fail-closed, persistencia deshabilitada. Registro documental únicamente. M0 INCOMPLETE; Authorization NOT_EVALUATED; Protected effects STOP.
