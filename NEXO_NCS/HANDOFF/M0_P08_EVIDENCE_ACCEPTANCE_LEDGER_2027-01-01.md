@@ -1,0 +1,18 @@
+# P08 — registro diferencial de admisibilidad documental
+2027-01-01. Base 930b2b5518b90b13a3dc068b284741464ba72138. No ejecución ni nueva composición. Complemento de la matriz histórica, no modificación normativa.
+Fuentes leídas en base: M0_P08_INIT_03_EXISTING_FIXTURE_EVIDENCE_2026-12-31.md (c0be15541f828a071bdd77571663ae1a4606b0f6), M0_P08_DOT_EVIDENCE_CUSTODY_2026-12-31.md (55eaa0c6092e8ac8126da83a5613801e2a88af4d), M0_P08_CLI_ORIGINAL_RECOVERY_2027-01-01.md (4cb60357612ac100bd73a53e040131026ce0ed72), M0_P08_INTEGRATION_READINESS_01_CHECKPOINT_2027-01-01.md (9ea26bd9388ba315e3dded1431e0d79640efded9), M0_CANDIDATE_FREEZE_READINESS_01_2027-01-01.md (79bdfc4a269207f72b97c0b3218ff4d1eee8c771). REGRESSION_RECONCILIATION.md (62749d9b625157a87ae5c0d9748f5aaa01d47acf) e INIT_RESIDUAL.md (f23bc74126d265be31972dfbb2d8a57afc8a4f67) leídos en eeff034e8861c924dd11d110d6ed559dc9d1076b.
+## Delta: conciliación de clases de evidencia, no recuento de pruebas
+| Evidencia | Identidad/custodia | Alcance acreditable | No sustituye |
+|---|---|---|---|
+| Preparación básica RC5 | OWNER-REPORTED, instrumento original no disponible | Componente, entorno Android reportado | Preparación integrada |
+| Focal P08 6/6 | Cinco artefactos previamente cotejados | Casos focales históricos | Append positivo |
+| Regresión L1642 | PASS ACOTADO reportado, originales UNKNOWN | Informe Linux limitado | Aceptación independiente |
+| Regresión L1665 | PARTIAL reportado, originales UNKNOWN | Informe de interrupción | Oráculo completo |
+| Seis referencias restantes de adaptación | UNKNOWN/NOT-RUN | Obligación documental | Ejecución |
+| Maqueta CLI recuperada | ZIP 8/8 verificado previamente | Representación de registros ficticios | Productor/CLI funcional |
+| Composición histórica 35 rutas | Identidades y custodia documentadas | Conjunto parcial histórico | Candidata integral |
+La conciliación de las ocho referencias de adaptación con el registro Dot resulta 1 favorable reportada + 1 parcial reportada + 6 sin nueva ejecución acreditada = 8/8 clasificadas documentalmente, 0/8 con aceptación independiente de candidata integral. Las nueve referencias restantes conservan sus objetivos, no se cuentan como PASS ni como nueve pruebas. Los 17 son referencias textuales, no denominador de cobertura funcional.
+## Condiciones documentales de recepción de evidencia nueva
+Registrar identidad exacta del objeto evaluado, alcance, procedencia, entorno, instrumento original, resultado y limitaciones; separar custodia de validez del resultado y de aceptación normativa. Ausencia de cualquiera de los vínculos necesarios conserva UNKNOWN en la afirmación correspondiente. Una evidencia nueva puede resolver una obligación acotada sin resolver las demás. No sustituir resultados específicos por rechazo genérico ni trasladar resultados entre identidades o entornos. No crear nuevos gates.
+## Disposición
+No hay nueva evidencia primaria de ejecución en esta ronda. La clasificación cruzada evita repetir preparación básica, focal, maqueta y recuperación de originales. Mantener INT-M0-01 STOP, candidata integral UNKNOWN, D16 NOT-RUN. RCC suspendido (aa1f46765688055767839b1a1ad3c31c62eeb027), P09 pendiente de material auténtico diferencial (3346afd7d95e162af8b36de1e8f373b585ee12c5), O0/B3 sin nueva evidencia (de9a23f8a3d3be9d1a5f0acb263146193178b0f4); expedientes releídos en base. No redelegar campañas equivalentes. Preservar originales en sus ubicaciones existentes. No se crean instrumentos ni se ejecuta Nexo, no cambios de producto, contratos, gates, STATUS, main o workflows. M0 INCOMPLETE; Authorization NOT_EVALUATED; Protected effects STOP.
