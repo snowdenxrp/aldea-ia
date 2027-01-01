@@ -1,0 +1,8 @@
+# P08-INTEGRATION-READINESS-01 — dictamen diferencial
+Base remota verificada: 54a5e4a781e9bb318d2f691cef671c7b68d48e3f.
+ZIP original 947232 bytes SHA-256 913f003da6fbf1563d5e82cde2949b04671eded179f581b5db5f8dc71567bd8a; CRC correcto; manifiesto completo 23/23 SHA-256 a75c59d87922829c02433fc7f6b4ed566dc96037fc4ac789b24e9565e817cbd5. 21/21 ZIP históricos verificados recursivamente CRC, manifiestos y hashes declarados; 17/17 fuentes tamaño, SHA-256 y Git blob recalculados localmente, sin cotejo remoto individual.
+DICTAMEN.md SHA-256 71b34cbab850b6e98688c382c1d96020307c499167a9bd44b473ed5ca9c22c17; MATRIZ_DIFERENCIAL.md SHA-256 a8ba8b23656e448c99b152f313b77e2748eef330dd500a814791b757b47f6942.
+Hay trabajo parcial independiente de RCC: semántica de interfaz, transporte de hechos y trazabilidad de candidata exacta. No implica admisión, alta operativa, presupuesto integrado, autoridad ni aceptación final. P08 RATIFIED/integrado UNKNOWN, C13 PARTIAL, D14-OP UNKNOWN, D16 NOT-RUN.
+Siguiente actuación propuesta P08-SEM-C13-CLI-COMPOSITION-01: candidata no operativa aislada y evidencia sintética de composición funcional de interfaz, sujeta a autorización específica de propietario. INT06 sólo 4/4 contextos textuales; no repetir 6/6 focal ni 30/30 proyección. No se crea código ni ejecutan pruebas en esta actuación documental.
+RCC suspendido, DP1 ratificado, DP2–DP4 UNKNOWN, diez límites intactos, A vigente B no seleccionada. Conservar O6 y dependencias independientes; no inferir PASS integrado. ZIP original adjunto. Sin cambios de producto, contratos, gates ni workflows.
+M0 INCOMPLETE. Authorization NOT_EVALUATED. Protected effects STOP.
