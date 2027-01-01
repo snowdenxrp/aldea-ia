@@ -1,0 +1,9 @@
+# P08-SEM-C13-CLI-COMPOSITION-01 — modelo de presentación aislado
+Base documental remota: 6fa1fce49b0f48ba82fd2913a48d2dee5149ebe3.
+Expediente original: P08-INTEGRATION-READINESS-01.zip, SHA-256 913f003da6fbf1563d5e82cde2949b04671eded179f581b5db5f8dc71567bd8a (recalculado).
+Fuentes: DICTAMEN.md §2–3; sources/M0_C13_R3_TRANSPORT_ADJUDICATION_2026-12-30.md §2–3 en el ZIP.
+El modelo de presentación de JSON, escrito desde cero, utiliza seis registros ficticios ya formados; no valida entradas del CLI ni genera resultados de operaciones. Los cinco cotejos de composición de datos pasaron, exit 0: motivo idéntico y hechos ausente/UNKNOWN/false/true distintos, revisión cero frente a ausencia bajo otro motivo, round-trip íntegro. Los motivos son etiquetas ficticias, no códigos reales del producto. El modelo no implementa la proyección original ni valida productores, controles, oráculos operativos o aceptación. El instrumento es trivial por diseño: demuestra únicamente preservación de datos en su representación JSON, no composición funcional de los deltas; por tanto el objetivo integrado sigue UNKNOWN. No se repiten el 6/6 focal ni las 30 regresiones. No se ejecutó/importó Nexo ni se aplicó un parche; tampoco Codex, CI, cambios de dispositivo o efectos protegidos.
+No usar esta evidencia como sustituto de la candidata exacta. No reabrir RCC ni repetir esta maqueta; conservar expediente y detener la línea de integración hasta disponer de evidencia apropiada.
+P08 integrado UNKNOWN; C13 PARTIAL; D14-OP UNKNOWN; D16 NOT-RUN. RCC suspendido, DP1 ratificado, DP2–DP4 UNKNOWN. A vigente, B no seleccionada. M0 INCOMPLETE; Authorization NOT_EVALUATED; Protected effects STOP.
+
+Custodia: ZIP SHA-256 d59350a810908c088b8ad16119dd37a9a47245413f6f7cd5826c3ead9969acf4; manifiesto 8/8, 9 miembros, CRC verificado. Original conservado en Library. Cero archivos de producto modificados.
