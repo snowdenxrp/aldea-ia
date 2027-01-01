@@ -1,0 +1,6 @@
+# P08 CLI original recovery — 2027-01-01
+Base: 85995fc200203f7d274cd9d163024c342b89fb1d.
+Dot entregó P08-SEM-C13-CLI-COMPOSITION-01.zip; verificación independiente del adjunto: 3479 bytes, CRC correcto, SHA-256 d59350a810908c088b8ad16119dd37a9a47245413f6f7cd5826c3ead9969acf4; SHA256SUMS d7a646d95d04e364d8ca24890afb5d29561c9652400c8ceef13b218aca80c450; 8/8 hashes coincidentes (DICTAMEN.md, receipt_model.py, fixtures.json, check_receipts.py, environment.txt, stdout.jsonl, stderr.txt, exit_code.txt).
+Procedencia reportada por Dot: creación 10:21:33 CST; conversación https://chatgpt.com/c/6b365100-a9dc-83e9-92fd-b2973baa2f1a?messageId=d3f5992e-ea31-5949-820a-b9a535f9f753 ; checkpoint histórico 584795e1180dd88f602f39b7d4fd8451fb74a8f2. Igualdad Library/anidado reportada por Dot, no recotejada aquí. Segunda versión UNKNOWN.
+DICTAMEN original: seis registros ficticios, cinco cotejos de representación JSON favorables reportados, no productores ni CLI funcional ni composición de deltas. No atribuir identidad de candidata integral a este ZIP. Recuperación documental completada; integración P08 UNKNOWN. No repetir maqueta ni búsqueda sin nueva evidencia. Conservar originales C13/D14/Owner por separado; no inferir equivalencia integral.
+Sin ejecución, cambios de producto, gates, main ni workflows. M0 INCOMPLETE; Authorization NOT_EVALUATED; Protected effects STOP.
