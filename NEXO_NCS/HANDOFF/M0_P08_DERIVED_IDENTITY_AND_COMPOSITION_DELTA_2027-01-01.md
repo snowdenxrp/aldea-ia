@@ -1,0 +1,23 @@
+# M0 — P08 derived byte identity and textual composition delta
+2027-01-01. Base 313e7a10515778eff673dac6efb4087b2c16d431, ncs-m0-external-review-continuity-2026-12-30. Compare identical (+0/-0) before work and before publication. Scope: authorized isolated experimental composition; no product execution, protected effects, gate changes or candidate freeze.
+
+## Prior work checked and reused
+Continuity audit, historical matrix, P08 acceptance ledger and synthetic intake already documented in preceding checkpoints; no repeat of 26 ZIP, 35-file recovery, INT13/14/15, focal P08 or 8/8 intake. Personal context search found no subsequent functional composition or effective P08 output recovery; live exhaustive Dot list not available. GitHub search found the two P08 historical branches (ncs-m0-p08-sem-regression-2026-12-30 and ncs-m0-p08-sem-rejection-lab-2026-12-30), both retain before blobs on the product paths. Direct fetch of both P08 after blobs returned 404. This is a scoped observation, not proof of universal absence.
+
+## New exact identity of derived P08 outputs
+Retrieved exact patch and receipt at eeff034e8861c924dd11d110d6ed559dc9d1076b, NEXO_NCS/LAB/P08_SEM_REJECTION_2026-12-30. Receipt blob b2109da44c4875042c446803d285a0dd44394941. Patch blob 07044095a2a6da10b8f29f7a4981f4f0160acac7, 3337 bytes, SHA256 25c1700d5bd4b0cc1cea50784c76ec44e5cdc542ea24384c8088bd603774c9cb. The two exact before files came from RC5 80534d5dfbfe862b78db4727c225aa7bc789365d. Applied authenticated-by-digest patch only to a disposable two-file copy and compared outputs independently to receipt; no Nexo execution.
+| Path | Derived bytes | Git blob | SHA256 | Exact match |
+|---|---:|---|---|---|
+| scripts/nexo-chronicle-session.mjs | 3642 | 0d6287f1b062a4a6a71bd99fc6654d1adb8f0787 | cf7b16c7ad766fb2adb3740a92458f793e2bbdc3519cc457a90ec3d4528e95b6 | YES |
+| src/nexo/application/chronicle-append.mjs | 17753 | bf6eac7eb51e2bf4ac23833e060e63f0442b5bbc | d3890b7e7fefa309e9cee8ab38101fd3f32d2b8f31aa94eb9b1c1adb5c3f10f4 | YES |
+DERIVED_BYTE_IDENTITY_MATCH_ONLY 2/2, exit 0. These bytes are derived from exact inputs, not original historical files recovered independently. No functional PASS, no new authentication of historical receipt.
+
+## New textual composition finding
+Materialized the existing C13/D14/Owner archive (Library libfile_dbc15d1d14f4819184962768418607dc) in temporary workspace; archive SHA256 matched recorded 79cfc13f9a4ea5d91e12b0e5b6662bb0281aee037ec9d965909037bc47d8a0dd. Reused its two exact combined paths only; no reinspection of campaign. CLI path: EXACT_BASE_MATCH, historical blob 30a53de2f108aa255a1dfd61ce78c19788de160b. Append path: historical blob a4084df45068ae66b3e0e2e4258ec62fa1e98286, verified disposable three-input textual merge using historical combined, RC5 before and exact P08 derived result; merge-file exit 2 (two conflict regions), TEXT_CONFLICT_STOP. One of two files has textual conflicts; no resolution selected. Comparison instrument exit 0 records the obstruction, not compatibility. No integrated code generated or published.
+This replaces the prior unknown textual merge feasibility with specific confirmed obstruction for those exact inputs. It does not resolve functional compatibility or determine whether a sound implementation is impossible. Next delta: reconcile conflict obligations against ratified semantics and historical C13/D14/Owner/P08 contracts, only after checking prior work, with independently scoped experimental evidence. Do not promote a file-level identity or clean base match to candidate or gate acceptance. Do not repeat derivation or merge comparison unless inputs change.
+
+## Custody
+NEXO_P08_DERIVED_IDENTITY_AND_COMPOSITION_DELTA_20270101.zip; Library libfile_e98ebe04fae881919656a255a7165fdd, backing file_000000005f00922f9a0bd1c237a17351, version 0. 27610 bytes; SHA256 7506ab51c39c07aacfc0b4ada4b49f64025505d7ef6927483edf4ca06793ce2a; SHA256SUMS c1663e240aafd03bcc942826f8557663788240347a7b559222474591b7c28099; 18/18 verified and ZIP CRC OK. Instruments, both result logs and exit codes, environment, provenance, exact before/patch/receipt, derived outputs and two historical comparison inputs. Saved then materialized in separate directory; cmp exit 0 and SHA256 identical. No code payload in GitHub commit; only this document.
+
+Candidate integral UNKNOWN; compatibility UNKNOWN; INT-M0-01 STOP; P08 open, D16 NOT-RUN; other pending obligations unchanged. No new gate, no changes to product, main, contracts, STATUS, workflows, no operational authorization, no protected effects, no additional costs requested.
+M0 INCOMPLETE · Authorization NOT_EVALUATED · Protected effects STOP.
