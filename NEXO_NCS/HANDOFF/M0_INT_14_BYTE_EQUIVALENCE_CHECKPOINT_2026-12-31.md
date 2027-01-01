@@ -1,0 +1,9 @@
+# INT-M0-14 — custodia y alcance
+Base verificada: 293ace3a579a5c0bf45abd973e6e332d48abe79d.
+ZIP original INT-M0-14-BYTE-EQUIVALENCE.zip: 437916 bytes, SHA-256 a4119b407e8b125c3d9e4bd42f12dcb5b927e0a3fa335113600d620f061caae8. Integridad ZIP correcta, 68 miembros, manifiesto 67/67 verificado directamente, SHA-256 fdda87123ea41de9f7cd10abc73e3d60b44c3d8e66316b83ef4c7f7854cb45e8.
+Candidata SHA-256 f452ef2c92d5c1868f32bd07cbc2058b4924a991149065ce5f5457152a4d5284 y ZIP 13 anidado SHA-256 ca09399952fb0c813d1355dd2699379babc5141b58ce7d5392c8005f1cc17b53 coinciden con identidades anteriores.
+Cotejo local independiente de bytes archivados: ASCII 687 B, SHA-256 d50353598f896d2c34c58a4e55fe9ae72eb2945427ce27c327c26c8b3d88e038; Unicode 926 B, SHA-256 f7a9004378c61ee4d2a8a0dd5929cc105b1dd4b090884ea5a5f4aa7a6491b790. En ambos owner/candidate/reference.json idénticos; stdin owner/candidate/common-input idénticos; revisión de documento inicial 0 y final 1. Ocho recibos exit 0 (seis procesos, permisos y runner). No reejecutados.
+Dictamen DEMONSTRATED LIMITED: dos muestras Linux Node 24.24.0, proyección más wrapper de serialización; procedencia experimental owner efectivo reportada por Dot, no reejecución ni nueva comprobación remota de dependencias. No acredita equivalencia universal, función de clasificación de exceso, presupuesto integrado, Android17, concurrencia, otras revisiones o todas las colecciones. No transferir equivalencia a muestras de INT-M0-12 automáticamente.
+No repetir INT-M0-12 a 14. Obligaciones pendientes: suficiencia de presupuesto y aceptación específica B-envelope, oráculo compuesto e integración. B-envelope BLOCKING/UNKNOWN.
+Publicación documental solamente; ZIP permanece adjunto. Sin cambios de producto, contratos, gates, workflows ni ejecución Nexo/Codex.
+M0 INCOMPLETE. Authorization NOT_EVALUATED. Protected effects STOP.
