@@ -1,0 +1,8 @@
+# INT-M0-17 — custodia y alcance
+Base verificada: 969d4b4d9e155417bf1ed02ca26760d1c0d10944.
+ZIP original 563515 bytes SHA-256 d38b3ede78910f0a48c71a150da429deed94a1ff4e383188a4a3d7b2fb69e7bf; integridad correcta, 13 miembros, manifiesto 12/12 SHA-256 80961946023417d26234f73fc7a62eb43d1d6b273c149390700069521b0bbe70. Nueve identidades Git blob recalculadas coinciden con SOURCE_MANIFEST local; no cotejo remoto individual. INT16 anidado coincide SHA-256 c27ab20dd0e5e333a4fa741abbe8aa05944aa9ac3e149bbe88f535e21fa20dda.
+DICTAMEN.md SHA-256 83c6e93651c0a5cc44104f0cc6e13565a60c62532afa9358793528b8d346f417. Insuficiencia de evidencia de presupuesto agregado; viabilidad sin cambio estructural UNKNOWN, no imposibilidad demostrada.
+B01/B02/D01 UNKNOWN; H1 DEMONSTRATED-ABSTRACT, integrado UNKNOWN; A04 MEASURED LIMITED. La clasificación lógica consume recursos antes de emitir resultado y no acredita margen previo. No sumar máximos de procesos ni confundir límites lógicos con presupuesto agregado.
+Propiedad necesaria: responsabilidad contable común, margen previo, vínculo reserva-objeto-fase, evidencia conjunta de consumo/publicación/descargo y conservación de obligaciones inciertas. No se selecciona mecanismo, tecnología ni cifra. Compatibilidad offline conceptual; Android17 efectivo UNKNOWN. Dependencias P05/P07/O6/TH-01 B/O0 y B2/B3/MED-AUTH independientes.
+Pendiente decisión del propietario: acreditar frontera existente o autorizar revisión conceptual acotada de propiedad ausente. Reutilizar INT09–17 y expedientes D14; no repetir mediciones ni comparaciones. Publicación documental únicamente, ZIP original adjunto. No se ejecutaron pruebas, Nexo ni Codex.
+M0 INCOMPLETE. Authorization NOT_EVALUATED. Protected effects STOP.
