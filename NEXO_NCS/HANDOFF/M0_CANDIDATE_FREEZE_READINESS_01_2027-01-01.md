@@ -1,0 +1,7 @@
+# M0 candidate freeze readiness — UNKNOWN / NO FREEZE
+Base remota verificada c9e1d830dbd5a469b7d6ac6c2a1701dd1f45995b.
+ZIP 997351 bytes SHA256 9e44454f264620d8014cbf06b41df3cb72bb2aa0fd909ffeb19ce0c226a38b9b; CRC correcto, manifiesto 19/19 SHA256 39c73605547dafc39e28efd85e4c03286b234727e489e6cea84d06eb2d94d65a; fuentes locales tamaño/SHA256/Git blob 11/11; tres ZIP internos hashes coincidentes y manifiestos 42/42. Dictamen SHA256 db2ecf48d4a2682f46f1625f37fd88a8dcdd10ce87a3a3850a72553b79fb148a. No cotejo remoto individual de fuentes ni repetición experimental.
+Dot reporta delta 62 commits/59 archivos bajo NEXO_NCS; no acredita árbol integral. Alcance limitado a línea de continuidad, no inexistencia universal. Identidad de instrumentos no equivale a composición de producto. P08/C13 maqueta 5/5 no composición funcional.
+Suspender investigaciones equivalentes; reabrir ante artefacto auténtico con identidad y procedencia verificables. Identificación independiente de RCC no equivale a aceptación. Creación de candidata requiere autorización específica. A vigente, B no seleccionada.
+Directriz explícita del propietario: antes de toda instrucción verificar GitHub, expedientes, resultados previos y misiones activas; reutilizar evidencia, ordenar sólo delta pendiente; detenerse si antecedentes UNKNOWN. No repetir trabajos.
+M0 INCOMPLETE; Authorization NOT_EVALUATED; Protected effects STOP. Registro exclusivamente documental.
